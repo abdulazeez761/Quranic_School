@@ -1,0 +1,283 @@
+@model Hafiz.Application.DTO.Sanad.SanadSessionDto
+@using Hafiz.Common.Helper
+@using Hafiz.Domain.Enums
+@using Hafiz.Models
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+@{
+    var isAr = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar",
+StringComparison.OrdinalIgnoreCase);
+
+    var statusClass = Model.Status switch
+    {
+        AssignmentStatus.excellent => "excellent",
+        AssignmentStatus.veryGood => "verygood",
+        AssignmentStatus.good => "good",
+        AssignmentStatus.fair => "fair",
+        AssignmentStatus.poor => "poor",
+        _ => "notset"
+    };
+
+    var resultText = Formatting.GetLocalizedSanadResultName(Model.Result);
+
+    var resultSemanticClass = Model.Result switch
+    {
+        SanadSessionResult.Accepted => "badge-semantic-pass",
+        SanadSessionResult.AcceptedWithNotes => "badge-semantic-warning",
+        SanadSessionResult.Repeat => "badge-semantic-danger",
+        _ => "badge-semantic-info"
+    };
+
+    var resultIcon = Model.Result switch
+    {
+        SanadSessionResult.Accepted => "bx-check-circle",
+        SanadSessionResult.AcceptedWithNotes => "bx-info-circle",
+        SanadSessionResult.Repeat => "bx-refresh",
+        _ => "bx-help-circle"
+    };
+
+    var initials = (Model.StudentName ?? string.Empty)
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Take(2)
+        .Select(s => s[0].ToString())
+        .Aggregate("", (a, b) => a + b);
+
+    if (string.IsNullOrWhiteSpace(initials)) initials = isAr ? "ط" : "S";
+
+    var isToday = Model.AssignedDate.Date == DateTime.UtcNow.Date
+        || Model.AssignedDate.ToLocalTime().Date == DateTime.Today
+        || Model.AssignedDate.Date == DateTime.Today;
+
+    var unitName = Formatting.GetLocalizedUnitName(Model.AmountUnit);
+}
+
+<div id="wird-card-@Model.Id" class="wird-card sanad-wird-card sanad-saas-card @statusClass"
+     data-student="@Model.StudentName" data-type="sanad" data-status="@statusClass" data-upcoming="false"
+     data-date="@Model.AssignedDate.ToString("yyyy-MM-dd")" data-is-today="@(isToday ? "true" : "false")"
+     data-is-unrated="@(Model.Status == AssignmentStatus.notSet ? "true" : "false")" data-is-completed="true">
+
+    <!-- Top Accent Accent Line -->
+    <div class="sanad-card-top-stripe"></div>
+
+    <!-- CARD HEADER: Student Profile & Semantic Badges -->
+    <div class="wird-card-header saas-card-header">
+        <div class="saas-student-profile">
+            <div class="saas-avatar">@initials</div>
+            <div class="saas-student-info">
+                <h3 class="student-name">@Model.StudentName</h3>
+                <div class="saas-meta-row">
+                    <span class="saas-type-pill">
+                        <i class='bx bx-award'></i> @(isAr ? "جلسة إسناد" : "Sanad Session")
+                    </span>
+                    <span class="saas-date-pill">
+                        <i class='bx bx-calendar'></i> @Model.AssignedDate.ToString("yyyy/MM/dd")
+                    </span>
+                    <span class="saas-time-pill" title="@Model.AssignedDate.ToLocalTime().ToString("hh:mm tt")">
+                        <i class='bx bx-time-five'></i> @Model.AssignedDate.ToLocalTime().ToString("hh:mm tt")
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="saas-header-badges">
+            <span
+                class="wird-status-badge status-@statusClass @(Model.Status == AssignmentStatus.notSet ? "d-none" : "")">
+                @Formatting.GetLocalizedStatusName(Model.Status)
+            </span>
+            <span class="saas-semantic-badge @resultSemanticClass"
+                  title="@(isAr ? "قرار الشيخ" : "Instructor Decision")">
+                <i class='bx @resultIcon'></i>
+                <span>@resultText</span>
+            </span>
+            @if (Model.Amount.HasValue)
+            {
+                <span class="saas-amount-pill">
+                    <i class='bx bx-book-open'></i>
+                    <span>@Model.Amount.Value.ToString("0.##") @unitName</span>
+                </span>
+            }
+        </div>
+    </div>
+
+    <!-- QURAN RECITATION RANGE SECTION -->
+    @{
+        var hasFrom = Model.FromSurah.HasValue || !string.IsNullOrEmpty(Model.FromAyah);
+        var hasTo = Model.ToSurah.HasValue || Model.ToAyah.HasValue;
+        var isSingleSurahSanad = (Model.FromSurah.HasValue && Model.ToSurah.HasValue && Model.FromSurah == Model.ToSurah)
+                                 || (Model.FromSurah.HasValue && !Model.ToSurah.HasValue);
+    }
+    @if (hasFrom || hasTo)
+    {
+        @if (isSingleSurahSanad && Model.FromSurah.HasValue)
+        {
+            <div class="saas-range-box single-surah-box">
+                <div class="single-surah-hero-row">
+                    <span class="single-surah-icon"><i class='bx bxs-book-open'></i></span>
+                    <span class="single-surah-title">
+                        @(isAr ? $"سورة {Formatting.GetLocalizedSurahName(Model.FromSurah.Value)}" : $"Surah {Formatting.GetLocalizedSurahName(Model.FromSurah.Value)}")
+                    </span>
+                </div>
+                <div class="single-ayahs-flow-row">
+                    <div class="single-flow-node from-node">
+                        <span class="range-sublabel">@(isAr ? "من" : "From")</span>
+                        <span class="range-ayah-val">
+                            @if (!string.IsNullOrEmpty(Model.FromAyah)) { @(isAr ? $"آية {Model.FromAyah}" : $"Ayah {Model.FromAyah}") }
+                            else { @(isAr ? "البداية" : "Start") }
+                        </span>
+                    </div>
+                    <div class="saas-range-arrow">
+                        <i class='bx bx-left-arrow-alt'></i>
+                    </div>
+                    <div class="single-flow-node to-node">
+                        <span class="range-sublabel">@(isAr ? "إلى" : "To")</span>
+                        <span class="range-ayah-val">
+                            @if (Model.ToAyah.HasValue) { @(isAr ? $"آية {Model.ToAyah}" : $"Ayah {Model.ToAyah}") }
+                            else { @(isAr ? "النهاية" : "End") }
+                        </span>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="saas-range-box">
+                <div class="saas-range-point">
+                    <span class="range-sublabel">@(isAr ? "من" : "From")</span>
+                    <span class="range-surah-title">
+                        @(Model.FromSurah.HasValue ? (isAr ? $"سورة {Formatting.GetLocalizedSurahName(Model.FromSurah.Value)}" :
+                    $"Surah {Formatting.GetLocalizedSurahName(Model.FromSurah.Value)}") : (isAr ? "البداية" : "Start"))
+                    </span>
+                    @if (!string.IsNullOrEmpty(Model.FromAyah))
+                    {
+                        <span class="range-ayah-tag">@(isAr ? "آية" : "Ayah") @Model.FromAyah</span>
+                    }
+                </div>
+
+                <div class="saas-range-arrow">
+                    <i class='bx bx-left-arrow-alt'></i>
+                </div>
+
+                <div class="saas-range-point">
+                    <span class="range-sublabel">@(isAr ? "إلى" : "To")</span>
+                    <span class="range-surah-title">
+                        @(Model.ToSurah.HasValue ? (isAr ? $"سورة {Formatting.GetLocalizedSurahName(Model.ToSurah.Value)}" :
+                    $"Surah {Formatting.GetLocalizedSurahName(Model.ToSurah.Value)}") : (isAr ? "النهاية" : "End"))
+                    </span>
+                    @if (Model.ToAyah.HasValue)
+                    {
+                        <span class="range-ayah-tag">@(isAr ? "آية" : "Ayah") @Model.ToAyah</span>
+                    }
+                </div>
+            </div>
+        }
+    }
+
+    <!-- EVALUATION METRICS (Mistakes & Continuity) -->
+    <div class="saas-metrics-strip">
+        <div class="saas-metric-pill metric-major @(Model.MajorMistakes > 0 ? "has-value" : "")"
+             title="@(isAr ? "عدد اللحن الجلي" : "Major Mistakes Count")">
+            <span class="metric-indicator red"></span>
+            <span class="metric-title">@(isAr ? "لحن جلي" : "Major")</span>
+            <strong class="metric-number">@Model.MajorMistakes</strong>
+        </div>
+        <div class="saas-metric-pill metric-minor @(Model.MinorMistakes > 0 ? "has-value" : "")"
+             title="@(isAr ? "عدد اللحن الخفي" : "Minor Mistakes Count")">
+            <span class="metric-indicator yellow"></span>
+            <span class="metric-title">@(isAr ? "لحن خفي" : "Minor")</span>
+            <strong class="metric-number">@Model.MinorMistakes</strong>
+        </div>
+        <div class="saas-metric-pill metric-prompts @(Model.Prompts > 0 ? "has-value" : "")"
+             title="@(isAr ? "عدد مرات الفتح والترديد" : "Prompts & Recalls Count")">
+            <span class="metric-indicator blue"></span>
+            <span class="metric-title">@(isAr ? "فتح وترديد" : "Prompts")</span>
+            <strong class="metric-number">@Model.Prompts</strong>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ContinuityOverrideReason))
+    {
+        <div class="saas-continuity-callout">
+            <i class='bx bx-git-branch'></i>
+            <div>
+                <strong>@(isAr ? "مبرر تجاوز الانقطاع:" : "Continuity Override:")</strong>
+                <span>@Model.ContinuityOverrideReason</span>
+            </div>
+        </div>
+    }
+
+    <!-- NOTES VIEW SECTION -->
+    @if (!string.IsNullOrEmpty(Model.Note))
+    {
+        <div class="wird-note saas-note-box">
+            <i class='bx bx-message-square-detail'></i>
+            <p>@Model.Note</p>
+        </div>
+    }
+
+    <!-- INLINE NOTES EDIT SECTION (Hidden by default) -->
+    <div class="notes-edit saas-notes-edit-box" id="notes-edit-@Model.Id" style="display: none;">
+        <textarea class="notes-textarea form-control" id="notes-textarea-@Model.Id"
+                  placeholder="@(isAr ? "أضف ملاحظات..." : "Add notes...")">@Model.Note</textarea>
+        <div class="notes-edit-actions">
+            <button type="button" class="btn btn-success btn-sm save-note-btn" data-assignment-id="@Model.Id">
+                <i class='bx bx-check'></i> @(isAr ? "حفظ" : "Save")
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm cancel-note-btn" data-assignment-id="@Model.Id">
+                @(isAr ? "إلغاء" : "Cancel")
+            </button>
+        </div>
+    </div>
+
+    <!-- CARD FOOTER: Segmented Rating Buttons & Actions -->
+    <div class="card-footer saas-card-footer">
+        <div class="rating-segmented saas-segmented">
+            <button type="button"
+                    class="seg-btn seg-excellent status-button @(Model.Status == AssignmentStatus.excellent ? "active" : "")"
+                    data-status="@AssignmentStatus.excellent" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.excellent)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.excellent)
+            </button>
+            <button type="button"
+                    class="seg-btn seg-verygood status-button @(Model.Status == AssignmentStatus.veryGood ? "active" : "")"
+                    data-status="@AssignmentStatus.veryGood" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.veryGood)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.veryGood)
+            </button>
+            <button type="button"
+                    class="seg-btn seg-good status-button @(Model.Status == AssignmentStatus.good ? "active" : "")"
+                    data-status="@AssignmentStatus.good" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.good)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.good)
+            </button>
+            <button type="button"
+                    class="seg-btn seg-fair status-button @(Model.Status == AssignmentStatus.fair ? "active" : "")"
+                    data-status="@AssignmentStatus.fair" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.fair)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.fair)
+            </button>
+            <button type="button"
+                    class="seg-btn seg-poor status-button @(Model.Status == AssignmentStatus.poor ? "active" : "")"
+                    data-status="@AssignmentStatus.poor" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.poor)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.poor)
+            </button>
+        </div>
+
+        <div class="card-actions saas-card-actions">
+            <button type="button" class="card-action-btn" data-assignment-id="@Model.Id"
+                    title="@(isAr ? "إضافة ملاحظات" : "Add Notes")">
+                <i class='bx bx-message-square-detail'></i>
+            </button>
+            <form method="post" asp-controller="Wird" asp-action="Delete" asp-route-id="@Model.Id"
+                  class="d-inline delete-form">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="card-action-btn danger"
+                        data-confirm-delete="@(isAr ? $"هل أنت متأكد من حذف جلسة الطالب {Model.StudentName}؟" : $"Are you sure you want to delete session for {Model.StudentName}?")"
+                        title="@(isAr ? "حذف الجلسة" : "Delete Session")">
+                    <i class='bx bx-trash'></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+</div>

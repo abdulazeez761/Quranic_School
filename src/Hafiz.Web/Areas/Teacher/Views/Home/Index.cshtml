@@ -1,6 +1,7 @@
 @using Hafiz.DTOs
 @using Hafiz.Models
 @using Hafiz.Models.enums
+@using Hafiz.Domain.Enums
 @using Hafiz.Common.Helper
 @model List<Class>
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
@@ -10,8 +11,9 @@
     var teacherName = User.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value ?? "المعلم";
     var totalStudents = Model?.Sum(c => c.Students?.Count ?? 0) ?? 0;
     var totalClasses = Model?.Count ?? 0;
-    var quranClassesCount = Model?.Count(c => c.StudyProgram?.Type == Hafiz.Domain.Enums.ProgramType.Quran) ?? 0;
-    var matnClassesCount = Model?.Count(c => c.StudyProgram?.Type == Hafiz.Domain.Enums.ProgramType.Matn) ?? 0;
+    var quranClassesCount = Model?.Count(c => (c.StudyProgram?.Type).GetWorkflow() == Hafiz.Domain.Enums.ClassWorkflow.Quran) ?? 0;
+    var matnClassesCount = Model?.Count(c => (c.StudyProgram?.Type).GetWorkflow() == Hafiz.Domain.Enums.ClassWorkflow.Matn) ?? 0;
+    var sanadClassesCount = Model?.Count(c => (c.StudyProgram?.Type).GetWorkflow() == Hafiz.Domain.Enums.ClassWorkflow.Sanad) ?? 0;
 
     // Calculate Today's Day of Week
     var currentDay = (ClassDaysEnum)((int)DateTime.Now.DayOfWeek + 1);
@@ -28,7 +30,9 @@
             <div class="hero-greeting">
                 <span class="hero-badge">
                     <i class='bx bx-calendar-star'></i>
-                    @(System.Threading.Thread.CurrentThread.CurrentCulture.Name.StartsWith("ar") ? DateTime.Now.ToString("dddd، d MMMM yyyy", new System.Globalization.CultureInfo("ar-SA")) : DateTime.Now.ToString("dddd, MMMM d, yyyy"))
+                    @(System.Threading.Thread.CurrentThread.CurrentCulture.Name.StartsWith("ar") ?
+                    DateTime.Now.ToString("dddd، d MMMM yyyy", new System.Globalization.CultureInfo("ar-SA")) :
+                    DateTime.Now.ToString("dddd, MMMM d, yyyy"))
                 </span>
                 <h1 class="hero-title">مرحباً بك، @teacherName</h1>
                 <p class="hero-subtitle">
@@ -80,6 +84,19 @@
                         </div>
                     </div>
                 }
+
+                @if (sanadClassesCount > 0)
+                {
+                    <div class="hero-metric-item">
+                        <div class="metric-icon purple">
+                            <i class='bx bx-award'></i>
+                        </div>
+                        <div class="metric-text">
+                            <span class="metric-value">@sanadClassesCount</span>
+                            <span class="metric-label">حلقات الإسناد</span>
+                        </div>
+                    </div>
+                }
             </div>
         </div>
     </div>
@@ -107,6 +124,24 @@
                         <i class='bx bxs-calendar-check'></i> دوام اليوم <span class="filter-count">@todayClassesCount</span>
                     </button>
                 }
+                @if (quranClassesCount > 0 && (matnClassesCount > 0 || sanadClassesCount > 0))
+                {
+                    <button type="button" class="class-filter-btn btn-quran-filter" data-class-filter="quran">
+                        <i class='bx bx-book-open'></i> حلقات القرآن <span class="filter-count">@quranClassesCount</span>
+                    </button>
+                }
+                @if (matnClassesCount > 0)
+                {
+                    <button type="button" class="class-filter-btn btn-matn-filter" data-class-filter="matn">
+                        <i class='bx bx-bookmarks'></i> حلقات المتون <span class="filter-count">@matnClassesCount</span>
+                    </button>
+                }
+                @if (sanadClassesCount > 0)
+                {
+                    <button type="button" class="class-filter-btn btn-sanad-filter" data-class-filter="sanad">
+                        <i class='bx bx-award'></i> حلقات الإسناد <span class="filter-count">@sanadClassesCount</span>
+                    </button>
+                }
             </div>
         }
     </div>
@@ -118,23 +153,33 @@
             @foreach (var classItem in Model)
             {
                 var genderClass = classItem.Gender.ToString().ToLower();
-                var isMatn = classItem.StudyProgram?.Type == Hafiz.Domain.Enums.ProgramType.Matn;
+                var workflow = classItem.StudyProgram?.Type.GetWorkflow() ?? ClassWorkflow.Quran;
+                var isSanad = workflow == ClassWorkflow.Sanad;
+                var isMatn = workflow == ClassWorkflow.Matn;
                 var studentCount = classItem.Students?.Count ?? 0;
                 var isToday = classItem.ClassDays != null && classItem.ClassDays.Contains(currentDay);
 
-                <div class="class-card @(isMatn ? "is-matn-card" : "is-quran-card") @(isToday ? "is-today-class" : "")" 
-                     data-class-id="@classItem.Id" 
-                     data-class-name="@classItem.Name"
-                     data-today="@(isToday ? "true" : "false")"
-                     role="button"
-                     tabindex="0"
-                     aria-label="الحلقة @classItem.Name">
+                <div class="class-card @(isSanad ? "is-sanad-card" : (isMatn ? "is-matn-card" : "is-quran-card")) @(isToday ? "is-today-class" : "")"
+                     data-class-id="@classItem.Id" data-class-name="@classItem.Name" data-today="@(isToday ? "true" : "false")"
+                     data-workflow="@(isSanad ? "sanad" : (isMatn ? "matn" : "quran"))"
+                     role="button" tabindex="0" aria-label="الحلقة @classItem.Name">
                     
+                    <!-- Watermark Icon for instant visual class-type identity -->
+                    <div class="card-type-watermark" aria-hidden="true">
+                        <i class='bx @(isSanad ? "bx-award" : (isMatn ? "bx-bookmarks" : "bx-book-open"))'></i>
+                    </div>
+
                     <div class="class-card-content">
                         <div class="class-card-top">
                             <div class="class-card-badges-start">
                                 <div class="class-program-badge">
-                                    @if (isMatn)
+                                    @if (isSanad)
+                                    {
+                                        <span class="t-badge t-badge-sanad">
+                                            <i class='bx bx-award'></i> @(classItem.StudyProgram?.Name ?? "إسناد وإجازة")
+                                        </span>
+                                    }
+                                    else if (isMatn)
                                     {
                                         <span class="t-badge t-badge-matn">
                                             <i class='bx bx-bookmarks'></i> @(classItem.StudyProgram?.Name ?? "متون علمية")
@@ -147,6 +192,10 @@
                                         </span>
                                     }
                                 </div>
+
+                                <span class="workflow-type-chip @(isSanad ? "chip-sanad" : (isMatn ? "chip-matn" : "chip-quran"))">
+                                    @(isSanad ? "حلقة إسناد" : (isMatn ? "حلقة متون" : "حلقة قرآن"))
+                                </span>
 
                                 @if (isToday)
                                 {
@@ -193,7 +242,7 @@
                                             @foreach (var d in classItem.ClassDays)
                                             {
                                                 var isThisDayToday = (d == currentDay);
-                                                <span class="day-chip @(isThisDayToday ? "is-current-day" : "")" 
+                                                <span class="day-chip @(isThisDayToday ? "is-current-day" : "")"
                                                       title="@(isThisDayToday ? "اليوم الحالي - يوجد دوام" : "")">
                                                     @Formatting.GetLocalizedDayName(d)
                                                     @if (isThisDayToday)
@@ -223,11 +272,11 @@
                         </div>
 
                         <div class="class-footer">
-                            <a asp-area="Teacher" asp-controller="Student" asp-action="Index" 
-                               class="t-btn @(isMatn ? "t-btn-matn" : "t-btn-primary") w-100" 
+                            <a asp-area="Teacher" asp-controller="Student" asp-action="Index"
+                               class="t-btn @(isSanad ? "t-btn-sanad" : (isMatn ? "t-btn-matn" : "t-btn-primary")) w-100"
                                onclick="event.stopPropagation(); document.cookie='selectedClassId=@classItem.Id; path=/; max-age=2592000'; document.cookie='selectedClassName=@classItem.Name; path=/; max-age=2592000';">
-                                <i class='bx @(isMatn ? "bx-bookmarks" : "bx-book-reader") me-1'></i>
-                                <span>@(isMatn ? "دخول حلقة المتون" : "دخول حلقة القرآن")</span>
+                                <i class='bx @(isSanad ? "bx-award" : (isMatn ? "bx-bookmarks" : "bx-book-reader")) me-1'></i>
+                                <span>@(isSanad ? "دخول حلقة الإسناد" : (isMatn ? "دخول حلقة المتون" : "دخول حلقة القرآن"))</span>
                                 <i class='bx bx-left-arrow-alt ms-auto arrow-icon'></i>
                             </a>
                         </div>
@@ -278,8 +327,15 @@
                     const filter = this.getAttribute('data-class-filter');
                     classCards.forEach(card => {
                         const isToday = card.getAttribute('data-today') === 'true';
+                        const workflow = card.getAttribute('data-workflow');
                         if (filter === 'today') {
                             card.style.display = isToday ? '' : 'none';
+                        } else if (filter === 'quran') {
+                            card.style.display = workflow === 'quran' ? '' : 'none';
+                        } else if (filter === 'matn') {
+                            card.style.display = workflow === 'matn' ? '' : 'none';
+                        } else if (filter === 'sanad') {
+                            card.style.display = workflow === 'sanad' ? '' : 'none';
                         } else {
                             card.style.display = '';
                         }

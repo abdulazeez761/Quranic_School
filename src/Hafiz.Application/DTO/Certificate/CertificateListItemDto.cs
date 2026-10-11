@@ -16,7 +16,8 @@ public class CertificateListItemDto
     {
         CertificateType.Quran => "قرآن كريم",
         CertificateType.Matn => "متن علمي",
-        CertificateType.Sanad => "إجازة بالسند",
+        CertificateType.Sanad => "سند متصل",
+        CertificateType.Ijaza => "إجازة قرآنية",
         CertificateType.General => "شهادة عامة",
         CertificateType.Custom => "قالب مخصص",
         _ => "شهادة"

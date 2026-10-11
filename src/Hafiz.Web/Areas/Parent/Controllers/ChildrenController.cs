@@ -18,18 +18,21 @@ namespace Hafiz.Areas.Parent.Controllers
         private readonly IParentService _parentService;
         private readonly IStudentService _studentService;
         private readonly IParentNoteService _parentNoteService;
+        private readonly Hafiz.Application.Interfaces.Services.IStudentSanadService _studentSanadService;
 
         public ChildrenController(
             ILogger<ChildrenController> logger,
             IParentService parentService,
             IStudentService studentService,
-            IParentNoteService parentNoteService
+            IParentNoteService parentNoteService,
+            Hafiz.Application.Interfaces.Services.IStudentSanadService studentSanadService
         )
         {
             _logger = logger;
             _parentService = parentService;
             _studentService = studentService;
             _parentNoteService = parentNoteService;
+            _studentSanadService = studentSanadService;
         }
 
         public async Task<IActionResult> Index()
@@ -129,6 +132,7 @@ namespace Hafiz.Areas.Parent.Controllers
             ViewBag.LateCount = lateCount;
             ViewBag.AbsentCount = absentCount;
             ViewBag.ExcusedCount = excusedCount;
+            ViewBag.SanadProfile = await _studentSanadService.GetStudentProfileAsync(studentId);
 
             return View(child);
         }

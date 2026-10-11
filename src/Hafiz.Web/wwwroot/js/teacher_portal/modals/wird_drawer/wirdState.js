@@ -14,7 +14,7 @@ window.currentFilterTab = window.currentFilterTab || 'all';
 window.studentContextCache = window.studentContextCache || {};
 
 // Wird Type Definitions matching backend enums
-window.WIRD_TYPE_CONFIG = {
+window.WIRD_TYPE_CONFIG = window.WIRD_TYPE_CONFIG || {
     memorization: {
         id: 'memorization',
         title: 'حفظ جديد (الورد اليومي)',
@@ -83,7 +83,8 @@ function createDefaultWird(typeCode, defaultUnit = 0, active = false) {
 function createStudentState(id, name, initials = '', level = '') {
     const wirds = {};
     for (const [key, cfg] of Object.entries(window.WIRD_TYPE_CONFIG)) {
-        wirds[key] = createDefaultWird(cfg.typeCode, cfg.defaultUnit, key === 'memorization');
+        const active = cfg.activeByDefault !== undefined ? cfg.activeByDefault : (key === 'memorization');
+        wirds[key] = createDefaultWird(cfg.typeCode, cfg.defaultUnit, active);
     }
 
     return {
@@ -110,7 +111,8 @@ async function initializeClassStudents() {
     }
 
     try {
-        const res = await fetch('/Teacher/Student/GetClassStudentsForDrawer');
+        const studentsUrl = window.WIRD_DRAWER_ENDPOINTS?.students ?? '/Teacher/Student/GetClassStudentsForDrawer';
+        const res = await fetch(studentsUrl);
         const json = await res.json();
 
         if (json?.success && Array.isArray(json.data)) {
@@ -138,7 +140,8 @@ async function ensureStudentContextLoaded(student, forceRefresh = false) {
     }
 
     try {
-        const res = await fetch(`/Teacher/Student/GetStudentWirdContext?studentId=${encodeURIComponent(student.id)}`);
+        const contextBaseUrl = window.WIRD_DRAWER_ENDPOINTS?.context ?? '/Teacher/Student/GetStudentWirdContext';
+        const res = await fetch(`${contextBaseUrl}?studentId=${encodeURIComponent(student.id)}`);
         const json = await res.json();
 
         if (json?.success) {
@@ -188,12 +191,25 @@ function applyContextToStudentState(student, contextData) {
                 wirdState.rating = getGradeKeyByStatus(todayWird.status);
                 wirdState.note = todayWird.note || '';
                 wirdState.isUpcoming = Boolean(todayWird.isUpcoming);
+
+                if (typeof window.WIRD_DRAWER_HOOKS?.applyExtra === 'function') {
+                    window.WIRD_DRAWER_HOOKS.applyExtra(typeKey, wirdState, todayWird, contextData);
+                }
             } else {
                 wirdState.active = false;
             }
         }
     } else if (student.routinePlan) {
         applyPlanToStudentWirds(student, student.routinePlan);
+    }
+
+    // Always run applyExtra hook for unrecorded cards so contextData (e.g. Sanad track info) is always reflected
+    if (typeof window.WIRD_DRAWER_HOOKS?.applyExtra === 'function') {
+        for (const [typeKey, wirdState] of Object.entries(student.wirds)) {
+            if (!hasAnyTodayWirds || !today[typeKey]) {
+                window.WIRD_DRAWER_HOOKS.applyExtra(typeKey, wirdState, null, contextData);
+            }
+        }
     }
 }
 
@@ -202,7 +218,8 @@ const PLAN_CATEGORY_MAP = {
     memorization: { prefix: 'mem', defaultUnit: 0 },
     recentRevision: { prefix: 'recentRev', defaultUnit: 0 },
     oldRevision: { prefix: 'oldRev', defaultUnit: 2 },
-    recitation: { prefix: 'recitation', defaultUnit: 0 }
+    recitation: { prefix: 'recitation', defaultUnit: 0 },
+    sanad: { prefix: 'sanad', defaultUnit: 0 }
 };
 
 function getPlanProp(plan, prefix, prop) {

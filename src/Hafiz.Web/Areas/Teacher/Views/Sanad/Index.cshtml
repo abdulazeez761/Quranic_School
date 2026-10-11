@@ -1,0 +1,258 @@
+@using Hafiz.Domain.Entities
+@using Hafiz.Domain.Enums
+@using Hafiz.Application.DTO.Sanad
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    ViewData["Title"] = "حلقة الإسناد والإجازة القرآنية";
+    Layout = "~/Views/Shared/_TeacherLayout.cshtml";
+
+    var selectedClassId = (Guid?)ViewBag.SelectedClassId;
+    var teacherClasses = ViewBag.TeacherClasses as List<Hafiz.Models.Class> ?? new List<Hafiz.Models.Class>();
+    var students = ViewBag.Students as List<Hafiz.Models.Student> ?? new List<Hafiz.Models.Student>();
+    var tracks = ViewBag.Tracks as Dictionary<Guid, SanadTrackSummaryDto> ?? new Dictionary<Guid, SanadTrackSummaryDto>();
+    var todaySessions = ViewBag.TodaySessions as Dictionary<Guid, SanadSessionDto> ?? new Dictionary<Guid, SanadSessionDto>();
+    var riwayat = ViewBag.AvailableRiwayat as List<QuranRiwaya> ?? new List<QuranRiwaya>();
+    var teacherChains = ViewBag.TeacherChains as List<SanadChainDto> ?? new List<SanadChainDto>();
+
+    var activeTracksCount = tracks.Values.Count(t => t.Status == SanadTrackStatus.Active);
+    var readyCount = tracks.Values.Count(t => t.Status == SanadTrackStatus.ReadyForFinalExam || t.Status == SanadTrackStatus.Completed);
+    var todayRecitedCount = todaySessions.Count;
+}
+
+<link rel="stylesheet" href="~/css/teacher/shared.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/teacher/student.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/teacher/modals/editWirdModal.css" asp-append-version="true" />
+
+<link rel="stylesheet" href="~/css/teacher/sanad.css" asp-append-version="true" />
+
+@Html.AntiForgeryToken()
+
+<div class="teacher-container">
+
+    <!-- Header Card -->
+    <div class="sanad-header-card">
+        <div class="sanad-header-content">
+            <div class="sanad-title-box">
+                <h2><i class='bx bx-book-reader'></i> قسم الإسناد والإجازات القرآنية</h2>
+                <p>إدارة جلسات العرض والتسميع بالسند المتصل، تسجيل الملاحظات وتوثيق الأختام</p>
+            </div>
+            <div class="sanad-class-select-box">
+                <i class='bx bx-group'></i>
+                <label for="classSelector" style="margin:0;font-size:0.85rem;">الحلقة:</label>
+                <select id="classSelector" onchange="onClassChanged(this.value)">
+                    @foreach (var c in teacherClasses)
+                    {
+                        <!option value="@c.Id" @(c.Id == selectedClassId ? "selected" : "")>@c.Name</!option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="sanad-kpis-grid">
+        <div class="sanad-kpi-card">
+            <div class="sanad-kpi-icon kpi-blue">
+                <i class='bx bx-user-check'></i>
+            </div>
+            <div>
+                <div class="sanad-kpi-value">@students.Count</div>
+                <div class="sanad-kpi-label">طلاب الحلقة</div>
+            </div>
+        </div>
+        <div class="sanad-kpi-card">
+            <div class="sanad-kpi-icon kpi-green">
+                <i class='bx bx-book-open'></i>
+            </div>
+            <div>
+                <div class="sanad-kpi-value">@activeTracksCount</div>
+                <div class="sanad-kpi-label">مسارات قيد العرض</div>
+            </div>
+        </div>
+        <div class="sanad-kpi-card">
+            <div class="sanad-kpi-icon kpi-amber">
+                <i class='bx bx-award'></i>
+            </div>
+            <div>
+                <div class="sanad-kpi-value">@readyCount</div>
+                <div class="sanad-kpi-label">جاهز للاختبار / منجز</div>
+            </div>
+        </div>
+        <div class="sanad-kpi-card">
+            <div class="sanad-kpi-icon kpi-purple">
+                <i class='bx bx-check-circle'></i>
+            </div>
+            <div>
+                <div class="sanad-kpi-value">@todayRecitedCount</div>
+                <div class="sanad-kpi-label">عَرضوا اليوم</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student List Roster -->
+    <div class="sanad-students-table">
+        <div class="sanad-student-row table-header">
+            <div>الطالب</div>
+            <div>الرواية ونوع المسار</div>
+            <div>تقدم الختمة / المقدار</div>
+            <div>حالة اليوم</div>
+            <div style="text-align: left;">الإجراءات</div>
+        </div>
+
+        @if (!students.Any())
+        {
+            <div style="padding: 40px; text-align: center; color: #64748b;">
+                <i class='bx bx-info-circle' style="font-size: 2rem; margin-bottom: 8px;"></i>
+                <p>لا يوجد طلاب مسجلون في هذه الحلقة حالياً.</p>
+            </div>
+        }
+        else
+        {
+            var studentIndex = 0;
+            foreach (var student in students)
+            {
+                var sInfo = student.StudentInfo;
+                var sName = sInfo != null ? $"{sInfo.FirstName} {sInfo.SecondName}".Trim() : "طالب";
+                var initials = sInfo != null && !string.IsNullOrEmpty(sInfo.FirstName)
+                    ? sInfo.FirstName.Substring(0, 1) + (!string.IsNullOrEmpty(sInfo.SecondName) ? sInfo.SecondName.Substring(0, 1) : "")
+                    : "ط";
+
+                tracks.TryGetValue(student.UserId, out var track);
+                todaySessions.TryGetValue(student.UserId, out var todaySession);
+
+                <div class="sanad-student-row" id="studentRow-@student.UserId">
+                    <!-- 1. Student Info -->
+                    <div class="student-info-cell">
+                        <div class="student-avatar">@initials</div>
+                        <div class="student-names">
+                            <h4>@sName</h4>
+                            <span>@(student.TajwidLevel.ToString())</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. Track & Riwaya -->
+                    <div class="student-track-cell">
+                        @if (track != null)
+                        {
+                            <div style="font-weight: 700; font-size: 0.88rem; color: #1e293b;">@track.RiwayaName</div>
+                            <div style="font-size: 0.75rem; color: #64748b;">
+                                @track.TrackTypeName • @track.RecitationModeName
+                            </div>
+                        }
+                        else
+                        {
+                            <span class="status-pill pill-none"><i class='bx bx-x'></i> لا يوجد مسار</span>
+                        }
+                    </div>
+
+                    <!-- 3. Progress -->
+                    <div class="student-progress-cell">
+                        @if (track != null)
+                        {
+                            <div class="progress-track-box">
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" style="width: @(Math.Min(100, track.ProgressPercent))%"></div>
+                                </div>
+                                <div class="progress-track-meta">
+                                    <span>@track.CompletedPages.ToString("0.##") من @track.TotalPages.ToString("0.##") صفحة</span>
+                                    <span>
+                                        @if (track.LastSurah.HasValue)
+                                        {
+                                            <span title="آخر موقع تسميع">سورة @(track.LastSurahName ?? track.LastSurah.ToString()): آية @track.LastAyah</span>
+                                        }
+                                        else
+                                        {
+                                            <span style="color: #94a3b8;">لم يبدأ بعد</span>
+                                        }
+                                    </span>
+                                    <strong style="color: #2563eb;">@(track.ProgressPercent)%</strong>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <span style="font-size: 0.8rem; color: #94a3b8;">—</span>
+                        }
+                    </div>
+
+                    <!-- 4. Today Status -->
+                    <div class="student-today-cell">
+                        @if (todaySession != null)
+                        {
+                            <span class="status-pill pill-completed" title="المقدار: @todaySession.Amount @todaySession.AmountUnit">
+                                <i class='bx bx-check'></i> @todaySession.ResultName
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="status-pill pill-paused">
+                                <i class='bx bx-time'></i> لم يعرض
+                            </span>
+                        }
+                    </div>
+
+                    <!-- 5. Actions -->
+                    <div class="action-btn-group student-actions-cell">
+                        @if (track != null)
+                        {
+                            <button type="button" class="btn-sanad-action btn-recite"
+                                    onclick="openSanadDrawerForStudent('@student.UserId', @studentIndex)">
+                                <i class='bx bx-book-reader'></i> تسميع
+                            </button>
+
+                            @if (track.Status == SanadTrackStatus.ReadyForFinalExam || track.ProgressPercent >= 100)
+                            {
+                                <button type="button" class="btn-sanad-action btn-grant"
+                                        onclick="openGrantModal('@track.Id', '@sName', '@track.RiwayaName', '@track.RiwayaId')">
+                                    <i class='bx bx-award'></i> منح
+                                </button>
+                            }
+
+                            <button type="button" class="btn-icon-only" title="الخطة الروتينية للتسميع"
+                                    onclick="openStudentPlanModal('@student.UserId', '@sName', '@student.TajwidLevel')">
+                                <i class='bx bx-calendar-star'></i>
+                            </button>
+
+                            <button type="button" class="btn-icon-only" title="سجل الجلسات والاختبارات"
+                                    onclick="openTrackHistoryModal('@track.Id', '@sName')">
+                                <i class='bx bx-history'></i>
+                            </button>
+                        }
+                        else
+                        {
+                            <button type="button" class="btn-sanad-action btn-start-track"
+                                    onclick="openStartTrackModal('@student.UserId', '@sName')">
+                                <i class='bx bx-plus-circle'></i> بدء مسار
+                            </button>
+                            <button type="button" class="btn-icon-only" title="الخطة الروتينية للتسميع"
+                                    onclick="openStudentPlanModal('@student.UserId', '@sName', '@student.TajwidLevel')">
+                                <i class='bx bx-calendar-star'></i>
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                studentIndex++;
+            }
+        }
+    </div>
+
+</div>
+
+<!-- Modals -->
+@await Html.PartialAsync("_StartTrackModal")
+@await Html.PartialAsync("_GrantSanadModal")
+@await Html.PartialAsync("_TrackHistoryModal")
+
+@section Scripts {
+    <script>
+        window.selectedClassId = '@(selectedClassId?.ToString() ?? "")';
+        window.allClassStudents = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.AllClassStudents ?? new List<object>()));
+    </script>
+    <script src="~/js/teacher_portal/sanadIndex.js" asp-append-version="true"></script>
+}
+
+<!-- Drawer and Routine Plan Modals -->
+@await Html.PartialAsync("_AssignSanadDrawer")
+@await Html.PartialAsync("_StudentRoutinePlanModal")
+

@@ -29,6 +29,43 @@
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
     }
+    @@media (max-width: 768px) {
+        .grid-4 {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 10px !important;
+        }
+        .card.card-stat {
+            padding: 10px 12px !important;
+            gap: 10px !important;
+            border-radius: 12px !important;
+        }
+        .card-stat-icon {
+            width: 36px !important;
+            height: 36px !important;
+            font-size: 1.15rem !important;
+            border-radius: 8px !important;
+        }
+        .card-stat-value {
+            font-size: 1.15rem !important;
+        }
+        .card-stat-label {
+            font-size: 0.72rem !important;
+        }
+        .legend-items {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 8px !important;
+        }
+        .table-toolbar {
+            flex-direction: column !important;
+            gap: 8px !important;
+            align-items: stretch !important;
+        }
+        .table-search {
+            width: 100% !important;
+        }
+    }
 </style>
 
 <!-- Page Header -->

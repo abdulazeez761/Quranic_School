@@ -44,14 +44,21 @@ document.addEventListener('click', async function (e) {
   card.dataset.isCompleted = 'true';
 
   // Live update counter chips and tab badges if moving from unrated (notset) to rated
-  if ((prevCardStatus === 'notset' || prevCardStatus === '') && lowerStatus !== 'notset') {
-    const unratedElements = document.querySelectorAll('.wird-tab-pill.tab-unrated .wird-tab-count, .wird-stat-chip.unrated strong');
+  if (
+    (prevCardStatus === 'notset' || prevCardStatus === '') &&
+    lowerStatus !== 'notset'
+  ) {
+    const unratedElements = document.querySelectorAll(
+      '.wird-tab-pill.tab-unrated .wird-tab-count, .wird-stat-chip.unrated strong',
+    );
     unratedElements.forEach((el) => {
       let count = parseInt(el.innerText) || 0;
       if (count > 0) el.innerText = count - 1;
     });
 
-    const completedElements = document.querySelectorAll('.wird-tab-pill.tab-completed .wird-tab-count, .wird-stat-chip.completed strong');
+    const completedElements = document.querySelectorAll(
+      '.wird-tab-pill.tab-completed .wird-tab-count, .wird-stat-chip.completed strong',
+    );
     completedElements.forEach((el) => {
       let count = parseInt(el.innerText) || 0;
       el.innerText = count + 1;
@@ -61,8 +68,10 @@ document.addEventListener('click', async function (e) {
   // 2. Update or create status badge immediately
   let badgeToUpdate = cardStatusBadge;
   if (!badgeToUpdate) {
-    const badgesWrap = card.querySelector('.wird-header-title .d-flex.gap-1') ||
-                       card.querySelector('.wird-header-title .d-flex:last-child');
+    const badgesWrap =
+      card.querySelector('.saas-header-badges') ||
+      card.querySelector('.wird-header-title .d-flex.gap-1') ||
+      card.querySelector('.wird-header-title .d-flex:last-child');
     if (badgesWrap) {
       badgeToUpdate = document.createElement('span');
       badgeToUpdate.className = `wird-status-badge status-${lowerStatus}`;
@@ -72,6 +81,7 @@ document.addEventListener('click', async function (e) {
 
   if (badgeToUpdate) {
     badgeToUpdate.style.display = '';
+    badgeToUpdate.classList.remove('d-none');
     badgeToUpdate.innerText = originalText;
     badgeToUpdate.className = `wird-status-badge status-${lowerStatus}`;
     badgeToUpdate.classList.add('badge-pop');
@@ -79,13 +89,22 @@ document.addEventListener('click', async function (e) {
   }
 
   // 3. Update card classes
-  const allStatuses = ['excellent', 'verygood', 'good', 'fair', 'poor', 'notset'];
+  const allStatuses = [
+    'excellent',
+    'verygood',
+    'good',
+    'fair',
+    'poor',
+    'notset',
+  ];
   allStatuses.forEach((s) => card.classList.remove(s));
   card.classList.add(lowerStatus);
   card.dataset.status = lowerStatus;
 
   // 4. Send AJAX Update
-  const tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
+  const tokenInput = document.querySelector(
+    'input[name="__RequestVerificationToken"]',
+  );
   const token = tokenInput ? tokenInput.value : '';
 
   try {
@@ -116,16 +135,40 @@ document.addEventListener('click', async function (e) {
       }, 700);
     } else {
       // Server rejected -> Rollback
-      rollbackRating(siblingButtons, prevActiveBtn, cardStatusBadge, prevBadgeText, prevBadgeClass, card, prevCardStatus);
+      rollbackRating(
+        siblingButtons,
+        prevActiveBtn,
+        cardStatusBadge,
+        prevBadgeText,
+        prevBadgeClass,
+        card,
+        prevCardStatus,
+      );
     }
   } catch (error) {
     console.error('Error updating status:', error);
     // Network error -> Rollback
-    rollbackRating(siblingButtons, prevActiveBtn, cardStatusBadge, prevBadgeText, prevBadgeClass, card, prevCardStatus);
+    rollbackRating(
+      siblingButtons,
+      prevActiveBtn,
+      cardStatusBadge,
+      prevBadgeText,
+      prevBadgeClass,
+      card,
+      prevCardStatus,
+    );
   }
 });
 
-function rollbackRating(buttons, prevActiveBtn, badge, prevText, prevClass, card, prevStatus) {
+function rollbackRating(
+  buttons,
+  prevActiveBtn,
+  badge,
+  prevText,
+  prevClass,
+  card,
+  prevStatus,
+) {
   buttons.forEach((b) => b.classList.remove('active'));
   if (prevActiveBtn) prevActiveBtn.classList.add('active');
 
@@ -135,7 +178,14 @@ function rollbackRating(buttons, prevActiveBtn, badge, prevText, prevClass, card
   }
 
   if (card) {
-    const allStatuses = ['excellent', 'verygood', 'good', 'fair', 'poor', 'notset'];
+    const allStatuses = [
+      'excellent',
+      'verygood',
+      'good',
+      'fair',
+      'poor',
+      'notset',
+    ];
     allStatuses.forEach((s) => card.classList.remove(s));
     if (prevStatus) card.classList.add(prevStatus);
     card.dataset.status = prevStatus;

@@ -98,7 +98,7 @@ function openWirdModal(studentId, studentName) {
   }
 
   let index = window.classStudents
-    ? window.classStudents.findIndex((s) => s.id === studentId)
+    ? window.classStudents.findIndex((s) => String(s.id).toLowerCase() === String(studentId).toLowerCase())
     : -1;
 
   if (index === -1) {
@@ -170,12 +170,17 @@ function loadStudentIntoDrawer(index) {
   }
 }
 
-// Initialize on DOM Ready
-document.addEventListener('DOMContentLoaded', () => {
+function initWirdDrawerLifecycle() {
   if (typeof initializeClassStudents === 'function') {
     initializeClassStudents();
   }
   if (typeof setupDrawerKeyboardEvents === 'function') {
     setupDrawerKeyboardEvents();
   }
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initWirdDrawerLifecycle);
+} else {
+  initWirdDrawerLifecycle();
+}

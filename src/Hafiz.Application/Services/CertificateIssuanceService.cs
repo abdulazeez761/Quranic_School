@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Hafiz.Application.DTO.Certificate;
 using Hafiz.Application.DTO.Certificate.TemplateConfiguration;
+using Hafiz.Application.DTO.Sanad;
 using Hafiz.Application.Interfaces.Services;
 using Hafiz.Common.Helper;
 using Hafiz.Domain.Entities;
@@ -27,6 +28,7 @@ public class CertificateIssuanceService : ICertificateIssuanceService
     private readonly IStudentRepository _students;
     private readonly ICertificateService _legacyCertificates;
     private readonly IQRCodeService _qrCodes;
+    private readonly IStudentSanadRepository _studentSanads;
 
     public CertificateIssuanceService(
         ICertificateRepository certificates,
@@ -34,7 +36,8 @@ public class CertificateIssuanceService : ICertificateIssuanceService
         IStudentMatnProgressRepository progresses,
         IStudentRepository students,
         ICertificateService legacyCertificates,
-        IQRCodeService qrCodes
+        IQRCodeService qrCodes,
+        IStudentSanadRepository studentSanads
     )
     {
         _certificates = certificates;
@@ -43,6 +46,7 @@ public class CertificateIssuanceService : ICertificateIssuanceService
         _students = students;
         _legacyCertificates = legacyCertificates;
         _qrCodes = qrCodes;
+        _studentSanads = studentSanads;
     }
 
     public async Task<CertificateModel?> IssueMatnCertificateAsync(
@@ -252,6 +256,110 @@ public class CertificateIssuanceService : ICertificateIssuanceService
         return model;
     }
 
+    public async Task<CertificateModel?> IssueSanadCertificateAsync(
+        Guid studentSanadId,
+        Guid? templateId = null,
+        Guid? issuedBy = null,
+        string? baseUrl = null,
+        Guid? instituteId = null
+    )
+    {
+        var sanad = await _studentSanads.GetByIdAsync(studentSanadId, includeDetails: true);
+        if (sanad is null || sanad.Status != StudentSanadStatus.Active)
+            return null;
+
+        if (instituteId.HasValue && sanad.InstituteId != instituteId.Value)
+            return null;
+
+        var existing = await _certificates.GetBySourceEntityAsync(sanad.Id);
+        if (existing is not null && existing.Status == CertificateStatus.Active)
+        {
+            var existingModel = ToModel(existing, baseUrl);
+            existingModel.IsExistingCertificate = true;
+            return existingModel;
+        }
+
+        var type = sanad.TrackType == SanadTrackType.Ijaza ? CertificateType.Ijaza : CertificateType.Sanad;
+        var data = BuildSanadCertificateData(sanad, type);
+        var issued = await PersistAsync(data, sanad.InstituteId, type, sanad.Id, templateId, issuedBy, baseUrl);
+
+        if (issued.CertificateId.HasValue)
+        {
+            sanad.CertificateId = issued.CertificateId;
+            await _studentSanads.UpdateAsync(sanad);
+        }
+
+        return issued;
+    }
+
+    public async Task<CertificateModel?> GetExistingSanadCertificateAsync(Guid studentSanadId, string? baseUrl = null)
+    {
+        var existing = await _certificates.GetBySourceEntityAsync(studentSanadId);
+        if (existing is null || existing.Status != CertificateStatus.Active)
+            return null;
+
+        var model = ToModel(existing, baseUrl);
+        model.IsExistingCertificate = true;
+        return model;
+    }
+
+    private static CertificateModel BuildSanadCertificateData(StudentSanad sanad, CertificateType type)
+    {
+        var student = sanad.Student;
+        var isFemale = student?.sex == Sex.female;
+        var studentName = student?.StudentInfo?.FullName ?? string.Empty;
+        var mujizName = sanad.MujizTeacher?.TeacherInfo?.FullName ?? sanad.ExternalMujizName ?? string.Empty;
+        var riwayaName = sanad.Riwaya?.DisplayName ?? string.Empty;
+
+        var chain = SanadChainSnapshot.Deserialize(sanad.ChainSnapshotJson);
+        if (chain.Count == 0)
+            chain = SanadChainSnapshot.Build(mujizName, sanad.SanadChain?.Links);
+        var chainText = SanadChainSnapshot.ToDisplayText(chain);
+
+        var scopeText = sanad.Scope == SanadScope.Partial && sanad.FromJuz.HasValue && sanad.ToJuz.HasValue
+            ? $"من الجزء {sanad.FromJuz} إلى الجزء {sanad.ToJuz}"
+            : sanad.Scope.ToArabic();
+
+        var title = type == CertificateType.Ijaza
+            ? "إجازة قرآنية بالسند المتصل"
+            : "سند متصل بقراءة القرآن الكريم غيباً";
+
+        var verb = isFemale ? "قرأت" : "قرأ";
+        var description =
+            $"{verb} القرآن الكريم ({scopeText}) {sanad.RecitationMode.ToArabic()} برواية {riwayaName} على الشيخ {mujizName}";
+
+        var data = new CertificateModel
+        {
+            Type = type,
+            TemplateName = type.ToString(),
+            StudentId = sanad.StudentId,
+            StudentName = studentName,
+            StudentGender = isFemale ? "Female" : "Male",
+            CertificateTitle = title,
+            SubjectName = riwayaName,
+            SubtitleOrAuthor = sanad.IjazaKind?.ToArabic() ?? sanad.TrackType.ToArabic(),
+            AchievementDescription = description,
+            ScopeDetails = string.IsNullOrEmpty(chainText) ? null : $"بالسند المتصل: {chainText}",
+            FromJuz = sanad.Scope == SanadScope.Partial ? sanad.FromJuz : 1,
+            ToJuz = sanad.Scope == SanadScope.Partial ? sanad.ToJuz : 30,
+            Riwayah = riwayaName,
+            Score = sanad.FinalScore,
+            TeacherName = mujizName,
+            DirectorName = "إدارة قسم الإسناد والإجازات",
+        };
+
+        data.ExtraData["Riwaya"] = riwayaName;
+        data.ExtraData["RecitationMode"] = sanad.RecitationMode.ToArabic();
+        data.ExtraData["IjazaKind"] = sanad.IjazaKind?.ToArabic() ?? string.Empty;
+        data.ExtraData["MujizName"] = mujizName;
+        data.ExtraData["SanadChain"] = chainText;
+        data.ExtraData["SanadScope"] = scopeText;
+        data.ExtraData["GrantPlace"] = sanad.GrantPlace ?? string.Empty;
+        data.ExtraData["GrantedAtHijri"] = sanad.GrantedAtHijri ?? FormatHijriDate(sanad.GrantedAt);
+        data.ExtraData["SanadChainJson"] = SanadChainSnapshot.Serialize(chain);
+        return data;
+    }
+
     public async Task<CertificateModel?> GetCertificateModelAsync(
         Guid certificateId,
         string? baseUrl = null
@@ -312,6 +420,10 @@ public class CertificateIssuanceService : ICertificateIssuanceService
             Type = certificate.Type,
             CertificateTitle = model.CertificateTitle,
             AchievementDescription = model.AchievementDescription,
+            Riwayah = model.Riwayah ?? (model.ExtraData.TryGetValue("Riwaya", out var rw) ? rw : null),
+            SanadChain = model.ExtraData.TryGetValue("SanadChain", out var sc) ? sc : null,
+            RecitationMode = model.ExtraData.TryGetValue("RecitationMode", out var rm) ? rm : null,
+            IjazaKind = model.ExtraData.TryGetValue("IjazaKind", out var ik) ? ik : null,
             Score = model.Score,
             Rating = model.Rating,
             IssuedAtUserTime = certificate.IssuedAt,
@@ -588,6 +700,8 @@ public class CertificateIssuanceService : ICertificateIssuanceService
                 CertificateType.Quran => "القالب الافتراضي لشهادة القرآن",
                 CertificateType.Matn => "القالب الافتراضي لشهادة المتن",
                 CertificateType.General => "القالب الافتراضي لشهادة الشكر والتقدير",
+                CertificateType.Sanad => "القالب الافتراضي لشهادة السند",
+                CertificateType.Ijaza => "القالب الافتراضي لشهادة الإجازة",
                 _ => $"القالب الافتراضي ({type})"
             };
             var config = DefaultTemplateConfigurations.GetDefault(type);
@@ -639,6 +753,7 @@ public class CertificateIssuanceService : ICertificateIssuanceService
             CertificateType.Quran => "QRN",
             CertificateType.Matn => "MTN",
             CertificateType.Sanad => "SND",
+            CertificateType.Ijaza => "IJZ",
             CertificateType.General => "GEN",
             _ => "CUS",
         };

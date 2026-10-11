@@ -30,6 +30,7 @@ namespace Hafiz.Areas.Admin.Controllers
         private readonly IParentNoteService _parentNoteService;
         private readonly IStudentMatnProgressService _studentMatnProgressService;
         private readonly IMatnService _matnService;
+        private readonly Hafiz.Application.Interfaces.Services.IStudentSanadService _studentSanadService;
 
         public StudentsController(
             IAuthService authService,
@@ -38,7 +39,8 @@ namespace Hafiz.Areas.Admin.Controllers
             IParentService parentService,
             IParentNoteService parentNoteService,
             IStudentMatnProgressService studentMatnProgressService,
-            IMatnService matnService
+            IMatnService matnService,
+            Hafiz.Application.Interfaces.Services.IStudentSanadService studentSanadService
         )
         {
             _authService = authService;
@@ -48,6 +50,7 @@ namespace Hafiz.Areas.Admin.Controllers
             _parentNoteService = parentNoteService;
             _studentMatnProgressService = studentMatnProgressService;
             _matnService = matnService;
+            _studentSanadService = studentSanadService;
         }
 
         private Guid? GetInstituteId()
@@ -241,6 +244,8 @@ namespace Hafiz.Areas.Admin.Controllers
                 AttendanceToDate = toDate,
                 ActiveTab = tab ?? "overview",
             };
+
+            ViewBag.SanadProfile = await _studentSanadService.GetStudentProfileAsync(id);
 
             return View(viewModel);
         }

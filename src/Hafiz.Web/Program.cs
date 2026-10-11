@@ -35,6 +35,8 @@ using (var scope = app.Services.CreateScope())
     // Apply migrations if needed
     context.Database.Migrate();
 
+    await Hafiz.Infrastructure.Data.Sanad.RiwayatSeed.SeedAsync(context);
+
     var certificateTemplates = scope.ServiceProvider.GetRequiredService<Hafiz.Application.Interfaces.Services.ICertificateTemplateService>();
     foreach (var institute in context.Institutes.ToList())
     {

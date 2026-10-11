@@ -1,0 +1,789 @@
+@using Hafiz.Domain.Entities
+@using Hafiz.Domain.Enums
+@using Hafiz.Application.DTO.Sanad
+@using Hafiz.Models
+@{
+    ViewData["Title"] = "إدارة الإسناد والإجازات القرآنية";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    var activeTab = ViewBag.ActiveTab as string ?? "overview";
+    var riwayat = ViewBag.Riwayat as List<QuranRiwaya> ?? new List<QuranRiwaya>();
+    var chains = ViewBag.Chains as List<SanadChainDto> ?? new List<SanadChainDto>();
+    var sanads = ViewBag.Sanads as List<StudentSanadDto> ?? new List<StudentSanadDto>();
+    var tracks = ViewBag.Tracks as List<SanadTrackSummaryDto> ?? new List<SanadTrackSummaryDto>();
+    var teachers = ViewBag.Teachers as List<Teacher> ?? new List<Teacher>();
+    var students = ViewBag.Students as List<Student> ?? new List<Student>();
+
+    int totalSanads = ViewBag.TotalSanads ?? 0;
+    int activeTracksCount = ViewBag.ActiveTracksCount ?? 0;
+    int readyExamCount = ViewBag.ReadyExamCount ?? 0;
+    int totalChains = ViewBag.TotalChains ?? 0;
+    int verifiedChainsCount = ViewBag.VerifiedChainsCount ?? 0;
+}
+
+@Html.AntiForgeryToken()
+
+<link rel="stylesheet" href="~/css/admin/sanad-management.css" asp-append-version="true" />
+
+<div class="container-fluid sanad-admin-portal-container py-3 py-md-4" dir="rtl">
+    <!-- Page Header -->
+    <div class="sanad-header-wrapper d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <div class="sanad-title-icon">
+                <i class='bx bx-award'></i>
+            </div>
+            <div>
+                <h2 class="h4 fw-bold mb-1" style="color: #0f172a;">إدارة الإسناد والإجازات القرآنية</h2>
+                <p class="text-muted mb-0 small">متابعة مسارات القراءة والإقراء، أسانيد الشيوخ المعتمدين، وفهرس الروايات وسجل الإجازات الصادرة.</p>
+            </div>
+        </div>
+        <div>
+            <button class="sanad-btn-primary" onclick="openAddExternalSanadModal()">
+                <i class='bx bx-plus-circle'></i>
+                <span>إضافة إجازة سابقة (خارجية)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- KPI Summary Grid -->
+    <div class="sanad-kpi-grid">
+        <!-- KPI 1 -->
+        <div class="sanad-kpi-card kpi-blue">
+            <div class="sanad-kpi-info">
+                <span class="sanad-kpi-label">إجمالي الإجازات الممنوحة</span>
+                <div class="sanad-kpi-val">@totalSanads</div>
+            </div>
+            <div class="sanad-kpi-icon-box">
+                <i class='bx bx-certification'></i>
+            </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="sanad-kpi-card kpi-emerald">
+            <div class="sanad-kpi-info">
+                <span class="sanad-kpi-label">المسارات النشطة حالياً</span>
+                <div class="sanad-kpi-val">@activeTracksCount</div>
+            </div>
+            <div class="sanad-kpi-icon-box">
+                <i class='bx bx-book-reader'></i>
+            </div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="sanad-kpi-card kpi-amber">
+            <div class="sanad-kpi-info">
+                <span class="sanad-kpi-label">جاهز للاختبار النهائي</span>
+                <div class="sanad-kpi-val">@readyExamCount</div>
+            </div>
+            <div class="sanad-kpi-icon-box">
+                <i class='bx bx-check-double'></i>
+            </div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="sanad-kpi-card kpi-teal">
+            <div class="sanad-kpi-info">
+                <span class="sanad-kpi-label">أسانيد الشيوخ المعتمدة</span>
+                <div class="sanad-kpi-val">
+                    @verifiedChainsCount
+                    <span class="sanad-kpi-total">/ @totalChains</span>
+                </div>
+            </div>
+            <div class="sanad-kpi-icon-box">
+                <i class='bx bx-link'></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="sanad-admin-tabs-wrapper">
+        <div class="sanad-admin-tabs">
+            <a asp-action="Index" asp-route-tab="overview"
+               class="sanad-admin-tab-btn @(activeTab == "overview" ? "active" : "")">
+                <i class='bx bx-grid-alt'></i>
+                <span>سجل الإجازات الممنوحة</span>
+                <span class="sanad-tab-badge">@sanads.Count</span>
+            </a>
+            <a asp-action="Index" asp-route-tab="tracks"
+               class="sanad-admin-tab-btn @(activeTab == "tracks" ? "active" : "")">
+                <i class='bx bx-book-reader'></i>
+                <span>المسارات الجارية</span>
+                <span class="sanad-tab-badge">@tracks.Count</span>
+            </a>
+            <a asp-action="Index" asp-route-tab="chains"
+               class="sanad-admin-tab-btn @(activeTab == "chains" ? "active" : "")">
+                <i class='bx bx-link'></i>
+                <span>أسانيد الشيوخ والمجيزين</span>
+                <span class="sanad-tab-badge">@chains.Count</span>
+            </a>
+            <a asp-action="Index" asp-route-tab="riwayat"
+               class="sanad-admin-tab-btn @(activeTab == "riwayat" ? "active" : "")">
+                <i class='bx bx-book'></i>
+                <span>فهرس الروايات القرآنية</span>
+                <span class="sanad-tab-badge">@riwayat.Count</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Tab 1: Granted Sanads -->
+    @if (activeTab == "overview" || string.IsNullOrEmpty(activeTab))
+    {
+        <div class="sanad-content-card">
+            @if (!sanads.Any())
+            {
+                <div class="sanad-empty-state">
+                    <div class="sanad-empty-icon-circle">
+                        <i class='bx bx-award'></i>
+                    </div>
+                    <div class="sanad-empty-title">لا توجد إجازات مسجلة حتى الآن</div>
+                    <p class="sanad-empty-desc">يمكنك تسجيل إجازة خارجية سابقة لطالب أو متابعة المسارات الجارية لإصدار إجازات جديدة.</p>
+                </div>
+            }
+            else
+            {
+                <!-- Search Toolbar -->
+                <div class="sanad-table-toolbar">
+                    <div class="sanad-search-box">
+                        <i class='bx bx-search'></i>
+                        <input type="text" class="sanad-search-input" placeholder="بحث باسم الطالب، الرواية، أو الشيخ..."
+                               onkeyup="filterTable('sanadsTable', this.value)" />
+                    </div>
+                    <div class="sanad-records-count">
+                        إجمالي السجلات: <span class="fw-bold text-dark" id="sanadsTableCount">@sanads.Count</span>
+                    </div>
+                </div>
+
+                <!-- 1. Desktop Table View -->
+                <div class="sanad-desktop-table-container">
+                    <div class="table-responsive">
+                        <table class="sanad-modern-table" id="sanadsTable">
+                            <thead>
+                                <tr>
+                                    <th>الطالب</th>
+                                    <th>الرواية / القراءة</th>
+                                    <th>نوع المسار</th>
+                                    <th>الشيخ المجيز</th>
+                                    <th>الكيفية والنطاق</th>
+                                    <th>تاريخ المنح</th>
+                                    <th>المصدر</th>
+                                    <th>الحالة</th>
+                                    <th style="text-align: center; width: 130px;">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var s in sanads)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="sanad-user-name">
+                                                <div class="sanad-avatar-initial">
+                                                    @(string.IsNullOrEmpty(s.StudentName) ? "ط" : s.StudentName.Substring(0, 1))
+                                                </div>
+                                                <span>@s.StudentName</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="sanad-badge-riwaya">@s.RiwayaName</span>
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold">@s.TrackTypeName</div>
+                                            @if (!string.IsNullOrEmpty(s.IjazaKindName))
+                                            {
+                                                <span class="small text-muted">(@s.IjazaKindName)</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold">@s.DisplayMujizName</div>
+                                        </td>
+                                        <td>
+                                            <span class="small">@s.RecitationModeName</span>
+                                            <span class="text-muted small">(@s.ScopeName)</span>
+                                        </td>
+                                        <td>
+                                            <span class="small font-monospace">@s.GrantedAt.ToString("yyyy/MM/dd")</span>
+                                        </td>
+                                        <td>
+                                            <span class="sanad-badge-status @(s.Source == StudentSanadSource.EarnedInSystem ? "badge-source-earned" : "badge-source-external")">
+                                                @s.SourceName
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="sanad-badge-status @(s.Status == StudentSanadStatus.Active ? "badge-status-active" : "badge-status-danger")">
+                                                <i class='bx @(s.Status == StudentSanadStatus.Active ? "bx-check-circle" : "bx-x-circle")'></i>
+                                                @s.StatusName
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="sanad-actions-btn-group">
+                                                @if (s.CertificateId.HasValue)
+                                                {
+                                                    <a href="/Certificates/View/@s.CertificateId" target="_blank"
+                                                       class="sanad-action-btn btn-cert" title="عرض الشهادة">
+                                                        <i class='bx bx-award'></i>
+                                                    </a>
+                                                }
+                                                else if (s.Status == StudentSanadStatus.Active)
+                                                {
+                                                    <button type="button" class="sanad-action-btn btn-issue" title="إصدار الشهادة"
+                                                            onclick="issueSanadCert('@s.Id')">
+                                                        <i class='bx bx-certification'></i>
+                                                    </button>
+                                                }
+                                                @if (s.Status == StudentSanadStatus.Active)
+                                                {
+                                                    <button type="button" class="sanad-action-btn btn-revoke" title="إلغاء الاعتماد"
+                                                            onclick="openRevokeModal('@s.Id', '@s.StudentName', '@s.RiwayaName')">
+                                                        <i class='bx bx-block'></i>
+                                                    </button>
+                                                }
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. Dedicated Native Mobile Cards View -->
+                <div class="sanad-mobile-cards-container" id="sanadsCards">
+                    @foreach (var s in sanads)
+                    {
+                        <div class="sanad-mobile-card">
+                            <!-- Card Header: Student & Status -->
+                            <div class="sanad-mcard-header">
+                                <div class="sanad-mcard-user">
+                                    <div class="sanad-avatar-initial">
+                                        @(string.IsNullOrEmpty(s.StudentName) ? "ط" : s.StudentName.Substring(0, 1))
+                                    </div>
+                                    <div style="min-width: 0;">
+                                        <h6 class="sanad-mcard-name">@s.StudentName</h6>
+                                        <div class="sanad-mcard-submeta">
+                                            <span class="badge @(s.Source == StudentSanadSource.EarnedInSystem ? "badge-source-earned" : "badge-source-external")">
+                                                @s.SourceName
+                                            </span>
+                                            <span class="text-muted small">@s.TrackTypeName</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="sanad-badge-status @(s.Status == StudentSanadStatus.Active ? "badge-status-active" : "badge-status-danger")">
+                                    <i class='bx @(s.Status == StudentSanadStatus.Active ? "bx-check-circle" : "bx-x-circle")'></i>
+                                    @s.StatusName
+                                </span>
+                            </div>
+
+                            <!-- Featured Riwaya Banner -->
+                            <div class="sanad-mcard-highlight">
+                                <i class='bx bxs-bookmark-star'></i>
+                                <div class="flex-grow-1" style="min-width: 0;">
+                                    <div class="sanad-mcard-riwaya-title">@s.RiwayaName</div>
+                                    @if (!string.IsNullOrEmpty(s.IjazaKindName))
+                                    {
+                                        <div class="sanad-mcard-riwaya-kind">@s.IjazaKindName</div>
+                                    }
+                                </div>
+                            </div>
+
+                            <!-- Compact 2-Column Info Grid -->
+                            <div class="sanad-mcard-grid">
+                                <div class="sanad-mcard-grid-item">
+                                    <span class="sanad-mcard-label"><i class='bx bx-user-voice'></i> الشيخ المجيز:</span>
+                                    <span class="sanad-mcard-value">@s.DisplayMujizName</span>
+                                </div>
+                                <div class="sanad-mcard-grid-item">
+                                    <span class="sanad-mcard-label"><i class='bx bx-check-shield'></i> الكيفية:</span>
+                                    <span class="sanad-mcard-value">@s.RecitationModeName (@s.ScopeName)</span>
+                                </div>
+                                <div class="sanad-mcard-grid-item">
+                                    <span class="sanad-mcard-label"><i class='bx bx-calendar'></i> تاريخ المنح:</span>
+                                    <span class="sanad-mcard-value font-monospace">@s.GrantedAt.ToString("yyyy/MM/dd")</span>
+                                </div>
+                                @if (!string.IsNullOrEmpty(s.GrantPlace))
+                                {
+                                    <div class="sanad-mcard-grid-item">
+                                        <span class="sanad-mcard-label"><i class='bx bx-map-pin'></i> مكان المنح:</span>
+                                        <span class="sanad-mcard-value">@s.GrantPlace</span>
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- Mobile Action Buttons -->
+                            <div class="sanad-mcard-actions">
+                                @if (s.CertificateId.HasValue)
+                                {
+                                    <a href="/Certificates/View/@s.CertificateId" target="_blank" class="sanad-mcard-btn btn-view-cert">
+                                        <i class='bx bx-award'></i> عرض الشهادة
+                                    </a>
+                                }
+                                else if (s.Status == StudentSanadStatus.Active)
+                                {
+                                    <button type="button" class="sanad-mcard-btn btn-issue-cert" onclick="issueSanadCert('@s.Id')">
+                                        <i class='bx bx-certification'></i> إصدار الشهادة
+                                    </button>
+                                }
+                                @if (s.Status == StudentSanadStatus.Active)
+                                {
+                                    <button type="button" class="sanad-mcard-btn btn-revoke-cert" onclick="openRevokeModal('@s.Id', '@s.StudentName', '@s.RiwayaName')">
+                                        <i class='bx bx-block'></i> إلغاء الاعتماد
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Tab 2: Active Tracks -->
+    @if (activeTab == "tracks")
+    {
+        <div class="sanad-content-card">
+            @if (!tracks.Any())
+            {
+                <div class="sanad-empty-state">
+                    <div class="sanad-empty-icon-circle">
+                        <i class='bx bx-book-reader'></i>
+                    </div>
+                    <div class="sanad-empty-title">لا توجد مسارات إسناد جارية</div>
+                    <p class="sanad-empty-desc">يمكن للمعلمين البدء بمسار إسناد جديد لطلابهم المؤهلين من صفحة مسارات الإسناد الخاصة بالمعلم.</p>
+                </div>
+            }
+            else
+            {
+                <!-- Search Toolbar -->
+                <div class="sanad-table-toolbar">
+                    <div class="sanad-search-box">
+                        <i class='bx bx-search'></i>
+                        <input type="text" class="sanad-search-input" placeholder="بحث بالطالب، الحلقة، الرواية، أو المعلم..."
+                               onkeyup="filterTable('tracksTable', this.value)" />
+                    </div>
+                    <div class="sanad-records-count">
+                        إجمالي المسارات: <span class="fw-bold text-dark" id="tracksTableCount">@tracks.Count</span>
+                    </div>
+                </div>
+
+                <!-- 1. Desktop Table View -->
+                <div class="sanad-desktop-table-container">
+                    <div class="table-responsive">
+                        <table class="sanad-modern-table" id="tracksTable">
+                            <thead>
+                                <tr>
+                                    <th>الطالب</th>
+                                    <th>الحلقة</th>
+                                    <th>الرواية</th>
+                                    <th>الشيخ المجيز</th>
+                                    <th>الكيفية</th>
+                                    <th>الإنجاز</th>
+                                    <th>آخر موضع</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var tr in tracks)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="sanad-user-name">
+                                                <div class="sanad-avatar-initial">
+                                                    @(string.IsNullOrEmpty(tr.StudentName) ? "ط" : tr.StudentName.Substring(0, 1))
+                                                </div>
+                                                <span>@tr.StudentName</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="fw-semibold text-secondary">@tr.ClassName</span>
+                                        </td>
+                                        <td>
+                                            <span class="sanad-badge-riwaya">@tr.RiwayaName</span>
+                                        </td>
+                                        <td>
+                                            <span class="fw-semibold">@tr.MujizTeacherName</span>
+                                        </td>
+                                        <td>
+                                            <span class="small">@tr.RecitationModeName</span>
+                                        </td>
+                                        <td>
+                                            <div class="sanad-progress-container">
+                                                <div class="d-flex justify-content-between align-items-center small mb-1">
+                                                    <span class="fw-bold text-primary">@tr.ProgressPercentage%</span>
+                                                    <span class="text-muted" style="font-size: 0.78rem;">@tr.CompletedPages.ToString("0.#") / @tr.TotalPages ص</span>
+                                                </div>
+                                                <div class="sanad-progress-bar-wrapper">
+                                                    <div class="sanad-progress-bar-fill" style="width: @(tr.ProgressPercentage)%"></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            @if (tr.LastSurah.HasValue)
+                                            {
+                                                <span class="badge bg-light text-dark border">
+                                                    @Hafiz.Common.Helper.Formatting.GetLocalizedSurahName(tr.LastSurah.Value) (@tr.LastAyah)
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted small">—</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @{
+                                                var badgeCls = tr.Status == SanadTrackStatus.Active ? "badge-status-active" :
+                                                               tr.Status == SanadTrackStatus.ReadyForFinalExam ? "badge-status-ready" :
+                                                               tr.Status == SanadTrackStatus.Completed ? "badge-status-completed" : "badge-status-secondary";
+                                            }
+                                            <span class="sanad-badge-status @badgeCls">
+                                                @tr.StatusName
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. Dedicated Native Mobile Cards View -->
+                <div class="sanad-mobile-cards-container" id="tracksCards">
+                    @foreach (var tr in tracks)
+                    {
+                        var badgeCls = tr.Status == SanadTrackStatus.Active ? "badge-status-active" :
+                                       tr.Status == SanadTrackStatus.ReadyForFinalExam ? "badge-status-ready" :
+                                       tr.Status == SanadTrackStatus.Completed ? "badge-status-completed" : "badge-status-secondary";
+                        <div class="sanad-mobile-card">
+                            <!-- Card Header: Student & Class & Status -->
+                            <div class="sanad-mcard-header">
+                                <div class="sanad-mcard-user">
+                                    <div class="sanad-avatar-initial">
+                                        @(string.IsNullOrEmpty(tr.StudentName) ? "ط" : tr.StudentName.Substring(0, 1))
+                                    </div>
+                                    <div style="min-width: 0;">
+                                        <h6 class="sanad-mcard-name">@tr.StudentName</h6>
+                                        <div class="sanad-mcard-submeta">
+                                            <span class="badge bg-light text-secondary border">@tr.ClassName</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="sanad-badge-status @badgeCls">
+                                    @tr.StatusName
+                                </span>
+                            </div>
+
+                            <!-- Riwaya & Mujiz Banner -->
+                            <div class="sanad-mcard-highlight">
+                                <i class='bx bx-book-reader'></i>
+                                <div class="flex-grow-1" style="min-width: 0;">
+                                    <div class="sanad-mcard-riwaya-title">@tr.RiwayaName</div>
+                                    <div class="sanad-mcard-riwaya-kind">المقرئ: @tr.MujizTeacherName · @tr.RecitationModeName</div>
+                                </div>
+                            </div>
+
+                            <!-- Progress Meter Box -->
+                            <div class="sanad-mcard-progress-box">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="fw-bold text-primary small">نسبة الإنجاز: @tr.ProgressPercentage%</span>
+                                    <span class="text-muted small">@tr.CompletedPages.ToString("0.#") / @tr.TotalPages ص</span>
+                                </div>
+                                <div class="sanad-progress-bar-wrapper">
+                                    <div class="sanad-progress-bar-fill" style="width: @(tr.ProgressPercentage)%"></div>
+                                </div>
+                                @if (tr.LastSurah.HasValue)
+                                {
+                                    <div class="sanad-mcard-last-pos mt-2">
+                                        <i class='bx bx-bookmark'></i>
+                                        <span>آخر موضع:</span>
+                                        <strong>@Hafiz.Common.Helper.Formatting.GetLocalizedSurahName(tr.LastSurah.Value) (@tr.LastAyah)</strong>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Tab 3: Teacher Chains -->
+    @if (activeTab == "chains")
+    {
+        <div class="sanad-content-card">
+            @if (!chains.Any())
+            {
+                <div class="sanad-empty-state">
+                    <div class="sanad-empty-icon-circle">
+                        <i class='bx bx-link'></i>
+                    </div>
+                    <div class="sanad-empty-title">لم تسجل سلاسل أسانيد للمعلمين بعد</div>
+                    <p class="sanad-empty-desc">يقوم المعلمون والمقرئون بإدخال سلاسل أسانيدهم المتصلة من بوابتهم ليتم اعتمادها هنا في الإدارة.</p>
+                </div>
+            }
+            else
+            {
+                <!-- Search Toolbar -->
+                <div class="sanad-table-toolbar">
+                    <div class="sanad-search-box">
+                        <i class='bx bx-search'></i>
+                        <input type="text" class="sanad-search-input" placeholder="بحث بالمعلم، عنوان السند، أو الرواية..."
+                               onkeyup="filterTable('chainsTable', this.value)" />
+                    </div>
+                    <div class="sanad-records-count">
+                        إجمالي الأسانيد: <span class="fw-bold text-dark" id="chainsTableCount">@chains.Count</span>
+                    </div>
+                </div>
+
+                <!-- 1. Desktop Table View -->
+                <div class="sanad-desktop-table-container">
+                    <div class="table-responsive">
+                        <table class="sanad-modern-table" id="chainsTable">
+                            <thead>
+                                <tr>
+                                    <th>المعلم / المجيز</th>
+                                    <th>عنوان السند</th>
+                                    <th>الرواية</th>
+                                    <th>النوع</th>
+                                    <th>عدد الشيوخ</th>
+                                    <th>حالة الاعتماد</th>
+                                    <th>تاريخ الاعتماد</th>
+                                    <th style="text-align: center; width: 140px;">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var c in chains)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="sanad-user-name">
+                                                <div class="sanad-avatar-initial">
+                                                    @(string.IsNullOrEmpty(c.TeacherName) ? "م" : c.TeacherName.Substring(0, 1))
+                                                </div>
+                                                <span>@c.TeacherName</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="fw-bold text-dark">@c.Title</span>
+                                        </td>
+                                        <td>
+                                            <span class="sanad-badge-riwaya">@c.RiwayaName</span>
+                                        </td>
+                                        <td>
+                                            <span class="small fw-semibold">@c.TrackTypeName</span>
+                                            @if (!string.IsNullOrEmpty(c.IjazaKindName))
+                                            {
+                                                <span class="small text-muted">(@c.IjazaKindName)</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle px-2 py-1">
+                                                <i class='bx bx-link me-1'></i> @c.Links.Count شيوخ
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="sanad-badge-status @(c.IsVerified ? "badge-status-active" : "badge-status-ready")">
+                                                <i class='bx @(c.IsVerified ? "bx-check-double" : "bx-time")'></i>
+                                                @(c.IsVerified ? "معتمد رسمياً" : "قيد المراجعة")
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="small text-muted font-monospace">@(c.VerifiedAt?.ToString("yyyy/MM/dd") ?? "—")</span>
+                                        </td>
+                                        <td>
+                                            <div class="sanad-actions-btn-group">
+                                                @if (c.IsVerified)
+                                                {
+                                                    <button type="button" class="sanad-action-btn btn-verify-undo"
+                                                            title="إلغاء الاعتماد"
+                                                            onclick="toggleVerifyChain('@c.Id', false)">
+                                                        <i class='bx bx-undo'></i> إلغاء الاعتماد
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <button type="button" class="sanad-action-btn btn-verify-success"
+                                                            title="اعتماد السند رسمياً"
+                                                            onclick="toggleVerifyChain('@c.Id', true)">
+                                                        <i class='bx bx-check'></i> اعتماد السند
+                                                    </button>
+                                                }
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. Dedicated Native Mobile Cards View -->
+                <div class="sanad-mobile-cards-container" id="chainsCards">
+                    @foreach (var c in chains)
+                    {
+                        <div class="sanad-mobile-card">
+                            <!-- Card Header: Teacher & Verification Status -->
+                            <div class="sanad-mcard-header">
+                                <div class="sanad-mcard-user">
+                                    <div class="sanad-avatar-initial">
+                                        @(string.IsNullOrEmpty(c.TeacherName) ? "م" : c.TeacherName.Substring(0, 1))
+                                    </div>
+                                    <div style="min-width: 0;">
+                                        <h6 class="sanad-mcard-name">@c.TeacherName</h6>
+                                        <div class="sanad-mcard-submeta">
+                                            <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle px-2 py-0">
+                                                @c.Links.Count شيوخ بالسلسلة
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="sanad-badge-status @(c.IsVerified ? "badge-status-active" : "badge-status-ready")">
+                                    <i class='bx @(c.IsVerified ? "bx-check-double" : "bx-time")'></i>
+                                    @(c.IsVerified ? "معتمد" : "قيد المراجعة")
+                                </span>
+                            </div>
+
+                            <!-- Chain Title Banner -->
+                            <div class="sanad-mcard-highlight">
+                                <i class='bx bx-link'></i>
+                                <div class="flex-grow-1" style="min-width: 0;">
+                                    <div class="sanad-mcard-riwaya-title">@c.Title</div>
+                                    <div class="sanad-mcard-riwaya-kind">@c.RiwayaName · @c.TrackTypeName</div>
+                                </div>
+                            </div>
+
+                            <!-- Info Grid -->
+                            <div class="sanad-mcard-grid">
+                                <div class="sanad-mcard-grid-item col-full">
+                                    <span class="sanad-mcard-label"><i class='bx bx-calendar'></i> تاريخ الاعتماد:</span>
+                                    <span class="sanad-mcard-value font-monospace">@(c.VerifiedAt?.ToString("yyyy/MM/dd") ?? "قيد المراجعة والتدقيق")</span>
+                                </div>
+                            </div>
+
+                            <!-- Action Button -->
+                            <div class="sanad-mcard-actions">
+                                @if (c.IsVerified)
+                                {
+                                    <button type="button" class="sanad-mcard-btn btn-revoke-cert w-100" onclick="toggleVerifyChain('@c.Id', false)">
+                                        <i class='bx bx-undo'></i> إلغاء الاعتماد
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="button" class="sanad-mcard-btn btn-view-cert w-100" onclick="toggleVerifyChain('@c.Id', true)">
+                                        <i class='bx bx-check'></i> اعتماد السند رسمياً
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Tab 4: Riwayat Catalog -->
+    @if (activeTab == "riwayat")
+    {
+        <div class="sanad-content-card">
+            <!-- Search Toolbar -->
+            <div class="sanad-table-toolbar">
+                <div class="sanad-search-box">
+                    <i class='bx bx-search'></i>
+                    <input type="text" class="sanad-search-input" placeholder="بحث باسم الرواية، القراءة، أو الراوي..."
+                           onkeyup="filterTable('riwayatTable', this.value)" />
+                </div>
+                <div class="sanad-records-count">
+                    إجمالي الروايات: <span class="fw-bold text-dark" id="riwayatTableCount">@riwayat.Count</span>
+                </div>
+            </div>
+
+            <!-- 1. Desktop Table View -->
+            <div class="sanad-desktop-table-container">
+                <div class="table-responsive">
+                    <table class="sanad-modern-table" id="riwayatTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">#</th>
+                                <th>اسم الرواية / القراءة</th>
+                                <th>القراءة</th>
+                                <th>الراوي</th>
+                                <th>الطريق</th>
+                                <th>النوع</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in riwayat.OrderBy(x => x.Order))
+                            {
+                                <tr>
+                                    <td class="font-monospace text-muted fw-bold">@r.Order</td>
+                                    <td>
+                                        <span class="fw-bold text-primary">@r.DisplayName</span>
+                                    </td>
+                                    <td>
+                                        <span class="fw-semibold">@r.Qiraah</span>
+                                    </td>
+                                    <td>@(r.Rawi ?? "—")</td>
+                                    <td>@(r.Tariq ?? "—")</td>
+                                    <td>
+                                        <span class="badge @(r.IsCompound ? "badge-status-ready" : "sanad-badge-riwaya")">
+                                            @(r.IsCompound ? "قراءة جامعة" : "رواية مفردة")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="sanad-badge-status @(r.IsActive ? "badge-status-active" : "badge-status-secondary")">
+                                            <i class='bx @(r.IsActive ? "bx-check" : "bx-minus")'></i>
+                                            @(r.IsActive ? "مفعلة" : "معطلة")
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2. Dedicated Native Mobile Cards View -->
+            <div class="sanad-mobile-cards-container" id="riwayatCards">
+                @foreach (var r in riwayat.OrderBy(x => x.Order))
+                {
+                    <div class="sanad-mobile-card">
+                        <div class="sanad-mcard-header">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-light text-secondary border font-monospace">#@r.Order</span>
+                                <h6 class="sanad-mcard-name mb-0 text-primary">@r.DisplayName</h6>
+                            </div>
+                            <span class="sanad-badge-status @(r.IsActive ? "badge-status-active" : "badge-status-secondary")">
+                                <i class='bx @(r.IsActive ? "bx-check" : "bx-minus")'></i>
+                                @(r.IsActive ? "مفعلة" : "معطلة")
+                            </span>
+                        </div>
+                        <div class="sanad-mcard-grid mt-2">
+                            <div class="sanad-mcard-grid-item">
+                                <span class="sanad-mcard-label">القراءة:</span>
+                                <span class="sanad-mcard-value">@r.Qiraah</span>
+                            </div>
+                            <div class="sanad-mcard-grid-item">
+                                <span class="sanad-mcard-label">الراوي:</span>
+                                <span class="sanad-mcard-value">@(r.Rawi ?? "—")</span>
+                            </div>
+                            <div class="sanad-mcard-grid-item">
+                                <span class="sanad-mcard-label">الطريق:</span>
+                                <span class="sanad-mcard-value">@(r.Tariq ?? "—")</span>
+                            </div>
+                            <div class="sanad-mcard-grid-item">
+                                <span class="sanad-mcard-label">النوع:</span>
+                                <span class="sanad-mcard-value">@(r.IsCompound ? "قراءة جامعة" : "رواية مفردة")</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Modals -->
+@await Html.PartialAsync("_AddExternalSanadModal")
+@await Html.PartialAsync("_RevokeSanadModal")
+
+@section Scripts {
+    <script src="~/js/admin/sanadManagement.js" asp-append-version="true"></script>
+}

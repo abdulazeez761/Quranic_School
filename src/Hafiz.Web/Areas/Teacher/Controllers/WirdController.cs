@@ -7,6 +7,7 @@ using Hafiz.Application.Common;
 using Hafiz.Application.Extensions;
 using Hafiz.DTOs.Matn;
 using Hafiz.DTOs.Wird;
+using Hafiz.Domain.Enums;
 using Hafiz.Models;
 using Hafiz.Repositories.Interfaces;
 using Hafiz.Services.Interfaces;
@@ -14,6 +15,9 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Hafiz.Web.Helpers;
+
+using Hafiz.Application.DTO.Sanad;
+using Hafiz.Application.Interfaces.Services;
 
 namespace Hafiz.Areas.Teacher.Controllers
 {
@@ -26,19 +30,22 @@ namespace Hafiz.Areas.Teacher.Controllers
         private readonly IMatnAssignmentService _matnAssignmentService;
         private readonly IMatnAssignmentRepository _matnAssignmentRepository;
         private readonly IStudentService _studentService;
+        private readonly ISanadSessionService _sanadSessionService;
 
         public WirdController(
             IWirdService wirdService,
             IClassService classService,
             IMatnAssignmentService matnAssignmentService,
             IMatnAssignmentRepository matnAssignmentRepository,
-            IStudentService studentService)
+            IStudentService studentService,
+            ISanadSessionService sanadSessionService)
         {
             _wirdService = wirdService;
             _classService = classService;
             _matnAssignmentService = matnAssignmentService;
             _matnAssignmentRepository = matnAssignmentRepository;
             _studentService = studentService;
+            _sanadSessionService = sanadSessionService;
         }
 
         private Guid GetTeacherId()
@@ -94,7 +101,9 @@ namespace Hafiz.Areas.Teacher.Controllers
                 return View(new PagedResult<WirdAssignment>());
             }
 
-            bool isMatnClass = (classDto.ProgramType == Hafiz.Domain.Enums.ProgramType.Matn);
+            var workflow = classDto.ProgramType.GetWorkflow();
+            bool isSanadClass = (workflow == ClassWorkflow.Sanad);
+            bool isMatnClass = (workflow == ClassWorkflow.Matn);
 
             DateTime? parsedFromDate = null;
             DateTime? parsedToDate = null;
@@ -102,6 +111,17 @@ namespace Hafiz.Areas.Teacher.Controllers
                 parsedFromDate = pFrom;
             if (!string.IsNullOrEmpty(toDate) && DateTime.TryParse(toDate, out var pTo))
                 parsedToDate = pTo;
+
+            // 1. Fetch Sanad sessions if Sanad class
+            List<SanadSessionDto> sanadList = new();
+            if (isSanadClass)
+            {
+                sanadList = await _sanadSessionService.GetSessionsByClassIdAsync(
+                    selectedClass,
+                    parsedFromDate,
+                    parsedToDate
+                );
+            }
 
             // 1. Fetch Quran Wird assignments
             List<WirdAssignment>? assignmentList =
@@ -177,7 +197,15 @@ namespace Hafiz.Areas.Teacher.Controllers
             int completedCount = 0;
             int upcomingCount = 0;
 
-            if (isMatnClass)
+            if (isSanadClass)
+            {
+                totalCount = sanadList.Count;
+                todayCount = sanadList.Count(s => IsToday(s.AssignedDate));
+                unratedCount = sanadList.Count(s => s.Result == SanadSessionResult.Repeat);
+                completedCount = sanadList.Count(s => s.Result == SanadSessionResult.Accepted || s.Result == SanadSessionResult.AcceptedWithNotes);
+                upcomingCount = 0;
+            }
+            else if (isMatnClass)
             {
                 totalCount = matnList.Count;
                 todayCount = matnList.Count(m => IsToday(m.AssignedDate));
@@ -194,6 +222,8 @@ namespace Hafiz.Areas.Teacher.Controllers
                 upcomingCount = quranList.Count(w => w.IsUpcoming);
             }
 
+            ViewBag.IsSanadClass = isSanadClass;
+            ViewBag.TotalSanadCount = sanadList.Count;
             ViewBag.TotalQuranCount = quranList.Count;
             ViewBag.TotalMatnCount = matnList.Count;
             ViewBag.TotalCount = totalCount;
@@ -215,7 +245,8 @@ namespace Hafiz.Areas.Teacher.Controllers
             ViewBag.FromDate = fromDate;
             ViewBag.ToDate = toDate;
 
-            // Pass paginated Matn assignments as well
+            // Pass paginated Sanad and Matn assignments
+            ViewBag.SanadAssignments = sanadList.ToPagedResult(page, pageSize);
             ViewBag.MatnAssignments = matnList.ToPagedResult(page, pageSize);
 
             var pagedQuran = quranList.ToPagedResult(page, pageSize);
@@ -280,6 +311,28 @@ namespace Hafiz.Areas.Teacher.Controllers
                 );
             }
 
+            var sanad = await _sanadSessionService.GetSessionByIdAsync(id);
+            if (sanad != null)
+            {
+                return Json(
+                    new
+                    {
+                        sanad.Id,
+                        Type = 0,
+                        sanad.Amount,
+                        AmountUnit = (int?)sanad.AmountUnit,
+                        sanad.EquivalentPages,
+                        FromSurah = (int?)sanad.FromSurah,
+                        FromAyah = sanad.FromAyah,
+                        ToSurah = (int?)sanad.ToSurah,
+                        ToAyah = sanad.ToAyah,
+                        Status = (int)sanad.Status,
+                        IsUpcoming = false,
+                        sanad.Note
+                    }
+                );
+            }
+
             return NotFound();
         }
 
@@ -334,6 +387,11 @@ namespace Hafiz.Areas.Teacher.Controllers
                 );
                 isWirdUpdated = matnSuccess;
             }
+            if (!isWirdUpdated)
+            {
+                var (sanadSuccess, _) = await _sanadSessionService.UpdateSessionStatusAsync(receivedData.Id, status);
+                isWirdUpdated = sanadSuccess;
+            }
 
             return Json(new { success = isWirdUpdated });
         }
@@ -362,6 +420,11 @@ namespace Hafiz.Areas.Teacher.Controllers
                     isWirdUpdated = await _matnAssignmentRepository.UpdateAsync(matn);
                 }
             }
+            if (!isWirdUpdated)
+            {
+                var (sanadSuccess, _) = await _sanadSessionService.UpdateSessionNoteAsync(updateNoteRequest.Id, updateNoteRequest.Note);
+                isWirdUpdated = sanadSuccess;
+            }
 
             return Json(new { success = isWirdUpdated });
         }
@@ -379,6 +442,12 @@ namespace Hafiz.Areas.Teacher.Controllers
                 var teacherId = GetTeacherId();
                 var (matnSuccess, _) = await _matnAssignmentService.DeleteAsync(id, teacherId);
                 isWirdDeleted = matnSuccess;
+            }
+            if (!isWirdDeleted)
+            {
+                var teacherId = GetTeacherId();
+                var (sanadSuccess, _) = await _sanadSessionService.DeleteSessionAsync(id, teacherId, instituteId.Value);
+                isWirdDeleted = sanadSuccess;
             }
 
             if (isWirdDeleted)

@@ -1,0 +1,124 @@
+@using Hafiz.Domain.Entities
+@using Hafiz.Models
+@{
+    var students = ViewBag.Students as List<Student> ?? new List<Student>();
+    var riwayat = ViewBag.Riwayat as List<QuranRiwaya> ?? new List<QuranRiwaya>();
+}
+
+<!-- Modal: Add External Sanad -->
+<div class="modal fade" id="addExternalSanadModal" tabindex="-1" dir="rtl" aria-hidden="true" role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+        <!-- Form as Modal Content for guaranteed flexbox height & sticky footer -->
+        <form id="externalSanadForm" class="modal-content" onsubmit="submitExternalSanad(event)">
+            <!-- Modal Header -->
+            <div class="sanad-modal-header">
+                <div class="sanad-modal-header-info">
+                    <div class="sanad-modal-header-icon">
+                        <i class='bx bx-plus-circle'></i>
+                    </div>
+                    <div>
+                        <h5 class="sanad-modal-title">تسجيل إجازة أو سند خارجي</h5>
+                        <p class="sanad-modal-subtitle">توثيق إجازة سابقة حصل عليها الطالب خارج النظام</p>
+                    </div>
+                </div>
+                <button type="button" class="sanad-modal-close-btn" data-bs-dismiss="modal" onclick="closeModal('addExternalSanadModal')" aria-label="إغلاق">
+                    <i class='bx bx-x'></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="sanad-modal-body">
+                <div class="sanad-form-grid">
+                    <!-- الطالب -->
+                    <div class="sanad-form-field">
+                        <label class="sanad-form-label">الطالب <span class="text-danger">*</span></label>
+                        <select id="extStudentId" class="sanad-form-control" required>
+                            <option value="">-- اختر الطالب --</option>
+                            @foreach (var st in students)
+                            {
+                                <option value="@st.UserId">@st.StudentInfo?.FirstName @st.StudentInfo?.SecondName</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- الرواية المقروء بها -->
+                    <div class="sanad-form-field">
+                        <label class="sanad-form-label">الرواية المقروء بها <span class="text-danger">*</span></label>
+                        <select id="extRiwayaId" class="sanad-form-control" required>
+                            <option value="">-- اختر الرواية --</option>
+                            @foreach (var rw in riwayat.Where(r => r.IsActive))
+                            {
+                                <option value="@rw.Id">@rw.DisplayName</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- نوع المسار -->
+                    <div class="sanad-form-field">
+                        <label class="sanad-form-label">نوع المسار <span class="text-danger">*</span></label>
+                        <select id="extTrackType" class="sanad-form-control">
+                            <option value="1">سند متصل</option>
+                            <option value="2">إجازة</option>
+                        </select>
+                    </div>
+
+                    <!-- كيفية العرض -->
+                    <div class="sanad-form-field">
+                        <label class="sanad-form-label">كيفية العرض <span class="text-danger">*</span></label>
+                        <select id="extRecitationMode" class="sanad-form-control">
+                            <option value="1">غيباً (عن ظهر قلب)</option>
+                            <option value="2">نظراً من المصحف</option>
+                        </select>
+                    </div>
+
+                    <!-- نوع الإجازة -->
+                    <div class="sanad-form-field">
+                        <label class="sanad-form-label">نوع الإجازة</label>
+                        <select id="extIjazaKind" class="sanad-form-control">
+                            <option value="">بدون تحديد</option>
+                            <option value="1">إجازة بالرواية (قراءة)</option>
+                            <option value="2">إجازة بالإقراء (تدريس)</option>
+                        </select>
+                    </div>
+
+                    <!-- اسم الشيخ المجيز -->
+                    <div class="sanad-form-field">
+                        <label class="sanad-form-label">اسم الشيخ المجيز <span class="text-danger">*</span></label>
+                        <input type="text" id="extMujizName" class="sanad-form-control"
+                               placeholder="اسم الشيخ الذي منح الإجازة" required />
+                    </div>
+
+                    <!-- تاريخ المنح الميلادي -->
+                    <div class="sanad-form-field">
+                        <label class="sanad-form-label">تاريخ المنح (الميلادي) <span class="text-danger">*</span></label>
+                        <input type="date" id="extGrantedAt" class="sanad-form-control"
+                               value="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                    </div>
+
+                    <!-- تاريخ المنح الهجري -->
+                    <div class="sanad-form-field">
+                        <label class="sanad-form-label">تاريخ المنح الهجري</label>
+                        <input type="text" id="extGrantedAtHijri" class="sanad-form-control"
+                               placeholder="مثال: 15 رمضان 1445 هـ" />
+                    </div>
+
+                    <!-- مكان المنح -->
+                    <div class="sanad-form-field sanad-form-col-full">
+                        <label class="sanad-form-label">مكان المنح</label>
+                        <input type="text" id="extGrantPlace" class="sanad-form-control"
+                               placeholder="المدينة / المسجد / المركز القرآني" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer (Always Pinned & Visible) -->
+            <div class="sanad-modal-footer">
+                <button type="button" class="sanad-btn-cancel" data-bs-dismiss="modal" onclick="closeModal('addExternalSanadModal')">إلغاء</button>
+                <button type="submit" class="sanad-btn-primary">
+                    <i class='bx bx-check'></i>
+                    <span>حفظ الإجازة واعتمادها</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

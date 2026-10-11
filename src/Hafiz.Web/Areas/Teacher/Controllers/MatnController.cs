@@ -114,6 +114,11 @@ public class MatnController : Controller
             return View(new List<MatnAssignmentDto>());
         }
 
+        if (selectedClass.StudyProgram?.Type.GetWorkflow() == ClassWorkflow.Sanad)
+        {
+            return RedirectToAction("Index", "Student", new { classId = selectedClass.Id });
+        }
+
         // Save selected class to cookie for smooth subsequent requests
         Response.Cookies.Append("selectedClassId", selectedClass.Id.ToString(), new Microsoft.AspNetCore.Http.CookieOptions
         {

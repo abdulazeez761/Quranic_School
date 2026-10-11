@@ -1,59 +1,119 @@
 document.addEventListener('DOMContentLoaded', function () {
-  // نضع مستمع الأحداث على الصفحة بالكامل (document)
   document.addEventListener('submit', async function (e) {
-    // نتحقق مما إذا كان العنصر الذي أطلق الحدث هو فورم الحذف الخاص بنا
     const formElement = e.target.closest('.delete-form');
+    if (!formElement) return;
 
-    // إذا كان هو فورم الحذف، ننفذ كودنا
-    if (formElement) {
-      e.preventDefault();
+    e.preventDefault();
 
-      const actionUrl = formElement.getAttribute('action');
-      const submitBtn = formElement.querySelector('button[type="submit"]');
-      const confirmMessage = submitBtn.getAttribute('data-confirm-delete');
+    const actionUrl = formElement.getAttribute('action');
+    const submitBtn = formElement.querySelector('button[type="submit"]');
+    const confirmMessage = submitBtn
+      ? submitBtn.getAttribute('data-confirm-delete')
+      : '';
+    const isArabic =
+      document.documentElement.lang === 'ar' ||
+      document.documentElement.dir === 'rtl';
 
-      // تحديد الـ Card الأب الذي يحتوي على زر الحذف، لكي نخفيه لاحقاً
-      const cardElement = formElement.closest('.wird-card');
+    const cardElement = formElement.closest('.wird-card');
 
-      // إظهار رسالة التأكيد باستخدام SweetAlert2
-      Swal.fire({
-        title: 'تأكيد الحذف',
-        text: confirmMessage,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#d33',
-        cancelButtonColor: '#3085d6',
-        confirmButtonText: 'نعم، احذف!',
-        cancelButtonText: 'إلغاء',
-      }).then(async (result) => {
-        if (result.isConfirmed) {
-          try {
-            const formData = new FormData(formElement);
+    Swal.fire({
+      title: isArabic ? 'تأكيد الحذف' : 'Confirm Deletion',
+      text:
+        confirmMessage ||
+        (isArabic
+          ? 'هل أنت متأكد من الحذف؟'
+          : 'Are you sure you want to delete this?'),
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#ef4444',
+      cancelButtonColor: '#64748b',
+      confirmButtonText: isArabic ? 'نعم، احذف!' : 'Yes, delete!',
+      cancelButtonText: isArabic ? 'إلغاء' : 'Cancel',
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          const formData = new FormData(formElement);
 
-            const response = await fetch(actionUrl, {
-              method: 'POST',
-              body: formData,
-            });
+          const response = await fetch(actionUrl, {
+            method: 'POST',
+            body: formData,
+          });
 
-            if (response.ok) {
-              if (cardElement) {
-                cardElement.style.transition = 'opacity 0.4s ease';
-                cardElement.style.opacity = 0;
-                setTimeout(() => {
-                  cardElement.remove();
-                }, 400);
-              }
+          if (response.ok) {
+            if (cardElement) {
+              const wasUnrated =
+                cardElement.dataset.isUnrated === 'true' ||
+                cardElement.dataset.status === 'notset';
+              const wasToday = cardElement.dataset.isToday === 'true';
 
-              Swal.fire('تم الحذف!', 'تم مسح السجل بنجاح.', 'success');
-            } else {
-              Swal.fire('خطأ!', 'حدث خطأ أثناء عملية الحذف.', 'error');
+              cardElement.style.transition =
+                'opacity 0.3s ease, transform 0.3s ease';
+              cardElement.style.opacity = '0';
+              cardElement.style.transform = 'scale(0.96)';
+              setTimeout(() => {
+                cardElement.remove();
+
+                // Live decrement counter chips
+                document
+                  .querySelectorAll(
+                    '.wird-tab-pill[data-filter="all"] .wird-tab-count, .wird-stat-chip.total strong, #resultsCount strong',
+                  )
+                  .forEach((el) => {
+                    let c = parseInt(el.innerText) || 0;
+                    if (c > 0) el.innerText = c - 1;
+                  });
+                if (wasUnrated) {
+                  document
+                    .querySelectorAll(
+                      '.wird-tab-pill.tab-unrated .wird-tab-count, .wird-stat-chip.unrated strong',
+                    )
+                    .forEach((el) => {
+                      let c = parseInt(el.innerText) || 0;
+                      if (c > 0) el.innerText = c - 1;
+                    });
+                }
+                if (wasToday) {
+                  document
+                    .querySelectorAll(
+                      '.wird-tab-pill.tab-today .wird-tab-count, .wird-stat-chip.today strong',
+                    )
+                    .forEach((el) => {
+                      let c = parseInt(el.innerText) || 0;
+                      if (c > 0) el.innerText = c - 1;
+                    });
+                }
+              }, 300);
             }
-          } catch (error) {
-            console.error('Error:', error);
-            Swal.fire('خطأ!', 'حدثت مشكلة في الاتصال بالخادم.', 'error');
+
+            Swal.fire({
+              title: isArabic ? 'تم الحذف!' : 'Deleted!',
+              text: isArabic
+                ? 'تم حذف السجل بنجاح.'
+                : 'Record deleted successfully.',
+              icon: 'success',
+              timer: 1600,
+              showConfirmButton: false,
+            });
+          } else {
+            Swal.fire({
+              title: isArabic ? 'خطأ!' : 'Error!',
+              text: isArabic
+                ? 'حدث خطأ أثناء عملية الحذف.'
+                : 'Failed to delete record.',
+              icon: 'error',
+            });
           }
+        } catch (error) {
+          console.error('Error:', error);
+          Swal.fire({
+            title: isArabic ? 'خطأ!' : 'Error!',
+            text: isArabic
+              ? 'حدثت مشكلة في الاتصال بالخادم.'
+              : 'A network error occurred.',
+            icon: 'error',
+          });
         }
-      });
-    }
+      }
+    });
   });
 });

@@ -456,6 +456,324 @@ namespace Hafiz.Migrations
                     b.ToTable("MatnAssignments");
                 });
 
+            modelBuilder.Entity("Hafiz.Domain.Entities.QuranRiwaya", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<Guid?>("InstituteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsCompound")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Qiraah")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Rawi")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Tariq")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstituteId", "Qiraah", "Rawi", "Tariq")
+                        .HasDatabaseName("IX_QuranRiwayas_RiwayaComposite");
+
+                    b.ToTable("QuranRiwayas");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.SanadChain", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AttachmentUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("IjazaKind")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("InstituteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsVerified")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("RecitationMode")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("RiwayaId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SourceStudentSanadId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("TeacherId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<int>("TrackType")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("VerifiedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("VerifiedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstituteId");
+
+                    b.HasIndex("RiwayaId");
+
+                    b.HasIndex("TeacherId");
+
+                    b.HasIndex("VerifiedBy");
+
+                    b.ToTable("SanadChains");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.SanadChainLink", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("DeathYearHijri")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("SanadChainId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("SheikhName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Title")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SanadChainId", "Order")
+                        .IsUnique()
+                        .HasDatabaseName("IX_SanadChainLinks_Chain_Order");
+
+                    b.ToTable("SanadChainLinks");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.SanadEvaluation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CoveredRange")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ExaminerTeacherId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<bool>("Passed")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("Score")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<Guid>("TrackId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExaminerTeacherId");
+
+                    b.HasIndex("TrackId");
+
+                    b.ToTable("SanadEvaluations");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.SanadSession", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal?>("Amount")
+                        .HasPrecision(6, 2)
+                        .HasColumnType("decimal(6,2)");
+
+                    b.Property<int?>("AmountUnit")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("AssignedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("ClassId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ContinuityOverrideReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal?>("EquivalentPages")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<string>("FromAyah")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<int?>("FromSurah")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsUpcoming")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("MajorMistakes")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MinorMistakes")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("Prompts")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Result")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TeacherId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("ToAyah")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ToSurah")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("TrackId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("TeacherId");
+
+                    b.HasIndex("ClassId", "AssignedDate")
+                        .HasDatabaseName("IX_SanadSessions_Class_Date");
+
+                    b.HasIndex("TrackId", "AssignedDate")
+                        .HasDatabaseName("IX_SanadSessions_Track_Date");
+
+                    b.ToTable("SanadSessions");
+                });
+
             modelBuilder.Entity("Hafiz.Domain.Entities.StudentMatnProgress", b =>
                 {
                     b.Property<Guid>("Id")
@@ -527,6 +845,231 @@ namespace Hafiz.Migrations
                     b.ToTable("StudentMatnProgresses");
                 });
 
+            modelBuilder.Entity("Hafiz.Domain.Entities.StudentSanad", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AttachmentUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid?>("CertificateId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ChainSnapshotJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ExternalMujizName")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<decimal?>("FinalScore")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<int?>("FromJuz")
+                        .HasColumnType("int");
+
+                    b.Property<string>("GrantPlace")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<DateTime>("GrantedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("GrantedAtHijri")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int?>("IjazaKind")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("InstituteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("MujizTeacherId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("RecitationMode")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RevokeReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime?>("RevokedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("RevokedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("RiwayaId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SanadChainId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Scope")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Source")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("ToJuz")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("TrackId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("TrackType")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CertificateId");
+
+                    b.HasIndex("InstituteId");
+
+                    b.HasIndex("MujizTeacherId");
+
+                    b.HasIndex("RevokedBy");
+
+                    b.HasIndex("RiwayaId");
+
+                    b.HasIndex("SanadChainId");
+
+                    b.HasIndex("TrackId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_StudentSanads_TrackId")
+                        .HasFilter("[TrackId] IS NOT NULL");
+
+                    b.HasIndex("StudentId", "RiwayaId")
+                        .HasDatabaseName("IX_StudentSanads_Student_Riwaya");
+
+                    b.ToTable("StudentSanads");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.StudentSanadTrack", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClassId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("CompletedPages")
+                        .HasPrecision(6, 2)
+                        .HasColumnType("decimal(6,2)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("FromJuz")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("IjazaKind")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("InstituteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("IntendedChainId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("LastAyah")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("LastSurah")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("MujizTeacherId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("PausedReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("RecitationMode")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("RiwayaId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Scope")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("ToJuz")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("TotalPages")
+                        .HasPrecision(6, 2)
+                        .HasColumnType("decimal(6,2)");
+
+                    b.Property<int>("TrackType")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClassId");
+
+                    b.HasIndex("InstituteId");
+
+                    b.HasIndex("IntendedChainId");
+
+                    b.HasIndex("MujizTeacherId");
+
+                    b.HasIndex("RiwayaId");
+
+                    b.HasIndex("StudentId", "RiwayaId", "TrackType")
+                        .IsUnique()
+                        .HasDatabaseName("IX_StudentSanadTracks_OpenTrack")
+                        .HasFilter("[IsDeleted] = 0 AND [Status] IN (1, 2, 3)");
+
+                    b.ToTable("StudentSanadTracks");
+                });
+
             modelBuilder.Entity("Hafiz.Domain.Entities.StudyProgram", b =>
                 {
                     b.Property<Guid>("Id")
@@ -587,6 +1130,9 @@ namespace Hafiz.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<Guid?>("DefaultRiwayaId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("datetime2");
 
@@ -614,6 +1160,8 @@ namespace Hafiz.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("DefaultRiwayaId");
 
                     b.HasIndex("StudyProgramId");
 
@@ -1028,6 +1576,20 @@ namespace Hafiz.Migrations
                     b.Property<int>("RecitationUnit")
                         .HasColumnType("int");
 
+                    b.Property<bool>("SanadActive")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("SanadAmount")
+                        .HasPrecision(4, 2)
+                        .HasColumnType("decimal(4,2)");
+
+                    b.Property<decimal?>("SanadEquivalentPages")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<int>("SanadUnit")
+                        .HasColumnType("int");
+
                     b.Property<Guid>("StudentId")
                         .HasColumnType("uniqueidentifier");
 
@@ -1190,6 +1752,114 @@ namespace Hafiz.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("Hafiz.Domain.Entities.QuranRiwaya", b =>
+                {
+                    b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
+                        .WithMany()
+                        .HasForeignKey("InstituteId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Institute");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.SanadChain", b =>
+                {
+                    b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
+                        .WithMany()
+                        .HasForeignKey("InstituteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Domain.Entities.QuranRiwaya", "Riwaya")
+                        .WithMany("SanadChains")
+                        .HasForeignKey("RiwayaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Models.Teacher", "Teacher")
+                        .WithMany("SanadChains")
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Hafiz.Models.User", "VerifiedByUser")
+                        .WithMany()
+                        .HasForeignKey("VerifiedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Institute");
+
+                    b.Navigation("Riwaya");
+
+                    b.Navigation("Teacher");
+
+                    b.Navigation("VerifiedByUser");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.SanadChainLink", b =>
+                {
+                    b.HasOne("Hafiz.Domain.Entities.SanadChain", "SanadChain")
+                        .WithMany("Links")
+                        .HasForeignKey("SanadChainId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SanadChain");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.SanadEvaluation", b =>
+                {
+                    b.HasOne("Hafiz.Models.Teacher", "ExaminerTeacher")
+                        .WithMany()
+                        .HasForeignKey("ExaminerTeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Domain.Entities.StudentSanadTrack", "Track")
+                        .WithMany("Evaluations")
+                        .HasForeignKey("TrackId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExaminerTeacher");
+
+                    b.Navigation("Track");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.SanadSession", b =>
+                {
+                    b.HasOne("Hafiz.Models.Class", "Class")
+                        .WithMany()
+                        .HasForeignKey("ClassId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Models.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Models.Teacher", "Teacher")
+                        .WithMany()
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Domain.Entities.StudentSanadTrack", "Track")
+                        .WithMany("Sessions")
+                        .HasForeignKey("TrackId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Class");
+
+                    b.Navigation("Student");
+
+                    b.Navigation("Teacher");
+
+                    b.Navigation("Track");
+                });
+
             modelBuilder.Entity("Hafiz.Domain.Entities.StudentMatnProgress", b =>
                 {
                     b.HasOne("Hafiz.Models.Teacher", "LastUpdatedByTeacher")
@@ -1216,6 +1886,118 @@ namespace Hafiz.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("Hafiz.Domain.Entities.StudentSanad", b =>
+                {
+                    b.HasOne("Hafiz.Domain.Entities.Certificate", "Certificate")
+                        .WithMany()
+                        .HasForeignKey("CertificateId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
+                        .WithMany()
+                        .HasForeignKey("InstituteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Models.Teacher", "MujizTeacher")
+                        .WithMany()
+                        .HasForeignKey("MujizTeacherId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Hafiz.Models.User", "RevokedByUser")
+                        .WithMany()
+                        .HasForeignKey("RevokedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Hafiz.Domain.Entities.QuranRiwaya", "Riwaya")
+                        .WithMany("StudentSanads")
+                        .HasForeignKey("RiwayaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Domain.Entities.SanadChain", "SanadChain")
+                        .WithMany()
+                        .HasForeignKey("SanadChainId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Hafiz.Models.Student", "Student")
+                        .WithMany("Sanads")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Domain.Entities.StudentSanadTrack", "Track")
+                        .WithOne("ResultingSanad")
+                        .HasForeignKey("Hafiz.Domain.Entities.StudentSanad", "TrackId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Certificate");
+
+                    b.Navigation("Institute");
+
+                    b.Navigation("MujizTeacher");
+
+                    b.Navigation("RevokedByUser");
+
+                    b.Navigation("Riwaya");
+
+                    b.Navigation("SanadChain");
+
+                    b.Navigation("Student");
+
+                    b.Navigation("Track");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.StudentSanadTrack", b =>
+                {
+                    b.HasOne("Hafiz.Models.Class", "Class")
+                        .WithMany()
+                        .HasForeignKey("ClassId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
+                        .WithMany()
+                        .HasForeignKey("InstituteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Domain.Entities.SanadChain", "IntendedChain")
+                        .WithMany()
+                        .HasForeignKey("IntendedChainId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Hafiz.Models.Teacher", "MujizTeacher")
+                        .WithMany()
+                        .HasForeignKey("MujizTeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Domain.Entities.QuranRiwaya", "Riwaya")
+                        .WithMany("Tracks")
+                        .HasForeignKey("RiwayaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Models.Student", "Student")
+                        .WithMany("SanadTracks")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Class");
+
+                    b.Navigation("Institute");
+
+                    b.Navigation("IntendedChain");
+
+                    b.Navigation("MujizTeacher");
+
+                    b.Navigation("Riwaya");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("Hafiz.Domain.Entities.StudyProgram", b =>
                 {
                     b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
@@ -1229,6 +2011,11 @@ namespace Hafiz.Migrations
 
             modelBuilder.Entity("Hafiz.Models.Class", b =>
                 {
+                    b.HasOne("Hafiz.Domain.Entities.QuranRiwaya", "DefaultRiwaya")
+                        .WithMany()
+                        .HasForeignKey("DefaultRiwayaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
                         .WithMany("Classes")
                         .HasForeignKey("InstituteId")
@@ -1238,6 +2025,8 @@ namespace Hafiz.Migrations
                         .WithMany("Classes")
                         .HasForeignKey("StudyProgramId")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("DefaultRiwaya");
 
                     b.Navigation("Institute");
 
@@ -1394,6 +2183,29 @@ namespace Hafiz.Migrations
                     b.Navigation("Users");
                 });
 
+            modelBuilder.Entity("Hafiz.Domain.Entities.QuranRiwaya", b =>
+                {
+                    b.Navigation("SanadChains");
+
+                    b.Navigation("StudentSanads");
+
+                    b.Navigation("Tracks");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.SanadChain", b =>
+                {
+                    b.Navigation("Links");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.StudentSanadTrack", b =>
+                {
+                    b.Navigation("Evaluations");
+
+                    b.Navigation("ResultingSanad");
+
+                    b.Navigation("Sessions");
+                });
+
             modelBuilder.Entity("Hafiz.Domain.Entities.StudyProgram", b =>
                 {
                     b.Navigation("Classes");
@@ -1417,12 +2229,18 @@ namespace Hafiz.Migrations
                 {
                     b.Navigation("Attendances");
 
+                    b.Navigation("SanadTracks");
+
+                    b.Navigation("Sanads");
+
                     b.Navigation("wirds");
                 });
 
             modelBuilder.Entity("Hafiz.Models.Teacher", b =>
                 {
                     b.Navigation("Attendances");
+
+                    b.Navigation("SanadChains");
                 });
 
             modelBuilder.Entity("Hafiz.Models.User", b =>

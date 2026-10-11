@@ -1,0 +1,469 @@
+/* ==========================================================================
+   Teacher Portal - Drawer Container, Header, Tabs & Actions
+   ========================================================================== */
+
+/* ==========================================================================
+   DRAWER CONTAINER & RESPONSIVE BEHAVIOR
+   ========================================================================== */
+
+/* ==========================================================================
+   MODAL & DRAWER RESPONSIVE ARCHITECTURE
+   - Desktop PC (> 1100px): Elegant Offcanvas Side Drawer (Sliding from side)
+   - Mobile & Tablet (<= 1100px): Smooth Centered Dialog Modal (Identical to StudentRoutinePlanModal)
+   ========================================================================== */
+
+/* Backdrop overlay (Unified on all screens) */
+.drawer-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.6);
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease;
+  pointer-events: none;
+  touch-action: manipulation;
+  will-change: opacity;
+}
+
+.drawer-backdrop.active,
+.drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Base Drawer Panel Structure */
+.drawer-panel {
+  contain: layout paint;
+  background: var(--white) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  direction: rtl;
+  pointer-events: none;
+  box-sizing: border-box !important;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  z-index: 2005 !important;
+}
+
+/* Optimized CSS-driven upcoming state (eliminates JS inline style thrashing) */
+.drawer-wird-box.is-upcoming-box {
+  border-color: #c4b5fd !important;
+  box-shadow: 0 0 0 1px #ddd6fe, 0 4px 12px rgba(124, 58, 237, 0.08) !important;
+}
+
+.wird-rating-group.is-upcoming-mode .wird-rating-options-grid {
+  opacity: 0.45;
+  pointer-events: none;
+  filter: grayscale(0.4);
+}
+
+.wird-rating-group.is-upcoming-mode .rating-pill-btn {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+}
+
+.wird-rating-badge.rate-upcoming {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: #ede9fe !important;
+  color: #6b21a8 !important;
+  border: 1px solid #c4b5fd !important;
+  font-weight: 700 !important;
+}
+
+/* 1. Desktop PC: Elegant Side Drawer (Screen > 1100px) */
+@media (min-width: 1101px) {
+  .drawer-panel {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    right: auto !important;
+    width: 520px !important;
+    max-width: 90vw !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    border-radius: 20px 0 0 20px !important;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.18) !important;
+    border: 1px solid var(--border-color) !important;
+    border-left: none !important;
+    transform: translate3d(-105%, 0, 0) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease !important;
+    margin: 0 !important;
+  }
+
+  .drawer-panel.active,
+  .drawer-panel.is-open,
+  .drawer-panel.mobile-open {
+    transform: translate3d(0, 0, 0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* 2. Mobile & Tablet: Centered Dialog Modal (Screen <= 1100px) - 60fps & Smooth */
+@media (max-width: 1100px) {
+  .drawer-panel {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    bottom: auto !important;
+    right: auto !important;
+    transform: translate(-50%, -48%) scale(0.96) !important;
+    width: 92% !important;
+    max-width: 760px !important;
+    max-height: 90vh !important;
+    border-radius: 20px !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+    border: 1px solid var(--border-color) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.20s ease !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .drawer-panel.active,
+  .drawer-panel.is-open,
+  .drawer-panel.mobile-open {
+    transform: translate(-50%, -50%) scale(1) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .drawer-panel {
+    width: calc(100% - 12px) !important;
+    max-width: calc(100% - 12px) !important;
+    max-height: 94vh !important;
+    border-radius: 16px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .drawer-panel {
+    width: calc(100% - 8px) !important;
+    max-width: calc(100% - 8px) !important;
+    max-height: 96vh !important;
+    border-radius: 14px !important;
+  }
+}
+
+.drawer-mobile-handle {
+  display: none !important;
+}
+
+.drawer-close-btn {
+  display: flex !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.drawer-close-btn i {
+  pointer-events: none;
+}
+
+
+/* Drawer Header with Clean Student Identity Profile */
+.drawer-header {
+  background: #f8fafc;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.drawer-student-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.drawer-student-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-green), #0d9488);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+  flex-shrink: 0;
+}
+
+.drawer-student-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.drawer-student-meta h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 0;
+  line-height: 1.3;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.drawer-student-subtitle {
+  font-size: 0.76rem;
+  color: var(--text-medium);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.drawer-close-btn {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--text-medium);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.drawer-close-btn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: var(--danger);
+  transform: rotate(90deg);
+}
+
+/* Quick Action Routine Buttons */
+.drawer-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px 6px;
+}
+
+.drawer-quick-actions .btn,
+.drawer-quick-actions .btn-quick-action {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  min-height: 42px;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.4;
+  white-space: nowrap;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: all 0.15s ease;
+}
+
+.drawer-quick-actions .btn:hover,
+.drawer-quick-actions .btn-quick-action:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+.drawer-quick-actions .btn:disabled,
+.drawer-quick-actions .btn-quick-action:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  pointer-events: none;
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.drawer-quick-actions .btn.is-loading,
+.drawer-quick-actions .btn-quick-action.is-loading,
+.drawer-quick-actions .btn.is-loading:disabled,
+.drawer-quick-actions .btn-quick-action.is-loading:disabled {
+  opacity: 1 !important;
+  cursor: wait !important;
+  pointer-events: none !important;
+  background: #f0f9ff !important;
+  border-color: #7dd3fc !important;
+  color: #0284c7 !important;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15) !important;
+  transform: none !important;
+}
+
+.drawer-quick-actions .btn.is-loading i,
+.drawer-quick-actions .btn-quick-action.is-loading i {
+  color: #0284c7 !important;
+  font-size: 1.25rem !important;
+}
+
+.drawer-quick-actions .btn i,
+.drawer-quick-actions .btn-quick-action i {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* Segmented Pills for Tab Switching */
+.segmented-nav {
+  display: flex;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 12px;
+  margin: 8px 18px 14px;
+  gap: 4px;
+  align-items: center;
+}
+
+.segmented-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px 8px;
+  min-height: 38px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-medium);
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  line-height: 1.4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.segmented-btn:hover:not(.active) {
+  color: var(--text-dark);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.segmented-btn.active {
+  background: #ffffff;
+  color: var(--text-dark);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  font-weight: 800;
+}
+
+/* Drawer Body */
+.drawer-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #fdfdfd;
+}
+
+/* Drawer Wird Box */
+.drawer-wird-box {
+  background: #ffffff;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* 1. حفظ جديد (Memorization) - Gentle Sky Blue */
+.drawer-wird-box.type-memorization {
+  background: linear-gradient(180deg, #f0f6ff 0%, #f8faff 100%);
+  border-color: #cde0fd;
+  border-right: 4.5px solid var(--wird-memorize);
+  border-inline-start: 4.5px solid var(--wird-memorize);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.04);
+}
+
+.drawer-wird-box.type-memorization .drawer-wird-header {
+  border-bottom: 1px solid rgba(37, 99, 235, 0.12);
+}
+
+/* 2. مراجعة صغرى / ورد قريب (Recent Revision) - Gentle Mint Emerald */
+.drawer-wird-box.type-recentRevision {
+  background: linear-gradient(180deg, #edf9f2 0%, #f7fdf9 100%);
+  border-color: #bbf0d3;
+  border-right: 4.5px solid var(--wird-recent);
+  border-inline-start: 4.5px solid var(--wird-recent);
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.04);
+}
+
+.drawer-wird-box.type-recentRevision .drawer-wird-header {
+  border-bottom: 1px solid rgba(5, 150, 105, 0.12);
+}
+
+/* 3. مراجعة كبرى / ورد بعيد (Old Revision) - Gentle Warm Amber */
+.drawer-wird-box.type-oldRevision {
+  background: linear-gradient(180deg, #fef7e8 0%, #fffdf6 100%);
+  border-color: #fde4ad;
+  border-right: 4.5px solid var(--wird-old);
+  border-inline-start: 4.5px solid var(--wird-old);
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.04);
+}
+
+.drawer-wird-box.type-oldRevision .drawer-wird-header {
+  border-bottom: 1px solid rgba(217, 119, 6, 0.12);
+}
+
+/* 4. تجويد وإتقان التلاوة (Recitation) - Gentle Lavender Violet */
+.drawer-wird-box.type-recitation {
+  background: linear-gradient(180deg, #f5f0fe 0%, #faf8ff 100%);
+  border-color: #e2d3fc;
+  border-right: 4.5px solid var(--wird-recite);
+  border-inline-start: 4.5px solid var(--wird-recite);
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.04);
+}
+
+.drawer-wird-box.type-recitation .drawer-wird-header {
+  border-bottom: 1px solid rgba(124, 58, 237, 0.12);
+}
+
+/* Disabled State */
+.drawer-wird-box.is-disabled {
+  opacity: 0.55;
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  border-right-color: #cbd5e1 !important;
+  border-inline-start-color: #cbd5e1 !important;
+  box-shadow: none !important;
+}

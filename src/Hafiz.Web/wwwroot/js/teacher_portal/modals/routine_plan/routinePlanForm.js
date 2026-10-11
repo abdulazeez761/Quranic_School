@@ -33,6 +33,11 @@ function populateRoutineModal(data) {
     setRoutineInputValue('planRecitationAmount', data.recitationAmount !== null && data.recitationAmount !== undefined ? data.recitationAmount : '');
     setRoutineUnitOption('recitation', data.recitationUnit ?? 0);
 
+    // Sanad / Ijaza
+    setRoutineWirdToggle('sanad', data.sanadActive !== false);
+    setRoutineInputValue('planSanadAmount', data.sanadAmount !== null && data.sanadAmount !== undefined ? data.sanadAmount : '');
+    setRoutineUnitOption('sanad', data.sanadUnit ?? 0);
+
     // Default Note
     const noteEl = document.getElementById('planDefaultNote');
     if (noteEl) noteEl.value = data.defaultNote || '';
@@ -54,6 +59,10 @@ function clearRoutineModalInputs() {
     setRoutineWirdToggle('recitation', false);
     setRoutineInputValue('planRecitationAmount', '');
     setRoutineUnitOption('recitation', 0);
+
+    setRoutineWirdToggle('sanad', true);
+    setRoutineInputValue('planSanadAmount', '2');
+    setRoutineUnitOption('sanad', 0);
 
     const noteEl = document.getElementById('planDefaultNote');
     if (noteEl) noteEl.value = '';

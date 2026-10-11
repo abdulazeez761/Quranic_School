@@ -524,6 +524,10 @@
   background: linear-gradient(135deg, #2563eb, #3b82f6);
 }
 
+.avatar-sanad {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+}
+
 .avatar-live {
   background: linear-gradient(135deg, #dc2626, #ef4444);
   animation: live-avatar-glow 2s infinite;

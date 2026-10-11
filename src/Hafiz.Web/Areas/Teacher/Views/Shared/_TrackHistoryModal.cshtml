@@ -1,0 +1,38 @@
+<!-- Modal Stylesheets -->
+<link rel="stylesheet" href="~/css/teacher/modals/editWirdModal.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/teacher/sanad.css" asp-append-version="true" />
+
+<!-- Track History / Evaluations Modal -->
+<div id="trackHistoryModal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true"
+     aria-labelledby="historyModalTitle">
+    <div class="modal-container" style="max-width: 820px;">
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <div class="modal-header-icon" style="background: #eff6ff; color: #2563eb;">
+                    <i class='bx bx-history'></i>
+                </div>
+                <div>
+                    <h3 class="modal-title" id="historyModalTitle">سجل جلسات واختبارات الطالب</h3>
+                    <div class="modal-subtitle">
+                        <span class="edit-modal-student-tag" style="background: #eff6ff; color: #2563eb;">
+                            <i class='bx bx-user'></i>
+                            <span id="historyStudentTag">طالب</span>
+                        </span>
+                        <span class="sheet-count-pill" id="historySessionsCountBadge" style="display: none;">
+                            0 سجلات
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="modal-close" onclick="closeTrackHistoryModal()" title="إغلاق">
+                <i class='bx bx-x'></i>
+            </button>
+        </div>
+        <div class="modal-body" id="trackHistoryContent">
+            <div class="text-center py-4"><i class='bx bx-loader-alt bx-spin' style="font-size: 2rem;"></i></div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeTrackHistoryModal()">إلغاء</button>
+        </div>
+    </div>
+</div>

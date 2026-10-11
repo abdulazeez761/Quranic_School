@@ -1,74 +1,96 @@
 @using Hafiz.Common.Helper
+@using Hafiz.Domain.Enums
+@using Hafiz.Models
 @model Hafiz.Models.WirdAssignment
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 
 @{
-    var statusClass = Model.Status.ToString().ToLower();
-    var statusKey = Model.Status.ToString();
-    var localizedStatus = Localizer[char.ToUpper(statusKey[0]) + statusKey.Substring(1)];
+    var isAr = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar",
+StringComparison.OrdinalIgnoreCase);
 
-    var isToday = Model.AssignedDate.Date == DateTime.UtcNow.Date 
+    var statusClass = Model.Status switch
+    {
+        AssignmentStatus.excellent => "excellent",
+        AssignmentStatus.veryGood => "verygood",
+        AssignmentStatus.good => "good",
+        AssignmentStatus.fair => "fair",
+        AssignmentStatus.poor => "poor",
+        _ => "notset"
+    };
+
+    var statusText = Formatting.GetLocalizedStatusName(Model.Status);
+
+    var studentName = $"{Model.Student?.StudentInfo?.FirstName} {Model.Student?.StudentInfo?.SecondName}".Trim();
+    var initials = (studentName ?? string.Empty)
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Take(2)
+        .Select(s => s[0].ToString())
+        .Aggregate("", (a, b) => a + b);
+
+    if (string.IsNullOrWhiteSpace(initials)) initials = isAr ? "ط" : "S";
+
+    var isToday = Model.AssignedDate.Date == DateTime.UtcNow.Date
         || Model.AssignedDate.ToLocalTime().Date == DateTime.Today
         || Model.AssignedDate.Date == DateTime.Today;
-    var isUnrated = Model.Status == Hafiz.Models.AssignmentStatus.notSet && !Model.IsUpcoming;
-    var isCompleted = (Model.Status != Hafiz.Models.AssignmentStatus.notSet) || Model.IsCompleted;
+    var isUnrated = Model.Status == AssignmentStatus.notSet && !Model.IsUpcoming;
+    var isCompleted = (Model.Status != AssignmentStatus.notSet) || Model.IsCompleted;
+
+    var typeText = Formatting.GetLocalizedAssignmentTypeName(Model.Type);
+    var unitText = Model.AmountUnit.HasValue ? Formatting.GetLocalizedUnitName(Model.AmountUnit.Value) : "";
 }
-<div id="wird-card-@Model.Id" class="wird-card @statusClass @(Model.IsUpcoming ? "is-upcoming" : "")"
-     data-student="@Model.Student?.StudentInfo?.FirstName @Model.Student?.StudentInfo?.SecondName" data-type="@Model.Type"
-     data-status="@statusClass" data-upcoming="@(Model.IsUpcoming ? "true" : "false")"
-     data-date="@Model.AssignedDate.ToString("yyyy-MM-dd")"
-     data-is-today="@(isToday ? "true" : "false")"
-     data-is-unrated="@(isUnrated ? "true" : "false")"
+
+<div id="wird-card-@Model.Id" class="wird-card wird-saas-card @statusClass @(Model.IsUpcoming ? "is-upcoming" : "")"
+     data-student="@studentName" data-type="@Model.Type" data-status="@statusClass"
+     data-upcoming="@(Model.IsUpcoming ? "true" : "false")" data-date="@Model.AssignedDate.ToString("yyyy-MM-dd")"
+     data-is-today="@(isToday ? "true" : "false")" data-is-unrated="@(isUnrated ? "true" : "false")"
      data-is-completed="@(isCompleted ? "true" : "false")">
 
+    <!-- Top Accent Stripe -->
     <div class="wird-card-top-stripe"></div>
 
-    <!-- HEADER: name + badge inline, meta row below -->
-    <div class="wird-card-header">
-        <div class="wird-header-title">
-            <h3 class="student-name">@Model.Student.StudentInfo.FirstName @Model.Student.StudentInfo.SecondName</h3>
-            <div class="d-flex align-items-center gap-1">
-                @if (Model.IsUpcoming)
-                {
-                    @await Html.PartialAsync("_UpcomingBadge")
-                }
-                else
-                {
-                    <span class="wird-status-badge status-@statusClass">@localizedStatus</span>
-                }
+    <!-- CARD HEADER: Student Profile & Status -->
+    <div class="wird-card-header saas-card-header">
+        <div class="saas-student-profile">
+            <div class="saas-avatar quran-avatar">@initials</div>
+            <div class="saas-student-info">
+                <h3 class="student-name">@studentName</h3>
+                <div class="saas-meta-row">
+                    <span class="saas-type-pill wird-type-pill">
+                        <i class='bx bx-bookmark'></i>
+                        @typeText
+                    </span>
+                    @if (Model.Amount.HasValue && !string.IsNullOrEmpty(unitText))
+                    {
+                        <span class="saas-amount-pill wird-amount-pill">
+                            <i class='bx bx-layer'></i>
+                            @Model.Amount.Value.ToString("0.##") @unitText
+                        </span>
+                    }
+                    <span class="saas-date-pill">
+                        <i class='bx bx-calendar'></i>
+                        @Model.AssignedDate.ToString(isAr ? "dd MMM" : "MMM dd")
+                    </span>
+                    <span class="saas-time-pill" title="@Model.AssignedDate.ToLocalTime().ToString("hh:mm tt")">
+                        <i class='bx bx-time-five'></i>
+                        @Model.AssignedDate.ToLocalTime().ToString("hh:mm tt")
+                    </span>
+                </div>
             </div>
         </div>
-        <div class="wird-meta">
-            <span class="wird-type-badge">
-                <i class='bx bx-bookmark'></i>
-                @Localizer[Model.Type.ToString()]
-            </span>
-            @if (Model.Amount.HasValue && Model.AmountUnit.HasValue)
+
+        <div class="saas-header-badges">
+            @if (Model.IsUpcoming)
             {
-                var unitKey = Model.AmountUnit.Value switch
-                {
-                    WirdUnit.Pages => "UnitPages",
-                    WirdUnit.Ayahs => "UnitAyahs",
-                    WirdUnit.Juz => "UnitJuz",
-                    _ => ""
-                };
-                <span class="wird-amount-badge">
-                    <i class='bx bx-collection'></i>
-                    @Model.Amount.Value.ToString("0.##") @Localizer[unitKey]
-                </span>
+                @await Html.PartialAsync("_UpcomingBadge")
             }
-            <span class="wird-date-badge">
-                <i class='bx bx-calendar'></i>
-                @Model.AssignedDate.ToString("MMM dd")
-            </span>
-            <span class="wird-time-badge" title="@Model.AssignedDate.ToLocalTime().ToString("hh:mm tt")">
-                <i class='bx bx-time-five'></i>
-                @Model.AssignedDate.ToLocalTime().ToString("hh:mm tt")
-            </span>
+            else
+            {
+                <span class="wird-status-badge status-@statusClass">@statusText</span>
+            }
         </div>
     </div>
 
-    <!-- QURAN RANGE -->
+    <!-- QURAN RECITATION RANGE SECTION -->
     @{
         var hasFromRange = (Model.FromSurah.HasValue && Model.FromSurah != Surah.NONE)
                            || !string.IsNullOrEmpty(Model.FromAyah)
@@ -78,145 +100,188 @@
                          || Model.ToAyah.HasValue
                          || Model.ToJuz.HasValue
                          || Model.ToPage.HasValue;
+
+        var isSingleSurahWird = (Model.FromSurah.HasValue && Model.FromSurah != Surah.NONE && Model.ToSurah.HasValue && Model.FromSurah == Model.ToSurah)
+                                || (Model.FromSurah.HasValue && Model.FromSurah != Surah.NONE && (!Model.ToSurah.HasValue || Model.ToSurah == Surah.NONE));
     }
     @if (hasFromRange || hasToRange)
     {
-        <div class="wird-range-compact">
-            <div class="range-item">
-                <span class="range-label">@Localizer["From"]</span>
-                <span class="range-value">
-                    @if (Model.FromSurah.HasValue && Model.FromSurah != Surah.NONE)
+        @if (isSingleSurahWird && Model.FromSurah.HasValue && Model.FromSurah != Surah.NONE)
+        {
+            <div class="saas-range-box wird-journey-box single-surah-box">
+                <div class="single-surah-hero-row">
+                    <span class="single-surah-icon"><i class='bx bxs-book-open'></i></span>
+                    <span class="single-surah-title">
+                        @(isAr ? $"سورة {Formatting.GetLocalizedSurahName(Model.FromSurah.Value)}" : $"Surah {Formatting.GetLocalizedSurahName(Model.FromSurah.Value)}")
+                    </span>
+                    @if (Model.FromJuz.HasValue)
                     {
-                        @Formatting.GetLocalizedSurahName(Model.FromSurah.Value)
-                        if (!string.IsNullOrEmpty(Model.FromAyah))
+                        <span class="range-detail-tag">@(isAr ? "جزء" : "Juz") @Model.FromJuz</span>
+                    }
+                </div>
+                <div class="single-ayahs-flow-row">
+                    <div class="single-flow-node from-node">
+                        <span class="range-sublabel">@(isAr ? "من" : "From")</span>
+                        <span class="range-ayah-val">
+                            @if (!string.IsNullOrEmpty(Model.FromAyah)) { @(isAr ? $"آية {Model.FromAyah}" : $"Ayah {Model.FromAyah}") }
+                            else if (Model.FromPage.HasValue) { @(isAr ? $"ص {Model.FromPage}" : $"p. {Model.FromPage}") }
+                            else { @(isAr ? "البداية" : "Start") }
+                        </span>
+                    </div>
+                    <div class="saas-range-arrow">
+                        <i class='bx bx-left-arrow-alt'></i>
+                    </div>
+                    <div class="single-flow-node to-node">
+                        <span class="range-sublabel">@(isAr ? "إلى" : "To")</span>
+                        <span class="range-ayah-val">
+                            @if (Model.ToAyah.HasValue) { @(isAr ? $"آية {Model.ToAyah}" : $"Ayah {Model.ToAyah}") }
+                            else if (Model.ToPage.HasValue) { @(isAr ? $"ص {Model.ToPage}" : $"p. {Model.ToPage}") }
+                            else { @(isAr ? "نهاية المقدار" : "End") }
+                        </span>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="saas-range-box wird-journey-box">
+                <div class="saas-range-point">
+                    <span class="range-sublabel">@(isAr ? "من" : "From")</span>
+                    <span class="range-surah-title">
+                        @if (Model.FromSurah.HasValue && Model.FromSurah != Surah.NONE)
                         {
-                            <text> · </text>
+                            @(isAr ? $"سورة {Formatting.GetLocalizedSurahName(Model.FromSurah.Value)}" : $"Surah {Formatting.GetLocalizedSurahName(Model.FromSurah.Value)}")
                         }
-                    }
-                    @if (!string.IsNullOrEmpty(Model.FromAyah))
-                    {
-                        @Localizer["Ayah"] @Model.FromAyah
-                    }
-                </span>
-                @if (Model.FromJuz.HasValue || Model.FromPage.HasValue)
-                {
-                    <span class="range-detail">
+                        else
+                        {
+                            @(isAr ? "البداية" : "Start")
+                        }
+                    </span>
+                    <div class="range-tags-row">
+                        @if (!string.IsNullOrEmpty(Model.FromAyah))
+                        {
+                            <span class="range-ayah-tag">@(isAr ? "آية" : "Ayah") @Model.FromAyah</span>
+                        }
                         @if (Model.FromJuz.HasValue)
                         {
-                            @Localizer["Juz"] @Model.FromJuz
-                        }
-                        @if (Model.FromJuz.HasValue && Model.FromPage.HasValue)
-                        {
-                            <text> · </text>
+                            <span class="range-detail-tag">@(isAr ? "جزء" : "Juz") @Model.FromJuz</span>
                         }
                         @if (Model.FromPage.HasValue)
                         {
-                            @Localizer["Page"] @Model.FromPage
+                            <span class="range-detail-tag">@(isAr ? "ص" : "p.") @Model.FromPage</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="saas-range-arrow">
+                    <i class='bx bx-left-arrow-alt'></i>
+                </div>
+
+                <div class="saas-range-point">
+                    <span class="range-sublabel">@(isAr ? "إلى" : "To")</span>
+                    <span class="range-surah-title">
+                        @if (Model.ToSurah.HasValue && Model.ToSurah != Surah.NONE)
+                        {
+                            @(isAr ? $"سورة {Formatting.GetLocalizedSurahName(Model.ToSurah.Value)}" : $"Surah {Formatting.GetLocalizedSurahName(Model.ToSurah.Value)}")
+                        }
+                        else
+                        {
+                            @(isAr ? "النهاية" : "End")
                         }
                     </span>
-                }
-            </div>
-
-            <div class="range-divider">
-                <i class='bx bx-left-arrow-alt'></i>
-            </div>
-
-            <div class="range-item">
-                <span class="range-label">@Localizer["To"]</span>
-                <span class="range-value">
-                    @if (Model.ToSurah.HasValue && Model.ToSurah != Surah.NONE)
-                    {
-                        @Formatting.GetLocalizedSurahName(Model.ToSurah.Value)
-                        if (Model.ToAyah.HasValue)
+                    <div class="range-tags-row">
+                        @if (Model.ToAyah.HasValue)
                         {
-                            <text> · </text>
+                            <span class="range-ayah-tag">@(isAr ? "آية" : "Ayah") @Model.ToAyah</span>
                         }
-                    }
-                    @if (Model.ToAyah.HasValue)
-                    {
-                        @Localizer["Ayah"] @Model.ToAyah
-                    }
-                </span>
-                @if (Model.ToJuz.HasValue || Model.ToPage.HasValue)
-                {
-                    <span class="range-detail">
                         @if (Model.ToJuz.HasValue)
                         {
-                            @Localizer["Juz"] @Model.ToJuz
-                        }
-                        @if (Model.ToJuz.HasValue && Model.ToPage.HasValue)
-                        {
-                            <text> · </text>
+                            <span class="range-detail-tag">@(isAr ? "جزء" : "Juz") @Model.ToJuz</span>
                         }
                         @if (Model.ToPage.HasValue)
                         {
-                            @Localizer["Page"] @Model.ToPage
+                            <span class="range-detail-tag">@(isAr ? "ص" : "p.") @Model.ToPage</span>
                         }
-                    </span>
-                }
+                    </div>
+                </div>
             </div>
-        </div>
+        }
     }
 
+    <!-- TEACHER NOTE SECTION -->
     @if (!string.IsNullOrEmpty(Model.Note))
     {
-        <div class="wird-note">
-            <i class='bx bx-note'></i>
+        <div class="wird-note saas-note-box">
+            <i class='bx bx-message-square-detail'></i>
             <p>@Model.Note</p>
         </div>
     }
 
-    <!-- NOTES EDIT SECTION (Hidden by default) -->
-    <div class="notes-edit" id="notes-edit-@Model.Id" style="display: none;">
-        <textarea class="notes-textarea" id="notes-textarea-@Model.Id"
-                  placeholder="@Localizer["AddNotes"]">@Model.Note</textarea>
+    <!-- INLINE NOTES EDIT SECTION (Hidden by default) -->
+    <div class="notes-edit saas-notes-edit-box" id="notes-edit-@Model.Id" style="display: none;">
+        <textarea class="notes-textarea form-control" id="notes-textarea-@Model.Id"
+                  placeholder="@(isAr ? "أضف ملاحظات..." : "Add notes...")">@Model.Note</textarea>
         <div class="notes-edit-actions">
-            <button class="btn btn-success btn-sm save-note-btn"
-                    data-assignment-id="@Model.Id">@Localizer["Save"]</button>
-            <button class="btn btn-secondary btn-sm cancel-note-btn"
-                    data-assignment-id="@Model.Id">@Localizer["Cancel"]</button>
+            <button type="button" class="btn btn-success btn-sm save-note-btn" data-assignment-id="@Model.Id">
+                <i class='bx bx-check'></i> @(isAr ? "حفظ" : "Save")
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm cancel-note-btn" data-assignment-id="@Model.Id">
+                @(isAr ? "إلغاء" : "Cancel")
+            </button>
         </div>
     </div>
 
-    <!-- FOOTER: segmented rating + actions -->
-    <div class="card-footer">
-        <div class="rating-segmented">
-            <button class="seg-btn seg-excellent status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.excellent ? "active" : "")" 
-                    data-status="@AssignmentStatus.excellent" data-id="@Model.Id" title="@Localizer["Excellent"]">
-                @Localizer["Excellent"]
+    <!-- CARD FOOTER: Segmented Rating Buttons & Actions -->
+    <div class="card-footer saas-card-footer">
+        <div class="rating-segmented saas-segmented">
+            <button type="button"
+                    class="seg-btn seg-excellent status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.excellent ? "active" : "")"
+                    data-status="@AssignmentStatus.excellent" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.excellent)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.excellent)
             </button>
-            <button class="seg-btn seg-verygood status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.veryGood ? "active" : "")" 
-                    data-status="@AssignmentStatus.veryGood" data-id="@Model.Id" title="@Localizer["VeryGood"]">
-                @Localizer["VeryGood"]
+            <button type="button"
+                    class="seg-btn seg-verygood status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.veryGood ? "active" : "")"
+                    data-status="@AssignmentStatus.veryGood" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.veryGood)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.veryGood)
             </button>
-            <button class="seg-btn seg-good status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.good ? "active" : "")" 
-                    data-status="@AssignmentStatus.good" data-id="@Model.Id" title="@Localizer["Good"]">
-                @Localizer["Good"]
+            <button type="button"
+                    class="seg-btn seg-good status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.good ? "active" : "")"
+                    data-status="@AssignmentStatus.good" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.good)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.good)
             </button>
-            <button class="seg-btn seg-fair status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.fair ? "active" : "")" 
-                    data-status="@AssignmentStatus.fair" data-id="@Model.Id" title="@Localizer["Fair"]">
-                @Localizer["Fair"]
+            <button type="button"
+                    class="seg-btn seg-fair status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.fair ? "active" : "")"
+                    data-status="@AssignmentStatus.fair" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.fair)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.fair)
             </button>
-            <button class="seg-btn seg-poor status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.poor ? "active" : "")" 
-                    data-status="@AssignmentStatus.poor" data-id="@Model.Id" title="@Localizer["Poor"]">
-                @Localizer["Poor"]
+            <button type="button"
+                    class="seg-btn seg-poor status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.poor ? "active" : "")"
+                    data-status="@AssignmentStatus.poor" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.poor)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.poor)
             </button>
         </div>
-        <div class="card-actions">
-            <button class="card-action-btn" data-assignment-id="@Model.Id" title="@Localizer["AddNotes"]">
-                <i class='bx bx-note'></i>
+
+        <div class="card-actions saas-card-actions">
+            <button type="button" class="card-action-btn" data-assignment-id="@Model.Id"
+                    title="@(isAr ? "إضافة ملاحظات" : "Add Notes")">
+                <i class='bx bx-message-square-detail'></i>
             </button>
             <button type="button" class="card-action-btn"
-                    onclick="openEditWirdModal('@Model.Id', '@Model.StudentId', '@Model.Student.StudentInfo.FirstName @Model.Student.StudentInfo.SecondName')"
-                    title="@Localizer["Edit"]">
+                    onclick="openEditWirdModal('@Model.Id', '@Model.StudentId', '@studentName')"
+                    title="@(isAr ? "تعديل الورد" : "Edit Assignment")">
                 <i class='bx bx-edit'></i>
             </button>
             <form method="post" asp-controller="Wird" asp-action="Delete" asp-route-id="@Model.Id"
                   class="d-inline delete-form">
                 @Html.AntiForgeryToken()
                 <button type="submit" class="card-action-btn danger"
-                        data-confirm-delete="@Localizer["ConfirmDelete"] @Model.Student.StudentInfo.FirstName @Model.Student.StudentInfo.SecondName"
-                        title="حذف">
+                        data-confirm-delete="@(isAr ? $"هل أنت متأكد من حذف ورد الطالب {studentName}؟" : $"Are you sure you want to delete assignment for {studentName}?")"
+                        title="@(isAr ? "حذف الورد" : "Delete Assignment")">
                     <i class='bx bx-trash'></i>
                 </button>
             </form>

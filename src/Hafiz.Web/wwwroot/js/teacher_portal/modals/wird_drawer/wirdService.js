@@ -77,7 +77,7 @@ async function saveDrawerWirds(shouldClose = false) {
       ? parseFloat(w.equivalentPages)
       : null;
 
-    wirdsList.push({
+    const wirdItem = {
       Type: window.WIRD_TYPE_CONFIG[typeKey].typeCode,
       Amount: hasAmount ? Number(w.amount) : null,
       AmountUnit: amountUnit,
@@ -89,7 +89,16 @@ async function saveDrawerWirds(shouldClose = false) {
       Status: isUpcoming ? 0 : (parseInt(w.status, 10) || 0),
       Note: w.note || null,
       IsUpcoming: isUpcoming,
-    });
+    };
+
+    if (typeof window.WIRD_DRAWER_HOOKS?.collectExtra === 'function') {
+      const extras = window.WIRD_DRAWER_HOOKS.collectExtra(typeKey, w);
+      if (extras && typeof extras === 'object') {
+        Object.assign(wirdItem, extras);
+      }
+    }
+
+    wirdsList.push(wirdItem);
   });
 
   if (wirdsList.length === 0) {
@@ -164,7 +173,8 @@ async function sendWirdsPayloadToBackend(payload) {
       headers['RequestVerificationToken'] = tokenEl.value;
     }
 
-    const response = await fetch('/Teacher/Student/AssignWirdsBatch', {
+    const saveUrl = window.WIRD_DRAWER_ENDPOINTS?.save ?? '/Teacher/Student/AssignWirdsBatch';
+    const response = await fetch(saveUrl, {
       method: 'POST',
       headers: headers,
       body: JSON.stringify(payload),

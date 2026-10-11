@@ -1,5 +1,6 @@
 using System;
 using Hafiz.Application.DTO.StudentWird;
+using Hafiz.Domain.Common;
 using Hafiz.Models;
 
 namespace Hafiz.Application.Mappers
@@ -25,7 +26,7 @@ namespace Hafiz.Application.Mappers
             };
         }
 
-        public static LastWirdItemDto? MapLastWirdItem(WirdAssignment? wird)
+        public static LastWirdItemDto? MapLastWirdItem(IQuranRange? wird)
         {
             if (wird == null) return null;
 
@@ -41,7 +42,7 @@ namespace Hafiz.Application.Mappers
             };
         }
 
-        public static TodayWirdItemDto? MapTodayWirdItem(WirdAssignment? wird)
+        public static TodayWirdItemDto? MapTodayWirdItem(IQuranRange? wird)
         {
             if (wird == null) return null;
 

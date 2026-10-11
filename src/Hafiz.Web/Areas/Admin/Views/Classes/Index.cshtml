@@ -165,8 +165,19 @@
                                 <span class="record-name">@cl.Name</span>
                                 @if (cl.StudyProgram != null)
                                 {
-                                    <span class="badge @(cl.StudyProgram.Type == Hafiz.Domain.Enums.ProgramType.Quran ? "bg-success text-white" : "bg-primary text-white") rounded-pill px-2 py-1" style="font-size: 0.75rem;">
-                                        @(cl.StudyProgram.Type == Hafiz.Domain.Enums.ProgramType.Quran ? "قرآن" : cl.StudyProgram.Type == Hafiz.Domain.Enums.ProgramType.Matn ? "متون" : cl.StudyProgram.Name)
+                                    var progType = cl.StudyProgram.Type;
+                                    var badgeStyle = progType == Hafiz.Domain.Enums.ProgramType.Quran ? "background-color: #10b981; color: white;" :
+                                                     progType == Hafiz.Domain.Enums.ProgramType.Matn ? "background-color: #3b82f6; color: white;" :
+                                                     progType == Hafiz.Domain.Enums.ProgramType.Sanad ? "background-color: #6366f1; color: white;" :
+                                                     progType == Hafiz.Domain.Enums.ProgramType.Ijaza ? "background-color: #d97706; color: white;" :
+                                                     "background-color: #64748b; color: white;";
+                                    var badgeText = progType == Hafiz.Domain.Enums.ProgramType.Quran ? "قرآن" :
+                                                    progType == Hafiz.Domain.Enums.ProgramType.Matn ? "متون" :
+                                                    progType == Hafiz.Domain.Enums.ProgramType.Sanad ? "سند" :
+                                                    progType == Hafiz.Domain.Enums.ProgramType.Ijaza ? "إجازة" :
+                                                    cl.StudyProgram.Name;
+                                    <span class="badge rounded-pill px-2 py-1" style="font-size: 0.75rem; @badgeStyle">
+                                        @badgeText
                                     </span>
                                 }
                             </div>

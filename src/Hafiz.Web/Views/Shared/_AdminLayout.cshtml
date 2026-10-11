@@ -120,6 +120,13 @@
                             <span>مكتبة المتون</span>
                         </a>
                     </li>
+                    <li class="@IsActive("SanadManagement", "Index", "Admin")">
+                        <a asp-area="Admin" asp-controller="SanadManagement" asp-action="Index"
+                               aria-current="@(IsActive("SanadManagement", "Index", "Admin") == "active" ? "page" : "")">
+                            <i class='bx bx-award' aria-hidden="true"></i>
+                            <span>الإسناد والإجازات</span>
+                        </a>
+                    </li>
                     <li class="@IsActive("CertificateTemplates", "Index", "Admin")">
                         <a asp-area="Admin" asp-controller="CertificateTemplates" asp-action="Index">
                             <i class='bx bx-palette' aria-hidden="true"></i>

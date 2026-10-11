@@ -180,27 +180,27 @@
         <!-- Mobile Bottom Navigation -->
         <nav class="mobile-bottom-nav">
             <a asp-area="Teacher" asp-controller="Home" asp-action="Index"
-                   class="mobile-nav-item @(currentController == "Home" ? "active" : "")">
+               class="mobile-nav-item @(currentController == "Home" ? "active" : "")">
                 <i class='bx bx-grid-alt'></i>
                 <span>@Localizer["Classes"]</span>
             </a>
             <a asp-area="Teacher" asp-controller="Student" asp-action="Index"
-                   class="mobile-nav-item @(currentController == "Student" ? "active" : "")">
+               class="mobile-nav-item @(currentController == "Student" ? "active" : "")">
                 <i class='bx bx-group'></i>
                 <span>@Localizer["Students"]</span>
             </a>
             <a asp-area="Teacher" asp-controller="Wird" asp-action="Index"
-                   class="mobile-nav-item @(currentController == "Wird" ? "active" : "")">
+               class="mobile-nav-item @(currentController == "Wird" ? "active" : "")">
                 <i class='bx bx-book-open'></i>
                 <span>@Localizer["Wirds"]</span>
             </a>
             <a asp-area="Teacher" asp-controller="TeacherClasses" asp-action="ManageMeetings"
-                   class="mobile-nav-item @(currentController == "TeacherClasses" ? "active" : "")">
+               class="mobile-nav-item @(currentController == "TeacherClasses" ? "active" : "")">
                 <i class='bx bx-video'></i>
                 <span>@Localizer["Meetings"]</span>
             </a>
             <a asp-area="Teacher" asp-controller="StudentAttendance" asp-action="Index"
-                   class="mobile-nav-item @(currentController == "StudentAttendance" ? "active" : "")">
+               class="mobile-nav-item @(currentController == "StudentAttendance" ? "active" : "")">
                 <i class='bx bx-calendar-check'></i>
                 <span>@Localizer["Attendance"]</span>
             </a>
@@ -213,13 +213,13 @@
     <script src="~/js/languageSwitcher.js" asp-append-version="true"></script>
     <script src="~/js/pwa-install.js" asp-append-version="true"></script>
     <script>
-        // Auto-dismiss toast notifications
-        setTimeout(() => {
-        document.querySelectorAll('.toast-notification').forEach(t => {
-        t.style.animation = 'slideOutRight 0.4s ease forwards';
-        setTimeout(() => t.remove(), 400);
-        });
-        }, 4000);
+            // Auto-dismiss toast notifications
+            setTimeout(() => {
+                document.querySelectorAll('.toast-notification').forEach(t => {
+                    t.style.animation = 'slideOutRight 0.4s ease forwards';
+                    setTimeout(() => t.remove(), 400);
+                });
+            }, 4000);
     </script>
 
     @RenderSection("Scripts", required: false)

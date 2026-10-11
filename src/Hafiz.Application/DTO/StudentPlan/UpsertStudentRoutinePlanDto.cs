@@ -41,6 +41,15 @@ namespace Hafiz.DTOs.StudentPlan
 
         public WirdUnit RecitationUnit { get; set; } = WirdUnit.Pages;
 
+        public bool SanadActive { get; set; } = true;
+
+        [Range(0.1, 604, ErrorMessage = "مقدار العرض والسند يجب أن يكون أكبر من 0")]
+        public decimal SanadAmount { get; set; } = 2.0m;
+
+        public WirdUnit SanadUnit { get; set; } = WirdUnit.Pages;
+
+        public decimal? SanadEquivalentPages { get; set; }
+
         [MaxLength(500, ErrorMessage = "لا يمكن للملاحظة أن تتجاوز 500 حرف")]
         public string? DefaultNote { get; set; }
     }

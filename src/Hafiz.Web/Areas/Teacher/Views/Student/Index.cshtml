@@ -1,6 +1,8 @@
 @using Hafiz.Models
 @using Hafiz.Models.enums
 @using Hafiz.Common.Helper
+@using Hafiz.Application.DTO.Sanad
+@using Hafiz.Domain.Enums
 @model Hafiz.Application.Common.PagedResult<Student>
 
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
@@ -22,10 +24,24 @@
     var quranTodayCounts = ViewBag.QuranTodayCountsByStudent as Dictionary<Guid, int>;
     var quranUnratedCounts = ViewBag.QuranUnratedCountsByStudent as Dictionary<Guid, int>;
     var isMatnClass = ViewBag.IsMatnClass == true;
+    var isSanadClass = ViewBag.IsSanadClass == true;
+    var sanadTracks = ViewBag.SanadTracks as Dictionary<Guid, SanadTrackSummaryDto> ?? new Dictionary<Guid,
+SanadTrackSummaryDto>();
+    var sanadTodaySessions = ViewBag.SanadTodaySessions as Dictionary<Guid, SanadSessionDto> ?? new Dictionary<Guid,
+SanadSessionDto>();
     var userToday = TimeZoneHelper.GetUserToday(Context);
 }
 
 <link rel="stylesheet" href="~/css/teacher/Students.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/teacher/shared.css" asp-append-version="true" />
+@if (isSanadClass)
+{
+    <link rel="stylesheet" href="~/css/teacher/sanad.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/teacher/modals/editWirdModal.css" asp-append-version="true" />
+}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+@Html.AntiForgeryToken()
 
 <div class="students-page">
 
@@ -33,13 +49,21 @@
     <div class="class-header">
         <div class="class-header-left">
             <div class="class-header-title">
-                <div class="class-header-icon-box @(isMatnClass ? "matn-icon" : "quran-icon")">
-                    <i class='bx @(isMatnClass ? "bx-bookmarks" : "bx-book-reader")'></i>
+                <div class="class-header-icon-box @(isSanadClass ? "sanad-icon" : (isMatnClass ? "matn-icon" : "quran-icon"))"
+                     style="@(isSanadClass ? "background: #eff6ff; color: #2563eb;" : "")">
+                    <i class='bx @(isSanadClass ? "bx-award" : (isMatnClass ? "bx-bookmarks" : "bx-book-reader"))'></i>
                 </div>
                 <div>
                     <div class="class-title-row">
                         <h2>@className</h2>
-                        @if (isMatnClass)
+                        @if (isSanadClass)
+                        {
+                            <span class="t-badge" style="background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe;">
+                                <i class='bx bx-award'></i>
+                                @(ViewBag.StudyProgramName ?? "حلقة إسناد وإجازة")
+                            </span>
+                        }
+                        else if (isMatnClass)
                         {
                             <span class="t-badge t-badge-matn">
                                 <i class='bx bx-bookmarks'></i>
@@ -166,18 +190,26 @@
                 mUnrated = mActive;
             }
 
+            Hafiz.Application.DTO.Sanad.SanadTrackSummaryDto? sTrack = null;
+            var hasSanadTrack = sanadTracks != null && sanadTracks.TryGetValue(student.UserId, out sTrack);
+            Hafiz.Application.DTO.Sanad.SanadSessionDto? sTodaySession = null;
+            var hasSanadSessionToday = sanadTodaySessions != null && sanadTodaySessions.TryGetValue(student.UserId, out
+        sTodaySession);
+
             // Calculate ONLY Today's Recorded Wirds safely across timezones
-            var todayWirdsCount = isMatn
-                ? (matnTodayCounts != null && matnTodayCounts.ContainsKey(student.UserId) ? matnTodayCounts[student.UserId] : 0)
-                : (quranTodayCounts != null && quranTodayCounts.ContainsKey(student.UserId)
-                    ? quranTodayCounts[student.UserId]
-                    : (student.wirds?.Count(w => 
-                        w.AssignedDate.Date == userToday 
-                        || w.AssignedDate.Date == DateTime.Today 
-                        || w.AssignedDate.Date == DateTime.UtcNow.Date 
-                        || w.AssignedDate.ToLocalTime().Date == userToday 
-                        || w.AssignedDate.ToLocalTime().Date == DateTime.Today) ?? 0));
-            var hasRecordedToday = todayWirdsCount > 0;
+            var todayWirdsCount = isSanadClass
+                ? (hasSanadSessionToday ? 1 : 0)
+                : (isMatn
+                    ? (matnTodayCounts != null && matnTodayCounts.ContainsKey(student.UserId) ? matnTodayCounts[student.UserId] : 0)
+                    : (quranTodayCounts != null && quranTodayCounts.ContainsKey(student.UserId)
+                        ? quranTodayCounts[student.UserId]
+                        : (student.wirds?.Count(w =>
+                            w.AssignedDate.Date == userToday
+                            || w.AssignedDate.Date == DateTime.Today
+                            || w.AssignedDate.Date == DateTime.UtcNow.Date
+                            || w.AssignedDate.ToLocalTime().Date == userToday
+                            || w.AssignedDate.ToLocalTime().Date == DateTime.Today) ?? 0)));
+            var hasRecordedToday = isSanadClass ? hasSanadSessionToday : (todayWirdsCount > 0);
 
             var firstName = student.StudentInfo?.FirstName ?? string.Empty;
             var secondName = student.StudentInfo?.SecondName ?? string.Empty;
@@ -192,14 +224,10 @@
             var searchKey = studentFullName.ToLower();
             var hasTajwid = student.TajwidLevel != TajwidLevel.none;
 
-            <div class="student-card student-record-row"
-                 data-id="@student.UserId"
-                 data-name="@searchKey"
-                 data-full-name="@studentFullName"
-                 data-level="@student.TajwidLevel"
+            <div class="student-card student-record-row" data-id="@student.UserId" data-name="@searchKey"
+                 data-full-name="@studentFullName" data-level="@student.TajwidLevel"
                  data-today-recorded="@(hasRecordedToday ? "true" : "false")"
-                 data-active="@(hasRecordedToday ? "true" : "false")"
-                 data-hafiz="@(isHafizCard ? "true" : "false")">
+                 data-active="@(hasRecordedToday ? "true" : "false")" data-hafiz="@(isHafizCard ? "true" : "false")">
 
                 <div class="record-stripe stripe-@genderClass"></div>
 
@@ -218,7 +246,8 @@
                         </div>
                         <div class="record-identity">
                             <div class="record-name-wrap">
-                                <a asp-action="Details" asp-route-id="@student.UserId" class="record-name" title="@studentFullName">
+                                <a asp-action="Details" asp-route-id="@student.UserId" class="record-name"
+                                   title="@studentFullName">
                                     @studentFullName
                                 </a>
                                 @if (isHafizCard)
@@ -236,7 +265,24 @@
                             </div>
 
                             <div class="record-subline">
-                                @if (!isMatnClass)
+                                @if (isSanadClass)
+                                {
+                                    @if (hasRecordedToday)
+                                    {
+                                        <span class="record-status-pill status-recorded-today"
+                                              title="عَرض اليوم بالسند">
+                                            <i class='bx bx-check-circle'></i> عَرض اليوم @(!string.IsNullOrEmpty(sTodaySession?.ResultName) ? $"({sTodaySession.ResultName})" : "")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="record-status-pill status-not-recorded"
+                                              title="لم يتم تسجيل أي عرض لهذا الطالب اليوم">
+                                            <i class='bx bx-time-five'></i> لم يَعرض اليوم
+                                        </span>
+                                    }
+                                }
+                                else if (!isMatnClass)
                                 {
                                     <span class="record-stat-pill" title="مقدار الحفظ">
                                         <i class='bx bx-book-bookmark'></i>
@@ -246,6 +292,21 @@
                                             <small>(+@memPagesRemainder.ToString("0.#") ص)</small>
                                         }
                                     </span>
+
+                                    @if (hasRecordedToday)
+                                    {
+                                        <span class="record-status-pill status-recorded-today"
+                                              title="@($"تم تسجيل {todayWirdsCount} ورد لهذا الطالب اليوم")">
+                                            <i class='bx bx-check-circle'></i> @todayWirdsCount مسجلة اليوم
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="record-status-pill status-not-recorded"
+                                              title="لم يتم تسجيل أي ورد لهذا الطالب اليوم">
+                                            <i class='bx bx-time-five'></i> لم يُسجّل اليوم
+                                        </span>
+                                    }
                                 }
                                 else
                                 {
@@ -267,419 +328,651 @@
                                             <i class='bx bx-minus'></i> لا توجد أوراد
                                         </span>
                                     }
-                                }
 
-                                @if (hasRecordedToday)
-                                {
-                                    <span class="record-status-pill status-recorded-today" title="تم تسجيل @todayWirdsCount ورد لهذا الطالب اليوم">
-                                        <i class='bx bx-check-circle'></i> @todayWirdsCount مسجلة اليوم
-                                    </span>
-                                }
-                                else
-                                {
-                                    <span class="record-status-pill status-not-recorded" title="لم يتم تسجيل أي ورد لهذا الطالب اليوم">
-                                        <i class='bx bx-time-five'></i> لم يُسجّل اليوم
-                                    </span>
+                                    @if (hasRecordedToday)
+                                    {
+                                        <span class="record-status-pill status-recorded-today"
+                                              title="@($"تم تسجيل {todayWirdsCount} ورد لهذا الطالب اليوم")">
+                                            <i class='bx bx-check-circle'></i> @todayWirdsCount مسجلة اليوم
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="record-status-pill status-not-recorded"
+                                              title="لم يتم تسجيل أي ورد لهذا الطالب اليوم">
+                                            <i class='bx bx-time-five'></i> لم يُسجّل اليوم
+                                        </span>
+                                    }
                                 }
                             </div>
                         </div>
                     </div>
 
-                    <!-- Direct Action Buttons -->
-                    <div class="record-actions-block">
-                        @if (!isMatnClass)
+                    @if (isSanadClass)
+                    {
+                        if (hasSanadTrack && sTrack != null)
                         {
-                            <button type="button" class="rec-btn rec-btn-primary"
-                                    onclick="openWirdModal('@student.UserId', '@studentFullName')"
-                                    title="@Localizer["AddWird"]">
-                                <i class='bx bx-plus'></i>
-                                <span>تسميع ورد</span>
-                            </button>
-                            <button type="button" class="rec-btn rec-btn-plan"
-                                    onclick="openStudentPlanModal('@student.UserId', '@studentFullName', '@student.TajwidLevel')"
-                                    title="@Localizer["StudentRoutinePlan"]">
-                                <i class='bx bx-calendar-star'></i>
-                                <span>الخطة</span>
-                            </button>
+                            <div class="sanad-card-track-box">
+                                <div class="sanad-card-track-header">
+                                    <span class="sanad-card-riwaya-title" title="@sTrack.RiwayaName">
+                                        <i class='bx bx-book-reader'></i>
+                                        <strong>@sTrack.RiwayaName</strong>
+                                    </span>
+                                    <span class="sanad-card-percent-badge">@sTrack.ProgressPercent%</span>
+                                </div>
+                                <div class="sanad-card-bar-wrap" role="progressbar" aria-valuenow="@sTrack.ProgressPercent" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="sanad-card-bar-fill" style="width: @Math.Min(100, sTrack.ProgressPercent)%;"></div>
+                                </div>
+                                <div class="sanad-card-track-meta">
+                                    <span class="sanad-card-pages-text">
+                                        <i class='bx bx-book-open'></i>
+                                        <span>@sTrack.CompletedPages.ToString("0.#") / @sTrack.TotalPages.ToString("0.#") ص</span>
+                                    </span>
+                                    @if (sTrack.Status == SanadTrackStatus.ReadyForFinalExam || sTrack.ProgressPercent >= 100)
+                                    {
+                                        <span class="sanad-status-tag ready">
+                                            <i class='bx bx-award'></i> جاهز للمنح
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="sanad-status-tag active">
+                                            <i class='bx bx-check'></i> @sTrack.StatusName
+                                        </span>
+                                    }
+                                </div>
+                            </div>
                         }
                         else
                         {
-                            <button type="button" class="rec-btn rec-btn-matn"
-                                    onclick="openAssignMatnModal('@student.UserId', '@studentFullName')"
-                                    title="تسميع أو إسناد المتن">
-                                <i class='bx bx-bookmarks'></i>
-                                <span>تسميع المتن</span>
-                            </button>
-                            <a asp-controller="Matn" asp-action="Index" asp-route-classId="@classId"
-                               class="rec-btn rec-btn-plan"
-                               title="متابعة إنجاز المتون ورصد الدرجات">
-                                <i class='bx bx-award'></i>
-                                <span>إنجاز ودرجات</span>
-                            </a>
+                            <div class="sanad-card-track-box empty">
+                                <div class="sanad-no-track-content">
+                                    <i class='bx bx-info-circle'></i>
+                                    <span>لا يوجد مسار إسناد نشط</span>
+                                </div>
+                            </div>
                         }
+                    }
 
-                        <a asp-action="Details" asp-route-id="@student.UserId"
-                           class="rec-btn-icon"
-                           title="@Localizer["ViewDetails"]">
-                            <i class='bx bx-show'></i>
-                        </a>
+                    <!-- Direct Action Buttons -->
+                    <div class="record-actions-block">
+                        @if (isSanadClass)
+                        {
+                            if (hasSanadTrack && sTrack != null)
+                            {
+                                <button type="button" class="rec-btn rec-btn-sanad"
+                                        onclick="openSanadDrawerForStudent('@student.UserId', @(mobileIdx - 1), '@studentFullName')"
+                                        title="جلسة عرض وتسميع بالسند">
+                                    <i class='bx bx-book-reader'></i>
+                                    <span>تسميع</span>
+                                </button>
+                                if (sTrack.Status == SanadTrackStatus.ReadyForFinalExam || sTrack.ProgressPercent >= 100)
+                                {
+                                    <button type="button" class="rec-btn rec-btn-grant"
+                                            onclick="openGrantModal('@sTrack.Id', '@studentFullName', '@sTrack.RiwayaName', '@sTrack.RiwayaId')"
+                                            title="اعتماد ومنح السند">
+                                        <i class='bx bx-award'></i>
+                                        <span>منح</span>
+                                    </button>
+                                }
+                                <button type="button" class="rec-btn rec-btn-plan"
+                                        onclick="openStudentPlanModal('@student.UserId', '@studentFullName', '@student.TajwidLevel')"
+                                        title="@Localizer["StudentRoutinePlan"]">
+                                    <i class='bx bx-calendar-star'></i>
+                                    <span>الخطة</span>
+                                </button>
+                                <button type="button" class="rec-btn rec-btn-outline"
+                                        onclick="openTrackHistoryModal('@sTrack.Id', '@studentFullName')" title="سجل الجلسات">
+                                    <i class='bx bx-history'></i>
+                                    <span>السجل</span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="button" class="rec-btn rec-btn-start"
+                                        onclick="openStartTrackModal('@student.UserId', '@studentFullName')"
+                                        title="بدء مسار إسناد جديد">
+                                    <i class='bx bx-plus-circle'></i>
+                                    <span>بدء مسار</span>
+                                </button>
+                                <button type="button" class="rec-btn rec-btn-plan"
+                                        onclick="openStudentPlanModal('@student.UserId', '@studentFullName', '@student.TajwidLevel')"
+                                        title="@Localizer["StudentRoutinePlan"]">
+                                    <i class='bx bx-calendar-star'></i>
+                                    <span>الخطة</span>
+                                </button>
+                            }
+                        }
+                            else if (!isMatnClass)
+                            {
+                                <button type="button" class="rec-btn rec-btn-primary"
+                                        onclick="openWirdModal('@student.UserId', '@studentFullName')" title="@Localizer["AddWird"]">
+                                    <i class='bx bx-plus'></i>
+                                    <span>تسميع ورد</span>
+                                </button>
+                                <button type="button" class="rec-btn rec-btn-plan"
+                                        onclick="openStudentPlanModal('@student.UserId', '@studentFullName', '@student.TajwidLevel')"
+                                        title="@Localizer["StudentRoutinePlan"]">
+                                    <i class='bx bx-calendar-star'></i>
+                                    <span>الخطة</span>
+                                </button>
+                                <button type="button" class="rec-btn rec-btn-outline"
+                                        onclick="openStudentHistoryModal('@student.UserId', '@studentFullName')" title="سجل الأوراد والتسميع">
+                                    <i class='bx bx-history'></i>
+                                    <span>السجل</span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="button" class="rec-btn rec-btn-matn"
+                                        onclick="openAssignMatnModal('@student.UserId', '@studentFullName')"
+                                        title="تسميع أو إسناد المتن">
+                                    <i class='bx bx-bookmarks'></i>
+                                    <span>تسميع المتن</span>
+                                </button>
+                                <a asp-controller="Matn" asp-action="Index" asp-route-classId="@classId"
+                                   class="rec-btn rec-btn-plan" title="متابعة إنجاز المتون ورصد الدرجات">
+                                    <i class='bx bx-award'></i>
+                                    <span>إنجاز ودرجات</span>
+                                </a>
+                                <button type="button" class="rec-btn rec-btn-outline"
+                                        onclick="openStudentHistoryModal('@student.UserId', '@studentFullName')" title="سجل المتون والتسميع">
+                                    <i class='bx bx-history'></i>
+                                    <span>السجل</span>
+                                </button>
+                            }
+
+                            <a asp-action="Details" asp-route-id="@student.UserId" class="rec-btn-icon"
+                               title="@Localizer["ViewDetails"]">
+                                <i class='bx bx-show'></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
-        }
-    </div>
+            }
+        </div>
 
-    <!-- Desktop High-Density Records Table -->
-    <div class="students-table-wrap" id="studentsTableWrap">
-        <table class="students-table">
-            <thead>
-                <tr>
-                    <th class="col-num">#</th>
-                    <th class="col-student">@Localizer["Students"]</th>
-                    <th class="col-juz">@(isMatnClass ? "أوراد بانتظار التقييم" : "مقدار الحفظ")</th>
-                    <th class="col-active">تسميع اليوم</th>
-                    <th class="col-actions">الإجراءات المباشرة</th>
-                </tr>
-            </thead>
-            <tbody>
-                @{
-                    int rowIdx = 0;
-                }
-                @foreach (Student student in students)
-                {
-                    if (student == null) continue;
-                    rowIdx++;
-                    var isMatnRow = isMatnClass;
-                    int rActiveCount = 0, rCompletedCount = 0, rUnratedCount = 0;
-                    if (isMatnRow && matnCounts != null && matnCounts.ContainsKey(student.UserId))
-                    {
-                        var mc = matnCounts[student.UserId];
-                        rActiveCount = mc.active;
-                        rCompletedCount = mc.completed;
-                    }
-                    if (isMatnRow && matnUnratedCounts != null && matnUnratedCounts.ContainsKey(student.UserId))
-                    {
-                        rUnratedCount = matnUnratedCounts[student.UserId];
-                    }
-                    else if (isMatnRow)
-                    {
-                        rUnratedCount = rActiveCount;
-                    }
-
-                    // Calculate ONLY Today's Recorded Wirds safely across timezones
-                    var rTodayWirdsCount = isMatnRow
-                        ? (matnTodayCounts != null && matnTodayCounts.ContainsKey(student.UserId) ? matnTodayCounts[student.UserId] : 0)
-                        : (quranTodayCounts != null && quranTodayCounts.ContainsKey(student.UserId)
-                            ? quranTodayCounts[student.UserId]
-                            : (student.wirds?.Count(w => 
-                                w.AssignedDate.Date == userToday 
-                                || w.AssignedDate.Date == DateTime.Today 
-                                || w.AssignedDate.Date == DateTime.UtcNow.Date 
-                                || w.AssignedDate.ToLocalTime().Date == userToday 
-                                || w.AssignedDate.ToLocalTime().Date == DateTime.Today) ?? 0));
-                    var rHasRecordedToday = rTodayWirdsCount > 0;
-
-                    var rFirstName = student.StudentInfo?.FirstName ?? string.Empty;
-                    var rSecondName = student.StudentInfo?.SecondName ?? string.Empty;
-                    var rFullName = $"{rFirstName} {rSecondName}".Trim();
-                    var rInitials = ((rFirstName.Length > 0 ? rFirstName[0].ToString() : "")
-                                     + (rSecondName.Length > 0 ? rSecondName[0].ToString() : "")).ToUpper();
-                    var rGenderClass = student.sex == Sex.female ? "female" : "male";
-                    var rTajwidClass = student.TajwidLevel.ToString().ToLower();
-                    var rTotalMemPages = WirdPageCalculator.TotalMemorizedPages(student);
-                    var (rMemJuzDisplay, rMemPagesRemainder) = WirdPageCalculator.SplitJuzAndPages(rTotalMemPages);
-                    var rJuzPercent = Math.Min(100, (int)((double)rTotalMemPages / WirdPageCalculator.TotalQuranPages * 100));
-                    var rIsHafiz = WirdPageCalculator.IsHafiz(student);
-                    var rSearchKey = rFullName.ToLower();
-                    var rHasTajwid = student.TajwidLevel != TajwidLevel.none;
-
-                    <tr class="student-row"
-                        data-id="@student.UserId"
-                        data-name="@rSearchKey"
-                        data-full-name="@rFullName"
-                        data-level="@student.TajwidLevel"
-                        data-today-recorded="@(rHasRecordedToday ? "true" : "false")"
-                        data-active="@(rHasRecordedToday ? "true" : "false")"
-                        data-hafiz="@(rIsHafiz ? "true" : "false")">
-                        <td class="col-num">
-                            <span class="row-index">@rowIdx</span>
-                        </td>
-                        <td class="col-student">
-                            <div class="row-student">
-                                <div class="row-avatar avatar-@rGenderClass" aria-hidden="true">
-                                    @if (!string.IsNullOrWhiteSpace(rInitials))
-                                    {
-                                        <span>@rInitials</span>
-                                    }
-                                    else
-                                    {
-                                        <i class='bx bx-user'></i>
-                                    }
-                                </div>
-                                <div class="row-identity">
-                                    <div class="row-name-line">
-                                        <a asp-action="Details" asp-route-id="@student.UserId" class="row-name" title="@rFullName">
-                                            @rFullName
-                                        </a>
-                                        @if (rIsHafiz)
-                                        {
-                                            <span class="record-badge badge-hafiz" title="@Localizer["Hafiz"]">
-                                                <i class='bx bxs-award'></i> حافظ
-                                            </span>
-                                        }
-                                        @if (rHasTajwid)
-                                        {
-                                            <span class="record-badge badge-tajwid tajwid-@rTajwidClass">
-                                                @Localizer[student.TajwidLevel.ToString()]
-                                            </span>
-                                        }
-                                    </div>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="col-juz">
-                            @if (!isMatnRow)
-                            {
-                                <div class="row-juz">
-                                    <div class="row-juz-meta">
-                                        <span class="row-juz-value">@rMemJuzDisplay <span class="row-juz-total">/ 30 جزء</span></span>
-                                        @if (rMemPagesRemainder > 0)
-                                        {
-                                            <small class="row-juz-extra">(+@rMemPagesRemainder.ToString("0.#") ص)</small>
-                                        }
-                                    </div>
-                                    <div class="row-juz-bar" role="progressbar"
-                                         aria-valuenow="@rMemJuzDisplay" aria-valuemin="0" aria-valuemax="30">
-                                        <div class="row-juz-fill" style="width: @rJuzPercent%"></div>
-                                    </div>
-                                </div>
-                            }
-                            else
-                            {
-                                <div class="row-matn-meta">
-                                    @if (rUnratedCount > 0)
-                                    {
-                                        <span class="unrated-wird-pill warning" title="@rUnratedCount أوراد بانتظار التقييم">
-                                            <i class='bx bx-time-five'></i> @rUnratedCount بانتظار التقييم
-                                        </span>
-                                    }
-                                    else if (rCompletedCount > 0)
-                                    {
-                                        <span class="unrated-wird-pill success" title="تم تقييم جميع الأوراد (@rCompletedCount منجز)">
-                                            <i class='bx bx-check-double'></i> الكل مقيّم (@rCompletedCount)
-                                        </span>
-                                    }
-                                    else
-                                    {
-                                        <span class="unrated-wird-pill muted" title="لا توجد أوراد معلقة">
-                                            <i class='bx bx-minus'></i> لا توجد أوراد
-                                        </span>
-                                    }
-                                </div>
-                            }
-                        </td>
-                        <td class="col-active">
-                            @if (rHasRecordedToday)
-                            {
-                                <span class="record-status-pill status-recorded-today" title="تم تسجيل @rTodayWirdsCount أوراد لهذا الطالب اليوم">
-                                    <i class='bx bx-check-circle'></i> @rTodayWirdsCount مسجلة اليوم
-                                </span>
-                            }
-                            else
-                            {
-                                <span class="record-status-pill status-not-recorded" title="لم يتم تسجيل أي ورد لهذا الطالب اليوم">
-                                    <i class='bx bx-time-five'></i> لم يُسجّل اليوم
-                                </span>
-                            }
-                        </td>
-                        <td class="col-actions">
-                            <div class="row-actions">
-                                @if (!isMatnRow)
-                                {
-                                    <button type="button" class="rec-btn rec-btn-primary rec-btn-sm"
-                                            title="@Localizer["AddWird"]"
-                                            onclick="openWirdModal('@student.UserId', '@rFullName')">
-                                        <i class='bx bx-plus'></i>
-                                        <span>تسميع ورد</span>
-                                    </button>
-                                    <button type="button" class="rec-btn rec-btn-plan rec-btn-sm"
-                                            title="@Localizer["StudentRoutinePlan"]"
-                                            onclick="openStudentPlanModal('@student.UserId', '@rFullName', '@student.TajwidLevel')">
-                                        <i class='bx bx-calendar-star'></i>
-                                        <span>الخطة</span>
-                                    </button>
-                                }
-                                else
-                                {
-                                    <button type="button" class="rec-btn rec-btn-matn rec-btn-sm"
-                                            title="تسميع أو إسناد المتن"
-                                            onclick="openAssignMatnModal('@student.UserId', '@rFullName')">
-                                        <i class='bx bx-bookmarks'></i>
-                                        <span>تسميع المتن</span>
-                                    </button>
-                                    <a asp-controller="Matn" asp-action="Index" asp-route-classId="@classId"
-                                       class="rec-btn rec-btn-plan rec-btn-sm"
-                                       title="متابعة إنجاز المتون ورصد الدرجات">
-                                        <i class='bx bx-award'></i>
-                                        <span>إنجاز ودرجات</span>
-                                    </a>
-                                }
-                                <a asp-action="Details" asp-route-id="@student.UserId"
-                                   class="rec-btn-icon"
-                                   title="@Localizer["ViewDetails"]">
-                                    <i class='bx bx-show'></i>
-                                </a>
-                            </div>
-                        </td>
+        <!-- Desktop High-Density Records Table -->
+        <div class="students-table-wrap" id="studentsTableWrap">
+            <table class="students-table">
+                <thead>
+                    <tr>
+                        <th class="col-num">#</th>
+                        <th class="col-student">@Localizer["Students"]</th>
+                        <th class="col-juz">@(isSanadClass ? "مسار الإسناد والتقدم" : (isMatnClass ? "أوراد بانتظار التقييم"                       : "مقدار الحفظ"))</th>
+                        <th class="col-active">تسميع اليوم</th>
+                        <th class="col-actions">الإجراءات المباشرة</th>
                     </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-
-    @await Html.PartialAsync("_Pagination", Model)
-
-    <!-- Empty States -->
-    <div class="students-empty" id="studentsEmpty" style="display: @(totalStudents == 0 ? "flex" : "none");">
-        <div class="empty-icon"><i class='bx bx-user-x'></i></div>
-        <h3>@Localizer["NoStudents"]</h3>
-        <p>@Localizer["NoStudentsSubtitle"]</p>
-    </div>
-
-    <div class="students-empty no-match" id="studentsNoMatch" style="display: none;">
-        <div class="empty-icon"><i class='bx bx-search-alt'></i></div>
-        <h3>@Localizer["NoMatch"]</h3>
-        <p class="text-muted small">لم يتم العثور على طالب يطابق البحث أو الفلتر المحدد</p>
-    </div>
-
-</div>
-
-<script>
-    const lingeringPill = document.getElementById('mobileOpenPillBtn');
-    if (lingeringPill) lingeringPill.remove();
-
-    setTimeout(function () {
-        const successAlert = document.getElementById('successAlert');
-        const errorAlert = document.getElementById('errorAlert');
-
-        if (successAlert) {
-            successAlert.style.opacity = '0';
-            setTimeout(() => successAlert.style.display = 'none', 500);
-        }
-        if (errorAlert) {
-            errorAlert.style.opacity = '0';
-            setTimeout(() => errorAlert.style.display = 'none', 500);
-        }
-    }, 5000);
-
-    // Filter and Search System for Records (Today's Recitation Status)
-    (function () {
-        const searchInput = document.getElementById('studentSearch');
-        const filterTabs = document.querySelectorAll('.records-filter-tabs .filter-tab');
-        const cards = document.querySelectorAll('#studentsGrid .student-card');
-        const rows = document.querySelectorAll('#studentsTableWrap .student-row');
-        const noMatch = document.getElementById('studentsNoMatch');
-        const grid = document.getElementById('studentsGrid');
-        const tableWrap = document.getElementById('studentsTableWrap');
-
-        let activeQuery = '';
-        let activeFilter = 'all';
-
-        function matches(el) {
-            const name = el.getAttribute('data-name') || '';
-            const isRecorded = el.getAttribute('data-today-recorded') === 'true';
-            const isHafiz = el.getAttribute('data-hafiz') === 'true';
-
-            const matchesSearch = activeQuery === '' || name.indexOf(activeQuery) !== -1;
-            let matchesTab = true;
-
-            if (activeFilter === 'recorded') {
-                matchesTab = isRecorded;
-            } else if (activeFilter === 'pending') {
-                matchesTab = !isRecorded;
-            } else if (activeFilter === 'hafiz') {
-                matchesTab = isHafiz;
-            }
-
-            return matchesSearch && matchesTab;
-        }
-
-        function applyFilters() {
-            let visible = 0;
-            cards.forEach(card => {
-                const show = matches(card);
-                card.style.display = show ? '' : 'none';
-                if (show) visible++;
-            });
-            rows.forEach(row => {
-                const show = matches(row);
-                row.style.display = show ? '' : 'none';
-            });
-
-            const total = cards.length || rows.length;
-            const empty = visible === 0 && total > 0;
-            if (noMatch) noMatch.style.display = empty ? 'flex' : 'none';
-            if (grid) grid.style.display = empty ? 'none' : '';
-            if (tableWrap) tableWrap.style.display = empty ? 'none' : '';
-        }
-
-        if (searchInput) {
-            searchInput.addEventListener('input', function () {
-                activeQuery = this.value.trim().toLowerCase();
-                applyFilters();
-            });
-        }
-
-        filterTabs.forEach(tab => {
-            tab.addEventListener('click', function () {
-                filterTabs.forEach(t => t.classList.remove('active'));
-                this.classList.add('active');
-                activeFilter = this.getAttribute('data-filter') || 'all';
-                applyFilters();
-            });
-        });
-
-        // Expose function to start sequential recitation with first visible student
-        window.startSequentialRecitation = function () {
-            // Find first visible card or row
-            let firstVisible = null;
-            for (let i = 0; i < cards.length; i++) {
-                if (cards[i].style.display !== 'none') {
-                    firstVisible = cards[i];
-                    break;
-                }
-            }
-            if (!firstVisible) {
-                for (let i = 0; i < rows.length; i++) {
-                    if (rows[i].style.display !== 'none') {
-                        firstVisible = rows[i];
-                        break;
+                </thead>
+                <tbody>
+                    @{
+                        int rowIdx = 0;
                     }
-                }
+                    @foreach (Student student in students)
+                    {
+                        if (student == null) continue;
+                        rowIdx++;
+                        var isMatnRow = isMatnClass;
+                        int rActiveCount = 0, rCompletedCount = 0, rUnratedCount = 0;
+                        if (isMatnRow && matnCounts != null && matnCounts.ContainsKey(student.UserId))
+                        {
+                            var mc = matnCounts[student.UserId];
+                            rActiveCount = mc.active;
+                            rCompletedCount = mc.completed;
+                        }
+                        if (isMatnRow && matnUnratedCounts != null && matnUnratedCounts.ContainsKey(student.UserId))
+                        {
+                            rUnratedCount = matnUnratedCounts[student.UserId];
+                        }
+                        else if (isMatnRow)
+                        {
+                            rUnratedCount = rActiveCount;
+                        }
+
+                        Hafiz.Application.DTO.Sanad.SanadTrackSummaryDto? rTrack = null;
+                        var hasSanadTrackRow = sanadTracks != null && sanadTracks.TryGetValue(student.UserId, out rTrack);
+                        Hafiz.Application.DTO.Sanad.SanadSessionDto? rTodaySession = null;
+                        var hasSanadSessionTodayRow = sanadTodaySessions != null &&
+                    sanadTodaySessions.TryGetValue(student.UserId, out rTodaySession);
+
+                        // Calculate ONLY Today's Recorded Wirds safely across timezones
+                        var rTodayWirdsCount = isSanadClass
+                            ? (hasSanadSessionTodayRow ? 1 : 0)
+                            : (isMatnRow
+                                ? (matnTodayCounts != null && matnTodayCounts.ContainsKey(student.UserId) ?
+                        matnTodayCounts[student.UserId] : 0)
+                                : (quranTodayCounts != null && quranTodayCounts.ContainsKey(student.UserId)
+                                    ? quranTodayCounts[student.UserId]
+                                    : (student.wirds?.Count(w =>
+                                        w.AssignedDate.Date == userToday
+                                        || w.AssignedDate.Date == DateTime.Today
+                                        || w.AssignedDate.Date == DateTime.UtcNow.Date
+                                        || w.AssignedDate.ToLocalTime().Date == userToday
+                                        || w.AssignedDate.ToLocalTime().Date == DateTime.Today) ?? 0)));
+                        var rHasRecordedToday = isSanadClass ? hasSanadSessionTodayRow : (rTodayWirdsCount > 0);
+
+                        var rFirstName = student.StudentInfo?.FirstName ?? string.Empty;
+                        var rSecondName = student.StudentInfo?.SecondName ?? string.Empty;
+                        var rFullName = $"{rFirstName} {rSecondName}".Trim();
+                        var rInitials = ((rFirstName.Length > 0 ? rFirstName[0].ToString() : "")
+                                         + (rSecondName.Length > 0 ? rSecondName[0].ToString() : "")).ToUpper();
+                        var rGenderClass = student.sex == Sex.female ? "female" : "male";
+                        var rTajwidClass = student.TajwidLevel.ToString().ToLower();
+                        var rTotalMemPages = WirdPageCalculator.TotalMemorizedPages(student);
+                        var (rMemJuzDisplay, rMemPagesRemainder) = WirdPageCalculator.SplitJuzAndPages(rTotalMemPages);
+                        var rJuzPercent = Math.Min(100, (int)((double)rTotalMemPages / WirdPageCalculator.TotalQuranPages *
+                    100));
+                        var rIsHafiz = WirdPageCalculator.IsHafiz(student);
+                        var rSearchKey = rFullName.ToLower();
+                        var rHasTajwid = student.TajwidLevel != TajwidLevel.none;
+
+                        <tr class="student-row" data-id="@student.UserId" data-name="@rSearchKey" data-full-name="@rFullName"
+                            data-level="@student.TajwidLevel" data-today-recorded="@(rHasRecordedToday ? "true" : "false")"
+                            data-active="@(rHasRecordedToday ? "true" : "false")" data-hafiz="@(rIsHafiz ? "true" : "false")">
+                            <td class="col-num">
+                                <span class="row-index">@rowIdx</span>
+                            </td>
+                            <td class="col-student">
+                                <div class="row-student">
+                                    <div class="row-avatar avatar-@rGenderClass" aria-hidden="true">
+                                        @if (!string.IsNullOrWhiteSpace(rInitials))
+                                        {
+                                            <span>@rInitials</span>
+                                        }
+                                        else
+                                        {
+                                            <i class='bx bx-user'></i>
+                                        }
+                                    </div>
+                                    <div class="row-identity">
+                                        <div class="row-name-line">
+                                            <a asp-action="Details" asp-route-id="@student.UserId" class="row-name"
+                                               title="@rFullName">
+                                                @rFullName
+                                            </a>
+                                            @if (rIsHafiz)
+                                            {
+                                                <span class="record-badge badge-hafiz" title="@Localizer["Hafiz"]">
+                                                    <i class='bx bxs-award'></i> حافظ
+                                                </span>
+                                            }
+                                            @if (rHasTajwid)
+                                            {
+                                                <span class="record-badge badge-tajwid tajwid-@rTajwidClass">
+                                                    @Localizer[student.TajwidLevel.ToString()]
+                                                </span>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="col-juz">
+                                @if (isSanadClass)
+                                {
+                                    if (hasSanadTrackRow && rTrack != null)
+                                    {
+                                        <div class="sanad-table-track">
+                                            <div class="sanad-table-track-top">
+                                                <span class="sanad-table-riwaya" title="@rTrack.RiwayaName">
+                                                    <i class='bx bx-book-reader'></i>
+                                                    <span>@rTrack.RiwayaName</span>
+                                                </span>
+                                                <span class="sanad-table-percent">@rTrack.ProgressPercent%</span>
+                                            </div>
+                                            <div class="sanad-table-progress-bar" role="progressbar" aria-valuenow="@rTrack.ProgressPercent" aria-valuemin="0" aria-valuemax="100">
+                                                <div class="sanad-table-progress-fill" style="width: @Math.Min(100, rTrack.ProgressPercent)%;"></div>
+                                            </div>
+                                            <div class="sanad-table-track-bottom">
+                                                <span class="sanad-table-pages">
+                                                    <i class='bx bx-book-open'></i> @rTrack.CompletedPages.ToString("0.#") / @rTrack.TotalPages.ToString("0.#") ص
+                                                </span>
+                                                @if (rTrack.Status == SanadTrackStatus.ReadyForFinalExam || rTrack.ProgressPercent >= 100)
+                                                {
+                                                    <span class="sanad-status-tag-mini ready">
+                                                        <i class='bx bx-award'></i> جاهز للمنح
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="sanad-status-tag-mini active">
+                                                        @rTrack.StatusName
+                                                    </span>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="sanad-no-track-pill">
+                                            <i class='bx bx-info-circle'></i> لا يوجد مسار نشط
+                                        </span>
+                                    }
+                                }
+                                else if (!isMatnRow)
+                                {
+                                    <div class="row-juz">
+                                        <div class="row-juz-meta">
+                                            <span class="row-juz-value">@rMemJuzDisplay <span class="row-juz-total">/ 30
+                                                جزء</span></span>
+                                                @if (rMemPagesRemainder > 0)
+                                                {
+                                                    <small class="row-juz-extra">(+@rMemPagesRemainder.ToString("0.#") ص)</small>
+                                                }
+                                            </div>
+                                            <div class="row-juz-bar" role="progressbar" aria-valuenow="@rMemJuzDisplay"
+                                                 aria-valuemin="0" aria-valuemax="30">
+                                                <div class="row-juz-fill" style="width: @rJuzPercent%"></div>
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="row-matn-meta">
+                                            @if (rUnratedCount > 0)
+                                            {
+                                                <span class="unrated-wird-pill warning" title="@rUnratedCount أوراد بانتظار التقييم">
+                                                    <i class='bx bx-time-five'></i> @rUnratedCount بانتظار التقييم
+                                                </span>
+                                            }
+                                            else if (rCompletedCount > 0)
+                                            {
+                                                <span class="unrated-wird-pill success"
+                                                      title="تم تقييم جميع الأوراد (@rCompletedCount منجز)">
+                                                    <i class='bx bx-check-double'></i> الكل مقيّم (@rCompletedCount)
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="unrated-wird-pill muted" title="لا توجد أوراد معلقة">
+                                                    <i class='bx bx-minus'></i> لا توجد أوراد
+                                                </span>
+                                            }
+                                        </div>
+                                    }
+                                </td>
+                                <td class="col-active">
+                                    @if (rHasRecordedToday)
+                                    {
+                                        <span class="record-status-pill status-recorded-today"
+                                              title="@(isSanadClass ? "عَرض الطالب اليوم" : $"تم تسجيل {rTodayWirdsCount} أوراد لهذا الطالب اليوم")">
+                                            <i class='bx bx-check-circle'></i> @(isSanadClass ? $"عَرض اليوم ({rTodaySession?.ResultName})" : $"{rTodayWirdsCount} مسجلة اليوم")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="record-status-pill status-not-recorded"
+                                              title="لم يتم تسجيل أي ورد لهذا الطالب اليوم">
+                                            <i class='bx bx-time-five'></i> @(isSanadClass ? "لم يَعرض اليوم" : "لم يُسجّل اليوم")
+                                        </span>
+                                    }
+                                </td>
+                                <td class="col-actions">
+                                    <div class="row-actions">
+                                        @if (isSanadClass)
+                                        {
+                                            if (hasSanadTrackRow && rTrack != null)
+                                            {
+                                                <button type="button" class="rec-btn rec-btn-sanad rec-btn-sm"
+                                                        title="جلسة عرض وتسميع بالسند"
+                                                        onclick="openSanadDrawerForStudent('@student.UserId', @(rowIdx - 1), '@rFullName')">
+                                                    <i class='bx bx-book-reader'></i>
+                                                    <span>تسميع</span>
+                                                </button>
+                                                if (rTrack.Status == SanadTrackStatus.ReadyForFinalExam || rTrack.ProgressPercent >= 100)
+                                                {
+                                                    <button type="button" class="rec-btn rec-btn-grant rec-btn-sm"
+                                                            onclick="openGrantModal('@rTrack.Id', '@rFullName', '@rTrack.RiwayaName', '@rTrack.RiwayaId')"
+                                                            title="اعتماد ومنح السند">
+                                                        <i class='bx bx-award'></i>
+                                                        <span>منح</span>
+                                                    </button>
+                                                }
+                                                <button type="button" class="rec-btn rec-btn-plan rec-btn-sm"
+                                                        title="@Localizer["StudentRoutinePlan"]"
+                                                        onclick="openStudentPlanModal('@student.UserId', '@rFullName', '@student.TajwidLevel')">
+                                                    <i class='bx bx-calendar-star'></i>
+                                                    <span>الخطة</span>
+                                                </button>
+                                                <button type="button" class="rec-btn rec-btn-outline rec-btn-sm" title="سجل الجلسات"
+                                                        onclick="openTrackHistoryModal('@rTrack.Id', '@rFullName')">
+                                                    <i class='bx bx-history'></i>
+                                                    <span>السجل</span>
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button type="button" class="rec-btn rec-btn-start rec-btn-sm"
+                                                        title="بدء مسار إسناد جديد"
+                                                        onclick="openStartTrackModal('@student.UserId', '@rFullName')">
+                                                    <i class='bx bx-plus-circle'></i>
+                                                    <span>بدء مسار</span>
+                                                </button>
+                                                <button type="button" class="rec-btn rec-btn-plan rec-btn-sm"
+                                                        title="@Localizer["StudentRoutinePlan"]"
+                                                        onclick="openStudentPlanModal('@student.UserId', '@rFullName', '@student.TajwidLevel')">
+                                                    <i class='bx bx-calendar-star'></i>
+                                                    <span>الخطة</span>
+                                                </button>
+                                            }
+                                        }
+                                        else if (!isMatnRow)
+                                        {
+                                            <button type="button" class="rec-btn rec-btn-primary rec-btn-sm"
+                                                    title="@Localizer["AddWird"]" onclick="openWirdModal('@student.UserId', '@rFullName')">
+                                                <i class='bx bx-plus'></i>
+                                                <span>تسميع ورد</span>
+                                            </button>
+                                            <button type="button" class="rec-btn rec-btn-plan rec-btn-sm"
+                                                    title="@Localizer["StudentRoutinePlan"]"
+                                                    onclick="openStudentPlanModal('@student.UserId', '@rFullName', '@student.TajwidLevel')">
+                                                <i class='bx bx-calendar-star'></i>
+                                                <span>الخطة</span>
+                                            </button>
+                                            <button type="button" class="rec-btn rec-btn-outline rec-btn-sm" title="سجل الأوراد والتسميع"
+                                                    onclick="openStudentHistoryModal('@student.UserId', '@rFullName')">
+                                                <i class='bx bx-history'></i>
+                                                <span>السجل</span>
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button type="button" class="rec-btn rec-btn-matn rec-btn-sm" title="تسميع أو إسناد المتن"
+                                                    onclick="openAssignMatnModal('@student.UserId', '@rFullName')">
+                                                <i class='bx bx-bookmarks'></i>
+                                                <span>تسميع المتن</span>
+                                            </button>
+                                            <a asp-controller="Matn" asp-action="Index" asp-route-classId="@classId"
+                                               class="rec-btn rec-btn-plan rec-btn-sm" title="متابعة إنجاز المتون ورصد الدرجات">
+                                                <i class='bx bx-award'></i>
+                                                <span>إنجاز ودرجات</span>
+                                            </a>
+                                            <button type="button" class="rec-btn rec-btn-outline rec-btn-sm" title="سجل المتون والتسميع"
+                                                    onclick="openStudentHistoryModal('@student.UserId', '@rFullName')">
+                                                <i class='bx bx-history'></i>
+                                                <span>السجل</span>
+                                            </button>
+                                        }
+                                        <a asp-action="Details" asp-route-id="@student.UserId" class="rec-btn-icon rec-btn-icon-sm"
+                                           title="@Localizer["ViewDetails"]">
+                                            <i class='bx bx-show'></i>
+                                        </a>
+                                    </div>
+                                </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @await Html.PartialAsync("_Pagination", Model)
+
+                <!-- Empty States -->
+                <div class="students-empty" id="studentsEmpty" style="display: @(totalStudents == 0 ? "flex" : "none");">
+                    <div class="empty-icon"><i class='bx bx-user-x'></i></div>
+                    <h3>@Localizer["NoStudents"]</h3>
+                    <p>@Localizer["NoStudentsSubtitle"]</p>
+                </div>
+
+                <div class="students-empty no-match" id="studentsNoMatch" style="display: none;">
+                    <div class="empty-icon"><i class='bx bx-search-alt'></i></div>
+                    <h3>@Localizer["NoMatch"]</h3>
+                    <p class="text-muted small">لم يتم العثور على طالب يطابق البحث أو الفلتر المحدد</p>
+                </div>
+
+            </div>
+
+            <script>
+                const lingeringPill = document.getElementById('mobileOpenPillBtn');
+                if (lingeringPill) lingeringPill.remove();
+
+                setTimeout(function () {
+                    const successAlert = document.getElementById('successAlert');
+                    const errorAlert = document.getElementById('errorAlert');
+
+                    if (successAlert) {
+                        successAlert.style.opacity = '0';
+                        setTimeout(() => successAlert.style.display = 'none', 500);
+                    }
+                    if (errorAlert) {
+                        errorAlert.style.opacity = '0';
+                        setTimeout(() => errorAlert.style.display = 'none', 500);
+                    }
+                }, 5000);
+
+                // Filter and Search System for Records (Today's Recitation Status)
+                (function () {
+                    const searchInput = document.getElementById('studentSearch');
+                    const filterTabs = document.querySelectorAll('.records-filter-tabs .filter-tab');
+                    const cards = document.querySelectorAll('#studentsGrid .student-card');
+                    const rows = document.querySelectorAll('#studentsTableWrap .student-row');
+                    const noMatch = document.getElementById('studentsNoMatch');
+                    const grid = document.getElementById('studentsGrid');
+                    const tableWrap = document.getElementById('studentsTableWrap');
+
+                    let activeQuery = '';
+                    let activeFilter = 'all';
+
+                    function matches(el) {
+                        const name = el.getAttribute('data-name') || '';
+                        const isRecorded = el.getAttribute('data-today-recorded') === 'true';
+                        const isHafiz = el.getAttribute('data-hafiz') === 'true';
+
+                        const matchesSearch = activeQuery === '' || name.indexOf(activeQuery) !== -1;
+                        let matchesTab = true;
+
+                        if (activeFilter === 'recorded') {
+                            matchesTab = isRecorded;
+                        } else if (activeFilter === 'pending') {
+                            matchesTab = !isRecorded;
+                        } else if (activeFilter === 'hafiz') {
+                            matchesTab = isHafiz;
+                        }
+
+                        return matchesSearch && matchesTab;
+                    }
+
+                    function applyFilters() {
+                        let visible = 0;
+                        cards.forEach(card => {
+                            const show = matches(card);
+                            card.style.display = show ? '' : 'none';
+                            if (show) visible++;
+                        });
+                        rows.forEach(row => {
+                            const show = matches(row);
+                            row.style.display = show ? '' : 'none';
+                        });
+
+                        const total = cards.length || rows.length;
+                        const empty = visible === 0 && total > 0;
+                        if (noMatch) noMatch.style.display = empty ? 'flex' : 'none';
+                        if (grid) grid.style.display = empty ? 'none' : '';
+                        if (tableWrap) tableWrap.style.display = empty ? 'none' : '';
+                    }
+
+                    if (searchInput) {
+                        searchInput.addEventListener('input', function () {
+                            activeQuery = this.value.trim().toLowerCase();
+                            applyFilters();
+                        });
+                    }
+
+                    filterTabs.forEach(tab => {
+                        tab.addEventListener('click', function () {
+                            filterTabs.forEach(t => t.classList.remove('active'));
+                            this.classList.add('active');
+                            activeFilter = this.getAttribute('data-filter') || 'all';
+                            applyFilters();
+                        });
+                    });
+
+                    // Expose function to start sequential recitation with first visible student
+                    window.startSequentialRecitation = function () {
+                        // Find first visible card or row
+                        let firstVisible = null;
+                        for (let i = 0; i < cards.length; i++) {
+                            if (cards[i].style.display !== 'none') {
+                                firstVisible = cards[i];
+                                break;
+                            }
+                        }
+                        if (!firstVisible) {
+                            for (let i = 0; i < rows.length; i++) {
+                                if (rows[i].style.display !== 'none') {
+                                    firstVisible = rows[i];
+                                    break;
+                                }
+                            }
+                        }
+
+                        if (firstVisible) {
+                            const studentId = firstVisible.getAttribute('data-id');
+                            const studentName = firstVisible.getAttribute('data-full-name');
+                            const isMatn = @(isMatnClass ? "true" : "false");
+                            const isSanad = @(isSanadClass ? "true" : "false");
+
+                            if (isSanad && typeof window.openSanadDrawerForStudent === 'function') {
+                                window.openSanadDrawerForStudent(studentId, 0);
+                            } else if (isMatn && typeof window.openAssignMatnModal === 'function') {
+                                window.openAssignMatnModal(studentId, studentName);
+                            } else if (typeof window.openWirdModal === 'function') {
+                                window.openWirdModal(studentId, studentName);
+                            }
+                        } else {
+                            alert('لا يوجد طلاب مطابقين للفلتر الحالي');
+                        }
+                    };
+                })();
+            </script>
+
+            <script>
+                window.allClassStudents = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                    (ViewBag.AllClassStudents as IEnumerable<object>) ?? students.Select(s => new {
+                        id = s.UserId.ToString(),
+                        name = $"{s.StudentInfo?.FirstName} {s.StudentInfo?.SecondName}".Trim(),
+                        initials = (((s.StudentInfo?.FirstName?.Length > 0 ? s.StudentInfo.FirstName[0].ToString() : "")
+                                    + (s.StudentInfo?.SecondName?.Length > 0 ? s.StudentInfo.SecondName[0].ToString() : "")).ToUpper()),
+                        level = s.TajwidLevel.ToString()
+                    })
+                ));
+            </script>
+
+            <!-- Include Modals & Drawers based on Class Workflow -->
+            @if (isSanadClass)
+            {
+                @await Html.PartialAsync("_AssignSanadDrawer")
+                @await Html.PartialAsync("_StartTrackModal")
+                @await Html.PartialAsync("_GrantSanadModal")
             }
-
-            if (firstVisible) {
-                const studentId = firstVisible.getAttribute('data-id');
-                const studentName = firstVisible.getAttribute('data-full-name');
-                const isMatn = @(isMatnClass ? "true" : "false");
-
-                if (isMatn && typeof window.openAssignMatnModal === 'function') {
-                    window.openAssignMatnModal(studentId, studentName);
-                } else if (typeof window.openWirdModal === 'function') {
-                    window.openWirdModal(studentId, studentName);
-                }
-            } else {
-                alert('لا يوجد طلاب مطابقين للفلتر الحالي');
+            else
+            {
+                @await Html.PartialAsync("_AssignWirdModal", new WirdAssignment())
+                @await Html.PartialAsync("_AssignMatnModal")
             }
-        };
-    })();
-</script>
+            @await Html.PartialAsync("_TrackHistoryModal")
+            @await Html.PartialAsync("_StudentRoutinePlanModal")
 
-<script>
-    window.allClassStudents = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.AllClassStudents ?? new List<object>()));
-</script>
-
-<!-- Include Wird, Matn, and Routine Plan Modals -->
-@await Html.PartialAsync("_AssignWirdModal", new WirdAssignment())
-@await Html.PartialAsync("_AssignMatnModal")
-@await Html.PartialAsync("_StudentRoutinePlanModal")
+            <script>
+                window.selectedClassId = '@classId';
+            </script>
+            <script src="~/js/teacher_portal/sanadIndex.js" asp-append-version="true"></script>

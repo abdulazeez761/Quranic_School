@@ -59,6 +59,10 @@ namespace Hafiz.Application.Services
                 RecitationActive = planDto.RecitationActive,
                 RecitationAmount = planDto.RecitationAmount,
                 RecitationUnit = planDto.RecitationUnit,
+                SanadActive = planDto.SanadActive,
+                SanadAmount = planDto.SanadAmount,
+                SanadUnit = planDto.SanadUnit,
+                SanadEquivalentPages = planDto.SanadEquivalentPages,
                 DefaultNote = planDto.DefaultNote,
                 UpdatedAt = DateTime.UtcNow
             };
@@ -90,6 +94,10 @@ namespace Hafiz.Application.Services
             existing.RecitationActive = planDto.RecitationActive;
             existing.RecitationAmount = planDto.RecitationAmount;
             existing.RecitationUnit = planDto.RecitationUnit;
+            existing.SanadActive = planDto.SanadActive;
+            existing.SanadAmount = planDto.SanadAmount;
+            existing.SanadUnit = planDto.SanadUnit;
+            existing.SanadEquivalentPages = planDto.SanadEquivalentPages;
             existing.DefaultNote = planDto.DefaultNote;
             existing.UpdatedAt = DateTime.UtcNow;
 
@@ -123,6 +131,10 @@ namespace Hafiz.Application.Services
                     RecitationActive = planDto.RecitationActive,
                     RecitationAmount = planDto.RecitationAmount,
                     RecitationUnit = planDto.RecitationUnit,
+                    SanadActive = planDto.SanadActive,
+                    SanadAmount = planDto.SanadAmount,
+                    SanadUnit = planDto.SanadUnit,
+                    SanadEquivalentPages = planDto.SanadEquivalentPages,
                     DefaultNote = planDto.DefaultNote,
                     UpdatedAt = DateTime.UtcNow
                 };
@@ -146,6 +158,10 @@ namespace Hafiz.Application.Services
                 existing.RecitationActive = planDto.RecitationActive;
                 existing.RecitationAmount = planDto.RecitationAmount;
                 existing.RecitationUnit = planDto.RecitationUnit;
+                existing.SanadActive = planDto.SanadActive;
+                existing.SanadAmount = planDto.SanadAmount;
+                existing.SanadUnit = planDto.SanadUnit;
+                existing.SanadEquivalentPages = planDto.SanadEquivalentPages;
                 existing.DefaultNote = planDto.DefaultNote;
                 existing.UpdatedAt = DateTime.UtcNow;
 
@@ -184,6 +200,10 @@ namespace Hafiz.Application.Services
                 RecitationActive = entity.RecitationActive,
                 RecitationAmount = entity.RecitationAmount,
                 RecitationUnit = entity.RecitationUnit,
+                SanadActive = entity.SanadActive,
+                SanadAmount = entity.SanadAmount,
+                SanadUnit = entity.SanadUnit,
+                SanadEquivalentPages = entity.SanadEquivalentPages,
                 DefaultNote = entity.DefaultNote,
                 UpdatedAt = entity.UpdatedAt
             };

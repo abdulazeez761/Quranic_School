@@ -1,10 +1,11 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Hafiz.Domain.Common;
 
 namespace Hafiz.Models
 {
-    public class WirdAssignment
+    public class WirdAssignment : IQuranRange
     {
         [Key]
         public Guid Id { get; set; }

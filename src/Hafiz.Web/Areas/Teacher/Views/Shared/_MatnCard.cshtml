@@ -1,19 +1,14 @@
 @model Hafiz.DTOs.Matn.MatnAssignmentDto
+@using Hafiz.Common.Helper
 @using Hafiz.Domain.Enums
 @using Hafiz.Models
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 
 @{
+    var isAr = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar",
+StringComparison.OrdinalIgnoreCase);
     var statusClass = Model.Status.ToString().ToLower();
-    var statusArabic = Model.Status switch
-    {
-        AssignmentStatus.excellent => "ممتاز",
-        AssignmentStatus.veryGood => "جيد جداً",
-        AssignmentStatus.good => "جيد",
-        AssignmentStatus.fair => "مقبول",
-        AssignmentStatus.poor => "ضعيف",
-        _ => "لم يُحدد"
-    };
+    var statusText = Formatting.GetLocalizedStatusName(Model.Status);
 
     var stripeClass = Model.PerformanceType switch
     {
@@ -37,7 +32,9 @@
         .Select(s => s[0].ToString())
         .Aggregate("", (a, b) => a + b);
 
-    var isToday = Model.AssignedDate.Date == DateTime.UtcNow.Date 
+    if (string.IsNullOrWhiteSpace(initials)) initials = isAr ? "ط" : "S";
+
+    var isToday = Model.AssignedDate.Date == DateTime.UtcNow.Date
         || Model.AssignedDate.ToLocalTime().Date == DateTime.Today
         || Model.AssignedDate.Date == DateTime.Today;
     var isUnrated = Model.Status == AssignmentStatus.notSet && !Model.IsUpcoming;
@@ -45,11 +42,9 @@
 }
 
 <div id="wird-card-@Model.Id" class="wird-card matn-card @statusClass @(Model.IsUpcoming ? "is-upcoming" : "")"
-     data-student="@Model.StudentName" data-type="@Model.PerformanceTypeName"
-     data-status="@statusClass" data-upcoming="@(Model.IsUpcoming ? "true" : "false")"
-     data-date="@Model.AssignedDate.ToString("yyyy-MM-dd")"
-     data-is-today="@(isToday ? "true" : "false")"
-     data-is-unrated="@(isUnrated ? "true" : "false")"
+     data-student="@Model.StudentName" data-type="@Model.PerformanceTypeName" data-status="@statusClass"
+     data-upcoming="@(Model.IsUpcoming ? "true" : "false")" data-date="@Model.AssignedDate.ToString("yyyy-MM-dd")"
+     data-is-today="@(isToday ? "true" : "false")" data-is-unrated="@(isUnrated ? "true" : "false")"
      data-is-completed="@(isCompleted ? "true" : "false")">
 
     <!-- Top Accent Stripe -->
@@ -60,7 +55,7 @@
         <div class="wird-header-title">
             <div class="d-flex align-items-center gap-2">
                 <div class="matn-student-avatar">
-                    @(string.IsNullOrEmpty(initials) ? "ط" : initials)
+                    @initials
                 </div>
                 <h3 class="student-name mb-0">@Model.StudentName</h3>
             </div>
@@ -71,7 +66,7 @@
                 }
                 else
                 {
-                    <span class="wird-status-badge status-@statusClass">@statusArabic</span>
+                    <span class="wird-status-badge status-@statusClass">@statusText</span>
                 }
             </div>
         </div>
@@ -121,11 +116,11 @@
                         }
                         else if (Model.FromNumber.HasValue)
                         {
-                            <span class="matn-range-pill">من @Model.FromNumber</span>
+                            <span class="matn-range-pill">@(isAr ? "من" : "From") @Model.FromNumber</span>
                         }
                         else if (Model.ToNumber.HasValue)
                         {
-                            <span class="matn-range-pill">إلى @Model.ToNumber</span>
+                            <span class="matn-range-pill">@(isAr ? "إلى" : "To") @Model.ToNumber</span>
                         }
                     </div>
                 }
@@ -165,35 +160,46 @@
     <!-- FOOTER: Segmented Rating + Actions -->
     <div class="card-footer">
         <div class="rating-segmented">
-            <button type="button" class="seg-btn seg-excellent status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.excellent ? "active" : "")"
-                    data-status="@AssignmentStatus.excellent" data-id="@Model.Id" title="ممتاز">
-                ممتاز
+            <button type="button"
+                    class="seg-btn seg-excellent status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.excellent ? "active" : "")"
+                    data-status="@AssignmentStatus.excellent" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.excellent)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.excellent)
             </button>
-            <button type="button" class="seg-btn seg-verygood status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.veryGood ? "active" : "")"
-                    data-status="@AssignmentStatus.veryGood" data-id="@Model.Id" title="جيد جداً">
-                جيد جداً
+            <button type="button"
+                    class="seg-btn seg-verygood status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.veryGood ? "active" : "")"
+                    data-status="@AssignmentStatus.veryGood" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.veryGood)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.veryGood)
             </button>
-            <button type="button" class="seg-btn seg-good status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.good ? "active" : "")"
-                    data-status="@AssignmentStatus.good" data-id="@Model.Id" title="جيد">
-                جيد
+            <button type="button"
+                    class="seg-btn seg-good status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.good ? "active" : "")"
+                    data-status="@AssignmentStatus.good" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.good)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.good)
             </button>
-            <button type="button" class="seg-btn seg-fair status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.fair ? "active" : "")"
-                    data-status="@AssignmentStatus.fair" data-id="@Model.Id" title="مقبول">
-                مقبول
+            <button type="button"
+                    class="seg-btn seg-fair status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.fair ? "active" : "")"
+                    data-status="@AssignmentStatus.fair" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.fair)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.fair)
             </button>
-            <button type="button" class="seg-btn seg-poor status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.poor ? "active" : "")"
-                    data-status="@AssignmentStatus.poor" data-id="@Model.Id" title="ضعيف">
-                ضعيف
+            <button type="button"
+                    class="seg-btn seg-poor status-button @(!Model.IsUpcoming && Model.Status == AssignmentStatus.poor ? "active" : "")"
+                    data-status="@AssignmentStatus.poor" data-id="@Model.Id"
+                    title="@Formatting.GetLocalizedStatusName(AssignmentStatus.poor)">
+                @Formatting.GetLocalizedStatusName(AssignmentStatus.poor)
             </button>
         </div>
 
         <div class="card-actions">
-            <button type="button" class="card-action-btn" data-assignment-id="@Model.Id" title="إضافة ملاحظات">
+            <button type="button" class="card-action-btn" data-assignment-id="@Model.Id"
+                    title="@(isAr ? "إضافة ملاحظات" : "Add Notes")">
                 <i class='bx bx-note'></i>
             </button>
             <button type="button" class="card-action-btn"
                     onclick="openEditMatnModal('@Model.Id', '@Model.StudentId', '@Model.StudentName')"
-                    title="تعديل">
+                    title="@(isAr ? "تعديل" : "Edit")">
                 <i class='bx bx-edit'></i>
             </button>
             <form method="post" asp-controller="Wird" asp-action="Delete" asp-route-id="@Model.Id"
@@ -201,7 +207,7 @@
                 @Html.AntiForgeryToken()
                 <button type="submit" class="card-action-btn danger"
                         data-confirm-delete="@Localizer["ConfirmDelete"] @Model.StudentName"
-                        title="حذف">
+                        title="@(isAr ? "حذف" : "Delete")">
                     <i class='bx bx-trash'></i>
                 </button>
             </form>

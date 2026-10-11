@@ -12,6 +12,7 @@ public static class DefaultTemplateConfigurations
             CertificateType.Quran => CreateDefaultQuranConfig(),
             CertificateType.Matn => CreateDefaultMatnConfig(),
             CertificateType.Sanad => CreateDefaultSanadConfig(),
+            CertificateType.Ijaza => CreateDefaultIjazaConfig(),
             CertificateType.General => CreateDefaultGeneralConfig(),
             _ => CreateDefaultGeneralConfig()
         };
@@ -339,6 +340,29 @@ public static class DefaultTemplateConfigurations
         }
 
         config.Tokens.ClosingText = "وأوصيه بتقوى الله تعالى في السر والعلن، وملازمة كتاب الله، وألا ينساني ومشايخي من صالح دعائه.";
+        return config;
+    }
+
+    public static TemplateConfiguration CreateDefaultIjazaConfig()
+    {
+        var config = CreateDefaultSanadConfig();
+        config.Theme.Preset = "emerald_gold";
+        config.Theme.PrimaryColor = "#065F46";
+        config.Theme.SecondaryColor = "#B45309";
+        config.Theme.AccentColor = "#34D399";
+        config.Theme.BorderColor = "#065F46";
+
+        var title = config.Sections.FirstOrDefault(s => s.Type == "title");
+        if (title != null) title.Config["text"] = "إجازة قرآنية برواية {Riwaya}";
+
+        var stmt = config.Sections.FirstOrDefault(s => s.Type == "statement");
+        if (stmt != null)
+        {
+            stmt.Config["text"] = "يشهد الشيخ المجيز {MujizName} بأن {GenderedStudent} قد عرض عليه القرآن الكريم {RecitationMode}، وأجازه {IjazaKind}:";
+            stmt.Config["showAuthor"] = true;
+        }
+
+        config.Tokens.ClosingText = "وقد أجزته بما أجازني به شيوخي بالسند المتصل إلى رسول الله ﷺ، وأوصيه بتقوى الله والإخلاص في الإقراء.";
         return config;
     }
 

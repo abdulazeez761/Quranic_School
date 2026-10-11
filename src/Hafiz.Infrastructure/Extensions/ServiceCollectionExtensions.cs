@@ -51,6 +51,14 @@ namespace Hafiz.Infrastructure.Extensions
             services.AddScoped<ICertificateTemplateRepository, CertificateTemplateRepository>();
             services.AddScoped<ICertificateRepository, CertificateRepository>();
 
+            // Sanad & Ijaza Repositories
+            services.AddScoped<IQuranRiwayaRepository, QuranRiwayaRepository>();
+            services.AddScoped<ISanadChainRepository, SanadChainRepository>();
+            services.AddScoped<IStudentSanadTrackRepository, StudentSanadTrackRepository>();
+            services.AddScoped<ISanadSessionRepository, SanadSessionRepository>();
+            services.AddScoped<ISanadEvaluationRepository, SanadEvaluationRepository>();
+            services.AddScoped<IStudentSanadRepository, StudentSanadRepository>();
+
             // Infrastructure services
             services.AddScoped<IPasswordHasher, PasswordHasher>();
             services.AddScoped<IMeetingService, MeetingService>();

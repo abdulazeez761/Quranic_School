@@ -1,4 +1,5 @@
 @model IEnumerable<Hafiz.Models.Class>
+@using Hafiz.Domain.Enums
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 
 @{
@@ -6,8 +7,9 @@
     var classes = Model ?? new List<Hafiz.Models.Class>();
     var totalClasses = classes.Count();
     var activeMeetings = classes.Count(c => c.IsMeetingActive);
-    var quranClassesCount = classes.Count(c => c.StudyProgram?.Type == Hafiz.Domain.Enums.ProgramType.Quran);
-    var matnClassesCount = classes.Count(c => c.StudyProgram?.Type == Hafiz.Domain.Enums.ProgramType.Matn);
+    var quranClassesCount = classes.Count(c => (c.StudyProgram?.Type).GetWorkflow() == ClassWorkflow.Quran);
+    var matnClassesCount = classes.Count(c => (c.StudyProgram?.Type).GetWorkflow() == ClassWorkflow.Matn);
+    var sanadClassesCount = classes.Count(c => (c.StudyProgram?.Type).GetWorkflow() == ClassWorkflow.Sanad);
 }
 
 @section Styles {
@@ -114,6 +116,12 @@
                         حلقات المتون
                     </button>
                 }
+                @if (sanadClassesCount > 0)
+                {
+                    <button type="button" class="meeting-filter-tab" data-filter="sanad">
+                        حلقات الإسناد والإجازة
+                    </button>
+                }
             </div>
         </div>
 
@@ -121,8 +129,10 @@
         <div class="meeting-records-mobile" id="meetingRecordsMobile">
             @foreach (var cls in classes)
             {
-                var isMatn = cls.StudyProgram?.Type == Hafiz.Domain.Enums.ProgramType.Matn;
-                var programType = isMatn ? "matn" : "quran";
+                var workflow = (cls.StudyProgram?.Type).GetWorkflow();
+                var isSanad = workflow == ClassWorkflow.Sanad;
+                var isMatn = workflow == ClassWorkflow.Matn;
+                var programType = isSanad ? "sanad" : (isMatn ? "matn" : "quran");
                 var isLive = cls.IsMeetingActive;
                 var genderClass = cls.Gender.ToString().ToLower();
 
@@ -132,8 +142,8 @@
                      data-live="@(isLive ? "true" : "false")">
 
                     <div class="meeting-record-main">
-                        <div class="meeting-avatar @(isLive ? "avatar-live" : (isMatn ? "avatar-matn" : "avatar-quran"))">
-                            <i class='bx @(isLive ? "bx-broadcast" : (isMatn ? "bx-bookmarks" : "bx-book-reader"))'></i>
+                        <div class="meeting-avatar @(isLive ? "avatar-live" : (isSanad ? "avatar-sanad" : (isMatn ? "avatar-matn" : "avatar-quran")))">
+                            <i class='bx @(isLive ? "bx-broadcast" : (isSanad ? "bx-certification" : (isMatn ? "bx-bookmarks" : "bx-book-reader")))'></i>
                         </div>
 
                         <div class="meeting-info">
@@ -148,7 +158,14 @@
                             </div>
 
                             <div class="meeting-meta-row">
-                                @if (isMatn)
+                                @if (isSanad)
+                                {
+                                    <span class="t-badge t-badge-sanad">
+                                        <i class='bx bx-certification'></i>
+                                        <span>@(cls.StudyProgram?.Name ?? "إسناد وإجازة")</span>
+                                    </span>
+                                }
+                                else if (isMatn)
                                 {
                                     <span class="t-badge t-badge-matn">
                                         <i class='bx bx-bookmarks'></i>
@@ -220,8 +237,10 @@
                 <tbody>
                     @foreach (var cls in classes)
                     {
-                        var isMatn = cls.StudyProgram?.Type == Hafiz.Domain.Enums.ProgramType.Matn;
-                        var programType = isMatn ? "matn" : "quran";
+                        var workflow = (cls.StudyProgram?.Type).GetWorkflow();
+                        var isSanad = workflow == ClassWorkflow.Sanad;
+                        var isMatn = workflow == ClassWorkflow.Matn;
+                        var programType = isSanad ? "sanad" : (isMatn ? "matn" : "quran");
                         var isLive = cls.IsMeetingActive;
                         var genderClass = cls.Gender.ToString().ToLower();
 
@@ -232,8 +251,8 @@
 
                             <td>
                                 <div class="meeting-class-cell">
-                                    <div class="meeting-avatar @(isLive ? "avatar-live" : (isMatn ? "avatar-matn" : "avatar-quran"))">
-                                        <i class='bx @(isLive ? "bx-broadcast" : (isMatn ? "bx-bookmarks" : "bx-book-reader"))'></i>
+                                    <div class="meeting-avatar @(isLive ? "avatar-live" : (isSanad ? "avatar-sanad" : (isMatn ? "avatar-matn" : "avatar-quran")))">
+                                        <i class='bx @(isLive ? "bx-broadcast" : (isSanad ? "bx-certification" : (isMatn ? "bx-bookmarks" : "bx-book-reader")))'></i>
                                     </div>
                                     <div>
                                         <span class="meeting-name d-block">@cls.Name</span>
@@ -242,7 +261,14 @@
                             </td>
 
                             <td>
-                                @if (isMatn)
+                                @if (isSanad)
+                                {
+                                    <span class="t-badge t-badge-sanad">
+                                        <i class='bx bx-certification'></i>
+                                        <span>@(cls.StudyProgram?.Name ?? "إسناد وإجازة")</span>
+                                    </span>
+                                }
+                                else if (isMatn)
                                 {
                                     <span class="t-badge t-badge-matn">
                                         <i class='bx bx-bookmarks'></i>
@@ -430,6 +456,8 @@
                 matchFilter = (type === 'quran');
             } else if (filter === 'matn') {
                 matchFilter = (type === 'matn');
+            } else if (filter === 'sanad') {
+                matchFilter = (type === 'sanad');
             }
 
             return matchQuery && matchFilter;

@@ -21,6 +21,8 @@ namespace Hafiz.Models
         public ICollection<Class> Classes { get; set; } = new List<Class>();
         public ICollection<TeacherAttendance> Attendances { get; set; } =
             new LinkedList<TeacherAttendance>();
+        public ICollection<Hafiz.Domain.Entities.SanadChain> SanadChains { get; set; } =
+            new List<Hafiz.Domain.Entities.SanadChain>();
 
         // Implementation of ISoftDeletable
         public bool IsDeleted { get; set; } = false;

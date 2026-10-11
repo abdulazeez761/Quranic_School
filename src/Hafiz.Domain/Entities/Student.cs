@@ -57,6 +57,8 @@ namespace Hafiz.Models
             new List<StudentAttendance>();
 
         public ICollection<WirdAssignment> wirds { get; set; } = new List<WirdAssignment>();
+        public ICollection<Hafiz.Domain.Entities.StudentSanadTrack> SanadTracks { get; set; } = new List<Hafiz.Domain.Entities.StudentSanadTrack>();
+        public ICollection<Hafiz.Domain.Entities.StudentSanad> Sanads { get; set; } = new List<Hafiz.Domain.Entities.StudentSanad>();
 
         // Implementation of ISoftDeletable
         public bool IsDeleted { get; set; } = false;

@@ -21,13 +21,18 @@ public class CertificateVerificationDto
     {
         CertificateType.Quran => "شهادة قرآن كريم",
         CertificateType.Matn => "شهادة متن علمي",
-        CertificateType.Sanad => "إجازة وإسناد",
+        CertificateType.Sanad => "سند متصل",
+        CertificateType.Ijaza => "إجازة قرآنية",
         CertificateType.General => "شهادة تقديرية",
         _ => "شهادة معتمدة"
     };
 
     public string CertificateTitle { get; set; } = string.Empty;
     public string AchievementDescription { get; set; } = string.Empty;
+    public string? Riwayah { get; set; }
+    public string? SanadChain { get; set; }
+    public string? RecitationMode { get; set; }
+    public string? IjazaKind { get; set; }
 
     public decimal? Score { get; set; }
     public string? Rating { get; set; }

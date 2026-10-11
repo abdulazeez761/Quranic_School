@@ -39,6 +39,12 @@ public class Class : ISoftDeletable
 
     [ForeignKey(nameof(StudyProgramId))]
     public StudyProgram? StudyProgram { get; set; }
+
+    public Guid? DefaultRiwayaId { get; set; }
+
+    [ForeignKey(nameof(DefaultRiwayaId))]
+    public QuranRiwaya? DefaultRiwaya { get; set; }
+
     public ICollection<StudentAttendance> StudentAttendances { get; set; } =
         new List<StudentAttendance>();
     public ICollection<TeacherAttendance> TeacherAttendance { get; set; } =

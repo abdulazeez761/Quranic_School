@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Teacher Portal - Drawer Cards, Quran Fields & Stepper Footer
+   ========================================================================== */
+
+/* Inner elements styling inside cards */
+.drawer-wird-box .wird-rating-group {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* GPU Performance: Individual elements define their own transitions.
+   The previous wildcard rule (.drawer-panel *, *::before, *::after) was removed
+   because it forced style recalculation on hundreds of elements per interaction,
+   causing INP spikes of 640ms+. */
+
+.drawer-wird-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.drawer-wird-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+/* Drawer Footer - Modern 1-Row Stepper */
+.drawer-footer {
+  padding: 12px 18px;
+  background: #ffffff;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.drawer-prev-btn {
+  flex: 0 0 auto;
+  min-width: 92px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.drawer-prev-btn:disabled,
+.drawer-prev-btn.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #94a3b8;
+}
+
+.drawer-save-btn {
+  flex: 0 0 auto;
+  min-width: 95px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.drawer-save-next-btn {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 800;
+  background: var(--primary-green);
+  border-color: var(--primary-green);
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.28);
+}
+
+.drawer-save-next-btn:hover {
+  background: var(--dark-green);
+  border-color: var(--dark-green);
+  transform: translateY(-1px);
+}
+
+/* Drawer Wird Field Groups - Prominent & Legible Data Input */
+.compact-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.drawer-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.form-control-prominent {
+  height: 42px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color);
+  background: #ffffff;
+}
+
+.drawer-range-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.range-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.range-box .surah-select {
+  flex: 1;
+  height: 38px;
+  font-size: 0.82rem;
+}
+
+.range-box .ayah-input {
+  width: 52px;
+  height: 38px;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.drawer-bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.upcoming-badge-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #faf5ff;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #e9d5ff;
+  flex-shrink: 0;
+}

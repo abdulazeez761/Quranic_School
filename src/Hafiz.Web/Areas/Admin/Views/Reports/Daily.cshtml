@@ -190,7 +190,13 @@
                     @cls.ClassName
                     @if (!string.IsNullOrEmpty(cls.ProgramName))
                     {
-                        <span class="badge @(cls.ProgramType == Hafiz.Domain.Enums.ProgramType.Quran ? "bg-success" : "bg-primary") ms-2" style="font-size: 0.75rem; vertical-align: middle;">
+                        var progType = cls.ProgramType;
+                        var badgeStyle = progType == Hafiz.Domain.Enums.ProgramType.Quran ? "background-color: #10b981; color: white;" :
+                                         progType == Hafiz.Domain.Enums.ProgramType.Matn ? "background-color: #3b82f6; color: white;" :
+                                         progType == Hafiz.Domain.Enums.ProgramType.Sanad ? "background-color: #6366f1; color: white;" :
+                                         progType == Hafiz.Domain.Enums.ProgramType.Ijaza ? "background-color: #d97706; color: white;" :
+                                         "background-color: #64748b; color: white;";
+                        <span class="badge ms-2" style="font-size: 0.75rem; vertical-align: middle; @badgeStyle">
                             @cls.ProgramName
                         </span>
                     }

@@ -1,4 +1,9 @@
+@using Hafiz.Domain.Enums
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    var workflow = ViewBag.ClassWorkflow as ClassWorkflow? ?? (ViewBag.IsSanadClass == true ? ClassWorkflow.Sanad : ClassWorkflow.Quran);
+    var isSanadWorkflow = workflow == ClassWorkflow.Sanad;
+}
 
 <!-- Load Student Routine Plan Styles -->
 <link rel="stylesheet" href="~/css/teacher/modals/studentRoutinePlanModal.css" asp-append-version="true" />
@@ -42,12 +47,56 @@
         </div>
     </div>
 
-    <!-- Modal Body (The 4 Concurrent Wird Baselines) -->
+    <!-- Modal Body (The 4 Concurrent Wird Baselines or Sanad Baseline) -->
     <div class="routine-modal-body">
 
-        <!-- Grid for 4 Wirds -->
+        <!-- Grid for Cards -->
         <div class="routine-cards-grid">
+            @if (isSanadWorkflow)
+            {
+                <!-- 5. العرض على الشيخ (Sanad / Ijaza) -->
+                <div class="routine-wird-card type-memorization" id="rcard-sanad" style="border-right-color: #2563eb;">
+                    <div class="routine-card-header">
+                        <div class="routine-card-title">
+                            <i class='bx bx-book-reader' style="color: #2563eb;"></i>
+                            <span>العرض على الشيخ (مقدار الجلسة المعتاد)</span>
+                        </div>
+                        <div class="routine-card-toggle">
+                            <span class="routine-toggle-label" id="rstatus-sanad">مفعل</span>
+                            <label class="routine-switch">
+                                <input type="checkbox" id="rtoggle-sanad" checked onchange="toggleRoutineWirdCard('sanad', this.checked)">
+                                <span class="routine-slider"></span>
+                            </label>
+                        </div>
+                    </div>
 
+                    <div class="routine-card-inputs">
+                        <div class="routine-amount-box">
+                            <label class="routine-input-label" for="planSanadAmount">المقدار المعتاد في الجلسة:</label>
+                            <input type="number" step="any" min="0.1" id="planSanadAmount" class="routine-amount-input" value="2.0" placeholder="المقدار">
+                        </div>
+                        <div>
+                            <label class="routine-input-label">الوحدة:</label>
+                            <div class="routine-unit-group" id="runit-sanad">
+                                <label class="routine-unit-option is-selected">
+                                    <input type="radio" name="runit-opt-sanad" value="0" checked onchange="setRoutineUnitOption('sanad', 0)">
+                                    <span>صفحات</span>
+                                </label>
+                                <label class="routine-unit-option">
+                                    <input type="radio" name="runit-opt-sanad" value="1" onchange="setRoutineUnitOption('sanad', 1)">
+                                    <span>آيات</span>
+                                </label>
+                                <label class="routine-unit-option">
+                                    <input type="radio" name="runit-opt-sanad" value="2" onchange="setRoutineUnitOption('sanad', 2)">
+                                    <span>أجزاء</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
             <!-- 1. حفظ جديد (Memorization) -->
             <div class="routine-wird-card type-memorization" id="rcard-memorization">
                 <div class="routine-card-header">
@@ -209,6 +258,7 @@
                     </div>
                 </div>
             </div>
+            }
 
         </div>
 

@@ -1,0 +1,338 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+<!-- Load Drawer Styles -->
+<link rel="stylesheet" href="~/css/teacher/shared.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/teacher/drawer.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/teacher/modals/wirdAssignmentModal.css" asp-append-version="true" />
+
+<link rel="stylesheet" href="~/css/teacher/sanad-drawer.css" asp-append-version="true" />
+
+<!-- Backdrop overlay for Drawer & Mobile Bottom Sheet -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeWirdDrawer()"></div>
+
+<!-- Offcanvas Drawer Panel / Mobile Bottom Sheet -->
+<div class="drawer-panel" id="drawerPanel" role="dialog" aria-modal="true" aria-labelledby="drawerStudentName">
+
+    <!-- Touch Grab Handle for Mobile Phones -->
+    <div class="drawer-mobile-handle" onclick="closeWirdDrawer()" title="سحب أو نقر للإغلاق"></div>
+
+    <!-- Drawer Header: Student Identity Profile & Track Badge -->
+    <div class="drawer-header">
+        <div class="drawer-student-profile">
+            <div class="drawer-student-avatar" id="drawerAvatar">
+                <i class='bx bx-user'></i>
+            </div>
+            <div class="drawer-student-meta">
+                <h3 id="drawerStudentName">اسم الطالب</h3>
+                <span class="drawer-student-subtitle" id="drawerStudentIndex">
+                    <span id="drawerStudentCounter">طالب 1 من 1</span>
+                    <span id="drawerStudentLevelTag" style="margin-right: 6px;"></span>
+                </span>
+                <!-- Track Badge in Drawer Header -->
+                <div class="track-badge-header" id="drawerSanadTrackBadge">
+                    <i class='bx bx-book-reader'></i>
+                    <strong id="drawerTrackRiwaya">رواية حفص</strong>
+                    <span id="drawerTrackMode">غيباً</span>
+                    <span class="badge bg-primary" id="drawerTrackProgress" style="background:#2563eb;color:#fff;padding:2px 6px;border-radius:10px;">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="drawer-close-btn" onclick="closeWirdDrawer()" title="@Localizer["Cancel"]">
+            <i class='bx bx-x'></i>
+        </button>
+    </div>
+
+    <!-- Quick Action Buttons -->
+    <div class="drawer-quick-actions">
+        <button type="button" class="btn btn-quick-action" id="btnAutoComputeWirds" onclick="autoComputeNextWirds(this)"
+                title="استكمال نطاق الآيات تلقائياً من حيث انتهى الطالب في آخر جلسة مقبولة">
+            <i class='bx bx-sync' style="color: #0284c7;"></i>
+            <span>استكمال من الأمس</span>
+        </button>
+        <button type="button" class="btn btn-quick-action" onclick="showBaselinePresetInfo()"
+                title="معلومات وتخصيص وتيرة الجلسات المعتادة">
+            <i class='bx bx-slider-alt' style="color: #64748b;"></i>
+            <span>ضبط وتيرة الجلسة</span>
+        </button>
+    </div>
+
+    <!-- Notice if Student has no open track -->
+    <div id="drawerStartTrackPrompt" style="display:none; margin: 12px 16px; padding: 12px; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 8px; color: #92400e; font-size: 0.85rem;">
+        <i class='bx bx-info-circle'></i> الطالب ليس لديه مسار إسناد/إجازة نشط في هذه الحلقة. يمكنك بدء مسار جديد له من قائمة الشعبة.
+    </div>
+
+    <!-- Form container -->
+    <form id="wirdAssignmentForm" method="post"
+          style="display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden;">
+        <input type="hidden" id="StudentId" name="StudentId" />
+        <input type="hidden" id="ClassId" name="ClassId" value="@(ViewBag.ClassId ?? Context.Request.Cookies["selectedClassId"])" />
+        <input type="hidden" id="BatchPayloadJson" name="BatchPayloadJson" />
+
+        <!-- Drawer Body with Single Sanad Card -->
+        <div class="drawer-body" id="drawerWirdsList">
+
+            <!-- Card: العرض على الشيخ (Sanad Session) -->
+            <div class="drawer-wird-box type-memorization" id="wbox-sanad" data-type="sanad">
+                <div class="drawer-wird-header">
+                    <div class="drawer-wird-title" style="color: #2563eb;">
+                        <i class='bx bx-book-reader' style="font-size: 1.25rem;"></i>
+                        <span>جلسة العرض على الشيخ</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="wird-status-label" id="wstatus-sanad"
+                              style="font-size: 0.74rem; font-weight: 700; color: #16a34a;">مفعل</span>
+                        <label class="switch" style="transform: scale(0.8); transform-origin: left center;">
+                            <input type="checkbox" id="wtoggle-sanad" checked
+                                   onchange="toggleWirdCard('sanad', this.checked)">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Session Mode Selector (New session vs Edit existing today session) -->
+                <div id="sanadSessionModeRow" style="display: none; margin: 10px 0 14px 0; padding: 8px 12px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                    <div style="font-size: 0.8rem; font-weight: 700; color: #1e40af;">
+                        <i class='bx bx-info-circle'></i> الطالب لديه جلسة مسجلة مسبقاً اليوم:
+                    </div>
+                    <div style="display: inline-flex; gap: 4px; background: #ffffff; padding: 2px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                        <button type="button" id="btnModeNewSession" class="btn btn-sm" style="font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border: none; border-radius: 4px; background: #2563eb; color: #ffffff;" onclick="setSanadDrawerMode('new')">
+                            <i class='bx bx-plus'></i> جلسة إضافية جديدة
+                        </button>
+                        <button type="button" id="btnModeEditSession" class="btn btn-sm" style="font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border: none; border-radius: 4px; background: transparent; color: #475569;" onclick="setSanadDrawerMode('edit')">
+                            <i class='bx bx-edit'></i> تعديل الجلسة الحالية
+                        </button>
+                    </div>
+                </div>
+
+                <div class="drawer-fields-grid">
+                    <div class="field-item">
+                        <label class="compact-label" for="amount-sanad">المقدار المعروض:</label>
+                        <input type="number" step="any" min="0.1" class="form-control form-control-prominent"
+                               id="amount-sanad" value="" placeholder="المقدار"
+                               oninput="onAmountChanged('sanad', this.value)">
+                    </div>
+
+                    <div class="field-item">
+                        <label class="compact-label">الوحدة:</label>
+                        <div class="unit-radio-group" id="unitGroup-sanad" role="radiogroup">
+                            <label class="unit-radio-option is-selected" id="opt-sanad-0">
+                                <input type="radio" name="unit-sanad" value="0" checked
+                                       onchange="onUnitChanged('sanad', 0)">
+                                <span class="unit-radio-circle"></span>
+                                <span>صفحات</span>
+                            </label>
+                            <label class="unit-radio-option" id="opt-sanad-1">
+                                <input type="radio" name="unit-sanad" value="1"
+                                       onchange="onUnitChanged('sanad', 1)">
+                                <span class="unit-radio-circle"></span>
+                                <span>آيات</span>
+                            </label>
+                            <label class="unit-radio-option" id="opt-sanad-2">
+                                <input type="radio" name="unit-sanad" value="2"
+                                       onchange="onUnitChanged('sanad', 2)">
+                                <span class="unit-radio-circle"></span>
+                                <span>أجزاء</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Equivalent Pages (visible only when unit == 1 / Ayahs) -->
+                <div class="equivalent-pages-box" id="equivGroup-sanad"
+                     style="display: none; margin: 8px 0; padding: 8px 12px; background: rgba(255, 255, 255, 0.95); border: 1px dashed #93c5fd; border-radius: var(--radius-md, 8px);">
+                    <label class="compact-label" style="margin-bottom: 4px; color: #1d4ed8;">ما يعادله بالصفحات تقريباً:</label>
+                    <div class="equivalent-pages-chips" style="margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap;">
+                        <button type="button" class="chip" data-val="0.2" onclick="setEquivalentPageChip('sanad', 0.2)">0.2</button>
+                        <button type="button" class="chip" data-val="0.25" onclick="setEquivalentPageChip('sanad', 0.25)">¼</button>
+                        <button type="button" class="chip is-active" data-val="0.5" onclick="setEquivalentPageChip('sanad', 0.5)">½</button>
+                        <button type="button" class="chip" data-val="0.75" onclick="setEquivalentPageChip('sanad', 0.75)">¾</button>
+                        <button type="button" class="chip" data-val="1" onclick="setEquivalentPageChip('sanad', 1)">1</button>
+                        <button type="button" class="chip" data-val="1.5" onclick="setEquivalentPageChip('sanad', 1.5)">1.5</button>
+                        <button type="button" class="chip" data-val="2" onclick="setEquivalentPageChip('sanad', 2)">2</button>
+                    </div>
+                </div>
+
+                <!-- Quran Range -->
+                <div class="drawer-range-grid">
+                    <div class="range-box">
+                        <label class="compact-label">من سورة وآية:</label>
+                        <div style="display: flex; gap: 6px;">
+                            <select class="form-control surah-select" id="fromSurah-sanad">
+                                @await Html.PartialAsync("_SurahOptions")
+                            </select>
+                            <input type="text" class="form-control ayah-input" id="fromAyah-sanad"
+                                   placeholder="الآية" value="">
+                        </div>
+                    </div>
+                    <div class="range-box">
+                        <label class="compact-label">إلى سورة وآية:</label>
+                        <div style="display: flex; gap: 6px;">
+                            <select class="form-control surah-select" id="toSurah-sanad">
+                                @await Html.PartialAsync("_SurahOptions")
+                            </select>
+                            <input type="text" class="form-control ayah-input" id="toAyah-sanad"
+                                   placeholder="الآية" value="">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Touch Rating Bar -->
+                <div class="wird-rating-group" id="ratingGroup-sanad">
+                    <div class="wird-rating-header">
+                        <div class="wird-rating-title">
+                            <i class='bx bxs-award'></i>
+                            <span>تقييم إتقان التسميع:</span>
+                        </div>
+                        <div class="wird-rating-header-actions">
+                            <span class="wird-rating-badge rate-none" id="ratingBadge-sanad">لم يُسمّع / لم يُقيّم بعد</span>
+                            <button type="button" class="btn-rating-clear is-hidden" id="ratingClear-sanad"
+                                    style="display: none;" onclick="clearWirdRating('sanad')" title="إلغاء التقييم">
+                                <i class='bx bx-x'></i> مسح
+                            </button>
+                        </div>
+                    </div>
+                    <div class="wird-rating-options-grid" role="radiogroup">
+                        <button type="button" class="rating-pill-btn rate-excellent" data-grade="excellent"
+                                data-status="5" onclick="setRatingGrade('sanad', 'excellent', 5)">
+                            <span class="rating-icon"><i class='bx bxs-star'></i></span>
+                            <span class="rating-text">ممتاز</span>
+                            <span class="rating-hint">إتقان تام</span>
+                        </button>
+                        <button type="button" class="rating-pill-btn rate-very_good" data-grade="very_good"
+                                data-status="4" onclick="setRatingGrade('sanad', 'very_good', 4)">
+                            <span class="rating-icon"><i class='bx bxs-like'></i></span>
+                            <span class="rating-text">جيد جداً</span>
+                            <span class="rating-hint">أخطاء يسيرة</span>
+                        </button>
+                        <button type="button" class="rating-pill-btn rate-good" data-grade="good" data-status="3"
+                                onclick="setRatingGrade('sanad', 'good', 3)">
+                            <span class="rating-icon"><i class='bx bx-check-circle'></i></span>
+                            <span class="rating-text">جيد</span>
+                            <span class="rating-hint">أخطاء متوسطة</span>
+                        </button>
+                        <button type="button" class="rating-pill-btn rate-acceptable" data-grade="acceptable" data-status="2"
+                                onclick="setRatingGrade('sanad', 'acceptable', 2)">
+                            <span class="rating-icon"><i class='bx bx-minus-circle'></i></span>
+                            <span class="rating-text">مقبول</span>
+                            <span class="rating-hint">تردد وأخطاء</span>
+                        </button>
+                        <button type="button" class="rating-pill-btn rate-weak" data-grade="weak" data-status="1"
+                                onclick="setRatingGrade('sanad', 'weak', 1)">
+                            <span class="rating-icon"><i class='bx bx-error-circle'></i></span>
+                            <span class="rating-text">ضعيف</span>
+                            <span class="rating-hint">يحتاج مراجعة</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sanad Extras: Mistake Counters & Result -->
+                <div class="sanad-extras-container">
+                    <div>
+                        <span class="compact-label" style="margin-bottom: 6px; display: block;">أخطاء التسميع والعرض:</span>
+                        <div class="sanad-counters-grid">
+                            <div class="sanad-counter-card">
+                                <span class="sanad-counter-label">لحن جلي</span>
+                                <div class="sanad-counter-control">
+                                    <button type="button" class="sanad-counter-btn" onclick="changeMistakeCount('majorMistakes-sanad', -1)">-</button>
+                                    <input type="number" min="0" id="majorMistakes-sanad" class="sanad-counter-input" value="0">
+                                    <button type="button" class="sanad-counter-btn" onclick="changeMistakeCount('majorMistakes-sanad', 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="sanad-counter-card">
+                                <span class="sanad-counter-label">لحن خفي</span>
+                                <div class="sanad-counter-control">
+                                    <button type="button" class="sanad-counter-btn" onclick="changeMistakeCount('minorMistakes-sanad', -1)">-</button>
+                                    <input type="number" min="0" id="minorMistakes-sanad" class="sanad-counter-input" value="0">
+                                    <button type="button" class="sanad-counter-btn" onclick="changeMistakeCount('minorMistakes-sanad', 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="sanad-counter-card">
+                                <span class="sanad-counter-label">فتح وتنبيه</span>
+                                <div class="sanad-counter-control">
+                                    <button type="button" class="sanad-counter-btn" onclick="changeMistakeCount('prompts-sanad', -1)">-</button>
+                                    <input type="number" min="0" id="prompts-sanad" class="sanad-counter-input" value="0">
+                                    <button type="button" class="sanad-counter-btn" onclick="changeMistakeCount('prompts-sanad', 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result Decision -->
+                    <div>
+                        <span class="compact-label" style="margin-bottom: 6px; display: block;">قرار الشيخ للجلسة:</span>
+                        <div class="sanad-results-row">
+                            <span class="sanad-result-chip is-active" data-result="1" onclick="selectSanadResult(this)">
+                                <i class='bx bx-check'></i> مقبول ومتقن
+                            </span>
+                            <span class="sanad-result-chip" data-result="2" onclick="selectSanadResult(this)">
+                                <i class='bx bx-info-circle'></i> مقبول مع ملاحظات
+                            </span>
+                            <span class="sanad-result-chip" data-result="3" onclick="selectSanadResult(this)">
+                                <i class='bx bx-refresh'></i> إعادة المقدار
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Continuity Override Reason -->
+                    <div>
+                        <label class="compact-label" for="continuityOverride-sanad">مبرر الانقطاع أو التخطي (إن وجد):</label>
+                        <input type="text" id="continuityOverride-sanad" class="form-control"
+                                placeholder="اكتب التبرير في حال عدم استكمال التسميع من آخر آية مقبولة...">
+                    </div>
+                </div>
+
+                <!-- Notes & Upcoming -->
+                <div class="drawer-notes-upcoming-row" style="margin-top: 12px;">
+                    <div class="notes-input-box">
+                        <input type="text" class="form-control" id="note-sanad"
+                                placeholder="ملاحظة أو توجيه الشيخ للجلسة..."
+                                oninput="onNoteChanged('sanad', this.value)">
+                    </div>
+                    <label class="upcoming-checkbox-label">
+                        <input type="checkbox" id="isUpcoming-sanad"
+                                onchange="toggleUpcomingWird('sanad', this.checked)">
+                        <span>جلسة قادمة (تكليف)</span>
+                    </label>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Sticky Drawer Footer Stepper -->
+        <div class="drawer-footer">
+            <button type="button" class="btn btn-outline drawer-prev-btn" id="drawerPrevBtn" onclick="prevStudent()"
+                    title="الانتقال للطالب السابق مع حفظ مسودة الطالب الحالي">
+                <i class='bx bx-chevron-right'></i> السابق
+            </button>
+            <button type="button" class="btn btn-outline drawer-save-btn" id="drawerSaveBtn"
+                    onclick="saveDrawerWirds(true)" title="حفظ جلسة هذا الطالب فقط">
+                <i class='bx bx-check'></i> حفظ فقط
+            </button>
+            <button type="button" class="btn btn-primary drawer-save-next-btn" id="drawerSaveNextBtn"
+                    onclick="saveAndNextStudent()" title="حفظ والانتقال الفوري للطالب التالي">
+                <span id="drawerNextBtnText">حفظ والتالي</span> <i class='bx bx-chevron-left'></i>
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Toast Container for instant notifications -->
+<div class="drawer-toast-container toast-container" id="drawerToastContainer"></div>
+
+<!-- SweetAlert & Modular Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="~/js/teacher_portal/quranData.js" asp-append-version="true"></script>
+<!-- 1. Sanad Drawer Config loaded FIRST to override WIRD_TYPE_CONFIG & endpoints -->
+<script src="~/js/teacher_portal/modals/sanad_drawer/sanadDrawerConfig.js" asp-append-version="true"></script>
+<!-- 2. Shared Drawer Scripts -->
+<script src="~/js/teacher_portal/modals/wird_drawer/wirdState.js" asp-append-version="true"></script>
+<script src="~/js/teacher_portal/modals/wird_drawer/wirdForm.js" asp-append-version="true"></script>
+<script src="~/js/teacher_portal/modals/wird_drawer/autoComputeNextWirds.js" asp-append-version="true"></script>
+<script src="~/js/teacher_portal/modals/wird_drawer/wirdActions.js" asp-append-version="true"></script>
+<script src="~/js/teacher_portal/modals/wird_drawer/wirdService.js" asp-append-version="true"></script>
+<script src="~/js/teacher_portal/modals/wird_drawer/wirdRenderer.js" asp-append-version="true"></script>
+<script src="~/js/teacher_portal/modals/wird_drawer/wirdNavigation.js" asp-append-version="true"></script>
+<script src="~/js/teacher_portal/modals/wird_drawer/wirdDrawer.js" asp-append-version="true"></script>
+

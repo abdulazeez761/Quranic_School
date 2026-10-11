@@ -117,26 +117,6 @@ namespace Hafiz.Infrastructure.Services.Dashboard
                 .ToListAsync();
         }
 
-        private static bool IsSanadWird(RawWirdRow r)
-        {
-            var pType = r.ProgramType ?? r.FallbackProgramType;
-            if (pType == Hafiz.Domain.Enums.ProgramType.Sanad || pType == Hafiz.Domain.Enums.ProgramType.Ijaza)
-                return true;
-
-            if (!string.IsNullOrEmpty(r.ClassName) &&
-                (r.ClassName.Contains("سند") || r.ClassName.Contains("إسناد") || r.ClassName.Contains("إجازة") ||
-                 r.ClassName.Contains("sanad", StringComparison.OrdinalIgnoreCase) || r.ClassName.Contains("ijaza", StringComparison.OrdinalIgnoreCase)))
-                return true;
-
-            var pName = r.ProgramName ?? r.FallbackProgramName;
-            if (!string.IsNullOrEmpty(pName) &&
-                (pName.Contains("سند") || pName.Contains("إسناد") || pName.Contains("إجازة") ||
-                 pName.Contains("sanad", StringComparison.OrdinalIgnoreCase) || pName.Contains("ijaza", StringComparison.OrdinalIgnoreCase)))
-                return true;
-
-            return false;
-        }
-
         private async Task<List<DashboardActivityItem>> FetchQuranWirdsAsync(
             Guid? instituteId,
             DateTime from,
@@ -144,9 +124,8 @@ namespace Hafiz.Infrastructure.Services.Dashboard
         )
         {
             var rows = await FetchRawWirdRowsAsync(instituteId, from, toExclusive);
-            var quranRows = rows.Where(r => !IsSanadWird(r));
 
-            return quranRows.Select(r => new DashboardActivityItem
+            return rows.Select(r => new DashboardActivityItem
             {
                 Kind = r.Type switch
                 {
@@ -179,33 +158,41 @@ namespace Hafiz.Infrastructure.Services.Dashboard
             DateTime toExclusive
         )
         {
-            var rows = await FetchRawWirdRowsAsync(instituteId, from, toExclusive);
-            var sanadRows = rows.Where(r => IsSanadWird(r));
+            var query = instituteId.HasValue
+                ? _context.SanadSessions.Where(s => s.Student.StudentInfo.InstituteId == instituteId)
+                : _context.SanadSessions.AsQueryable();
 
-            return sanadRows.Select(r => new DashboardActivityItem
+            var sessions = await query
+                .Where(s => s.AssignedDate >= from && s.AssignedDate < toExclusive)
+                .OrderByDescending(s => s.AssignedDate)
+                .Take(PerSourceCap)
+                .Select(s => new
+                {
+                    s.AssignedDate,
+                    s.Amount,
+                    s.AmountUnit,
+                    First = s.Student.StudentInfo.FirstName,
+                    Second = s.Student.StudentInfo.SecondName,
+                    ClassName = s.Class != null ? s.Class.Name : string.Empty,
+                    TrackType = s.Track != null ? s.Track.TrackType : Hafiz.Domain.Enums.SanadTrackType.Sanad,
+                    RiwayaName = s.Track != null && s.Track.Riwaya != null ? s.Track.Riwaya.DisplayName : string.Empty
+                })
+                .ToListAsync();
+
+            return sessions.Select(s => new DashboardActivityItem
             {
-                Kind = r.Type switch
-                {
-                    AssignmentType.Memorization => DashboardActivityKind.SanadMemorization,
-                    AssignmentType.Revision => DashboardActivityKind.SanadRevision,
-                    AssignmentType.Tajwid => DashboardActivityKind.SanadTajwid,
-                    _ => DashboardActivityKind.SanadMemorization,
-                },
-                Title = r.Type switch
-                {
-                    AssignmentType.Memorization => "ورد إسناد (حفظ)",
-                    AssignmentType.Revision => "ورد إسناد (مراجعة)",
-                    AssignmentType.Tajwid => "ورد إسناد (تجويد)",
-                    _ => "ورد إسناد جديد",
-                },
+                Kind = DashboardActivityKind.SanadMemorization,
+                Title = s.TrackType == Hafiz.Domain.Enums.SanadTrackType.Ijaza
+                    ? "جلسة إجازة قرآنية"
+                    : "جلسة عرض وسند",
                 Subtitle = DashboardActivityFormatter.BuildWirdSubtitle(
-                    r.First,
-                    r.Second,
-                    r.ClassName,
-                    r.Amount,
-                    r.AmountUnit
+                    s.First,
+                    s.Second,
+                    string.IsNullOrEmpty(s.ClassName) ? s.RiwayaName : $"{s.ClassName} - {s.RiwayaName}",
+                    s.Amount,
+                    s.AmountUnit
                 ),
-                Timestamp = r.AssignedDate,
+                Timestamp = s.AssignedDate,
             }).ToList();
         }
 

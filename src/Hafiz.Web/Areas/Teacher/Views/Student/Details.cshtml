@@ -3,6 +3,7 @@
 @using Hafiz.DTOs.Student
 @using Hafiz.Common.Helper
 @using System.Security.Claims
+@using Hafiz.Application.DTO.Sanad
 @model StudentDetailsViewModel
 
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
@@ -20,6 +21,15 @@
     var reviewedPages = Model.Student.ReviewedPages;
     var (reviewedJuzDisplay, reviewedPagesRemainder) = WirdPageCalculator.SplitJuzAndPages(reviewedPages);
     var totalTajwidPages = WirdPageCalculator.TotalTajwidPages(Model.Student);
+
+    // Sanad & Matn metrics and achievements
+    var sanadProfile = Model.SanadProfile ?? (ViewBag.SanadProfile as StudentSanadProfileDto);
+    var activeTrack = sanadProfile?.ActiveTrack;
+    var grantedSanads = sanadProfile?.GrantedSanads ?? new List<StudentSanadDto>();
+    var sanadSessions = Model.SanadSessions ?? sanadProfile?.RecentSessions ?? new List<SanadSessionDto>();
+    var sanadEvaluations = Model.SanadEvaluations ?? new List<SanadEvaluationDto>();
+    var sanadCount = grantedSanads.Count;
+    var completedMatnCount = Model.MatnProgresses?.Count(p => p.StudyStatus == StudyStatus.Completed || p.MemorizationStatus == MemorizationStatus.Memorized) ?? 0;
 }
 
 <link rel="stylesheet" href="~/css/teacher/Students.css" asp-append-version="true" />
@@ -58,10 +68,28 @@
                             <i class='bx bxs-award'></i> @Localizer["Hafiz"]
                         </span>
                     }
+                    @if (sanadCount > 0)
+                    {
+                        <span class="sanad-badge-hero" title="مُجاز بالسند القرآني المتصل">
+                            <i class='bx bxs-certification'></i> مُجاز بالسند (@sanadCount @(sanadCount == 1 ? "إجازة" : "إجازات"))
+                        </span>
+                    }
                 </h1>
                 <div class="student-meta-chips">
                     <span class="meta-chip"><i class='bx bx-cake'></i> @age @Localizer["Years"]</span>
                     <span class="meta-chip"><i class='bx bx-medal'></i> @Localizer[Model.Student.TajwidLevel.ToString()]</span>
+                    @if (activeTrack != null)
+                    {
+                        <span class="meta-chip meta-chip-sanad" title="المسار القرآني النشط">
+                            <i class='bx bx-award'></i> مسار إسناد: @activeTrack.RiwayaName (@activeTrack.ProgressPercentage%)
+                        </span>
+                    }
+                    @if (completedMatnCount > 0)
+                    {
+                        <span class="meta-chip meta-chip-matn" title="المتون العلمية المنجزة">
+                            <i class='bx bx-bookmarks'></i> @completedMatnCount متون منجزة
+                        </span>
+                    }
                     @if (!string.IsNullOrEmpty(Model.Student.StudentInfo.PhoneNumber))
                     {
                         <span class="meta-chip"><i class='bx bx-phone'></i> @Model.Student.StudentInfo.PhoneNumber</span>
@@ -97,7 +125,7 @@
         </div>
     </div>
 
-    <!-- Memorization & Review Stats Grid -->
+    <!-- Student Achievements & Stats Grid -->
     <div class="progress-stats-row">
         <div class="progress-stat-card stat-memorized">
             <div class="progress-stat-icon"><i class='bx bx-bookmark-check'></i></div>
@@ -143,10 +171,73 @@
                 <div class="progress-stat-sub">@Localizer["CompletedTajwidWirds"]</div>
             </div>
         </div>
+
+        <!-- Sanad Track Progress Achievement Card -->
+        <div class="progress-stat-card stat-sanad-track">
+            <div class="progress-stat-icon"><i class='bx bx-award'></i></div>
+            <div class="progress-stat-body">
+                <div class="progress-stat-label">مسار الإسناد النشط</div>
+                <div class="progress-stat-value">@(activeTrack != null ? $"{activeTrack.ProgressPercentage}%" : "—")</div>
+                <div class="progress-stat-sub">
+                    @(activeTrack != null ? $"{activeTrack.RiwayaName} ({activeTrack.CompletedPages:0.#} صفحة)" : "لا يوجد مسار نشط")
+                </div>
+            </div>
+        </div>
+
+        <!-- Granted Sanads & Ijazas Achievement Card -->
+        <div class="progress-stat-card stat-sanad-granted">
+            <div class="progress-stat-icon"><i class='bx bxs-certification'></i></div>
+            <div class="progress-stat-body">
+                <div class="progress-stat-label">الأسانيد والإجازات المعتمدة</div>
+                <div class="progress-stat-value">@sanadCount</div>
+                <div class="progress-stat-sub">
+                    @(sanadCount > 0 ? "شهادات إسناد معتمدة مسجلة" : "قيد المتابعة والإتمام")
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Section Navigation Jump Bar -->
+    <div class="details-nav-tabs-wrapper">
+        <div class="details-nav-tabs" id="detailsSectionTabs">
+            <button type="button" class="details-nav-tab-btn active" data-tab-target="all">
+                <i class='bx bx-grid-alt'></i>
+                <span>عرض الكل</span>
+            </button>
+            <button type="button" class="details-nav-tab-btn" data-tab-target="section-info">
+                <i class='bx bx-user'></i>
+                <span>البيانات الأكاديمية</span>
+            </button>
+            <button type="button" class="details-nav-tab-btn" data-tab-target="section-wirds">
+                <i class='bx bx-book-open'></i>
+                <span>الأوراد القرآنية</span>
+                <span class="tab-badge">@Model.TotalWirds</span>
+            </button>
+            <button type="button" class="details-nav-tab-btn" data-tab-target="section-matn">
+                <i class='bx bx-bookmarks'></i>
+                <span>المتون العلمية</span>
+                <span class="tab-badge">@(Model.MatnProgresses?.Count ?? 0)</span>
+            </button>
+            <button type="button" class="details-nav-tab-btn" data-tab-target="section-sanad">
+                <i class='bx bx-award'></i>
+                <span>سجل وتاريخ الإسناد</span>
+                <span class="tab-badge" style="background: rgba(124, 58, 237, 0.15); color: #7c3aed;">
+                    @(sanadSessions.Count + sanadCount + (activeTrack != null ? 1 : 0))
+                </span>
+            </button>
+            <button type="button" class="details-nav-tab-btn" data-tab-target="section-notes">
+                <i class='bx bx-message-square-detail'></i>
+                <span>ملاحظات ولي الأمر</span>
+                @if (ViewBag.ParentNotes is IEnumerable<Hafiz.Models.ParentNote> notesCountList)
+                {
+                    <span class="tab-badge">@notesCountList.Count()</span>
+                }
+            </button>
+        </div>
     </div>
 
     <!-- Information Cards Grid -->
-    <div class="details-container">
+    <div class="details-container" id="section-info">
         <!-- Academic Info -->
         <div class="info-card">
             <h3 class="info-card-header">
@@ -167,6 +258,21 @@
                 <span class="info-label">@Localizer["TajwidLevel"]:</span>
                 <span class="info-value">@Localizer[Model.Student.TajwidLevel.ToString()]</span>
             </div>
+            <div class="info-row">
+                <span class="info-label">مسار الإسناد:</span>
+                <span class="info-value">
+                    @(activeTrack != null ? $"{activeTrack.RiwayaName} ({activeTrack.StatusName})" : (sanadCount > 0 ? "أتم مسار الإسناد" : "غير مسجل بمسار إسناد نشط"))
+                </span>
+            </div>
+            @if (sanadCount > 0)
+            {
+                <div class="info-row">
+                    <span class="info-label">الإجازات المعتمدة:</span>
+                    <span class="info-value text-success fw-bold">
+                        <i class='bx bx-award text-success me-1'></i> @sanadCount @(sanadCount == 1 ? "إجازة معتمدة" : "إجازات معتمدة")
+                    </span>
+                </div>
+            }
             <div class="info-row">
                 <span class="info-label">@Localizer["Gender"]:</span>
                 <span class="info-value">@Localizer[Model.Student.sex.ToString()]</span>
@@ -206,7 +312,7 @@
     </div>
 
     <!-- Wirds Section -->
-    <div class="wirds-section">
+    <div class="wirds-section" id="section-wirds">
         <div class="t-section-header">
             <h3 class="t-section-title">
                 <i class='bx bx-list-check'></i>
@@ -239,7 +345,7 @@
                                     @await Html.PartialAsync("_UpcomingBadge")
                                 }
                                 <span class="wird-status-badge @(wird.IsCompleted ? "status-completed" : wird.Status == AssignmentStatus.notSet ? "status-pending" : "")">
-                                    @Localizer[wird.Status.ToString()]
+                                    @Formatting.GetLocalizedStatusName(wird.Status)
                                 </span>
                             </div>
                         </div>
@@ -362,7 +468,7 @@
     </div>
 
     <!-- سجل إنجاز واختبارات المتون المقررة -->
-    <div class="matn-matrix-card mb-4">
+    <div class="matn-matrix-card mb-4" id="section-matn">
         <div class="matn-matrix-header">
             <div class="matn-matrix-header-title">
                 <div class="matn-title-icon">
@@ -548,8 +654,319 @@
         }
     </div>
 
+    <!-- =================================================================== -->
+    <!-- سجل وتاريخ مسار الإسناد والإجازة القرآنية للطالب                     -->
+    <!-- =================================================================== -->
+    <div class="sanad-history-card mb-4" id="section-sanad">
+        <div class="sanad-card-header">
+            <div class="sanad-header-title">
+                <div class="sanad-title-icon">
+                    <i class='bx bx-award'></i>
+                </div>
+                <div>
+                    <h4 class="sanad-main-title">سجل وتاريخ مسار الإسناد والإجازة القرآنية</h4>
+                    <span class="sanad-subtitle">متابعة جلسات العرض والتسميع بالسند المتصل، رصد الأخطاء واللحون، وتاريخ الأسانيد والإجازات المعتمدة</span>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                @if (activeTrack != null)
+                {
+                    <span class="t-badge t-badge-sanad">
+                        <i class='bx bx-book-reader'></i>
+                        <span>مسار نشط: @activeTrack.RiwayaName</span>
+                    </span>
+                }
+                @if (sanadCount > 0)
+                {
+                    <span class="t-badge" style="background:#fefce8;color:#a16207;border:1px solid #fef08a;">
+                        <i class='bx bxs-award'></i>
+                        <span>@sanadCount @(sanadCount == 1 ? "إجازة معتمدة" : "إجازات معتمدة")</span>
+                    </span>
+                }
+            </div>
+        </div>
+
+        @if (activeTrack != null)
+        {
+            <!-- Active Track Spotlight Card -->
+            <div class="sanad-active-track-banner">
+                <div class="sanad-track-top">
+                    <div class="sanad-track-riwaya">
+                        <i class='bx bx-book-bookmark'></i>
+                        <span>المسار القرآني النشط: @activeTrack.RiwayaName</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span class="sanad-track-status-pill">
+                            <i class='bx bx-check-circle me-1'></i> @activeTrack.StatusName
+                        </span>
+                        <span class="sanad-track-status-pill" style="background: rgba(255,255,255,0.15);">
+                            @activeTrack.TrackTypeName (@activeTrack.RecitationModeName)
+                        </span>
+                    </div>
+                </div>
+
+                <div class="sanad-track-meta-grid">
+                    <div class="track-meta-item">
+                        <span class="meta-k">الشيخ المجيز</span>
+                        <span class="meta-v">@(string.IsNullOrEmpty(activeTrack.MujizTeacherName) ? "غير محدد" : activeTrack.MujizTeacherName)</span>
+                    </div>
+                    <div class="track-meta-item">
+                        <span class="meta-k">الحلقة / الشعبة</span>
+                        <span class="meta-v">@activeTrack.ClassName</span>
+                    </div>
+                    <div class="track-meta-item">
+                        <span class="meta-k">نطاق الإسناد</span>
+                        <span class="meta-v">@activeTrack.ScopeName</span>
+                    </div>
+                    <div class="track-meta-item">
+                        <span class="meta-k">تاريخ البدء</span>
+                        <span class="meta-v">@activeTrack.StartedAt.ToString("yyyy-MM-dd")</span>
+                    </div>
+                    @if (activeTrack.LastSurah.HasValue)
+                    {
+                        <div class="track-meta-item">
+                            <span class="meta-k">آخر موضع معروض</span>
+                            <span class="meta-v">سورة @activeTrack.LastSurahName (آية @activeTrack.LastAyah)</span>
+                        </div>
+                    }
+                    <div class="track-meta-item">
+                        <span class="meta-k">الصفحات المنجزة</span>
+                        <span class="meta-v">@activeTrack.CompletedPages.ToString("0.#") من @activeTrack.TotalPages صفحة</span>
+                    </div>
+                </div>
+
+                <!-- Track Progress Bar -->
+                <div class="sanad-track-progress-wrap">
+                    <div class="track-progress-info">
+                        <span>نسبة إنجاز الختمة بالسند</span>
+                        <span>@activeTrack.ProgressPercentage% (@activeTrack.CompletedPages.ToString("0.#") / @activeTrack.TotalPages صفحة)</span>
+                    </div>
+                    <div class="track-progress-bar-bg">
+                        <div class="track-progress-bar-fill" style="width: @activeTrack.ProgressPercentage%;"></div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Sanad Recitation Sessions Data Table (جدول وتاريخ جلسات العرض والتسميع) -->
+        <div class="sanad-sessions-container mt-2">
+            <div class="sanad-sub-header">
+                <h5 class="sanad-sub-title">
+                    <i class='bx bx-history text-primary'></i>
+                    <span>جدول وسجل جلسات العرض والتسميع للسند</span>
+                    <span class="badge rounded-pill bg-light text-dark border">@sanadSessions.Count جلسة</span>
+                </h5>
+            </div>
+
+            @if (sanadSessions.Any())
+            {
+                <div class="table-responsive">
+                    <table class="sanad-table">
+                        <thead>
+                            <tr>
+                                <th style="min-width: 110px;">التاريخ</th>
+                                <th style="min-width: 220px;">الموضع القرآني المعروض</th>
+                                <th style="min-width: 90px;" class="text-center">المقدار</th>
+                                <th style="min-width: 180px;" class="text-center">الضبط واللحون</th>
+                                <th style="min-width: 100px;" class="text-center">التقدير</th>
+                                <th style="min-width: 130px;" class="text-center">النتيجة</th>
+                                <th style="min-width: 180px;">ملاحظات المعلم</th>
+                                <th style="min-width: 130px;">الشيخ / الراصد</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var sess in sanadSessions.OrderByDescending(s => s.AssignedDate))
+                            {
+                                var fromStr = sess.FromSurah.HasValue ? $"سورة {sess.FromSurahName}" + (!string.IsNullOrEmpty(sess.FromAyah) ? $" (آية {sess.FromAyah})" : "") : "";
+                                var toStr = sess.ToSurah.HasValue ? $"سورة {sess.ToSurahName}" + (sess.ToAyah.HasValue ? $" (آية {sess.ToAyah})" : "") : "";
+
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">@sess.AssignedDate.ToString("yyyy-MM-dd")</div>
+                                        <small class="text-muted">@sess.AssignedDate.ToString("ddd", new System.Globalization.CultureInfo("ar-SA"))</small>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(fromStr) || !string.IsNullOrEmpty(toStr))
+                                        {
+                                            <div class="fw-bold text-dark">
+                                                <span>من: @fromStr</span>
+                                                <br />
+                                                <span>إلى: @toStr</span>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">غير محدد</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="fw-bold">@(sess.EquivalentPages?.ToString("0.#") ?? sess.Amount?.ToString("0.#") ?? "—")</span>
+                                        <small class="text-muted d-block">صفحة</small>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-flex align-items-center justify-content-center gap-1 flex-wrap">
+                                            <span class="mistake-pill @(sess.MajorMistakes == 0 ? "zero" : "major")" title="لحن جلي (حركات وحروف)">
+                                                <i class='bx bx-error-circle'></i> جلي: @sess.MajorMistakes
+                                            </span>
+                                            <span class="mistake-pill @(sess.MinorMistakes == 0 ? "zero" : "minor")" title="لحن خفي (أحكام تجويد)">
+                                                <i class='bx bx-info-circle'></i> خفي: @sess.MinorMistakes
+                                            </span>
+                                            @if (sess.Prompts > 0)
+                                            {
+                                                <span class="mistake-pill prompt" title="فتح وترديد">
+                                                    <i class='bx bx-help-circle'></i> فتح: @sess.Prompts
+                                                </span>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="fw-bold">@sess.StatusName</span>
+                                    </td>
+                                    <td class="text-center">
+                                        @if (sess.Result == Hafiz.Domain.Enums.SanadSessionResult.Accepted)
+                                        {
+                                            <span class="sanad-result-badge res-accepted">
+                                                <i class='bx bx-check-circle'></i> @sess.ResultName
+                                            </span>
+                                        }
+                                        else if (sess.Result == Hafiz.Domain.Enums.SanadSessionResult.AcceptedWithNotes)
+                                        {
+                                            <span class="sanad-result-badge res-notes">
+                                                <i class='bx bx-info-circle'></i> @sess.ResultName
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="sanad-result-badge res-repeat">
+                                                <i class='bx bx-refresh'></i> @sess.ResultName
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @(string.IsNullOrEmpty(sess.Note) ? "—" : sess.Note)
+                                    </td>
+                                    <td>
+                                        <div class="small fw-semibold">
+                                            <i class='bx bx-user-voice text-muted me-1'></i> @sess.TeacherName
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="t-empty-state py-4">
+                    <div class="t-empty-icon"><i class='bx bx-book-reader'></i></div>
+                    <h5 class="t-empty-title">لا توجد جلسات عرض مسجلة لهذا المسار حتى الآن</h5>
+                    <p class="t-empty-text">يتم تسجيل جلسات التسميع والعرض في حلقة الإسناد من قبل المعلم المشرف.</p>
+                </div>
+            }
+        </div>
+
+        <!-- Sanad Evaluations (اختبارات المسار المرحلية والنهائية) -->
+        @if (sanadEvaluations.Any())
+        {
+            <div class="sanad-evaluations-container mt-3">
+                <div class="sanad-sub-header">
+                    <h5 class="sanad-sub-title">
+                        <i class='bx bx-certification text-warning'></i>
+                        <span>اختبارات الإسناد المرحلية والنهائية</span>
+                        <span class="badge rounded-pill bg-light text-dark border">@sanadEvaluations.Count اختبار</span>
+                    </h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="sanad-table">
+                        <thead>
+                            <tr>
+                                <th>نوع الاختبار</th>
+                                <th>التاريخ</th>
+                                <th>النطاق المقروء</th>
+                                <th class="text-center">الدرجة والنتيجة</th>
+                                <th>ملاحظات اللجنة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var ev in sanadEvaluations.OrderByDescending(e => e.Date))
+                            {
+                                <tr>
+                                    <td class="fw-bold">@ev.TypeName</td>
+                                    <td>@ev.Date.ToString("yyyy-MM-dd")</td>
+                                    <td>@(string.IsNullOrEmpty(ev.CoveredRange) ? "كامل المقرر" : ev.CoveredRange)</td>
+                                    <td class="text-center">
+                                        <span class="badge @(ev.Passed ? "bg-success" : "bg-danger") px-2 py-1">
+                                            @(ev.Passed ? "ناجح" : "راسب") - @ev.Score%
+                                        </span>
+                                    </td>
+                                    <td>@(string.IsNullOrEmpty(ev.Notes) ? "—" : ev.Notes)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+
+        <!-- Granted Sanads & Ijazas Table (الأسانيد والإجازات القرآنية المعتمدة) -->
+        @if (grantedSanads.Any())
+        {
+            <div class="granted-sanads-container mt-3">
+                <div class="sanad-sub-header">
+                    <h5 class="sanad-sub-title">
+                        <i class='bx bxs-award text-success'></i>
+                        <span>الأسانيد والإجازات القرآنية المعتمدة الممنوحة</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">@grantedSanads.Count إجازة معتمدة</span>
+                    </h5>
+                </div>
+
+                <div class="row g-3">
+                    @foreach (var s in grantedSanads)
+                    {
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <div class="granted-sanad-card">
+                                <div class="granted-sanad-header">
+                                    <h5 class="granted-sanad-title">
+                                        <i class='bx bx-certification text-warning me-1'></i> @s.RiwayaName
+                                    </h5>
+                                    <span class="granted-sanad-badge">@s.TrackTypeName</span>
+                                </div>
+                                <div class="granted-sanad-details">
+                                    <div><strong>المجيز:</strong> @s.DisplayMujizName</div>
+                                    <div><strong>الكيفية:</strong> @s.RecitationModeName</div>
+                                    <div><strong>النطاق:</strong> @s.ScopeName</div>
+                                    <div><strong>تاريخ المنح:</strong> @s.GrantedAt.ToString("yyyy-MM-dd") @(string.IsNullOrEmpty(s.GrantedAtHijri) ? "" : $"({s.GrantedAtHijri})")</div>
+                                    @if (s.FinalScore.HasValue)
+                                    {
+                                        <div><strong>الدرجة:</strong> <span class="text-success fw-bold">@s.FinalScore.Value.ToString("0.##")%</span></div>
+                                    }
+                                    <div><strong>المصدر:</strong> @s.SourceName</div>
+                                </div>
+                                @if (s.CertificateId.HasValue)
+                                {
+                                    <a href="/Certificates/View/@s.CertificateId" target="_blank" class="btn-cert-link w-100">
+                                        <i class='bx bx-award'></i> عرض الشهادة المعتمدة
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        else if (activeTrack == null && !sanadSessions.Any())
+        {
+            <div class="t-empty-state py-4">
+                <div class="t-empty-icon"><i class='bx bx-award'></i></div>
+                <h5 class="t-empty-title">لا توجد أسانيد أو إجازات مسجلة لهذا الطالب حتى الآن</h5>
+                <p class="t-empty-text">يتم تسجيل الطالب في مسار الإسناد وإجازة القرآن الكريم من قبل إدارة المعهد أو المعلم المجيز.</p>
+            </div>
+        }
+    </div>
+
     <!-- Parent Notes Section -->
-    <div class="wirds-section notes-section">
+    <div class="wirds-section notes-section" id="section-notes">
         <div class="t-section-header">
             <h3 class="t-section-title">
                 <i class='bx bx-message-square-detail'></i>
@@ -988,4 +1405,40 @@
             btn.innerHTML = '<i class="bx bx-save"></i> <span>حفظ التعديلات والدرجة</span>';
         }
     }
+
+    // Section Navigation Tabs Smooth Jump & Focus
+    (function () {
+        const tabButtons = document.querySelectorAll('#detailsSectionTabs .details-nav-tab-btn');
+        if (!tabButtons.length) return;
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', function () {
+                tabButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const targetId = this.getAttribute('data-tab-target');
+                if (targetId === 'all') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+
+                const targetElem = document.getElementById(targetId);
+                if (targetElem) {
+                    const offset = 120;
+                    const bodyRect = document.body.getBoundingClientRect().top;
+                    const elementRect = targetElem.getBoundingClientRect().top;
+                    const elementPosition = elementRect - bodyRect;
+                    const offsetPosition = elementPosition - offset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+
+                    targetElem.classList.add('tab-highlight-pulse');
+                    setTimeout(() => targetElem.classList.remove('tab-highlight-pulse'), 1400);
+                }
+            });
+        });
+    })();
 </script>

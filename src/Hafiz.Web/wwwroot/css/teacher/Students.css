@@ -529,6 +529,42 @@
   color: #ffffff;
 }
 
+.rec-btn-sanad {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+.rec-btn-sanad:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.rec-btn-start {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+  box-shadow: 0 2px 4px rgba(2, 132, 199, 0.2);
+}
+
+.rec-btn-start:hover {
+  background: #0369a1;
+  color: #ffffff;
+}
+
+.rec-btn-grant {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+  box-shadow: 0 2px 4px rgba(22, 163, 74, 0.2);
+}
+
+.rec-btn-grant:hover {
+  background: #15803d;
+  color: #ffffff;
+}
+
 .rec-btn-matn {
   background: var(--t-matn);
   color: #ffffff;
@@ -552,8 +588,20 @@
   color: #1e40af;
 }
 
+.rec-btn-outline {
+  background: var(--t-surface);
+  color: var(--t-text-muted);
+  border: 1px solid var(--t-border);
+}
+
+.rec-btn-outline:hover {
+  background: var(--t-surface-muted);
+  color: var(--t-text-main);
+  border-color: var(--t-border-strong);
+}
+
 .rec-btn-sm {
-  padding: 0.38rem 0.7rem;
+  padding: 0.38rem 0.65rem;
   font-size: 0.78rem;
   min-height: 34px;
 }
@@ -572,12 +620,148 @@
   cursor: pointer;
   transition: var(--t-transition);
   text-decoration: none !important;
+  flex-shrink: 0;
 }
 
 .rec-btn-icon:hover {
   background: var(--t-surface-muted);
   color: var(--t-primary);
   border-color: var(--t-border-strong);
+}
+
+.rec-btn-icon-sm {
+  width: 34px;
+  height: 34px;
+  font-size: 1.05rem;
+}
+
+/* Sanad Mobile Card Track Box */
+.sanad-card-track-box {
+  width: 100%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--t-radius-md);
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  box-sizing: border-box;
+}
+
+.sanad-card-track-box.empty {
+  background: #fcfcfd;
+  border: 1px dashed #cbd5e1;
+  padding: 0.6rem 0.85rem;
+}
+
+.sanad-no-track-content {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.sanad-no-track-content i {
+  font-size: 1.1rem;
+  color: #94a3b8;
+}
+
+.sanad-card-track-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sanad-card-riwaya-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  color: #1e3a8a;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sanad-card-riwaya-title i {
+  color: #2563eb;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.sanad-card-percent-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  background: #dbeafe;
+  color: #1e40af;
+  border-radius: var(--t-radius-full);
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sanad-card-bar-wrap {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: var(--t-radius-full);
+  overflow: hidden;
+}
+
+.sanad-card-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #2563eb);
+  border-radius: var(--t-radius-full);
+  transition: width 0.3s ease;
+}
+
+.sanad-card-track-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+}
+
+.sanad-card-pages-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.sanad-card-pages-text i {
+  font-size: 0.95rem;
+  color: #3b82f6;
+}
+
+.sanad-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--t-radius-full);
+}
+
+.sanad-status-tag.ready {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.sanad-status-tag.active {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
 }
 
 /* ========== Desktop High-Density Records Table ========== */
@@ -676,9 +860,9 @@
   color: var(--t-primary);
 }
 
-/* Juz & Matn Columns */
+/* Juz & Matn & Sanad Columns */
 .col-juz {
-  width: 170px;
+  min-width: 220px;
 }
 
 .row-juz {
@@ -724,6 +908,125 @@
   border-radius: var(--t-radius-full);
 }
 
+/* Sanad Desktop Table Track Presentation */
+.sanad-table-track {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.sanad-table-track-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sanad-table-riwaya {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 175px;
+}
+
+.sanad-table-riwaya i {
+  color: #2563eb;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.sanad-table-percent {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #1e40af;
+  background: #eff6ff;
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--t-radius-full);
+  flex-shrink: 0;
+}
+
+.sanad-table-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: var(--t-radius-full);
+  overflow: hidden;
+}
+
+.sanad-table-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #2563eb);
+  border-radius: var(--t-radius-full);
+}
+
+.sanad-table-track-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+}
+
+.sanad-table-pages {
+  color: #64748b;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.sanad-table-pages i {
+  color: #3b82f6;
+}
+
+.sanad-status-tag-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.08rem 0.38rem;
+  border-radius: var(--t-radius-full);
+}
+
+.sanad-status-tag-mini.ready {
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+}
+
+.sanad-status-tag-mini.active {
+  color: #1e40af;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+
+.sanad-no-track-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--t-radius-full);
+  white-space: nowrap;
+}
+
+.sanad-no-track-pill i {
+  color: #94a3b8;
+}
+
 .matn-status-text {
   font-size: 0.82rem;
   font-weight: 600;
@@ -734,17 +1037,18 @@
 }
 
 .col-active {
-  width: 110px;
+  width: 130px;
 }
 
 .col-actions {
-  width: 190px;
+  min-width: 250px;
 }
 
 .row-actions {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
+  flex-wrap: wrap;
 }
 
 /* ========== Empty States ========== */
@@ -800,32 +1104,14 @@
 @media (max-width: 991.98px) {
   .students-records-list {
     display: flex;
+    gap: 0.65rem;
   }
   .students-table-wrap {
     display: none;
   }
-}
-
-@media (max-width: 640px) {
-  .class-header {
-    padding: 0.95rem;
-  }
-
-  .class-header-left h2 {
-    font-size: 1.15rem;
-  }
-
-  .students-toolbar {
-    padding: 0.75rem;
-  }
-
-  .quick-recite-btn {
-    width: 100%;
-    justify-content: center;
-  }
 
   .record-body {
-    padding: 0.75rem 0.85rem;
+    padding: 0.85rem 1rem;
     flex-direction: column;
     align-items: stretch;
     gap: 0.65rem;
@@ -837,18 +1123,196 @@
 
   .record-actions-block {
     width: 100%;
-    justify-content: flex-end;
-    padding-top: 0.45rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 38px;
+    align-items: center;
+    gap: 0.45rem;
+    padding-top: 0.65rem;
     border-top: 1px dashed var(--t-border-subtle);
   }
 
   .record-actions-block .rec-btn {
-    flex: 1;
-    min-height: 40px;
+    min-height: 38px;
+    padding: 0.42rem 0.55rem;
+    font-size: 0.82rem;
+    justify-content: center;
   }
 
   .record-actions-block .rec-btn-icon {
-    min-width: 40px;
+    min-width: 38px;
+    min-height: 38px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 640px) {
+  .class-header {
+    padding: 0.85rem 0.95rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .class-header-left h2 {
+    font-size: 1.15rem;
+  }
+
+  .class-title-row {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .class-meta-row {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .change-class-btn {
+    align-self: flex-start;
+    padding: 0.38rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .students-toolbar {
+    padding: 0.75rem;
+    gap: 0.65rem;
+  }
+
+  .toolbar-top-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .search-wrapper {
+    width: 100%;
+  }
+
+  .quick-recite-btn {
+    width: 100%;
+    justify-content: center;
     min-height: 40px;
+  }
+
+  .records-filter-tabs {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.35rem;
+    padding-bottom: 3px;
+  }
+
+  .records-filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 0.38rem 0.75rem;
+    font-size: 0.78rem;
+    border-radius: var(--t-radius-full);
+  }
+
+  .student-record-row {
+    border-radius: var(--t-radius-md);
+  }
+
+  .record-body {
+    padding: 0.75rem 0.85rem;
+    gap: 0.55rem;
+  }
+
+  .record-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 0.88rem;
+  }
+
+  .record-name {
+    font-size: 0.94rem;
+  }
+
+  .record-subline {
+    font-size: 0.74rem;
+    gap: 0.4rem;
+  }
+
+  .record-stat-pill {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+    padding: 0.12rem 0.45rem;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  .record-stat-pill i {
+    color: #2563eb;
+    font-size: 0.85rem;
+  }
+
+  .record-status-pill {
+    padding: 0.15rem 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  /* Two-tier mobile actions: Prominent Primary button on top, secondary actions row below */
+  .record-actions-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding-top: 0.55rem;
+  }
+
+  /* Primary recitation CTA button is prominent and full width */
+  .record-actions-block .rec-btn-primary,
+  .record-actions-block .rec-btn-sanad,
+  .record-actions-block .rec-btn-matn,
+  .record-actions-block .rec-btn-start {
+    width: 100%;
+    min-height: 40px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    justify-content: center;
+    border-radius: var(--t-radius-md);
+  }
+
+  /* Secondary actions row in neat grid */
+  .record-actions-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr 38px;
+    gap: 0.4rem;
+  }
+
+  .record-actions-block .rec-btn-primary,
+  .record-actions-block .rec-btn-sanad,
+  .record-actions-block .rec-btn-matn,
+  .record-actions-block .rec-btn-start {
+    grid-column: 1 / -1;
+  }
+
+  .record-actions-block .rec-btn-grant {
+    grid-column: 1 / -1;
+    min-height: 38px;
+    font-weight: 800;
+  }
+
+  .record-actions-block .rec-btn-plan,
+  .record-actions-block .rec-btn-outline {
+    font-size: 0.76rem;
+    padding: 0.35rem 0.45rem;
+    min-height: 36px;
+    justify-content: center;
+  }
+
+  .record-actions-block .rec-btn-icon {
+    min-width: 36px;
+    min-height: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 1.05rem;
   }
 }

@@ -1,0 +1,140 @@
+@using Hafiz.Domain.Entities
+@using Hafiz.Domain.Enums
+@using Hafiz.Application.DTO.Sanad
+@using Hafiz.DTOs
+@{
+    var selectedClassId = (Guid?)ViewBag.SelectedClassId;
+    var classDto = ViewBag.ClassDto as ClassDto;
+    var classProgType = (ProgramType?)ViewBag.ClassProgramType ?? classDto?.ProgramType;
+    var isIjazaProgram = classProgType == ProgramType.Ijaza;
+    var riwayat = ViewBag.AvailableRiwayat as List<QuranRiwaya> ?? new List<QuranRiwaya>();
+    var teacherChains = ViewBag.TeacherChains as List<SanadChainDto> ?? new List<SanadChainDto>();
+}
+
+<!-- Modal Stylesheets -->
+<link rel="stylesheet" href="~/css/teacher/modals/editWirdModal.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/teacher/sanad.css" asp-append-version="true" />
+
+<!-- Start Track Modal -->
+<div id="startTrackModal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="startTrackTitle">
+    <div class="modal-container" style="max-width: 580px;">
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <div class="modal-header-icon" style="background: var(--t-primary-light, #eaf5ee); color: var(--t-primary, #1e6b43);">
+                    <i class='bx bx-plus-circle'></i>
+                </div>
+                <div>
+                    <h3 class="modal-title" id="startTrackTitle">بدء مسار إسناد / إجازة جديد</h3>
+                    <div class="modal-subtitle">
+                        <span class="edit-modal-student-tag">
+                            <i class='bx bx-user'></i>
+                            <span id="startTrackStudentTag">طالب</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="modal-close" onclick="closeStartTrackModal()" title="إغلاق">
+                <i class='bx bx-x'></i>
+            </button>
+        </div>
+        <form id="startTrackForm" onsubmit="event.preventDefault(); submitStartTrack();">
+            <input type="hidden" id="startTrackStudentId" name="StudentId" />
+            <input type="hidden" id="startTrackClassId" name="ClassId" value="@selectedClassId" />
+
+            <div class="modal-body">
+                <div class="edit-modal-section">
+                    <div class="section-badge">
+                        <i class='bx bx-book-reader'></i>
+                        <span>بيانات المسار القرآني</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="startTrackStudentName">الطالب:</label>
+                        <input type="text" id="startTrackStudentName" class="form-control" readonly />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="startTrackRiwayaId">الرواية المطلوبة:</label>
+                        <select id="startTrackRiwayaId" name="RiwayaId" class="form-control" required>
+                            @foreach (var r in riwayat)
+                            {
+                                <option value="@r.Id">@r.DisplayName</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half-width">
+                            <label class="form-label" for="startTrackType">نوع المسار:</label>
+                            <select id="startTrackType" name="TrackType" class="form-control" onchange="onTrackTypeChanged(this.value)">
+                                @if (isIjazaProgram)
+                                {
+                                    <option value="2" selected>إجازة قرآنية (Ijaza)</option>
+                                    <option value="1">سند غيباً (Sanad)</option>
+                                }
+                                else
+                                {
+                                    <option value="1" selected>سند غيباً (Sanad)</option>
+                                    <option value="2">إجازة قرآنية (Ijaza)</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="form-group half-width">
+                            <label class="form-label" for="startTrackRecitationMode">طريقة العرض:</label>
+                            <select id="startTrackRecitationMode" name="RecitationMode" class="form-control">
+                                <option value="1">غيباً (عن ظهر قلب)</option>
+                                <option value="2">نظراً (من المصحف)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="ijazaKindWrapper" style="@(isIjazaProgram ? "display: block;" : "display: none;")">
+                        <label class="form-label" for="startTrackIjazaKind">نوع الإجازة:</label>
+                        <select id="startTrackIjazaKind" name="IjazaKind" class="form-control">
+                            <option value="1" selected>إجازة بالرواية والسماع</option>
+                            <option value="2">إجازة بالإقراء والتدريس</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="startTrackScope">النطاق:</label>
+                        <select id="startTrackScope" name="Scope" class="form-control" onchange="onScopeChanged(this.value)">
+                            <option value="1">كامل القرآن الكريم (604 صفحات)</option>
+                            <option value="2">أجزاء محددة</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row" id="partialScopeRange" style="display: none;">
+                        <div class="form-group half-width">
+                            <label class="form-label" for="startTrackFromJuz">من الجزء:</label>
+                            <input type="number" min="1" max="30" id="startTrackFromJuz" name="FromJuz" class="form-control" value="1" />
+                        </div>
+                        <div class="form-group half-width">
+                            <label class="form-label" for="startTrackToJuz">إلى الجزء:</label>
+                            <input type="number" min="1" max="30" id="startTrackToJuz" name="ToJuz" class="form-control" value="30" />
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label class="form-label" for="startTrackIntendedChain">سند الشيخ المجيز المعتمد (اختياري):</label>
+                        <select id="startTrackIntendedChain" name="IntendedChainId" class="form-control">
+                            <option value="">-- اختياري: تحديد سند الشيخ المعتمد --</option>
+                            @foreach (var chain in teacherChains.Where(c => c.IsVerified))
+                            {
+                                <option value="@chain.Id">@chain.Title (@chain.RiwayaName)</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeStartTrackModal()">إلغاء</button>
+                <button type="submit" class="btn btn-primary">
+                    <i class='bx bx-check'></i> بدء المسار
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+

@@ -1,0 +1,297 @@
+/* ==========================================================================
+   Sanad Drawer Specific Styles
+   ========================================================================== */
+
+/* Prevent horizontal overflow on entire drawer while guaranteeing vertical scrolling */
+    .drawer-panel {
+        overflow-x: hidden !important;
+        overflow-y: hidden !important;
+        box-sizing: border-box !important;
+    }
+    .drawer-body {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        touch-action: pan-y !important;
+        overscroll-behavior: contain !important;
+        box-sizing: border-box !important;
+    }
+    .drawer-wird-box {
+        box-sizing: border-box !important;
+        max-width: 100% !important;
+    }
+
+    .sanad-extras-container {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px dashed var(--border-color, #e2e8f0);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        box-sizing: border-box;
+        width: 100%;
+    }
+    .sanad-counters-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .sanad-counter-card {
+        background: var(--bg-surface-soft, #f8fafc);
+        border: 1px solid var(--border-color, #e2e8f0);
+        border-radius: 8px;
+        padding: 6px 4px;
+        text-align: center;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+    .sanad-counter-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--text-medium, #64748b);
+        display: block;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .sanad-counter-control {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+    }
+    .sanad-counter-btn {
+        width: 24px;
+        min-width: 24px;
+        height: 26px;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        transition: all 0.15s;
+    }
+    .sanad-counter-btn:hover {
+        background: #f1f5f9;
+        border-color: #94a3b8;
+    }
+    .sanad-counter-input {
+        width: 28px;
+        min-width: 26px;
+        max-width: 32px;
+        height: 26px;
+        text-align: center;
+        font-weight: 700;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 0;
+        font-size: 0.85rem;
+    }
+    .sanad-results-row {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .sanad-result-chip {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #475569;
+        transition: all 0.15s;
+        white-space: nowrap;
+        box-sizing: border-box;
+    }
+    .sanad-result-chip.is-active[data-result="1"] {
+        background: #dcfce7;
+        color: #166534;
+        border-color: #86efac;
+    }
+    .sanad-result-chip.is-active[data-result="2"] {
+        background: #fef9c3;
+        color: #854d0e;
+        border-color: #fde047;
+    }
+    .sanad-result-chip.is-active[data-result="3"] {
+        background: #fee2e2;
+        color: #991b1b;
+        border-color: #fca5a5;
+    }
+    .track-badge-header {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        color: #1e40af;
+        margin-top: 6px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Mobile Enhancements (<= 480px) */
+    @media (max-width: 480px) {
+        .sanad-counters-grid {
+            gap: 4px;
+        }
+        .sanad-counter-card {
+            padding: 4px 2px;
+        }
+        .sanad-counter-label {
+            font-size: 0.67rem;
+            margin-bottom: 3px;
+        }
+        .sanad-counter-control {
+            gap: 2px;
+        }
+        .sanad-counter-btn {
+            width: 22px;
+            min-width: 22px;
+            height: 24px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+        }
+        .sanad-counter-input {
+            width: 24px;
+            min-width: 24px;
+            max-width: 28px;
+            height: 24px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+        }
+        .sanad-results-row {
+            gap: 4px;
+        }
+        .sanad-result-chip {
+            padding: 5px 8px;
+            font-size: 0.72rem;
+            flex: 1 1 calc(50% - 4px);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            text-align: center;
+        }
+        .sanad-result-chip:first-child {
+            flex: 1 1 100%;
+        }
+        .track-badge-header {
+            flex-wrap: wrap;
+            gap: 3px;
+            font-size: 0.68rem;
+            padding: 3px 8px;
+            border-radius: 12px;
+        }
+
+        /* Ensure unit radio buttons fit without horizontal scroll */
+        .drawer-fields-grid {
+            grid-template-columns: 1fr !important;
+            gap: 10px !important;
+        }
+        .unit-radio-group {
+            display: flex !important;
+            width: 100% !important;
+            gap: 4px !important;
+        }
+        .unit-radio-option {
+            flex: 1 1 0 !important;
+            min-width: 0 !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            font-size: 0.75rem !important;
+            padding: 0 4px !important;
+            gap: 4px !important;
+        }
+        .unit-radio-circle {
+            width: 14px !important;
+            height: 14px !important;
+            min-width: 14px !important;
+        }
+
+        /* Ratings pill compact on mobile */
+        .wird-rating-options-grid {
+            gap: 3px !important;
+        }
+        .rating-pill-btn {
+            min-height: 40px !important;
+            padding: 4px 1px !important;
+            border-radius: 8px !important;
+        }
+        .rating-pill-btn .rating-icon {
+            font-size: 0.95rem !important;
+        }
+        .rating-pill-btn .rating-text {
+            font-size: 0.65rem !important;
+            white-space: nowrap !important;
+        }
+        .rating-pill-btn .rating-hint {
+            display: none !important;
+        }
+
+        .range-box .ayah-input {
+            width: 52px !important;
+            min-width: 48px !important;
+            font-size: 0.88rem !important;
+            padding: 0 4px !important;
+        }
+        .range-box .surah-select {
+            font-size: 0.85rem !important;
+            padding: 0 6px !important;
+        }
+    }
+
+    /* Small mobile devices (<= 340px like 320px screen in devtools) */
+    @media (max-width: 340px) {
+        .sanad-counters-grid {
+            gap: 2px;
+        }
+        .sanad-counter-card {
+            padding: 3px 1px;
+        }
+        .sanad-counter-label {
+            font-size: 0.63rem;
+        }
+        .sanad-counter-btn {
+            width: 20px;
+            min-width: 20px;
+            height: 22px;
+            font-size: 0.75rem;
+        }
+        .sanad-counter-input {
+            width: 22px;
+            min-width: 22px;
+            height: 22px;
+            font-size: 0.75rem;
+        }
+        .unit-radio-option {
+            font-size: 0.70rem !important;
+            padding: 0 2px !important;
+        }
+        .range-box .ayah-input {
+            width: 46px !important;
+            min-width: 42px !important;
+            font-size: 0.82rem !important;
+        }
+        .range-box .surah-select {
+            font-size: 0.80rem !important;
+            padding: 0 4px !important;
+        }
+    }

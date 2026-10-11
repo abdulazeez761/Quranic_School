@@ -1,15 +1,19 @@
 @using Hafiz.Common.Helper
 @using Hafiz.DTOs.Matn
+@using Hafiz.Application.DTO.Sanad
 @using Hafiz.Domain.Enums
 @using Hafiz.Models
 @model Hafiz.Application.Common.PagedResult<Hafiz.Models.WirdAssignment>
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 
 @{
-    ViewData["Title"] = Localizer["PageTitle"].Value;
+    var isAr = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar",
+StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = isAr ? "متابعة الأوراد والتسميع" : "Assignment Follow-up";
 
+    var isSanadClass = (ViewBag.IsSanadClass as bool?) == true;
     var isMatnClass = (ViewBag.IsMatnClass as bool?) == true;
-    var className = ViewBag.ClassName as string ?? "الشعبة";
+    var className = ViewBag.ClassName as string ?? (isAr ? "الشعبة" : "Class");
     var studyProgramName = ViewBag.StudyProgramName as string;
     var totalCount = (int)(ViewBag.TotalCount ?? 0);
     var todayCount = (int)(ViewBag.TodayCount ?? 0);
@@ -19,11 +23,18 @@
 
     var matnAssignments = ViewBag.MatnAssignments as Hafiz.Application.Common.PagedResult<MatnAssignmentDto>;
     var matnItems = matnAssignments?.Items ?? new List<MatnAssignmentDto>();
+
+    var sanadAssignments = ViewBag.SanadAssignments as Hafiz.Application.Common.PagedResult<SanadSessionDto>;
+    var sanadItems = sanadAssignments?.Items ?? new List<SanadSessionDto>();
 }
 
 <link rel="stylesheet" href="~/css/teacher/shared.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/teacher/drawer.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/teacher/Wirds.css" asp-append-version="true" />
+@if (isSanadClass)
+{
+    <link rel="stylesheet" href="~/css/teacher/sanad.css" asp-append-version="true" />
+}
 
 @* Token for fetch requests *@
 @Html.AntiForgeryToken()
@@ -33,17 +44,25 @@
     <!-- HERO BANNER -->
     <div class="wird-hero-banner">
         <div class="wird-hero-left">
-            <div class="wird-hero-icon @(isMatnClass ? "matn-theme" : "quran-theme")">
-                <i class='bx @(isMatnClass ? "bx-bookmarks" : "bx-book-open")'></i>
+            <div class="wird-hero-icon @(isSanadClass ? "sanad-theme" : (isMatnClass ? "matn-theme" : "quran-theme"))"
+                 style="@(isSanadClass ? "background: #eff6ff; color: #2563eb;" : "")">
+                <i class='bx @(isSanadClass ? "bx-award" : (isMatnClass ? "bx-bookmarks" : "bx-book-open"))'></i>
             </div>
             <div class="wird-hero-details">
                 <div class="class-title-row">
                     <h2>@className</h2>
-                    @if (isMatnClass)
+                    @if (isSanadClass)
+                    {
+                        <span class="t-badge" style="background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe;">
+                            <i class='bx bx-award'></i>
+                            @(studyProgramName ?? (isAr ? "حلقة إسناد وإجازة" : "Sanad & Ijazah Class"))
+                        </span>
+                    }
+                    else if (isMatnClass)
                     {
                         <span class="t-badge t-badge-matn">
                             <i class='bx bx-bookmarks'></i>
-                            @(studyProgramName ?? "حلقة متون علمية")
+                            @(studyProgramName ?? (isAr ? "حلقة متون علمية" : "Matn Study Class"))
                         </span>
                     }
                     else if (!string.IsNullOrEmpty(studyProgramName))
@@ -55,27 +74,32 @@
                     }
                 </div>
                 <div class="wird-hero-stats">
-                    <span class="wird-stat-chip total" title="إجمالي التسميعات المسجلة">
+                    <span class="wird-stat-chip total"
+                          title="@(isAr ? "إجمالي التسميعات المسجلة" : "Total recorded recitations")">
                         <i class='bx bx-list-check'></i>
-                        <span>إجمالي التسميع: <strong>@totalCount</strong></span>
+                        <span>@(isAr ? "إجمالي التسميع:" : "Total:") <strong>@totalCount</strong></span>
                     </span>
-                    <span class="wird-stat-chip today @(todayCount > 0 ? "has-data" : "")" title="التسميعات المسجلة اليوم">
+                    <span class="wird-stat-chip today @(todayCount > 0 ? "has-data" : "")"
+                          title="@(isAr ? "التسميعات المسجلة اليوم" : "Recitations recorded today")">
                         <i class='bx bx-calendar-check'></i>
-                        <span>تسميع اليوم: <strong>@todayCount</strong></span>
+                        <span>@(isAr ? "تسميع اليوم:" : "Today:") <strong>@todayCount</strong></span>
                     </span>
-                    <span class="wird-stat-chip unrated @(unratedCount > 0 ? "has-unrated" : "")" title="تسميعات بانتظار رصد التقييم">
+                    <span class="wird-stat-chip unrated @(unratedCount > 0 ? "has-unrated" : "")"
+                          title="@(isAr ? "تسميعات بانتظار رصد التقييم" : "Pending rating")">
                         <i class='bx bx-time-five'></i>
-                        <span>بانتظار التقييم: <strong>@unratedCount</strong></span>
+                        <span>@(isAr ? "بانتظار التقييم:" : "Pending:") <strong>@unratedCount</strong></span>
                     </span>
-                    <span class="wird-stat-chip completed" title="تسميعات تم تقييمها بنجاح">
+                    <span class="wird-stat-chip completed"
+                          title="@(isAr ? "تسميعات تم تقييمها بنجاح" : "Completed recitations")">
                         <i class='bx bx-check-circle'></i>
-                        <span>المكتملة: <strong>@completedCount</strong></span>
+                        <span>@(isAr ? "المكتملة:" : "Completed:") <strong>@completedCount</strong></span>
                     </span>
                     @if (upcomingCount > 0)
                     {
-                        <span class="wird-stat-chip upcoming" title="أوراد قادمة ومجدولة">
+                        <span class="wird-stat-chip upcoming"
+                              title="@(isAr ? "أوراد قادمة ومجدولة" : "Upcoming scheduled")">
                             <i class='bx bx-alarm'></i>
-                            <span>قادمة: <strong>@upcomingCount</strong></span>
+                            <span>@(isAr ? "قادمة:" : "Upcoming:") <strong>@upcomingCount</strong></span>
                         </span>
                     }
                 </div>
@@ -83,44 +107,50 @@
         </div>
 
         <div class="wird-hero-actions">
-            <a class="t-btn t-btn-outline t-btn-change-class" asp-action="Index" asp-controller="Home" title="التبديل إلى حلقة أخرى">
+            <a class="t-btn t-btn-outline t-btn-change-class" asp-action="Index" asp-controller="Home"
+               title="@(isAr ? "التبديل إلى حلقة أخرى" : "Switch class")">
                 <i class='bx bx-transfer-alt'></i>
-                <span>تغيير الحلقة</span>
+                <span>@(isAr ? "تغيير الحلقة" : "Change Class")</span>
             </a>
         </div>
     </div>
 
     <!-- WORKFLOW QUICK-FILTER TABS -->
     <div class="wird-tabs-segmented" role="tablist">
-        <button type="button" class="wird-tab-pill active" data-filter="all" onclick="filterWirdByWorkflow('all', this)">
+        <button type="button" class="wird-tab-pill active" data-filter="all"
+                onclick="filterWirdByWorkflow('all', this)">
             <i class='bx bx-grid-alt'></i>
-            <span>الكل</span>
+            <span>@(isAr ? "الكل" : "All")</span>
             <span class="wird-tab-count">@totalCount</span>
         </button>
 
-        <button type="button" class="wird-tab-pill tab-unrated @(unratedCount > 0 ? "has-unrated" : "")" data-filter="unrated" onclick="filterWirdByWorkflow('unrated', this)">
+        <button type="button" class="wird-tab-pill tab-unrated @(unratedCount > 0 ? "has-unrated" : "")"
+                data-filter="unrated" onclick="filterWirdByWorkflow('unrated', this)">
             <i class='bx bx-time-five'></i>
-            <span>بانتظار التقييم</span>
+            <span>@(isAr ? "بانتظار التقييم" : "Pending")</span>
             <span class="wird-tab-count unrated-count">@unratedCount</span>
         </button>
 
-        <button type="button" class="wird-tab-pill tab-today @(todayCount > 0 ? "has-today" : "")" data-filter="today" onclick="filterWirdByWorkflow('today', this)">
+        <button type="button" class="wird-tab-pill tab-today @(todayCount > 0 ? "has-today" : "")" data-filter="today"
+                onclick="filterWirdByWorkflow('today', this)">
             <i class='bx bx-calendar-check'></i>
-            <span>مسجلة اليوم</span>
+            <span>@(isAr ? "مسجلة اليوم" : "Today")</span>
             <span class="wird-tab-count today-count">@todayCount</span>
         </button>
 
-        <button type="button" class="wird-tab-pill tab-completed" data-filter="completed" onclick="filterWirdByWorkflow('completed', this)">
+        <button type="button" class="wird-tab-pill tab-completed" data-filter="completed"
+                onclick="filterWirdByWorkflow('completed', this)">
             <i class='bx bx-check-circle'></i>
-            <span>المكتملة</span>
+            <span>@(isAr ? "المكتملة" : "Completed")</span>
             <span class="wird-tab-count completed-count">@completedCount</span>
         </button>
 
         @if (upcomingCount > 0)
         {
-            <button type="button" class="wird-tab-pill tab-upcoming" data-filter="upcoming" onclick="filterWirdByWorkflow('upcoming', this)">
+            <button type="button" class="wird-tab-pill tab-upcoming" data-filter="upcoming"
+                    onclick="filterWirdByWorkflow('upcoming', this)">
                 <i class='bx bx-alarm'></i>
-                <span>أوراد قادمة</span>
+                <span>@(isAr ? "أوراد قادمة" : "Upcoming")</span>
                 <span class="wird-tab-count upcoming-count">@upcomingCount</span>
             </button>
         }
@@ -132,8 +162,10 @@
             <!-- Search Box -->
             <div class="filter-search-box">
                 <i class='bx bx-search search-icon'></i>
-                <input type="text" id="filterStudent" class="filter-search-input" placeholder="ابحث باسم الطالب..." autocomplete="off">
-                <button type="button" class="clear-search-btn" id="clearSearchBtn" title="مسح البحث" style="display: none;">
+                <input type="text" id="filterStudent" class="filter-search-input"
+                       placeholder="@(isAr ? "ابحث باسم الطالب..." : "Search by student name...")" autocomplete="off">
+                <button type="button" class="clear-search-btn" id="clearSearchBtn"
+                        title="@(isAr ? "مسح البحث" : "Clear search")" style="display: none;">
                     <i class='bx bx-x'></i>
                 </button>
             </div>
@@ -142,27 +174,29 @@
             <div class="filter-date-presets" role="group" aria-label="الفترة الزمنية">
                 <button type="button" class="date-preset-chip" data-preset="today" onclick="setDatePreset('today')">
                     <i class='bx bx-calendar-event'></i>
-                    <span>اليوم</span>
+                    <span>@(isAr ? "اليوم" : "Today")</span>
                 </button>
-                <button type="button" class="date-preset-chip" data-preset="yesterday" onclick="setDatePreset('yesterday')">
-                    <span>أمس</span>
+                <button type="button" class="date-preset-chip" data-preset="yesterday"
+                        onclick="setDatePreset('yesterday')">
+                    <span>@(isAr ? "أمس" : "Yesterday")</span>
                 </button>
                 <button type="button" class="date-preset-chip" data-preset="week" onclick="setDatePreset('week')">
-                    <span>هذا الأسبوع</span>
+                    <span>@(isAr ? "هذا الأسبوع" : "This Week")</span>
                 </button>
                 <button type="button" class="date-preset-chip" data-preset="all" onclick="setDatePreset('all')">
-                    <span>كل الأوقات</span>
+                    <span>@(isAr ? "كل الأوقات" : "All Time")</span>
                 </button>
             </div>
 
             <!-- Toolbar Right: Counter & More Filters Button -->
             <div class="filter-toolbar-right">
                 <div class="results-count-badge" id="resultsCount">
-                    <strong>@totalCount</strong> تسميع
+                    <strong>@totalCount</strong> @(isAr ? "تسميع" : "records")
                 </div>
-                <button type="button" class="filter-advanced-toggle" id="filterToggle" title="خيارات الفلترة الإضافية">
+                <button type="button" class="filter-advanced-toggle" id="filterToggle"
+                        title="@(isAr ? "خيارات الفلترة الإضافية" : "Advanced Filters")">
                     <i class='bx bx-slider-alt'></i>
-                    <span>تصفية مخصصة</span>
+                    <span>@(isAr ? "تصفية مخصصة" : "Filters")</span>
                     <span class="active-filters-count" id="activeFiltersBadge" style="display: none;">0</span>
                 </button>
             </div>
@@ -173,9 +207,9 @@
             <div class="filter-panel-header">
                 <div class="filter-panel-title">
                     <i class='bx bx-slider-alt'></i>
-                    <span>خيارات التصفية المتقدمة</span>
+                    <span>@(isAr ? "خيارات التصفية المتقدمة" : "Advanced Filter Options")</span>
                 </div>
-                <button type="button" class="filter-close-btn" id="filterCloseBtn" title="إغلاق">
+                <button type="button" class="filter-close-btn" id="filterCloseBtn" title="@(isAr ? "إغلاق" : "Close")">
                     <i class='bx bx-x'></i>
                 </button>
             </div>
@@ -185,23 +219,27 @@
                 <div class="filter-field-card">
                     <label class="filter-field-label" for="filterType">
                         <i class='bx bx-bookmark'></i>
-                        <span>نوع التسميع</span>
+                        <span>@(isAr ? "نوع التسميع" : "Assignment Type")</span>
                     </label>
                     <select id="filterType" class="filter-modern-select">
-                        <option value="">كل الأنواع</option>
-                        @if (isMatnClass)
+                        <option value="">@(isAr ? "كل الأنواع" : "All Types")</option>
+                        @if (isSanadClass)
                         {
-                            <option value="حفظ جديد">حفظ جديد (متن)</option>
-                            <option value="مراجعة">مراجعة (متن)</option>
-                            <option value="مدارسة">مدارسة (متن)</option>
+                            <option value="sanad">@(isAr ? "جلسات الإسناد" : "Sanad Sessions")</option>
+                        }
+                        else if (isMatnClass)
+                        {
+                            <option value="حفظ جديد">@(isAr ? "حفظ جديد (متن)" : "New Memorization (Matn)")</option>
+                            <option value="مراجعة">@(isAr ? "مراجعة (متن)" : "Revision (Matn)")</option>
+                            <option value="مدارسة">@(isAr ? "مدارسة (متن)" : "Mudarasah (Matn)")</option>
                         }
                         else
                         {
-                            <option value="Hafiz">تسميع حفظ</option>
-                            <option value="Wird">ورد يومي</option>
-                            <option value="Revision">مراجعة</option>
-                            <option value="Memorization">تثبيت</option>
-                            <option value="Tajwid">تجويد</option>
+                            <option value="Hafiz">@(isAr ? "تسميع حفظ" : "Memorization")</option>
+                            <option value="Wird">@(isAr ? "ورد يومي" : "Daily Wird")</option>
+                            <option value="Revision">@(isAr ? "مراجعة" : "Revision")</option>
+                            <option value="Memorization">@(isAr ? "تثبيت" : "Consolidation")</option>
+                            <option value="Tajwid">@(isAr ? "تجويد" : "Tajwid")</option>
                         }
                     </select>
                 </div>
@@ -210,16 +248,17 @@
                 <div class="filter-field-card">
                     <label class="filter-field-label" for="filterStatus">
                         <i class='bx bx-star'></i>
-                        <span>التقييم والدرجة</span>
+                        <span>@(isAr ? "التقييم والدرجة" : "Grade & Rating")</span>
                     </label>
                     <select id="filterStatus" class="filter-modern-select">
-                        <option value="">كل التقييمات</option>
-                        <option value="notset">لم يُقيّم بعد</option>
-                        <option value="excellent">ممتاز</option>
-                        <option value="verygood">جيد جداً</option>
-                        <option value="good">جيد</option>
-                        <option value="fair">مقبول</option>
-                        <option value="poor">ضعيف</option>
+                        <option value="">@(isAr ? "كل التقييمات" : "All Ratings")</option>
+                        <option value="notset">@(isAr ? "لم يُقيّم بعد" : "Pending Rating")</option>
+                        <option value="excellent">@Formatting.GetLocalizedStatusName(AssignmentStatus.excellent)
+                        </option>
+                        <option value="verygood">@Formatting.GetLocalizedStatusName(AssignmentStatus.veryGood)</option>
+                        <option value="good">@Formatting.GetLocalizedStatusName(AssignmentStatus.good)</option>
+                        <option value="fair">@Formatting.GetLocalizedStatusName(AssignmentStatus.fair)</option>
+                        <option value="poor">@Formatting.GetLocalizedStatusName(AssignmentStatus.poor)</option>
                     </select>
                 </div>
 
@@ -227,12 +266,12 @@
                 <div class="filter-field-card">
                     <label class="filter-field-label" for="filterUpcoming">
                         <i class='bx bx-time'></i>
-                        <span>حالة الورد</span>
+                        <span>@(isAr ? "حالة الورد" : "Schedule Status")</span>
                     </label>
                     <select id="filterUpcoming" class="filter-modern-select">
-                        <option value="">الكل</option>
-                        <option value="true">أوراد قادمة فقط</option>
-                        <option value="false">أوراد حالية ومسجلة</option>
+                        <option value="">@(isAr ? "الكل" : "All")</option>
+                        <option value="true">@(isAr ? "أوراد قادمة فقط" : "Upcoming Only")</option>
+                        <option value="false">@(isAr ? "أوراد حالية ومسجلة" : "Recorded / Current Only")</option>
                     </select>
                 </div>
             </div>
@@ -246,254 +285,313 @@
                 <div class="filter-section-header">
                     <label class="filter-field-label">
                         <i class='bx bx-calendar-event'></i>
-                        <span>تحديد نطاق تاريخ مخصص</span>
+                        <span>@(isAr ? "تحديد نطاق تاريخ مخصص" : "Custom Date Range")</span>
                     </label>
-                    <span class="filter-field-hint">حدد تاريخ البداية والنهاية لعرض أوراد فترة محددة</span>
-                </div>
-                <div class="filter-date-inputs-row">
-                    <div class="filter-date-item">
-                        <label class="date-tag" for="filterDateFrom">من تاريخ:</label>
-                        <input type="date" id="filterDateFrom" class="filter-modern-date" value="@displayFrom">
+                    <span class="filter-field-hint">@(isAr ? "حدد تاريخ البداية والنهاية لعرض أوراد فترة محددة" :
+                                                           "Select start and end date to filter records")</span>
                     </div>
-                    <div class="filter-date-item">
-                        <label class="date-tag" for="filterDateTo">إلى تاريخ:</label>
-                        <input type="date" id="filterDateTo" class="filter-modern-date" value="@displayTo">
+                    <div class="filter-date-inputs-row">
+                        <div class="filter-date-item">
+                            <label class="date-tag" for="filterDateFrom">@(isAr ? "من تاريخ:" : "From date:")</label>
+                            <input type="date" id="filterDateFrom" class="filter-modern-date" value="@displayFrom">
+                        </div>
+                        <div class="filter-date-item">
+                            <label class="date-tag" for="filterDateTo">@(isAr ? "إلى تاريخ:" : "To date:")</label>
+                            <input type="date" id="filterDateTo" class="filter-modern-date" value="@displayTo">
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="filter-panel-actions">
-                <button type="button" class="t-btn t-btn-outline btn-filter-reset" id="resetFilters">
-                    <i class='bx bx-reset'></i>
-                    <span>إعادة ضبط الفلاتر</span>
-                </button>
-                <div class="filter-actions-right">
-                    <button type="button" class="t-btn t-btn-primary btn-filter-apply" id="applyFilters">
-                        <i class='bx bx-check'></i>
-                        <span>تطبيق الفلترة</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="t-toast t-toast-success alert-dismissible" role="alert" id="successAlert">
-            <i class="bx bx-check-circle" style="font-size: 1.3rem;"></i>
-            <span>@TempData["SuccessMessage"]</span>
-        </div>
-    }
-
-    @if (TempData["ErrorMessage"] != null)
-    {
-        <div class="t-toast t-toast-error alert-dismissible" role="alert" id="errorAlert">
-            <i class="bx bx-error-circle" style="font-size: 1.3rem;"></i>
-            <span>@TempData["ErrorMessage"]</span>
-        </div>
-    }
-
-    @if (isMatnClass)
-    {
-        <!-- MATN ASSIGNMENTS TAB CONTENT -->
-        <div id="matnCardsContainer">
-            @if (matnItems.Any())
-            {
-                <div class="wird-cards-grid" id="wirdCardsGrid">
-                    @foreach (var item in matnItems)
-                    {
-                        @await Html.PartialAsync("_MatnCard", item)
-                    }
-                </div>
-
-                <div id="noCardsMatchFilter" class="t-empty-state" style="display: none; margin-top: 1.5rem;">
-                    <div class="t-empty-icon" style="background: var(--t-surface-muted); color: var(--t-text-muted);">
-                        <i class='bx bx-filter-alt'></i>
-                    </div>
-                    <h4 class="t-empty-title">لا توجد تسميعات تطابق هذا الفلتر</h4>
-                    <p class="t-empty-text">جرّب اختيار فلتر آخر أو إعادة ضبط خيارات البحث.</p>
-                    <button type="button" class="t-btn t-btn-outline" onclick="document.getElementById('resetFilters').click()">
+                <div class="filter-panel-actions">
+                    <button type="button" class="t-btn t-btn-outline btn-filter-reset" id="resetFilters">
                         <i class='bx bx-reset'></i>
-                        <span>عرض الكل</span>
+                        <span>@(isAr ? "إعادة ضبط الفلاتر" : "Reset Filters")</span>
                     </button>
+                    <div class="filter-actions-right">
+                        <button type="button" class="t-btn t-btn-primary btn-filter-apply" id="applyFilters">
+                            <i class='bx bx-check'></i>
+                            <span>@(isAr ? "تطبيق الفلترة" : "Apply Filters")</span>
+                        </button>
+                    </div>
                 </div>
+            </div>
+        </div>
 
-                @if (matnAssignments != null)
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="t-toast t-toast-success alert-dismissible" role="alert" id="successAlert">
+                <i class="bx bx-check-circle" style="font-size: 1.3rem;"></i>
+                <span>@TempData["SuccessMessage"]</span>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="t-toast t-toast-error alert-dismissible" role="alert" id="errorAlert">
+                <i class="bx bx-error-circle" style="font-size: 1.3rem;"></i>
+                <span>@TempData["ErrorMessage"]</span>
+            </div>
+        }
+
+        @if (isSanadClass)
+        {
+            <!-- SANAD SESSIONS TAB CONTENT -->
+            <div id="sanadCardsContainer">
+                @if (sanadItems.Any())
                 {
-                    <div id="paginationWrap">
-                        @await Html.PartialAsync("_Pagination", matnAssignments)
+                    <div class="wird-cards-grid" id="wirdCardsGrid">
+                        @foreach (var item in sanadItems)
+                        {
+                            @await Html.PartialAsync("_SanadSessionCard", item)
+                        }
+                    </div>
+
+                    <div id="noCardsMatchFilter" class="t-empty-state" style="display: none; margin-top: 1.5rem;">
+                        <div class="t-empty-icon" style="background: var(--t-surface-muted); color: var(--t-text-muted);">
+                            <i class='bx bx-filter-alt'></i>
+                        </div>
+                        <h4 class="t-empty-title">لا توجد جلسات تطابق هذا الفلتر</h4>
+                        <p class="t-empty-text">جرّب اختيار فلتر آخر أو إعادة ضبط خيارات البحث.</p>
+                        <button type="button" class="t-btn t-btn-outline" onclick="document.getElementById('resetFilters').click()">
+                            <i class='bx bx-reset'></i>
+                            <span>عرض الكل</span>
+                        </button>
+                    </div>
+
+                    @if (sanadAssignments != null)
+                    {
+                        <div id="paginationWrap">
+                            @await Html.PartialAsync("_Pagination", sanadAssignments)
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="t-empty-state">
+                        <div class="t-empty-icon" style="background: #eff6ff; color: #2563eb;">
+                            <i class='bx bx-award'></i>
+                        </div>
+                        <h4 class="t-empty-title">لا توجد جلسات إسناد مسجلة لهذه الحلقة</h4>
+                        <p class="t-empty-text">
+                            يمكنك استخدام زر التسميع في صفحة طلاب الحلقة لرصد جلسات العرض والتسميع بالسند المتصل لطلاب هذه الحلقة.
+                        </p>
+                        <a asp-controller="Student" asp-action="Index" class="t-btn" style="background: #2563eb; color: #fff;">
+                            <i class='bx bx-group'></i>
+                            <span>الانتقال لطلاب الحلقة</span>
+                        </a>
                     </div>
                 }
-            }
-            else
-            {
-                <div class="t-empty-state">
-                    <div class="t-empty-icon" style="background: var(--t-matn-light); color: var(--t-matn);">
-                        <i class='bx bx-bookmarks'></i>
+            </div>
+        }
+        else if (isMatnClass)
+        {
+            <!-- MATN ASSIGNMENTS TAB CONTENT -->
+            <div id="matnCardsContainer">
+                @if (matnItems.Any())
+                {
+                    <div class="wird-cards-grid" id="wirdCardsGrid">
+                        @foreach (var item in matnItems)
+                        {
+                            @await Html.PartialAsync("_MatnCard", item)
+                        }
                     </div>
-                    <h4 class="t-empty-title">لا توجد تسميعات متون مسجلة لهذه الحلقة</h4>
-                    <p class="t-empty-text">
-                        يمكنك استخدام زر "تسميع متن جديد" لرصد حفظ أو مراجعة المتون العلمية لطلاب هذه الحلقة بسهولة.
-                    </p>
-                    <button type="button" class="t-btn t-btn-matn" onclick="openAssignMatnModal('', '')">
-                        <i class='bx bx-plus'></i>
-                        <span>رصد أول تسميع متن</span>
-                    </button>
-                </div>
+
+                    <div id="noCardsMatchFilter" class="t-empty-state" style="display: none; margin-top: 1.5rem;">
+                        <div class="t-empty-icon" style="background: var(--t-surface-muted); color: var(--t-text-muted);">
+                            <i class='bx bx-filter-alt'></i>
+                        </div>
+                        <h4 class="t-empty-title">لا توجد تسميعات تطابق هذا الفلتر</h4>
+                        <p class="t-empty-text">جرّب اختيار فلتر آخر أو إعادة ضبط خيارات البحث.</p>
+                        <button type="button" class="t-btn t-btn-outline" onclick="document.getElementById('resetFilters').click()">
+                            <i class='bx bx-reset'></i>
+                            <span>عرض الكل</span>
+                        </button>
+                    </div>
+
+                    @if (matnAssignments != null)
+                    {
+                        <div id="paginationWrap">
+                            @await Html.PartialAsync("_Pagination", matnAssignments)
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="t-empty-state">
+                        <div class="t-empty-icon" style="background: var(--t-matn-light); color: var(--t-matn);">
+                            <i class='bx bx-bookmarks'></i>
+                        </div>
+                        <h4 class="t-empty-title">لا توجد تسميعات متون مسجلة لهذه الحلقة</h4>
+                        <p class="t-empty-text">
+                            يمكنك استخدام زر "تسميع متن جديد" لرصد حفظ أو مراجعة المتون العلمية لطلاب هذه الحلقة بسهولة.
+                        </p>
+                        <button type="button" class="t-btn t-btn-matn" onclick="openAssignMatnModal('', '')">
+                            <i class='bx bx-plus'></i>
+                            <span>رصد أول تسميع متن</span>
+                        </button>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <!-- QURAN ASSIGNMENTS TAB CONTENT -->
+            <div id="quranCardsContainer">
+                @if (Model != null && Model.Items.Any())
+                {
+                    <div class="wird-cards-grid" id="wirdCardsGrid">
+                        @foreach (var item in Model.Items)
+                        {
+                            @await Html.PartialAsync("_WirdCard", item)
+                        }
+                    </div>
+
+                    <div id="noCardsMatchFilter" class="t-empty-state" style="display: none; margin-top: 1.5rem;">
+                        <div class="t-empty-icon" style="background: var(--t-surface-muted); color: var(--t-text-muted);">
+                            <i class='bx bx-filter-alt'></i>
+                        </div>
+                        <h4 class="t-empty-title">لا توجد أوراد تطابق هذا الفلتر</h4>
+                        <p class="t-empty-text">جرّب اختيار فلتر آخر أو إعادة ضبط خيارات البحث.</p>
+                        <button type="button" class="t-btn t-btn-outline" onclick="document.getElementById('resetFilters').click()">
+                            <i class='bx bx-reset'></i>
+                            <span>عرض الكل</span>
+                        </button>
+                    </div>
+
+                    <div id="paginationWrap">
+                        @await Html.PartialAsync("_Pagination", Model)
+                    </div>
+                }
+                else
+                {
+                    <div class="t-empty-state">
+                        <div class="t-empty-icon">
+                            <i class='bx bx-book-open'></i>
+                        </div>
+                        <h4 class="t-empty-title">لا توجد أوراد قرآنية مسجلة لهذه الحلقة</h4>
+                        <p class="t-empty-text">
+                            لم يتم رصد أي أوراد حفظ أو مراجعة للقرآن الكريم في هذه الحلقة بعد.
+                        </p>
+                        <button type="button" class="t-btn t-btn-primary" onclick="openWirdModal('', '')">
+                            <i class='bx bx-plus'></i>
+                            <span>إضافة أول ورد قرآني</span>
+                        </button>
+                    </div>
+                }
+            </div>
+        }
+
+    </div>
+
+    <script>
+        window.allClassStudents = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.AllClassStudents ?? new List<object>()));
+        window.currentWorkflowFilter = 'all';
+
+        function filterWirdByWorkflow(filterType, pillBtn) {
+            window.currentWorkflowFilter = filterType;
+
+            // 1. Update active tab UI
+            document.querySelectorAll('.wird-tabs-segmented .wird-tab-pill').forEach(btn => btn.classList.remove('active'));
+            if (pillBtn) {
+                pillBtn.classList.add('active');
+            } else {
+                const matchBtn = document.querySelector(`.wird-tabs-segmented [data-filter="${filterType}"]`);
+                if (matchBtn) matchBtn.classList.add('active');
             }
-        </div>
+
+            // 2. Trigger filter execution
+            if (window.applyClientFilters) {
+                window.applyClientFilters();
+            } else {
+                const applyBtn = document.getElementById('applyFilters');
+                if (applyBtn) {
+                    applyBtn.click();
+                }
+            }
+        }
+
+        function setDatePreset(preset) {
+            const today = new Date();
+            const formatDate = (d) => {
+                const year = d.getFullYear();
+                const month = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            };
+
+            let from = '';
+            let to = '';
+
+            if (preset === 'today') {
+                from = formatDate(today);
+                to = formatDate(today);
+            } else if (preset === 'yesterday') {
+                const y = new Date();
+                y.setDate(today.getDate() - 1);
+                from = formatDate(y);
+                to = formatDate(y);
+            } else if (preset === 'week') {
+                const w = new Date();
+                w.setDate(today.getDate() - 7);
+                from = formatDate(w);
+                to = formatDate(today);
+            } else if (preset === 'all') {
+                from = '2020-01-01';
+                to = '2030-01-01';
+            }
+
+            window.location.href = `/Teacher/Wird/Index?fromDate=${from}&toDate=${to}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const fromDate = urlParams.get('fromDate');
+            const toDate = urlParams.get('toDate');
+
+            document.querySelectorAll('.date-preset-chip').forEach(c => c.classList.remove('active'));
+
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            const todayStr = `${year}-${month}-${day}`;
+
+            const yesterday = new Date();
+            yesterday.setDate(today.getDate() - 1);
+            const yesterdayStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+
+            if (!fromDate && !toDate) {
+                document.querySelector('[data-preset="today"]')?.classList.add('active');
+            } else if (fromDate === '2020-01-01') {
+                document.querySelector('[data-preset="all"]')?.classList.add('active');
+            } else if (fromDate === yesterdayStr && toDate === yesterdayStr) {
+                document.querySelector('[data-preset="yesterday"]')?.classList.add('active');
+            } else if (fromDate === todayStr && toDate === todayStr) {
+                document.querySelector('[data-preset="today"]')?.classList.add('active');
+            } else if (fromDate && toDate && fromDate !== toDate) {
+                document.querySelector('[data-preset="week"]')?.classList.add('active');
+            }
+        });
+    </script>
+
+    @section scripts {
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="~/js/teacher_portal/wirds.js" asp-append-version="true"></script>
+        <script src="~/js/teacher_portal/wirdFIlter.js" asp-append-version="true"></script>
+        <script src="~/js/wird/wirdDeletionConfirm.js" asp-append-version="true"></script>
+        <script src="~/js/wird/updateStatusCard.js" asp-append-version="true"></script>
+    }
+
+    <!-- Include the modals -->
+    @if (isSanadClass)
+    {
+        @await Html.PartialAsync("_AssignSanadDrawer")
+        @await Html.PartialAsync("_StudentRoutinePlanModal")
     }
     else
     {
-        <!-- QURAN ASSIGNMENTS TAB CONTENT -->
-        <div id="quranCardsContainer">
-            @if (Model != null && Model.Items.Any())
-            {
-                <div class="wird-cards-grid" id="wirdCardsGrid">
-                    @foreach (var item in Model.Items)
-                    {
-                        @await Html.PartialAsync("_WirdCard", item)
-                    }
-                </div>
-
-                <div id="noCardsMatchFilter" class="t-empty-state" style="display: none; margin-top: 1.5rem;">
-                    <div class="t-empty-icon" style="background: var(--t-surface-muted); color: var(--t-text-muted);">
-                        <i class='bx bx-filter-alt'></i>
-                    </div>
-                    <h4 class="t-empty-title">لا توجد أوراد تطابق هذا الفلتر</h4>
-                    <p class="t-empty-text">جرّب اختيار فلتر آخر أو إعادة ضبط خيارات البحث.</p>
-                    <button type="button" class="t-btn t-btn-outline" onclick="document.getElementById('resetFilters').click()">
-                        <i class='bx bx-reset'></i>
-                        <span>عرض الكل</span>
-                    </button>
-                </div>
-
-                <div id="paginationWrap">
-                    @await Html.PartialAsync("_Pagination", Model)
-                </div>
-            }
-            else
-            {
-                <div class="t-empty-state">
-                    <div class="t-empty-icon">
-                        <i class='bx bx-book-open'></i>
-                    </div>
-                    <h4 class="t-empty-title">لا توجد أوراد قرآنية مسجلة لهذه الحلقة</h4>
-                    <p class="t-empty-text">
-                        لم يتم رصد أي أوراد حفظ أو مراجعة للقرآن الكريم في هذه الحلقة بعد.
-                    </p>
-                    <button type="button" class="t-btn t-btn-primary" onclick="openWirdModal('', '')">
-                        <i class='bx bx-plus'></i>
-                        <span>إضافة أول ورد قرآني</span>
-                    </button>
-                </div>
-            }
-        </div>
+        @await Html.PartialAsync("_EditWirdModal", new WirdAssignment())
+        @await Html.PartialAsync("_EditMatnModal")
+        @await Html.PartialAsync("_AssignMatnModal")
+        @await Html.PartialAsync("_AssignWirdModal", new WirdAssignment())
     }
-
-</div>
-
-<script>
-    window.allClassStudents = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.AllClassStudents ?? new List<object>()));
-    window.currentWorkflowFilter = 'all';
-
-    function filterWirdByWorkflow(filterType, pillBtn) {
-        window.currentWorkflowFilter = filterType;
-
-        // 1. Update active tab UI
-        document.querySelectorAll('.wird-tabs-segmented .wird-tab-pill').forEach(btn => btn.classList.remove('active'));
-        if (pillBtn) {
-            pillBtn.classList.add('active');
-        } else {
-            const matchBtn = document.querySelector(`.wird-tabs-segmented [data-filter="${filterType}"]`);
-            if (matchBtn) matchBtn.classList.add('active');
-        }
-
-        // 2. Trigger filter execution
-        if (window.applyClientFilters) {
-            window.applyClientFilters();
-        } else {
-            const applyBtn = document.getElementById('applyFilters');
-            if (applyBtn) {
-                applyBtn.click();
-            }
-        }
-    }
-
-    function setDatePreset(preset) {
-        const today = new Date();
-        const formatDate = (d) => {
-            const year = d.getFullYear();
-            const month = String(d.getMonth() + 1).padStart(2, '0');
-            const day = String(d.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
-        };
-
-        let from = '';
-        let to = '';
-
-        if (preset === 'today') {
-            from = formatDate(today);
-            to = formatDate(today);
-        } else if (preset === 'yesterday') {
-            const y = new Date();
-            y.setDate(today.getDate() - 1);
-            from = formatDate(y);
-            to = formatDate(y);
-        } else if (preset === 'week') {
-            const w = new Date();
-            w.setDate(today.getDate() - 7);
-            from = formatDate(w);
-            to = formatDate(today);
-        } else if (preset === 'all') {
-            from = '2020-01-01';
-            to = '2030-01-01';
-        }
-
-        window.location.href = `/Teacher/Wird/Index?fromDate=${from}&toDate=${to}`;
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-        const urlParams = new URLSearchParams(window.location.search);
-        const fromDate = urlParams.get('fromDate');
-        const toDate = urlParams.get('toDate');
-
-        document.querySelectorAll('.date-preset-chip').forEach(c => c.classList.remove('active'));
-
-        const today = new Date();
-        const year = today.getFullYear();
-        const month = String(today.getMonth() + 1).padStart(2, '0');
-        const day = String(today.getDate()).padStart(2, '0');
-        const todayStr = `${year}-${month}-${day}`;
-
-        const yesterday = new Date();
-        yesterday.setDate(today.getDate() - 1);
-        const yesterdayStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
-
-        if (!fromDate && !toDate) {
-            document.querySelector('[data-preset="today"]')?.classList.add('active');
-        } else if (fromDate === '2020-01-01') {
-            document.querySelector('[data-preset="all"]')?.classList.add('active');
-        } else if (fromDate === yesterdayStr && toDate === yesterdayStr) {
-            document.querySelector('[data-preset="yesterday"]')?.classList.add('active');
-        } else if (fromDate === todayStr && toDate === todayStr) {
-            document.querySelector('[data-preset="today"]')?.classList.add('active');
-        } else if (fromDate && toDate && fromDate !== toDate) {
-            document.querySelector('[data-preset="week"]')?.classList.add('active');
-        }
-    });
-</script>
-
-@section scripts {
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="~/js/teacher_portal/wirds.js" asp-append-version="true"></script>
-    <script src="~/js/teacher_portal/wirdFIlter.js" asp-append-version="true"></script>
-    <script src="~/js/wird/wirdDeletionConfirm.js" asp-append-version="true"></script>
-    <script src="~/js/wird/updateStatusCard.js" asp-append-version="true"></script>
-}
-
-<!-- Include the modals -->
-@await Html.PartialAsync("_EditWirdModal", new WirdAssignment())
-@await Html.PartialAsync("_EditMatnModal")
-@await Html.PartialAsync("_AssignMatnModal")
-@await Html.PartialAsync("_AssignWirdModal", new WirdAssignment())

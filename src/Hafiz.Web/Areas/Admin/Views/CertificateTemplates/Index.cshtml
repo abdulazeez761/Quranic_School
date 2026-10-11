@@ -11,7 +11,8 @@
     {
         CertificateType.Quran => "قرآن كريم",
         CertificateType.Matn => "متن علمي",
-        CertificateType.Sanad => "إجازة بسند",
+        CertificateType.Sanad => "سند متصل",
+        CertificateType.Ijaza => "إجازة قرآنية",
         CertificateType.General => "تقديرية عامة",
         CertificateType.Custom => "مخصصة",
         _ => "شهادة"
@@ -22,6 +23,7 @@
         CertificateType.Quran => "bx-book-bookmark",
         CertificateType.Matn => "bx-library",
         CertificateType.Sanad => "bx-award",
+        CertificateType.Ijaza => "bx-badge-check",
         CertificateType.General => "bx-star",
         _ => "bx-certification"
     };
@@ -63,7 +65,7 @@
 
     <nav class="filter-tabs" aria-label="تصفية حسب نوع الشهادة">
         <a asp-action="Index" class="@(selectedType is null ? "active" : "")">كل الأنواع (@templates.Count)</a>
-        @foreach (var type in new[] { CertificateType.Quran, CertificateType.Matn, CertificateType.Sanad, CertificateType.General })
+        @foreach (var type in new[] { CertificateType.Quran, CertificateType.Matn, CertificateType.Sanad, CertificateType.Ijaza, CertificateType.General })
         {
             <a asp-action="Index" asp-route-type="@type" class="@(selectedType == type ? "active" : "")">@TypeName(type)</a>
         }

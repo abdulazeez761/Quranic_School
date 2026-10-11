@@ -19,6 +19,13 @@
   --t-matn-subtle: #f8faff;
   --t-matn-border: #bfdbfe;
 
+  /* --- Sanad / Ijaza Branch (Imperial Purple) --- */
+  --t-sanad: #7c3aed;
+  --t-sanad-hover: #6d28d9;
+  --t-sanad-light: #f5f3ff;
+  --t-sanad-subtle: #faf5ff;
+  --t-sanad-border: #ddd6fe;
+
   /* --- Warm Accent / Quranic Gold --- */
   --t-gold: #c29437;
   --t-gold-hover: #a67c29;
@@ -219,6 +226,18 @@ html {
   box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
 }
 
+.t-btn-sanad {
+  background: var(--t-sanad);
+  color: var(--t-text-inverse) !important;
+  box-shadow: 0 2px 4px rgba(124, 58, 237, 0.2);
+}
+
+.t-btn-sanad:hover {
+  background: var(--t-sanad-hover);
+  color: var(--t-text-inverse) !important;
+  box-shadow: 0 4px 8px rgba(124, 58, 237, 0.3);
+}
+
 .t-btn-outline {
   background: var(--t-surface);
   border-color: var(--t-border-strong);
@@ -292,6 +311,12 @@ html {
   background: var(--t-matn-light);
   color: var(--t-matn);
   border: 1px solid var(--t-matn-border);
+}
+
+.t-badge-sanad {
+  background: var(--t-sanad-light);
+  color: var(--t-sanad);
+  border: 1px solid var(--t-sanad-border);
 }
 
 /* Class Title Row & Header Badges */

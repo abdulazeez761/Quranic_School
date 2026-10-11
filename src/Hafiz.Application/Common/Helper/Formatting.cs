@@ -250,6 +250,11 @@ namespace Hafiz.Common.Helper
                 { Surah.An_Nas, "An-Nas" },
             };
 
+        public static string GetArabicSurahName(Surah surah)
+        {
+            return ArabicSurahNames.TryGetValue(surah, out var name) ? name : surah.ToString();
+        }
+
         public static string GetLocalizedSurahName(Surah surah)
         {
             var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
@@ -286,6 +291,117 @@ namespace Hafiz.Common.Helper
                 ClassDaysEnum.friday => "Friday",
                 ClassDaysEnum.saturday => "Saturday",
                 _ => day.ToString(),
+            };
+        }
+
+        public static string GetLocalizedStatusName(AssignmentStatus status)
+        {
+            var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
+            if (isArabic)
+            {
+                return status switch
+                {
+                    AssignmentStatus.excellent => "ممتاز",
+                    AssignmentStatus.veryGood => "جيد جداً",
+                    AssignmentStatus.good => "جيد",
+                    AssignmentStatus.fair => "مقبول",
+                    AssignmentStatus.poor => "ضعيف",
+                    _ => "لم يُحدد"
+                };
+            }
+
+            return status switch
+            {
+                AssignmentStatus.excellent => "Excellent",
+                AssignmentStatus.veryGood => "Very Good",
+                AssignmentStatus.good => "Good",
+                AssignmentStatus.fair => "Fair",
+                AssignmentStatus.poor => "Poor",
+                _ => "Not Set"
+            };
+        }
+
+        public static string GetLocalizedStatusName(string? statusStr)
+        {
+            if (Enum.TryParse<AssignmentStatus>(statusStr, true, out var status))
+            {
+                return GetLocalizedStatusName(status);
+            }
+            var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
+            return isArabic ? "لم يُحدد" : "Not Set";
+        }
+
+        public static string GetLocalizedSanadResultName(Hafiz.Domain.Enums.SanadSessionResult result)
+        {
+            var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
+            if (isArabic)
+            {
+                return result switch
+                {
+                    Hafiz.Domain.Enums.SanadSessionResult.Accepted => "مقبول ومتقن",
+                    Hafiz.Domain.Enums.SanadSessionResult.AcceptedWithNotes => "مقبول مع ملاحظات",
+                    Hafiz.Domain.Enums.SanadSessionResult.Repeat => "إعادة المقدار",
+                    _ => "غير محدد"
+                };
+            }
+
+            return result switch
+            {
+                Hafiz.Domain.Enums.SanadSessionResult.Accepted => "Mastered & Passed",
+                Hafiz.Domain.Enums.SanadSessionResult.AcceptedWithNotes => "Passed with Notes",
+                Hafiz.Domain.Enums.SanadSessionResult.Repeat => "Repeat Portion",
+                _ => "Not Specified"
+            };
+        }
+
+        public static string GetLocalizedAssignmentTypeName(AssignmentType type)
+        {
+            var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
+            if (isArabic)
+            {
+                return type switch
+                {
+                    AssignmentType.Memorization => "حفظ جديد",
+                    AssignmentType.Wird => "ورد يومي",
+                    AssignmentType.Revision => "مراجعة",
+                    AssignmentType.Tajwid => "تجويد",
+                    AssignmentType.Tafsir => "تفسير",
+                    _ => "أخرى"
+                };
+            }
+
+            return type switch
+            {
+                AssignmentType.Memorization => "Memorization",
+                AssignmentType.Wird => "Daily Wird",
+                AssignmentType.Revision => "Revision",
+                AssignmentType.Tajwid => "Tajwid",
+                AssignmentType.Tafsir => "Tafsir",
+                _ => "Other"
+            };
+        }
+
+        public static string GetLocalizedUnitName(WirdUnit? unit)
+        {
+            if (!unit.HasValue) return "";
+            var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
+            if (isArabic)
+            {
+                return unit.Value switch
+                {
+                    WirdUnit.Pages => "صفحة",
+                    WirdUnit.Ayahs => "آية",
+                    WirdUnit.Juz => "جزء",
+                    _ => ""
+                };
+            }
+
+            return unit.Value switch
+            {
+                WirdUnit.Pages => "Pages",
+                WirdUnit.Ayahs => "Ayahs",
+                WirdUnit.Juz => "Juz",
+                _ => ""
             };
         }
     }

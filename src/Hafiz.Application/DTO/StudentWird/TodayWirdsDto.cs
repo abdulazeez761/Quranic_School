@@ -6,5 +6,6 @@ namespace Hafiz.Application.DTO.StudentWird
         public TodayWirdItemDto? RecentRevision { get; set; }
         public TodayWirdItemDto? OldRevision { get; set; }
         public TodayWirdItemDto? Recitation { get; set; }
+        public TodayWirdItemDto? Sanad { get; set; }
     }
 }

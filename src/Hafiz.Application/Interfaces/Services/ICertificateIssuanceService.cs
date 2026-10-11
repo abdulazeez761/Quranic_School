@@ -35,9 +35,17 @@ public interface ICertificateIssuanceService
         bool forceNew = false,
         Guid? instituteId = null
     );
+    Task<CertificateModel?> IssueSanadCertificateAsync(
+        Guid studentSanadId,
+        Guid? templateId = null,
+        Guid? issuedBy = null,
+        string? baseUrl = null,
+        Guid? instituteId = null
+    );
     Task<CertificateModel?> GetExistingMatnCertificateAsync(Guid studentMatnProgressId, string? baseUrl = null);
     Task<CertificateModel?> GetExistingQuranCertificateAsync(Guid studentId, int? fromJuz = null, int? toJuz = null, string? baseUrl = null);
     Task<CertificateModel?> GetExistingGeneralCertificateAsync(Guid studentId, string? title = null, string? baseUrl = null);
+    Task<CertificateModel?> GetExistingSanadCertificateAsync(Guid studentSanadId, string? baseUrl = null);
     Task<CertificateModel?> GetCertificateModelAsync(Guid certificateId, string? baseUrl = null);
     Task<CertificateModel?> GetCertificateModelByVerificationTokenAsync(
         string token,

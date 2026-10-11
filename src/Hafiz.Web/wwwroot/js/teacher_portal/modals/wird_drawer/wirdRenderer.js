@@ -149,5 +149,9 @@ function renderStudentWirdsFields(student) {
     if (typeof syncUpcomingRatingState === 'function') {
       syncUpcomingRatingState(typeKey, isUpcomingBool);
     }
+
+    if (typeof window.WIRD_DRAWER_HOOKS?.renderExtra === 'function') {
+      window.WIRD_DRAWER_HOOKS.renderExtra(typeKey, wird, student);
+    }
   });
 }

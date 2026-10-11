@@ -1,6 +1,7 @@
 using System;
 using Hafiz.Domain.Common;
 using Hafiz.Domain.Entities;
+using Hafiz.Domain.Enums;
 using Hafiz.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -32,6 +33,15 @@ public class ApplicationDbContext : DbContext
     public DbSet<Certificate> Certificates { get; set; }
     public DbSet<CertificateAuditLog> CertificateAuditLogs { get; set; }
 
+    // Sanad & Ijaza System
+    public DbSet<QuranRiwaya> QuranRiwayas { get; set; }
+    public DbSet<SanadChain> SanadChains { get; set; }
+    public DbSet<SanadChainLink> SanadChainLinks { get; set; }
+    public DbSet<StudentSanadTrack> StudentSanadTracks { get; set; }
+    public DbSet<SanadSession> SanadSessions { get; set; }
+    public DbSet<SanadEvaluation> SanadEvaluations { get; set; }
+    public DbSet<StudentSanad> StudentSanads { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder); // to not ignore the base modelBuilder configurations
@@ -48,6 +58,14 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<StudentMatnProgress>().HasQueryFilter(smp => !smp.IsDeleted);
         modelBuilder.Entity<CertificateTemplate>().HasQueryFilter(ct => !ct.IsDeleted);
         modelBuilder.Entity<Certificate>().HasQueryFilter(c => !c.IsDeleted);
+
+        // Sanad & Ijaza System Filters
+        modelBuilder.Entity<QuranRiwaya>().HasQueryFilter(r => !r.IsDeleted);
+        modelBuilder.Entity<SanadChain>().HasQueryFilter(sc => !sc.IsDeleted);
+        modelBuilder.Entity<StudentSanadTrack>().HasQueryFilter(sst => !sst.IsDeleted);
+        modelBuilder.Entity<SanadSession>().HasQueryFilter(ss => !ss.IsDeleted);
+        modelBuilder.Entity<SanadEvaluation>().HasQueryFilter(se => !se.IsDeleted);
+        modelBuilder.Entity<StudentSanad>().HasQueryFilter(ssan => !ssan.IsDeleted);
 
         modelBuilder.Entity<User>().HasIndex(u => u.Username).IsUnique(); // Ensure unique usernames even if soft-deleted because i might return the user
         modelBuilder
@@ -391,6 +409,219 @@ public class ApplicationDbContext : DbContext
             entity.HasIndex(al => al.PerformedAt)
                 .HasDatabaseName("IX_CertificateAuditLogs_PerformedAt");
         });
+
+        // ==========================================
+        // Sanad & Ijaza System Fluent Configurations
+        // ==========================================
+
+        // QuranRiwaya
+        modelBuilder.Entity<QuranRiwaya>(entity =>
+        {
+            entity.HasOne(r => r.Institute)
+                .WithMany()
+                .HasForeignKey(r => r.InstituteId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(r => new { r.InstituteId, r.Qiraah, r.Rawi, r.Tariq })
+                .HasDatabaseName("IX_QuranRiwayas_RiwayaComposite");
+        });
+
+        // SanadChain
+        modelBuilder.Entity<SanadChain>(entity =>
+        {
+            entity.HasOne(c => c.Institute)
+                .WithMany()
+                .HasForeignKey(c => c.InstituteId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(c => c.Teacher)
+                .WithMany(t => t.SanadChains)
+                .HasForeignKey(c => c.TeacherId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(c => c.Riwaya)
+                .WithMany(r => r.SanadChains)
+                .HasForeignKey(c => c.RiwayaId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(c => c.VerifiedByUser)
+                .WithMany()
+                .HasForeignKey(c => c.VerifiedBy)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasMany(c => c.Links)
+                .WithOne(l => l.SanadChain)
+                .HasForeignKey(l => l.SanadChainId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // SanadChainLink
+        modelBuilder.Entity<SanadChainLink>(entity =>
+        {
+            entity.HasIndex(l => new { l.SanadChainId, l.Order })
+                .IsUnique()
+                .HasDatabaseName("IX_SanadChainLinks_Chain_Order");
+        });
+
+        // StudentSanadTrack
+        modelBuilder.Entity<StudentSanadTrack>(entity =>
+        {
+            entity.HasOne(t => t.Institute)
+                .WithMany()
+                .HasForeignKey(t => t.InstituteId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(t => t.Student)
+                .WithMany(s => s.SanadTracks)
+                .HasForeignKey(t => t.StudentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(t => t.Class)
+                .WithMany()
+                .HasForeignKey(t => t.ClassId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(t => t.MujizTeacher)
+                .WithMany()
+                .HasForeignKey(t => t.MujizTeacherId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(t => t.Riwaya)
+                .WithMany(r => r.Tracks)
+                .HasForeignKey(t => t.RiwayaId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(t => t.IntendedChain)
+                .WithMany()
+                .HasForeignKey(t => t.IntendedChainId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.Property(t => t.TotalPages).HasPrecision(6, 2);
+            entity.Property(t => t.CompletedPages).HasPrecision(6, 2);
+
+            // One open track per (Student, Riwaya, TrackType). Open means Active (1), Paused (2), ReadyForFinalExam (3)
+            entity.HasIndex(t => new { t.StudentId, t.RiwayaId, t.TrackType })
+                .HasFilter("[IsDeleted] = 0 AND [Status] IN (1, 2, 3)")
+                .IsUnique()
+                .HasDatabaseName("IX_StudentSanadTracks_OpenTrack");
+        });
+
+        // SanadSession
+        modelBuilder.Entity<SanadSession>(entity =>
+        {
+            entity.HasOne(s => s.Track)
+                .WithMany(t => t.Sessions)
+                .HasForeignKey(s => s.TrackId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(s => s.Student)
+                .WithMany()
+                .HasForeignKey(s => s.StudentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(s => s.Class)
+                .WithMany()
+                .HasForeignKey(s => s.ClassId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(s => s.Teacher)
+                .WithMany()
+                .HasForeignKey(s => s.TeacherId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.Property(s => s.Amount).HasPrecision(6, 2);
+            entity.Property(s => s.EquivalentPages).HasPrecision(5, 2);
+
+            entity.HasIndex(s => new { s.TrackId, s.AssignedDate })
+                .HasDatabaseName("IX_SanadSessions_Track_Date");
+
+            entity.HasIndex(s => new { s.ClassId, s.AssignedDate })
+                .HasDatabaseName("IX_SanadSessions_Class_Date");
+        });
+
+        // SanadEvaluation
+        modelBuilder.Entity<SanadEvaluation>(entity =>
+        {
+            entity.HasOne(e => e.Track)
+                .WithMany(t => t.Evaluations)
+                .HasForeignKey(e => e.TrackId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(e => e.ExaminerTeacher)
+                .WithMany()
+                .HasForeignKey(e => e.ExaminerTeacherId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.Property(e => e.Score).HasPrecision(5, 2);
+        });
+
+        // StudentSanad
+        modelBuilder.Entity<StudentSanad>(entity =>
+        {
+            entity.HasOne(s => s.Institute)
+                .WithMany()
+                .HasForeignKey(s => s.InstituteId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(s => s.Student)
+                .WithMany(st => st.Sanads)
+                .HasForeignKey(s => s.StudentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(s => s.Track)
+                .WithOne(t => t.ResultingSanad)
+                .HasForeignKey<StudentSanad>(s => s.TrackId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasOne(s => s.Riwaya)
+                .WithMany(r => r.StudentSanads)
+                .HasForeignKey(s => s.RiwayaId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(s => s.MujizTeacher)
+                .WithMany()
+                .HasForeignKey(s => s.MujizTeacherId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(s => s.SanadChain)
+                .WithMany()
+                .HasForeignKey(s => s.SanadChainId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(s => s.Certificate)
+                .WithMany()
+                .HasForeignKey(s => s.CertificateId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasOne(s => s.RevokedByUser)
+                .WithMany()
+                .HasForeignKey(s => s.RevokedBy)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.Property(s => s.FinalScore).HasPrecision(5, 2);
+
+            entity.HasIndex(s => s.TrackId)
+                .HasFilter("[TrackId] IS NOT NULL")
+                .IsUnique()
+                .HasDatabaseName("IX_StudentSanads_TrackId");
+
+            entity.HasIndex(s => new { s.StudentId, s.RiwayaId })
+                .HasDatabaseName("IX_StudentSanads_Student_Riwaya");
+        });
+
+        // StudentRoutinePlan Sanad precision
+        modelBuilder.Entity<StudentRoutinePlan>(entity =>
+        {
+            entity.Property(p => p.SanadAmount).HasPrecision(4, 2);
+            entity.Property(p => p.SanadEquivalentPages).HasPrecision(5, 2);
+        });
+
+        // Class DefaultRiwaya
+        modelBuilder.Entity<Class>()
+            .HasOne(c => c.DefaultRiwaya)
+            .WithMany()
+            .HasForeignKey(c => c.DefaultRiwayaId)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

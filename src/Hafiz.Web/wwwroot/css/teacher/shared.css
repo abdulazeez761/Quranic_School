@@ -10,20 +10,20 @@
   --light-green: #eef7eb;
   --accent-gold: #bf913b;
   --accent-gold-light: #fef8ee;
-  
+
   /* Wird Type Theme Colors */
   --wird-memorize: #2563eb;
   --wird-memorize-bg: #eff6ff;
   --wird-memorize-border: #bfdbfe;
-  
+
   --wird-recent: #059669;
   --wird-recent-bg: #ecfdf5;
   --wird-recent-border: #a7f3d0;
-  
+
   --wird-old: #d97706;
   --wird-old-bg: #fffbeb;
   --wird-old-border: #fde68a;
-  
+
   --wird-recite: #7c3aed;
   --wird-recite-bg: #f5f3ff;
   --wird-recite-border: #ddd6fe;
@@ -101,7 +101,8 @@
 }
 
 /* Scoped Reset for Drawer & Wird Components */
-.drawer-panel, .drawer-panel * {
+.drawer-panel,
+.drawer-panel * {
   box-sizing: border-box;
 }
 
@@ -180,7 +181,7 @@
   justify-content: center;
   border-radius: var(--radius-md);
   font-size: 1.25rem;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 .prototype-logo-badge .title {
@@ -408,7 +409,7 @@
 
 .slider:before {
   position: absolute;
-  content: "";
+  content: '';
   height: 18px;
   width: 18px;
   right: 3px;
@@ -416,7 +417,7 @@
   background-color: white;
   transition: var(--transition-fast);
   border-radius: 50%;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 input:checked + .slider {
@@ -495,7 +496,7 @@ input:checked + .slider:before {
   touch-action: manipulation;
 }
 
-.unit-radio-option input[type="radio"] {
+.unit-radio-option input[type='radio'] {
   position: absolute;
   opacity: 0;
   pointer-events: none;
@@ -561,7 +562,7 @@ input:checked + .slider:before {
   .unit-radio-option {
     height: 42px;
     min-height: 42px;
-    font-size: 0.80rem;
+    font-size: 0.8rem;
     gap: 5px;
     padding: 0 4px;
   }
@@ -614,7 +615,9 @@ input:checked + .slider:before {
   pointer-events: auto;
   transform: translateY(-100%);
   opacity: 0;
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.2s ease;
   cursor: pointer;
   user-select: none;
   box-sizing: border-box;
@@ -693,7 +696,7 @@ select.form-control {
     top: 0;
     z-index: 1100;
   }
-  
+
   .prototype-top-bar-inner {
     width: 100%;
     display: flex;
@@ -783,8 +786,8 @@ select.form-control {
 
 @media (max-width: 640px) {
   /* Prevent iOS automatic zoom on focus */
-  input.form-control, 
-  select.form-control, 
+  input.form-control,
+  select.form-control,
   textarea.form-control {
     font-size: 16px !important;
   }
@@ -985,7 +988,7 @@ select.form-control {
   background: #fee2e2;
 }
 
-.btn-rating-clear[style*="display: none"],
+.btn-rating-clear[style*='display: none'],
 .btn-rating-clear.is-hidden {
   display: none !important;
 }
@@ -1206,4 +1209,10 @@ select.form-control {
   .rating-pill-btn .rating-text {
     font-size: 0.66rem;
   }
+}
+
+/* Ensure SweetAlert2 is always on top of all modals and backdrops */
+.swal2-container,
+.swal2-container.swal2-high-zindex {
+  z-index: 100000 !important;
 }

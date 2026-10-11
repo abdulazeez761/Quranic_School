@@ -1,5 +1,12 @@
 @model Hafiz.Models.WirdAssignment
+@using Hafiz.Common.Helper
+@using Hafiz.Models
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+@{
+    var isAr = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar",
+StringComparison.OrdinalIgnoreCase);
+}
 
 <!-- Load Drawer & Rating Styles -->
 <link rel="stylesheet" href="~/css/teacher/shared.css" asp-append-version="true" />
@@ -23,7 +30,7 @@
             </div>
             <div class="drawer-student-meta">
                 <h3 id="drawerStudentName">@(System.Threading.Thread.CurrentThread.CurrentCulture.Name.StartsWith("ar")
-                                                            ? "اسم الطالب" : "Student Name")</h3>
+                                                                                                    ? "اسم الطالب" : "Student Name")</h3>
                     <span class="drawer-student-subtitle" id="drawerStudentIndex">
                         <span id="drawerStudentCounter">طالب 1 من 1</span>
                         <span id="drawerStudentLevelTag" style="margin-right: 6px;"></span>
@@ -185,32 +192,34 @@
                                     <button type="button" class="rating-pill-btn rate-excellent" data-grade="excellent"
                                             data-status="5" onclick="setRatingGrade('memorization', 'excellent', 5)">
                                         <span class="rating-icon"><i class='bx bxs-star'></i></span>
-                                        <span class="rating-text">ممتاز</span>
-                                        <span class="rating-hint">إتقان تام</span>
+                                        <span
+                                        class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.excellent)</span>
+                                        <span class="rating-hint">@(isAr ? "إتقان تام" : "Full Mastery")</span>
                                     </button>
                                     <button type="button" class="rating-pill-btn rate-very_good" data-grade="very_good"
                                             data-status="4" onclick="setRatingGrade('memorization', 'very_good', 4)">
                                         <span class="rating-icon"><i class='bx bxs-like'></i></span>
-                                        <span class="rating-text">جيد جداً</span>
-                                        <span class="rating-hint">أخطاء يسيرة</span>
+                                        <span
+                                        class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.veryGood)</span>
+                                        <span class="rating-hint">@(isAr ? "أخطاء يسيرة" : "Minor Mistakes")</span>
                                     </button>
                                     <button type="button" class="rating-pill-btn rate-good" data-grade="good" data-status="3"
                                             onclick="setRatingGrade('memorization', 'good', 3)">
                                         <span class="rating-icon"><i class='bx bx-check-circle'></i></span>
-                                        <span class="rating-text">جيد</span>
-                                        <span class="rating-hint">يحتاج ضبطاً</span>
+                                        <span class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.good)</span>
+                                        <span class="rating-hint">@(isAr ? "يحتاج ضبطاً" : "Needs Review")</span>
                                     </button>
                                     <button type="button" class="rating-pill-btn rate-acceptable" data-grade="acceptable"
                                             data-status="2" onclick="setRatingGrade('memorization', 'acceptable', 2)">
                                         <span class="rating-icon"><i class='bx bx-minus-circle'></i></span>
-                                        <span class="rating-text">مقبول</span>
-                                        <span class="rating-hint">تنبيهات</span>
+                                        <span class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.fair)</span>
+                                        <span class="rating-hint">@(isAr ? "تنبيهات" : "Warnings")</span>
                                     </button>
                                     <button type="button" class="rating-pill-btn rate-weak" data-grade="weak" data-status="1"
                                             onclick="setRatingGrade('memorization', 'weak', 1)">
                                         <span class="rating-icon"><i class='bx bx-error-circle'></i></span>
-                                        <span class="rating-text">ضعيف</span>
-                                        <span class="rating-hint">إعادة</span>
+                                        <span class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.poor)</span>
+                                        <span class="rating-hint">@(isAr ? "إعادة" : "Repeat")</span>
                                     </button>
                                 </div>
                             </div>
@@ -322,32 +331,34 @@
                                         <button type="button" class="rating-pill-btn rate-excellent" data-grade="excellent"
                                                 data-status="5" onclick="setRatingGrade('recentRevision', 'excellent', 5)">
                                             <span class="rating-icon"><i class='bx bxs-star'></i></span>
-                                            <span class="rating-text">ممتاز</span>
-                                            <span class="rating-hint">إتقان تام</span>
+                                            <span
+                                            class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.excellent)</span>
+                                            <span class="rating-hint">@(isAr ? "إتقان تام" : "Full Mastery")</span>
                                         </button>
                                         <button type="button" class="rating-pill-btn rate-very_good" data-grade="very_good"
                                                 data-status="4" onclick="setRatingGrade('recentRevision', 'very_good', 4)">
                                             <span class="rating-icon"><i class='bx bxs-like'></i></span>
-                                            <span class="rating-text">جيد جداً</span>
-                                            <span class="rating-hint">أخطاء يسيرة</span>
+                                            <span
+                                            class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.veryGood)</span>
+                                            <span class="rating-hint">@(isAr ? "أخطاء يسيرة" : "Minor Mistakes")</span>
                                         </button>
                                         <button type="button" class="rating-pill-btn rate-good" data-grade="good" data-status="3"
                                                 onclick="setRatingGrade('recentRevision', 'good', 3)">
                                             <span class="rating-icon"><i class='bx bx-check-circle'></i></span>
-                                            <span class="rating-text">جيد</span>
-                                            <span class="rating-hint">يحتاج ضبطاً</span>
+                                            <span class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.good)</span>
+                                            <span class="rating-hint">@(isAr ? "يحتاج ضبطاً" : "Needs Review")</span>
                                         </button>
                                         <button type="button" class="rating-pill-btn rate-acceptable" data-grade="acceptable"
                                                 data-status="2" onclick="setRatingGrade('recentRevision', 'acceptable', 2)">
                                             <span class="rating-icon"><i class='bx bx-minus-circle'></i></span>
-                                            <span class="rating-text">مقبول</span>
-                                            <span class="rating-hint">تنبيهات</span>
+                                            <span class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.fair)</span>
+                                            <span class="rating-hint">@(isAr ? "تنبيهات" : "Warnings")</span>
                                         </button>
                                         <button type="button" class="rating-pill-btn rate-weak" data-grade="weak" data-status="1"
                                                 onclick="setRatingGrade('recentRevision', 'weak', 1)">
                                             <span class="rating-icon"><i class='bx bx-error-circle'></i></span>
-                                            <span class="rating-text">ضعيف</span>
-                                            <span class="rating-hint">إعادة</span>
+                                            <span class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.poor)</span>
+                                            <span class="rating-hint">@(isAr ? "إعادة" : "Repeat")</span>
                                         </button>
                                     </div>
                                 </div>
@@ -457,32 +468,34 @@
                                             <button type="button" class="rating-pill-btn rate-excellent" data-grade="excellent"
                                                     data-status="5" onclick="setRatingGrade('oldRevision', 'excellent', 5)">
                                                 <span class="rating-icon"><i class='bx bxs-star'></i></span>
-                                                <span class="rating-text">ممتاز</span>
-                                                <span class="rating-hint">إتقان تام</span>
+                                                <span
+                                                class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.excellent)</span>
+                                                <span class="rating-hint">@(isAr ? "إتقان تام" : "Full Mastery")</span>
                                             </button>
                                             <button type="button" class="rating-pill-btn rate-very_good" data-grade="very_good"
                                                     data-status="4" onclick="setRatingGrade('oldRevision', 'very_good', 4)">
                                                 <span class="rating-icon"><i class='bx bxs-like'></i></span>
-                                                <span class="rating-text">جيد جداً</span>
-                                                <span class="rating-hint">أخطاء يسيرة</span>
+                                                <span
+                                                class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.veryGood)</span>
+                                                <span class="rating-hint">@(isAr ? "أخطاء يسيرة" : "Minor Mistakes")</span>
                                             </button>
                                             <button type="button" class="rating-pill-btn rate-good" data-grade="good" data-status="3"
                                                     onclick="setRatingGrade('oldRevision', 'good', 3)">
                                                 <span class="rating-icon"><i class='bx bx-check-circle'></i></span>
-                                                <span class="rating-text">جيد</span>
-                                                <span class="rating-hint">يحتاج ضبطاً</span>
+                                                <span class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.good)</span>
+                                                <span class="rating-hint">@(isAr ? "يحتاج ضبطاً" : "Needs Review")</span>
                                             </button>
                                             <button type="button" class="rating-pill-btn rate-acceptable" data-grade="acceptable"
                                                     data-status="2" onclick="setRatingGrade('oldRevision', 'acceptable', 2)">
                                                 <span class="rating-icon"><i class='bx bx-minus-circle'></i></span>
-                                                <span class="rating-text">مقبول</span>
-                                                <span class="rating-hint">تنبيهات</span>
+                                                <span class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.fair)</span>
+                                                <span class="rating-hint">@(isAr ? "تنبيهات" : "Warnings")</span>
                                             </button>
                                             <button type="button" class="rating-pill-btn rate-weak" data-grade="weak" data-status="1"
                                                     onclick="setRatingGrade('oldRevision', 'weak', 1)">
                                                 <span class="rating-icon"><i class='bx bx-error-circle'></i></span>
-                                                <span class="rating-text">ضعيف</span>
-                                                <span class="rating-hint">إعادة</span>
+                                                <span class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.poor)</span>
+                                                <span class="rating-hint">@(isAr ? "إعادة" : "Repeat")</span>
                                             </button>
                                         </div>
                                     </div>
@@ -592,32 +605,34 @@
                                                 <button type="button" class="rating-pill-btn rate-excellent" data-grade="excellent"
                                                         data-status="5" onclick="setRatingGrade('recitation', 'excellent', 5)">
                                                     <span class="rating-icon"><i class='bx bxs-star'></i></span>
-                                                    <span class="rating-text">ممتاز</span>
-                                                    <span class="rating-hint">إتقان تام</span>
+                                                    <span
+                                                    class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.excellent)</span>
+                                                    <span class="rating-hint">@(isAr ? "إتقان تام" : "Full Mastery")</span>
                                                 </button>
                                                 <button type="button" class="rating-pill-btn rate-very_good" data-grade="very_good"
                                                         data-status="4" onclick="setRatingGrade('recitation', 'very_good', 4)">
                                                     <span class="rating-icon"><i class='bx bxs-like'></i></span>
-                                                    <span class="rating-text">جيد جداً</span>
-                                                    <span class="rating-hint">أخطاء يسيرة</span>
+                                                    <span
+                                                    class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.veryGood)</span>
+                                                    <span class="rating-hint">@(isAr ? "أخطاء يسيرة" : "Minor Mistakes")</span>
                                                 </button>
                                                 <button type="button" class="rating-pill-btn rate-good" data-grade="good" data-status="3"
                                                         onclick="setRatingGrade('recitation', 'good', 3)">
                                                     <span class="rating-icon"><i class='bx bx-check-circle'></i></span>
-                                                    <span class="rating-text">جيد</span>
-                                                    <span class="rating-hint">يحتاج ضبطاً</span>
+                                                    <span class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.good)</span>
+                                                    <span class="rating-hint">@(isAr ? "يحتاج ضبطاً" : "Needs Review")</span>
                                                 </button>
                                                 <button type="button" class="rating-pill-btn rate-acceptable" data-grade="acceptable"
                                                         data-status="2" onclick="setRatingGrade('recitation', 'acceptable', 2)">
                                                     <span class="rating-icon"><i class='bx bx-minus-circle'></i></span>
-                                                    <span class="rating-text">مقبول</span>
-                                                    <span class="rating-hint">تنبيهات</span>
+                                                    <span class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.fair)</span>
+                                                    <span class="rating-hint">@(isAr ? "تنبيهات" : "Warnings")</span>
                                                 </button>
                                                 <button type="button" class="rating-pill-btn rate-weak" data-grade="weak" data-status="1"
                                                         onclick="setRatingGrade('recitation', 'weak', 1)">
                                                     <span class="rating-icon"><i class='bx bx-error-circle'></i></span>
-                                                    <span class="rating-text">ضعيف</span>
-                                                    <span class="rating-hint">إعادة</span>
+                                                    <span class="rating-text">@Formatting.GetLocalizedStatusName(AssignmentStatus.poor)</span>
+                                                    <span class="rating-hint">@(isAr ? "إعادة" : "Repeat")</span>
                                                 </button>
                                             </div>
                                         </div>

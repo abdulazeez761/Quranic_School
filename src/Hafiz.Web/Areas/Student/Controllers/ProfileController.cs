@@ -1,6 +1,7 @@
 using System;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using Hafiz.Application.Interfaces.Services;
 using Hafiz.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -13,10 +14,14 @@ namespace Hafiz.Areas.Student.Controllers
     public class ProfileController : Controller
     {
         private readonly IStudentService _studentService;
+        private readonly IStudentSanadService _studentSanadService;
 
-        public ProfileController(IStudentService studentService)
+        public ProfileController(
+            IStudentService studentService,
+            IStudentSanadService studentSanadService)
         {
             _studentService = studentService;
+            _studentSanadService = studentSanadService;
         }
 
         public async Task<IActionResult> Index()
@@ -29,6 +34,8 @@ namespace Hafiz.Areas.Student.Controllers
             {
                 return NotFound("Student profile not found.");
             }
+
+            ViewBag.SanadProfile = await _studentSanadService.GetStudentProfileAsync(student.UserId);
 
             return View(student);
         }

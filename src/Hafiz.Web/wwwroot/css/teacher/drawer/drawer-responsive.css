@@ -1,0 +1,370 @@
+/* ==========================================================================
+   Teacher Portal - Drawer Mobile & Responsive Optimizations
+   ========================================================================== */
+
+/* ==========================================================================
+   Comprehensive Mobile Enhancements for Model 2
+   Maximized space for inputs, minimized button clutter!
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .students-compact-panel {
+    padding: 10px 8px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .students-panel-header {
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .students-panel-title h3 {
+    font-size: 0.95rem;
+  }
+
+  /* Fixed student row on mobile - No squished avatar, No clipped badges! */
+  .student-compact-row {
+    padding: 10px 10px;
+    gap: 8px;
+    max-width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .student-row-left {
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .student-row-left .student-avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    max-width: 38px;
+    font-size: 0.88rem;
+    flex-shrink: 0;
+  }
+
+  .student-info-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .student-info-text h4 {
+    font-size: 0.86rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .student-info-text span {
+    font-size: 0.7rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .student-row-right {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .student-row-right .wird-badge {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* On mobile <= 600px, hide edit button because clicking the whole card opens the sheet */
+  @media (max-width: 600px) {
+    .student-edit-btn {
+      display: none !important;
+    }
+  }
+
+  /* Mobile Header with Full Student Identity */
+  .drawer-header {
+    padding: 14px 16px;
+    height: auto;
+    min-height: 56px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  /* Spacious Quick Action Pills on Mobile */
+  .drawer-quick-actions {
+    padding: 12px 14px 6px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .drawer-quick-actions .btn,
+  .drawer-quick-actions .btn-quick-action {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    height: auto !important;
+    padding: 8px 10px !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    border-radius: 12px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #1e293b !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  }
+
+  .drawer-quick-actions .btn i,
+  .drawer-quick-actions .btn-quick-action i {
+    font-size: 1.2rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Balanced, Evenly-Spaced Segmented Tabs on Mobile */
+  .segmented-nav {
+    margin: 8px 14px 14px !important;
+    padding: 4px !important;
+    min-height: 44px !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    background: #f1f5f9 !important;
+    border-radius: 12px !important;
+  }
+
+  .segmented-btn {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    height: auto !important;
+    padding: 7px 2px !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* MAXIMIZED Input Body: Takes 75%+ of the screen! */
+  .drawer-body {
+    padding: 8px 12px 16px;
+    gap: 10px;
+    flex: 1 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    contain: content;
+  }
+
+  .drawer-wird-box {
+    padding: 12px 12px;
+    border-radius: var(--radius-md);
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+  }
+
+  .drawer-fields-grid {
+    grid-template-columns: 1fr 1.25fr !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .form-control-prominent {
+    height: 44px !important;
+    font-size: 0.98rem !important;
+  }
+
+  /* Stack range rows on mobile so Surah dropdown has full width & never clips! */
+  .drawer-range-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .range-box {
+    width: 100% !important;
+  }
+
+  .range-box .surah-select {
+    flex: 1 !important;
+    min-width: 0 !important;
+    height: 42px !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    padding: 0 10px !important;
+  }
+
+  .range-box .ayah-input {
+    width: 65px !important;
+    min-width: 65px !important;
+    height: 42px !important;
+    font-size: 0.95rem !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+  }
+
+  /* SLIM Ergonomic Stepper Mobile Footer */
+  .drawer-footer {
+    padding: 8px 10px max(8px, env(safe-area-inset-bottom)) !important;
+    flex-direction: row !important;
+    gap: 6px !important;
+    align-items: center !important;
+    background: #ffffff;
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
+    border-top: 1.5px solid var(--border-color);
+  }
+
+  .drawer-footer .drawer-prev-btn {
+    flex: 0 0 78px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    font-size: 0.76rem !important;
+    padding: 0 6px !important;
+    white-space: nowrap;
+  }
+
+  .drawer-footer .drawer-save-btn {
+    flex: 0 0 84px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    font-size: 0.76rem !important;
+    white-space: nowrap;
+    padding: 0 6px !important;
+  }
+
+  .drawer-footer .drawer-save-next-btn {
+    flex: 1 !important;
+    min-width: 0 !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    font-size: 0.84rem !important;
+    font-weight: 800;
+    white-space: nowrap;
+    padding: 0 8px !important;
+  }
+
+  @media (max-width: 480px) {
+    .drawer-fields-grid {
+      grid-template-columns: 1fr !important;
+      gap: 10px !important;
+    }
+
+    .drawer-quick-actions {
+      padding: 8px 10px 4px !important;
+      gap: 6px !important;
+    }
+
+    .drawer-quick-actions .btn,
+    .drawer-quick-actions .btn-quick-action {
+      padding: 6px 6px !important;
+      font-size: 0.75rem !important;
+      min-height: 38px !important;
+      gap: 5px !important;
+      white-space: nowrap !important;
+    }
+
+    .drawer-quick-actions .btn i,
+    .drawer-quick-actions .btn-quick-action i {
+      font-size: 1.05rem !important;
+    }
+
+    .drawer-footer {
+      padding: 6px 8px max(6px, env(safe-area-inset-bottom)) !important;
+      gap: 4px !important;
+    }
+
+    .drawer-footer .drawer-prev-btn {
+      flex: 0 0 60px !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      font-size: 0.72rem !important;
+      padding: 0 2px !important;
+    }
+
+    .drawer-footer .drawer-save-btn {
+      flex: 0 0 68px !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      font-size: 0.72rem !important;
+      padding: 0 2px !important;
+    }
+
+    .drawer-footer .drawer-save-next-btn {
+      flex: 1 !important;
+      min-width: 0 !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      font-size: 0.78rem !important;
+      font-weight: 800 !important;
+      padding: 0 4px !important;
+      white-space: nowrap !important;
+    }
+
+    .drawer-bottom-row {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 8px !important;
+    }
+
+    .upcoming-badge-toggle {
+      align-self: flex-start !important;
+    }
+  }
+
+  @media (max-width: 340px) {
+    .drawer-quick-actions {
+      flex-direction: column !important;
+      gap: 5px !important;
+    }
+
+    .drawer-quick-actions .btn,
+    .drawer-quick-actions .btn-quick-action {
+      width: 100% !important;
+      min-height: 36px !important;
+    }
+
+    .drawer-footer .drawer-prev-btn {
+      flex: 0 0 54px !important;
+      font-size: 0.68rem !important;
+    }
+
+    .drawer-footer .drawer-save-btn {
+      flex: 0 0 62px !important;
+      font-size: 0.68rem !important;
+    }
+
+    .drawer-footer .drawer-save-next-btn {
+      font-size: 0.72rem !important;
+      padding: 0 2px !important;
+    }
+  }
+}
+
+#mobileOpenPillBtn,
+.mobile-open-pill-btn {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  width: 0 !important;
+  position: absolute !important;
+  left: -9999px !important;
+  overflow: hidden !important;
+}

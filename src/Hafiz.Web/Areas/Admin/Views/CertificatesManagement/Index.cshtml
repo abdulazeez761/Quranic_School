@@ -30,7 +30,8 @@
         {
             new { Value = CertificateType.Quran, Text = "قرآن كريم" },
             new { Value = CertificateType.Matn, Text = "متن علمي" },
-            new { Value = CertificateType.Sanad, Text = "إجازة بسند" },
+            new { Value = CertificateType.Sanad, Text = "سند متصل" },
+            new { Value = CertificateType.Ijaza, Text = "إجازة قرآنية" },
             new { Value = CertificateType.General, Text = "تقديرية عامة" }
         }, "Value", "Text", selectedType);
 
@@ -102,6 +103,7 @@
         CertificateType.Quran => "cert-chip--quran",
         CertificateType.Matn => "cert-chip--matn",
         CertificateType.Sanad => "cert-chip--sanad",
+        CertificateType.Ijaza => "cert-chip--sanad",
         _ => "cert-chip--general"
     };
 
@@ -110,6 +112,7 @@
         CertificateType.Quran => "bx-book-open",
         CertificateType.Matn => "bx-bookmark",
         CertificateType.Sanad => "bx-link",
+        CertificateType.Ijaza => "bx-badge-check",
         _ => "bx-certification"
     };
 

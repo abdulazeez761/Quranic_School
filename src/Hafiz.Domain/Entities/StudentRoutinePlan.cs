@@ -31,6 +31,12 @@ public class StudentRoutinePlan
     public decimal RecitationAmount { get; set; } = 2.0m;
     public WirdUnit RecitationUnit { get; set; } = WirdUnit.Pages;
 
+    // Sanad & Ijaza Defaults
+    public bool SanadActive { get; set; } = true;
+    public decimal SanadAmount { get; set; } = 2.0m;
+    public WirdUnit SanadUnit { get; set; } = WirdUnit.Pages;
+    public decimal? SanadEquivalentPages { get; set; }
+
     public string? DefaultNote { get; set; }
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
