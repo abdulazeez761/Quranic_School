@@ -1030,3 +1030,106 @@ body.admin-portal .editor-view-btn.active {
   font-weight: 600;
   box-shadow: var(--s-shadow-xs);
 }
+
+/* ── 11. Reports & Attendance Refinements (KPIs, Quick Ranges, Print) ───── */
+body.admin-portal .dr-date-step {
+  width: 34px;
+  min-width: 34px;
+  padding: 0;
+}
+
+body.admin-portal[dir='ltr'] .dr-date-step i,
+body.admin-portal[dir='ltr'] .report-chevron i {
+  transform: scaleX(-1);
+}
+
+/* Tame loud rainbow inline gradients in Daily Reports, Wird Reports, & Student Reports */
+body.admin-portal .dr-kpi-grid .card-stat-icon,
+body.admin-portal .wr-stats .card-stat-icon,
+body.admin-portal .admin-student-reports .stat-icon,
+body.admin-portal .grid-auto-fit .card-stat-icon {
+  background: var(--s-surface-subtle) !important;
+  color: var(--s-text-secondary) !important;
+  border: 1px solid var(--s-border-subtle);
+  box-shadow: none !important;
+}
+
+body.admin-portal .dr-kpi-grid .card-stat:first-child .card-stat-icon,
+body.admin-portal .wr-stats .card-stat:first-child .card-stat-icon,
+body.admin-portal .admin-student-reports .stats-grid .card-stat:first-child .stat-icon {
+  background: var(--s-accent-soft) !important;
+  color: var(--s-accent) !important;
+  border-color: var(--s-accent-border);
+}
+
+/* Quick Date Range Chips in Wird Reports */
+body.admin-portal .wr-quick-ranges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--s-border-subtle);
+}
+
+body.admin-portal .wr-quick-ranges-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--s-text-muted);
+  margin-inline-end: 4px;
+}
+
+body.admin-portal .wr-range-chip {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: var(--s-radius-full);
+  border: 1px solid var(--s-border);
+  background: var(--s-surface);
+  color: var(--s-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--s-fast), border-color var(--s-fast), color var(--s-fast);
+}
+
+body.admin-portal .wr-range-chip:hover {
+  background: var(--s-surface-subtle);
+  border-color: var(--s-border-strong);
+  color: var(--s-text);
+}
+
+body.admin-portal .wr-range-chip.is-active {
+  background: var(--s-accent-soft);
+  border-color: var(--s-accent);
+  color: var(--s-accent);
+  font-weight: 600;
+}
+
+/* Clean print layout for reports */
+@media print {
+  body.admin-portal .dr-toolbar,
+  body.admin-portal .dr-date-nav .btn,
+  body.admin-portal .wr-filters-card,
+  body.admin-portal .wr-actions,
+  body.admin-portal .archive-nav-tabs,
+  body.admin-portal .card-filters,
+  body.admin-portal .reports-toolbar,
+  body.admin-portal .cert-filter-bar,
+  body.admin-portal .cert-header-actions {
+    display: none !important;
+  }
+
+  body.admin-portal .dr-class-body {
+    display: block !important;
+  }
+
+  body.admin-portal .card,
+  body.admin-portal .saas-panel {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

@@ -152,7 +152,12 @@
             <input type="text" id="teacherSearch" placeholder="@Localizer["SearchTeacher"]">
             <i class='bx bx-search'></i>
         </div>
-        <div class="d-flex gap-sm align-center">
+        <div class="d-flex gap-sm align-center flex-wrap">
+            <button type="button" class="btn btn-outline-success btn-sm" id="markAllPresentBtn"
+                    title="@(System.Threading.Thread.CurrentThread.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase) ? "تحديد جميع المعلمين الظاهرين كحاضرين" : "Mark all visible teachers present")">
+                <i class='bx bx-check-double'></i>
+                <span>@(System.Threading.Thread.CurrentThread.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase) ? "تحديد الكل حاضر" : "Mark All Present")</span>
+            </button>
             <span class="text-medium fs-sm">
                 @Localizer["TotalTeachers"] <strong id="totalTeachers">@(Model?.Count() ?? 0)</strong>
             </span>

@@ -60,13 +60,24 @@
             </h2>
             <p class="text-medium">حضور وغياب وأوراد الطلاب لكل شعبة في يوم @Model.Date.ToString("yyyy-MM-dd")</p>
         </div>
-        <form method="get" asp-action="Daily" class="d-flex align-center gap-sm flex-wrap">
+        <form method="get" asp-action="Daily" class="dr-date-nav d-flex align-center gap-xs flex-wrap">
+            <a asp-action="Daily" asp-route-date="@Model.Date.AddDays(-1).ToString("yyyy-MM-dd")"
+               class="btn btn-outline btn-sm dr-date-step" title="اليوم السابق" aria-label="اليوم السابق">
+                <i class='bx bx-chevron-right'></i>
+            </a>
             <input type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")"
-                   class="form-input form-input-sm" onchange="this.form.submit()" />
+                   class="form-input form-input-sm" onchange="this.form.submit()" aria-label="تاريخ التقرير" />
+            <a asp-action="Daily" asp-route-date="@Model.Date.AddDays(1).ToString("yyyy-MM-dd")"
+               class="btn btn-outline btn-sm dr-date-step" title="اليوم التالي" aria-label="اليوم التالي">
+                <i class='bx bx-chevron-left'></i>
+            </a>
             <a asp-action="Daily" asp-route-date="@DateTime.Today.ToString("yyyy-MM-dd")"
                class="btn btn-outline btn-sm">
                 <i class='bx bx-calendar-check'></i> اليوم
             </a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.print()" title="طباعة التقرير">
+                <i class='bx bx-printer'></i>
+            </button>
         </form>
     </div>
 

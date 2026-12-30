@@ -87,8 +87,26 @@
 
     <!-- بطاقة الفلاتر -->
     <div class="card card-standard wr-filters-card">
-        <form method="get" asp-action="Wirds">
+        <form method="get" asp-action="Wirds" id="wrFilterForm">
             <input type="hidden" name="tab" value="@Model.ActiveTab" />
+            @{
+                var todayStr = DateTime.Today.ToString("yyyy-MM-dd");
+                var weekAgoStr = DateTime.Today.AddDays(-6).ToString("yyyy-MM-dd");
+                var monthStartStr = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1).ToString("yyyy-MM-dd");
+                var isTodayRange = f.FromDate?.ToString("yyyy-MM-dd") == todayStr && f.ToDate?.ToString("yyyy-MM-dd") == todayStr;
+                var isWeekRange = f.FromDate?.ToString("yyyy-MM-dd") == weekAgoStr && f.ToDate?.ToString("yyyy-MM-dd") == todayStr;
+                var isMonthRange = f.FromDate?.ToString("yyyy-MM-dd") == monthStartStr && f.ToDate?.ToString("yyyy-MM-dd") == todayStr;
+            }
+            <div class="wr-quick-ranges" role="group" aria-label="فترات زمنية سريعة">
+                <span class="wr-quick-ranges-label"><i class='bx bx-time-five'></i> فترة سريعة:</span>
+                <button type="button" class="wr-range-chip @(isTodayRange ? "is-active" : "")" data-range-from="@todayStr" data-range-to="@todayStr">اليوم</button>
+                <button type="button" class="wr-range-chip @(isWeekRange ? "is-active" : "")" data-range-from="@weekAgoStr" data-range-to="@todayStr">آخر 7 أيام</button>
+                <button type="button" class="wr-range-chip @(isMonthRange ? "is-active" : "")" data-range-from="@monthStartStr" data-range-to="@todayStr">هذا الشهر</button>
+                @if (f.FromDate.HasValue || f.ToDate.HasValue)
+                {
+                    <button type="button" class="wr-range-chip" data-range-from="" data-range-to="">الكل</button>
+                }
+            </div>
             <div class="wr-filters">
                 @if (Model.IsCrossCenter)
                 {
@@ -698,6 +716,17 @@ else
                                             placeholder: "@Localizer["AllStudents"]",
                                             allowClear: true,
                                             width: '100%'
+                                        });
+
+                                        document.querySelectorAll('.wr-range-chip').forEach(function (chip) {
+                                            chip.addEventListener('click', function () {
+                                                var fromEl = document.getElementById('FromDate');
+                                                var toEl = document.getElementById('ToDate');
+                                                var form = document.getElementById('wrFilterForm');
+                                                if (fromEl) fromEl.value = this.getAttribute('data-range-from') || '';
+                                                if (toEl) toEl.value = this.getAttribute('data-range-to') || '';
+                                                if (form) form.submit();
+                                            });
                                         });
                                     });
                                 </script>
