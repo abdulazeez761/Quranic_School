@@ -44,4 +44,18 @@ namespace Hafiz.Application.DTO.Settings
         DateTime? LastActiveDate,
         DateTime CreatedAt
     );
+
+    public sealed record InactivityPreviewDiagnosticsDto(
+        int ExcludedByRequireAbsenceCount,
+        int ProtectedByExcusedCount,
+        int NearestInactiveCount,
+        DateTime? NearestLastActiveDate,
+        int? NearestDaysSinceActive,
+        int? NearestDaysRemaining
+    );
+
+    public sealed record InactivityPreviewResultDto(
+        List<InactiveStudentPreviewDto> Students,
+        InactivityPreviewDiagnosticsDto Diagnostics
+    );
 }

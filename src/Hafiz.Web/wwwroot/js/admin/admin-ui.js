@@ -696,7 +696,8 @@
       if (
         form.classList.contains('delete-form') ||
         form.classList.contains('restore-form') ||
-        form.hasAttribute('data-admin-confirm')
+        form.hasAttribute('data-admin-confirm') ||
+        form.hasAttribute('data-admin-no-guard')
       ) {
         return;
       }

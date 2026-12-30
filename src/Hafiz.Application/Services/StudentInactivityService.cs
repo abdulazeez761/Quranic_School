@@ -37,11 +37,43 @@ namespace Hafiz.Application.Services
             CancellationToken ct = default
         )
         {
-            StudentInactivitySettings criteria;
+            var criteria = await ResolveCriteriaAsync(instituteId, draftOverride, ct);
+            return await _studentRepository.GetInactiveStudentsPreviewAsync(
+                instituteId,
+                criteria,
+                ct
+            );
+        }
 
+        public async Task<InactivityPreviewResultDto> PreviewWithDiagnosticsAsync(
+            Guid instituteId,
+            UpdateStudentInactivitySettingsDto? draftOverride = null,
+            CancellationToken ct = default
+        )
+        {
+            var criteria = await ResolveCriteriaAsync(instituteId, draftOverride, ct);
+            var students = await _studentRepository.GetInactiveStudentsPreviewAsync(
+                instituteId,
+                criteria,
+                ct
+            );
+            var diagnostics = await _studentRepository.GetInactivityDiagnosticsAsync(
+                instituteId,
+                criteria,
+                ct
+            );
+            return new InactivityPreviewResultDto(students, diagnostics);
+        }
+
+        private async Task<StudentInactivitySettings> ResolveCriteriaAsync(
+            Guid instituteId,
+            UpdateStudentInactivitySettingsDto? draftOverride,
+            CancellationToken ct
+        )
+        {
             if (draftOverride != null)
             {
-                criteria = new StudentInactivitySettings
+                return new StudentInactivitySettings
                 {
                     AutoArchiveEnabled = draftOverride.AutoArchiveEnabled,
                     ThresholdDays = Math.Clamp(draftOverride.ThresholdDays, 7, 365),
@@ -49,23 +81,15 @@ namespace Hafiz.Application.Services
                     RequireRecordedAbsence = draftOverride.RequireRecordedAbsence,
                 };
             }
-            else
-            {
-                var snapshot = await _settingsService.GetAsync(instituteId, ct);
-                criteria = new StudentInactivitySettings
-                {
-                    AutoArchiveEnabled = snapshot.StudentInactivity.AutoArchiveEnabled,
-                    ThresholdDays = snapshot.StudentInactivity.ThresholdDays,
-                    CountExcusedAsActive = snapshot.StudentInactivity.CountExcusedAsActive,
-                    RequireRecordedAbsence = snapshot.StudentInactivity.RequireRecordedAbsence,
-                };
-            }
 
-            return await _studentRepository.GetInactiveStudentsPreviewAsync(
-                instituteId,
-                criteria,
-                ct
-            );
+            var snapshot = await _settingsService.GetAsync(instituteId, ct);
+            return new StudentInactivitySettings
+            {
+                AutoArchiveEnabled = snapshot.StudentInactivity.AutoArchiveEnabled,
+                ThresholdDays = snapshot.StudentInactivity.ThresholdDays,
+                CountExcusedAsActive = snapshot.StudentInactivity.CountExcusedAsActive,
+                RequireRecordedAbsence = snapshot.StudentInactivity.RequireRecordedAbsence,
+            };
         }
 
         public async Task<int> ArchiveForInstituteAsync(

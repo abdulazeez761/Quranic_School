@@ -62,7 +62,8 @@ namespace Hafiz.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> UpdateStudentInactivity(
             InstituteSettingsViewModel model,
-            CancellationToken ct
+            bool runArchiveNow = false,
+            CancellationToken ct = default
         )
         {
             var instituteId = GetInstituteId();
@@ -94,8 +95,87 @@ namespace Hafiz.Areas.Admin.Controllers
                 ct
             );
 
-            TempData["SuccessMessage"] = "تم حفظ إعدادات أرشفة الطلاب غير النشطين بنجاح.";
+            if (model.StudentInactivity.AutoArchiveEnabled && runArchiveNow)
+            {
+                var archivedCount = await _inactivityService.ArchiveForInstituteAsync(
+                    instituteId.Value,
+                    ct
+                );
+
+                TempData["SuccessMessage"] =
+                    archivedCount > 0
+                        ? $"تم حفظ الإعدادات وأرشفة {archivedCount} طالب غير نشط وإزالتهم من جميع الحلقات فوراً."
+                        : "تم حفظ إعدادات الأرشفة التلقائية، ولم يتم العثور على طلاب مطابقين للأرشفة حالياً.";
+            }
+            else
+            {
+                TempData["SuccessMessage"] = "تم حفظ إعدادات أرشفة الطلاب غير النشطين بنجاح.";
+
+                if (model.StudentInactivity.AutoArchiveEnabled)
+                {
+                    var preview = await _inactivityService.PreviewWithDiagnosticsAsync(
+                        instituteId.Value,
+                        null,
+                        ct
+                    );
+
+                    if (preview.Students.Count > 0)
+                    {
+                        TempData["InfoMessage"] =
+                            $"يوجد حالياً {preview.Students.Count} طالب مطابق لشروط الأرشفة. ستتم أرشفتهم تلقائياً في الفحص اليومي (03:00 صباحاً)، أو يمكنك الضغط على «تشغيل الأرشفة الآن» لتنفيذها فوراً.";
+                    }
+                    else
+                    {
+                        var hints = BuildDiagnosticHints(
+                            preview.Diagnostics,
+                            model.StudentInactivity.ThresholdDays
+                        );
+                        if (!string.IsNullOrEmpty(hints))
+                        {
+                            TempData["InfoMessage"] =
+                                $"الأرشفة التلقائية مفعّلة ولا يوجد طلاب مطابقون اليوم. {hints}";
+                        }
+                    }
+                }
+            }
+
             return RedirectToAction(nameof(Index));
+        }
+
+        private static string BuildDiagnosticHints(
+            InactivityPreviewDiagnosticsDto diagnostics,
+            int thresholdDays
+        )
+        {
+            var parts = new System.Collections.Generic.List<string>();
+
+            if (diagnostics.ExcludedByRequireAbsenceCount > 0)
+            {
+                parts.Add(
+                    $"خيار «اشتراط وجود غياب مسجّل» يستثني حالياً {diagnostics.ExcludedByRequireAbsenceCount} طالب توقف تسجيل حضورهم وغيابهم قبل أكثر من {thresholdDays} يوماً."
+                );
+            }
+
+            if (diagnostics.ProtectedByExcusedCount > 0)
+            {
+                parts.Add(
+                    $"خيار «اعتبار الغياب بعذر نشاطاً» يستثني حالياً {diagnostics.ProtectedByExcusedCount} طالب لم يحضروا فعلياً منذ أكثر من {thresholdDays} يوماً ولكن سُجّل لهم عذر حديث."
+                );
+            }
+
+            if (
+                diagnostics.NearestInactiveCount > 0
+                && diagnostics.NearestLastActiveDate.HasValue
+                && diagnostics.NearestDaysSinceActive.HasValue
+                && diagnostics.NearestDaysRemaining.HasValue
+            )
+            {
+                parts.Add(
+                    $"أقرب الطلاب للانقطاع: {diagnostics.NearestInactiveCount} طالب آخر حضور نشط لهم بتاريخ {diagnostics.NearestLastActiveDate.Value:yyyy-MM-dd} (منذ {diagnostics.NearestDaysSinceActive.Value} يوماً — يتبقى {diagnostics.NearestDaysRemaining.Value} يوماً للوصول إلى حد {thresholdDays} يوماً)."
+                );
+            }
+
+            return string.Join(" ", parts);
         }
 
         [HttpPost]
@@ -158,7 +238,13 @@ namespace Hafiz.Areas.Admin.Controllers
                 };
             }
 
-            var students = await _inactivityService.PreviewAsync(instituteId.Value, draft, ct);
+            var previewResult = await _inactivityService.PreviewWithDiagnosticsAsync(
+                instituteId.Value,
+                draft,
+                ct
+            );
+            var students = previewResult.Students;
+            var diag = previewResult.Diagnostics;
 
             var payload = students.Select(s => new
             {
@@ -179,6 +265,17 @@ namespace Hafiz.Areas.Admin.Controllers
                     countExcusedAsActive = appliedExcused,
                     requireRecordedAbsence = appliedRequireAbsence,
                     students = payload,
+                    diagnostics = new
+                    {
+                        excludedByRequireAbsenceCount = diag.ExcludedByRequireAbsenceCount,
+                        protectedByExcusedCount = diag.ProtectedByExcusedCount,
+                        nearestInactiveCount = diag.NearestInactiveCount,
+                        nearestLastActiveDate = diag.NearestLastActiveDate.HasValue
+                            ? diag.NearestLastActiveDate.Value.ToString("yyyy-MM-dd")
+                            : null,
+                        nearestDaysSinceActive = diag.NearestDaysSinceActive,
+                        nearestDaysRemaining = diag.NearestDaysRemaining,
+                    },
                 }
             );
         }

@@ -14,6 +14,12 @@ namespace Hafiz.Application.Interfaces.Services
             CancellationToken ct = default
         );
 
+        Task<InactivityPreviewResultDto> PreviewWithDiagnosticsAsync(
+            Guid instituteId,
+            UpdateStudentInactivitySettingsDto? draftOverride = null,
+            CancellationToken ct = default
+        );
+
         Task<int> ArchiveForInstituteAsync(Guid instituteId, CancellationToken ct = default);
 
         Task<int> ProcessAllInstitutesAsync(CancellationToken ct = default);

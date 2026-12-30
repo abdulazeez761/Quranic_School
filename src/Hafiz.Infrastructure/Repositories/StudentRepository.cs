@@ -474,6 +474,115 @@ namespace Hafiz.Repositories
                 .ToListAsync(ct);
         }
 
+        public async Task<InactivityPreviewDiagnosticsDto> GetInactivityDiagnosticsAsync(
+            Guid instituteId,
+            StudentInactivitySettings settings,
+            CancellationToken ct = default
+        )
+        {
+            var todayUtc = DateTime.UtcNow.Date;
+            var cutoffDate = todayUtc.AddDays(-settings.ThresholdDays);
+
+            int excludedByRequireAbsenceCount = 0;
+            if (settings.RequireRecordedAbsence)
+            {
+                var currentCount = await BuildInactiveStudentsQuery(instituteId, settings)
+                    .CountAsync(ct);
+                var relaxedSettings = new StudentInactivitySettings
+                {
+                    AutoArchiveEnabled = settings.AutoArchiveEnabled,
+                    ThresholdDays = settings.ThresholdDays,
+                    CountExcusedAsActive = settings.CountExcusedAsActive,
+                    RequireRecordedAbsence = false,
+                };
+                var relaxedCount = await BuildInactiveStudentsQuery(instituteId, relaxedSettings)
+                    .CountAsync(ct);
+                excludedByRequireAbsenceCount = Math.Max(0, relaxedCount - currentCount);
+            }
+
+            int protectedByExcusedCount = 0;
+            if (settings.CountExcusedAsActive)
+            {
+                // Students whose last Present/Late attendance is before cutoffDate,
+                // yet who were spared only because they had an Excused record >= cutoffDate.
+                var presentLateStatuses = new[]
+                {
+                    AttendanceStatus.Present,
+                    AttendanceStatus.Late,
+                };
+
+                protectedByExcusedCount = await _context
+                    .Students.AsNoTracking()
+                    .Where(s => s.StudentInfo.InstituteId == instituteId)
+                    .Where(s => s.StudentInfo.CreatedAt < cutoffDate)
+                    .Where(s => s.RestoredAt == null || s.RestoredAt < cutoffDate)
+                    .Where(s =>
+                        !s.Attendances.Any(a =>
+                            a.Date >= cutoffDate && presentLateStatuses.Contains(a.Status)
+                        )
+                    )
+                    .Where(s =>
+                        s.Attendances.Any(a =>
+                            a.Date >= cutoffDate && a.Status == AttendanceStatus.Excused
+                        )
+                    )
+                    .CountAsync(ct);
+            }
+
+            // Find the oldest still-active students approaching the threshold (last active >= cutoffDate)
+            var activeStatuses = settings.CountExcusedAsActive
+                ? new[]
+                {
+                    AttendanceStatus.Present,
+                    AttendanceStatus.Late,
+                    AttendanceStatus.Excused,
+                }
+                : new[] { AttendanceStatus.Present, AttendanceStatus.Late };
+
+            var approachingDates = await _context
+                .Students.AsNoTracking()
+                .Where(s => s.StudentInfo.InstituteId == instituteId)
+                .Where(s => s.StudentInfo.CreatedAt < cutoffDate)
+                .Where(s => s.RestoredAt == null || s.RestoredAt < cutoffDate)
+                .Select(s =>
+                    s.Attendances.Where(a => activeStatuses.Contains(a.Status))
+                        .Select(a => (DateTime?)a.Date)
+                        .Max()
+                )
+                .Where(d => d.HasValue && d.Value >= cutoffDate)
+                .ToListAsync(ct);
+
+            int nearestCount = 0;
+            DateTime? nearestDate = null;
+            int? nearestDaysSince = null;
+            int? nearestDaysRemaining = null;
+
+            // Consider students inactive for at least 14 days who haven't crossed ThresholdDays yet
+            var staleThreshold = todayUtc.AddDays(-14);
+            var staleDates = approachingDates
+                .Where(d => d.HasValue && d.Value.Date <= staleThreshold)
+                .Select(d => d!.Value.Date)
+                .ToList();
+
+            if (staleDates.Count > 0)
+            {
+                var oldest = staleDates.Min();
+                nearestDate = oldest;
+                nearestCount = staleDates.Count(d => d <= oldest.AddDays(3));
+                nearestDaysSince = Math.Max(0, (todayUtc - oldest).Days);
+                nearestDaysRemaining = Math.Max(1, settings.ThresholdDays - nearestDaysSince.Value);
+            }
+
+            return new InactivityPreviewDiagnosticsDto(
+                excludedByRequireAbsenceCount,
+                protectedByExcusedCount,
+                nearestCount,
+                nearestDate,
+                nearestDaysSince,
+                nearestDaysRemaining
+            );
+        }
+
         public async Task<int> ArchiveInactiveStudentsAsync(
             Guid instituteId,
             StudentInactivitySettings settings,

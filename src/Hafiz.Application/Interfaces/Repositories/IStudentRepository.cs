@@ -55,6 +55,12 @@ namespace Hafiz.Repositories.Interfaces
             CancellationToken ct = default
         );
 
+        Task<InactivityPreviewDiagnosticsDto> GetInactivityDiagnosticsAsync(
+            Guid instituteId,
+            StudentInactivitySettings settings,
+            CancellationToken ct = default
+        );
+
         Task<int> ArchiveInactiveStudentsAsync(
             Guid instituteId,
             StudentInactivitySettings settings,

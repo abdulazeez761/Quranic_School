@@ -262,6 +262,13 @@
             <span>@TempData["SuccessMessage"]</span>
         </div>
     }
+    @if (TempData["InfoMessage"] != null)
+    {
+        <div class="alert alert-info mb-md d-flex align-center gap-sm">
+            <i class='bx bx-info-circle' style="font-size: 1.25rem; flex-shrink: 0;"></i>
+            <span>@TempData["InfoMessage"]</span>
+        </div>
+    }
     @if (TempData["ErrorMessage"] != null)
     {
         <div class="alert alert-danger mb-md d-flex align-center gap-sm">
@@ -339,8 +346,9 @@
         </div>
 
         <div class="card-body">
-            <form asp-action="UpdateStudentInactivity" method="post" id="inactivitySettingsForm">
+            <form asp-action="UpdateStudentInactivity" method="post" id="inactivitySettingsForm" data-admin-no-guard>
                 @Html.AntiForgeryToken()
+                <input type="hidden" name="runArchiveNow" id="runArchiveNowInput" value="false" />
                 <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-md" role="alert"></div>
 
                 <!-- Enable/Disable Switch -->
@@ -399,6 +407,10 @@
                             <div style="font-weight: 600;">اشتراط وجود غياب مسجّل خلال المدة (اختياري لحماية أيام العطل)</div>
                             <div class="text-medium" style="font-size: 0.85rem;">
                                 إذا فُعّل، لن يُؤرشف الطالب إلا إذا سُجِّل له غياب فعلي خلال آخر مدة عدم النشاط. اتركه غير مفعّل لأرشفة أي طالب لم يحضر منذ أكثر من المدة المحددة (حتى لو توقف تسجيل الغياب له).
+                            </div>
+                            <div id="requireAbsenceWarning" class="text-warning" style="font-size: 0.82rem; margin-top: 6px; color: #b45309; display: @(Model.StudentInactivity.RequireRecordedAbsence ? "flex" : "none"); align-items: center; gap: 6px;">
+                                <i class='bx bx-error-circle'></i>
+                                <span>تنبيه: تفعيل هذا الخيار يمنع أرشفة الطلاب الذين توقف تسجيل حضورهم وغيابهم بالكامل قبل المدة المحددة.</span>
                             </div>
                         </div>
                     </label>
@@ -498,9 +510,13 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            const inactivityForm = document.getElementById('inactivitySettingsForm');
+            const autoArchiveSwitch = document.getElementById('autoArchiveSwitch');
+            const runArchiveNowInput = document.getElementById('runArchiveNowInput');
             const thresholdInput = document.getElementById('thresholdDaysInput');
             const countExcusedInput = document.getElementById('countExcusedInput');
             const requireAbsenceInput = document.getElementById('requireAbsenceInput');
+            const requireAbsenceWarning = document.getElementById('requireAbsenceWarning');
             const presetPills = document.querySelectorAll('.preset-pill');
 
             const previewBtn = document.getElementById('previewBtn');
@@ -515,6 +531,112 @@
             const runNowForm = document.getElementById('runNowForm');
 
             const previewUrlBase = '@Url.Action("PreviewInactiveStudents", "Settings", new { area = "Admin" })';
+
+            function syncRequireAbsenceWarning() {
+                if (requireAbsenceWarning) {
+                    requireAbsenceWarning.style.display = requireAbsenceInput.checked ? 'flex' : 'none';
+                }
+            }
+            requireAbsenceInput.addEventListener('change', syncRequireAbsenceWarning);
+            syncRequireAbsenceWarning();
+
+            function buildDiagnosticsHtml(data) {
+                const diag = data.diagnostics;
+                if (!diag) return '';
+                const notes = [];
+
+                if (diag.excludedByRequireAbsenceCount > 0) {
+                    notes.push(`<li>خيار <strong>«اشتراط وجود غياب مسجّل خلال المدة»</strong> مفعّل حالياً، ما يستثني <strong>${diag.excludedByRequireAbsenceCount} طالب</strong> توقف تسجيل حضورهم وغيابهم قبل أكثر من ${data.thresholdDays} يوماً.</li>`);
+                }
+                if (diag.protectedByExcusedCount > 0) {
+                    notes.push(`<li>خيار <strong>«اعتبار الغياب بعذر نشاطاً»</strong> يحمي حالياً <strong>${diag.protectedByExcusedCount} طالب</strong> لم يحضروا فعلياً منذ أكثر من ${data.thresholdDays} يوماً ولكن سُجّل لهم غياب بعذر خلال المدة.</li>`);
+                }
+                if (diag.nearestInactiveCount > 0 && diag.nearestLastActiveDate) {
+                    notes.push(`<li>أقرب الطلاب للانقطاع: <strong>${diag.nearestInactiveCount} طالب</strong> آخر حضور نشط لهم بتاريخ <strong>${escapeHtml(diag.nearestLastActiveDate)}</strong> (منذ <strong>${diag.nearestDaysSinceActive} يوماً</strong> — يتبقى <strong>${diag.nearestDaysRemaining} يوماً</strong> للوصول إلى حد ${data.thresholdDays} يوماً).</li>`);
+                }
+
+                if (notes.length === 0) return '';
+                return `<div class="alert alert-info mt-md" style="font-size: 0.85rem; margin-bottom: 0; text-align: right;">
+                            <div style="font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+                                <i class='bx bx-info-circle'></i>
+                                <span>لماذا لم يُشمل طلاب آخرون؟</span>
+                            </div>
+                            <ul style="margin: 0; padding-right: 18px; display: flex; flex-direction: column; gap: 4px;">
+                                ${notes.join('')}
+                            </ul>
+                        </div>`;
+            }
+
+            // Intercept Save when Auto-Archive is enabled so the admin can archive matching students immediately
+            let bypassSaveIntercept = false;
+            let isCheckingSave = false;
+            const saveSettingsBtn = inactivityForm.querySelector('button[type="submit"]');
+            inactivityForm.addEventListener('submit', async (e) => {
+                if (bypassSaveIntercept || !autoArchiveSwitch.checked) {
+                    return;
+                }
+                e.preventDefault();
+                if (isCheckingSave) return;
+                isCheckingSave = true;
+                if (saveSettingsBtn) saveSettingsBtn.disabled = true;
+                runArchiveNowInput.value = 'false';
+
+                const days = parseInt(thresholdInput.value, 10) || 30;
+                const countExcused = countExcusedInput.checked;
+                const requireAbsence = requireAbsenceInput.checked;
+
+                try {
+                    const url = `${previewUrlBase}?thresholdDays=${encodeURIComponent(days)}&countExcusedAsActive=${encodeURIComponent(countExcused)}&requireRecordedAbsence=${encodeURIComponent(requireAbsence)}`;
+                    const response = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                    if (!response.ok) throw new Error('Request failed');
+                    const data = await response.json();
+
+                    if (data.count > 0) {
+                        const sampleNames = data.students.slice(0, 5).map(s => `<li>${escapeHtml(s.fullName)}</li>`).join('');
+                        const moreCount = data.count > 5 ? `<div style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">و ${data.count - 5} طلاب آخرين...</div>` : '';
+
+                        const result = await Swal.fire({
+                            title: 'هل تريد أرشفة الطلاب غير النشطين الآن؟',
+                            html: `
+                                <div style="text-align: right;">
+                                    <p style="margin-bottom: 8px;">يوجد <strong>${data.count} طالب</strong> مطابقون للإعدادات الجديدة حالياً (مدة عدم النشاط: <strong>${data.thresholdDays} يوماً</strong>):</p>
+                                    <ul style="margin: 6px 0; padding-right: 20px; max-height: 130px; overflow-y: auto;">${sampleNames}</ul>
+                                    ${moreCount}
+                                    <p style="margin-top: 10px; font-size: 0.85rem; color: #64748b;">يمكنك أرشفتهم وإزالتهم من الحلقات فوراً مع الحفظ، أو حفظ الإعدادات فقط لانتظار الفحص اليومي التلقائي (03:00 صباحاً).</p>
+                                </div>
+                            `,
+                            icon: 'question',
+                            showCancelButton: true,
+                            showDenyButton: true,
+                            confirmButtonColor: '#1b5e42',
+                            denyButtonColor: '#475569',
+                            cancelButtonColor: '#94a3b8',
+                            confirmButtonText: `حفظ وأرشفة الآن (${data.count})`,
+                            denyButtonText: 'حفظ الإعدادات فقط',
+                            cancelButtonText: 'إلغاء'
+                        });
+
+                        if (result.isConfirmed) {
+                            runArchiveNowInput.value = 'true';
+                            bypassSaveIntercept = true;
+                            inactivityForm.submit();
+                        } else if (result.isDenied) {
+                            runArchiveNowInput.value = 'false';
+                            bypassSaveIntercept = true;
+                            inactivityForm.submit();
+                        } else {
+                            isCheckingSave = false;
+                            if (saveSettingsBtn) saveSettingsBtn.disabled = false;
+                        }
+                        return;
+                    }
+                } catch (err) {
+                    // Fallback to standard form submit if preview call fails
+                }
+
+                bypassSaveIntercept = true;
+                inactivityForm.submit();
+            });
 
             function syncPresetPills() {
                 const current = parseInt(thresholdInput.value, 10);
@@ -580,20 +702,15 @@
                         <span class="criteria-chip">اشتراط غياب مسجّل خلال المدة: <strong>${data.requireRecordedAbsence ? 'نعم' : 'لا'}</strong></span>
                     `;
 
-                    if (!data.students || data.students.length === 0) {
-                        const hint = data.requireRecordedAbsence
-                            ? `<div class="alert alert-info mt-md" style="font-size: 0.85rem; margin-bottom: 0;">
-                                   <i class='bx bx-info-circle'></i>
-                                   <span>ملاحظة: خيار <strong>«اشتراط وجود غياب مسجّل خلال المدة»</strong> مفعّل حالياً؛ لذلك لن يظهر الطلاب الذين توقف تسجيل حضورهم وغيابهم قبل أكثر من ${data.thresholdDays} يوماً. جرّب إلغاء تفعيله ثم المعاينة مجدداً.</span>
-                               </div>`
-                            : '';
+                    const diagnosticsHtml = buildDiagnosticsHtml(data);
 
+                    if (!data.students || data.students.length === 0) {
                         previewModalBody.innerHTML = `
                             <div class="alert alert-success" style="margin: 0;">
                                 <i class='bx bx-check-circle'></i>
                                 لا يوجد طلاب غير نشطين مطابقون لهذه المعايير حالياً.
                             </div>
-                            ${hint}`;
+                            ${diagnosticsHtml}`;
                         return;
                     }
 
@@ -626,7 +743,8 @@
                                 </thead>
                                 <tbody>${rows}</tbody>
                             </table>
-                        </div>`;
+                        </div>
+                        ${diagnosticsHtml}`;
                 } catch (err) {
                     previewTitleText.textContent = 'تعذر تحميل المعاينة';
                     previewModalBody.innerHTML = '<div class="alert alert-danger" style="margin: 0;">حدث خطأ أثناء جلب قائمة الطلاب. حاول مرة أخرى.</div>';
@@ -647,13 +765,11 @@
                     const data = await response.json();
 
                     if (data.count === 0) {
-                        const extraHint = data.requireRecordedAbsence
-                            ? `<p style="margin-top: 8px; font-size: 0.88rem; color: #64748b;">ملاحظة: خيار «اشتراط وجود غياب مسجّل خلال المدة» مفعّل حالياً في الإعدادات المحفوظة — ألغِ تفعيله واحفظ الإعدادات إذا أردت شمول الطلاب المنقطعين منذ أكثر من ${data.thresholdDays} يوماً بدون غياب مسجّل حديث.</p>`
-                            : '';
+                        const diagnosticsHtml = buildDiagnosticsHtml(data);
 
                         await Swal.fire({
                             title: 'لا يوجد طلاب للأرشفة',
-                            html: `<p style="margin:0;">لا يوجد طلاب غير نشطين مطابقون للإعدادات المحفوظة حالياً (مدة عدم النشاط: <strong>${data.thresholdDays} يوماً</strong>).</p>${extraHint}`,
+                            html: `<p style="margin:0;">لا يوجد طلاب غير نشطين مطابقون للإعدادات المحفوظة حالياً (مدة عدم النشاط: <strong>${data.thresholdDays} يوماً</strong>).</p>${diagnosticsHtml}`,
                             icon: 'info',
                             confirmButtonColor: '#1b5e42',
                             confirmButtonText: 'حسناً'
