@@ -1,241 +1,394 @@
 @model Hafiz.DTOs.Dashboard.DashboardStatsDto
-
+@using System.Globalization
 @{
+    var isArabic = System.Threading.Thread.CurrentThread.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+
     int totalStudents = Model.MaleStudentsCount + Model.FemaleStudentsCount;
+    double malePercent = totalStudents > 0 ? Math.Round((double)Model.MaleStudentsCount / totalStudents * 100, 1) : 0;
+    double femalePercent = totalStudents > 0 ? Math.Round(100 - malePercent, 1) : 0;
+
+    int studentAttRate = Model.ExpectedAttendanceToday > 0
+        ? (int)Math.Min(100, Math.Round((double)Model.AttendedToday / Model.ExpectedAttendanceToday * 100))
+        : 0;
+    int teacherAttRate = Model.ExpectedTeachersToday > 0
+        ? (int)Math.Min(100, Math.Round((double)Model.AttendedTeachersToday / Model.ExpectedTeachersToday * 100))
+        : 0;
+
+    // Bar chart relative widths (normalized against max of the 3 Quran tracks for crisp comparison)
+    double maxPages = Math.Max(1.0, Math.Max(Model.MemorizationPages, Math.Max(Model.RevisionPages, Model.TajwidPages)));
+    double memBarPct = Model.MemorizationPages > 0 ? Math.Max(4, Math.Round(Model.MemorizationPages / maxPages * 100, 1)) : 0;
+    double revBarPct = Model.RevisionPages > 0 ? Math.Max(4, Math.Round(Model.RevisionPages / maxPages * 100, 1)) : 0;
+    double tajBarPct = Model.TajwidPages > 0 ? Math.Max(4, Math.Round(Model.TajwidPages / maxPages * 100, 1)) : 0;
+
+    double totalQuranPages = Math.Round(Model.MemorizationPages + Model.RevisionPages + Model.TajwidPages, 1);
+    double totalQuranParts = Math.Round(Model.MemorizationParts + Model.RevisionParts + Model.TajwidParts, 2);
+
+    // SVG Donut Ring geometry (r=42, circumference=2*pi*42 ≈ 263.89)
+    const double donutCircumference = 263.89;
+    double maleDash = totalStudents > 0 ? Math.Round(donutCircumference * (malePercent / 100.0), 2) : 0;
+    double femaleDash = totalStudents > 0 ? Math.Round(donutCircumference * (femalePercent / 100.0), 2) : 0;
+
+    int matnCompletionRate = Model.MatnTotalAssignments > 0
+        ? (int)Math.Round((double)Model.MatnCompletedAssignments / Model.MatnTotalAssignments * 100)
+        : 0;
+
+    string inv(double v) => v.ToString("0.##", CultureInfo.InvariantCulture);
 }
 
-<!-- الصف الأول: المؤشرات الرئيسية العليا -->
-<div class="dashboard-overview-strip">
-    <div class="dashboard-overview-card --green">
-        <div class="overview-card-icon">
-            <i class='bx bx-user'></i>
+<!-- Row 1: 4 Minimalist Primary KPI Cards -->
+<div class="saas-kpi-grid">
+    <a asp-area="Admin" asp-controller="Students" asp-action="Index" class="saas-kpi-card --accent">
+        <div class="saas-kpi-top">
+            <span class="saas-kpi-label">@(isArabic ? "إجمالي الطلاب" : "Total Students")</span>
+            <span class="saas-kpi-icon"><i class='bx bx-user'></i></span>
         </div>
-        <div class="overview-card-details">
-            <span class="overview-card-title">إجمالي الطلاب</span>
-            <div class="overview-card-num">@totalStudents</div>
-            <div class="overview-card-sub">
-                <span><i class='bx bx-male'></i> @Model.MaleStudentsCount ذكور</span>
-                <span class="sep">•</span>
-                <span><i class='bx bx-female'></i> @Model.FemaleStudentsCount إناث</span>
+        <div class="saas-kpi-value-row">
+            <span class="saas-kpi-value">@totalStudents</span>
+            <span class="saas-kpi-unit">@(isArabic ? "طالب" : "enrolled")</span>
+        </div>
+        <div class="saas-kpi-foot">
+            <span class="saas-kpi-meta-group">
+                <span>@(isArabic ? $"{Model.MaleStudentsCount} ذكور" : $"{Model.MaleStudentsCount} Male")</span>
+                <span>·</span>
+                <span>@(isArabic ? $"{Model.FemaleStudentsCount} إناث" : $"{Model.FemaleStudentsCount} Female")</span>
+            </span>
+            <i class='bx @(isArabic ? "bx-left-arrow-alt" : "bx-right-arrow-alt") saas-kpi-arrow'></i>
+        </div>
+    </a>
+
+    <a asp-area="Admin" asp-controller="Teachers" asp-action="Index" class="saas-kpi-card">
+        <div class="saas-kpi-top">
+            <span class="saas-kpi-label">@(isArabic ? "كادر المعلمين" : "Teaching Staff")</span>
+            <span class="saas-kpi-icon"><i class='bx bx-chalkboard'></i></span>
+        </div>
+        <div class="saas-kpi-value-row">
+            <span class="saas-kpi-value">@Model.TeachersCount</span>
+            <span class="saas-kpi-unit">@(isArabic ? "معلم" : "teachers")</span>
+        </div>
+        <div class="saas-kpi-foot">
+            <span>
+                @if (Model.ExpectedTeachersToday > 0)
+                {
+                    @(isArabic ? $"حضور اليوم: {Model.AttendedTeachersToday} من {Model.ExpectedTeachersToday}" : $"Present today: {Model.AttendedTeachersToday}/{Model.ExpectedTeachersToday}")
+                }
+                else
+                {
+                    @(isArabic ? "معلم ومعلمة معتمدون" : "Active instructors")
+                }
+            </span>
+            <i class='bx @(isArabic ? "bx-left-arrow-alt" : "bx-right-arrow-alt") saas-kpi-arrow'></i>
+        </div>
+    </a>
+
+    <a asp-area="Admin" asp-controller="Classes" asp-action="Index" class="saas-kpi-card">
+        <div class="saas-kpi-top">
+            <span class="saas-kpi-label">@(isArabic ? "الحلقات والبرامج" : "Classes & Programs")</span>
+            <span class="saas-kpi-icon"><i class='bx bx-group'></i></span>
+        </div>
+        <div class="saas-kpi-value-row">
+            <span class="saas-kpi-value">@Model.CirclesCount</span>
+            <span class="saas-kpi-unit">@(isArabic ? "حلقة" : "classes")</span>
+        </div>
+        <div class="saas-kpi-foot">
+            <span>@(isArabic ? $"{Model.ActiveStudyProgramsCount} من {Model.StudyProgramsCount} برنامج نشط" : $"{Model.ActiveStudyProgramsCount}/{Model.StudyProgramsCount} active programs")</span>
+            <i class='bx @(isArabic ? "bx-left-arrow-alt" : "bx-right-arrow-alt") saas-kpi-arrow'></i>
+        </div>
+    </a>
+
+    <a asp-area="Admin" asp-controller="Reports" asp-action="Daily" class="saas-kpi-card">
+        <div class="saas-kpi-top">
+            <span class="saas-kpi-label">@(isArabic ? "نسبة الحضور اليوم" : "Today's Attendance")</span>
+            <span class="saas-kpi-icon"><i class='bx bx-calendar-check'></i></span>
+        </div>
+        <div class="saas-kpi-value-row">
+            @if (Model.ExpectedAttendanceToday > 0)
+            {
+                <span class="saas-kpi-value">@studentAttRate%</span>
+                <span class="saas-kpi-unit">@Model.AttendedToday / @Model.ExpectedAttendanceToday</span>
+            }
+            else
+            {
+                <span class="saas-kpi-value">—</span>
+                <span class="saas-kpi-unit">@(isArabic ? "لا دوام مجدول" : "No classes today")</span>
+            }
+        </div>
+        <div class="saas-kpi-foot" style="flex-direction: column; align-items: stretch; gap: 6px;">
+            <div class="saas-mini-bar">
+                <div class="saas-mini-bar-fill" style="width: @(studentAttRate)%"></div>
             </div>
         </div>
-    </div>
-
-    <div class="dashboard-overview-card --sage">
-        <div class="overview-card-icon">
-            <i class='bx bx-chalkboard'></i>
-        </div>
-        <div class="overview-card-details">
-            <span class="overview-card-title">كادر المعلمين</span>
-            <div class="overview-card-num">@Model.TeachersCount</div>
-            <div class="overview-card-sub">معلم ومعلمة معتمدون</div>
-        </div>
-    </div>
-
-    <div class="dashboard-overview-card --purple">
-        <div class="overview-card-icon">
-            <i class='bx bx-group'></i>
-        </div>
-        <div class="overview-card-details">
-            <span class="overview-card-title">الحلقات والصفوف</span>
-            <div class="overview-card-num">@Model.CirclesCount</div>
-            <div class="overview-card-sub">حلقة قرآنية وعلمية</div>
-        </div>
-    </div>
-
-    <div class="dashboard-overview-card --gold">
-        <div class="overview-card-icon">
-            <i class='bx bx-book-open'></i>
-        </div>
-        <div class="overview-card-details">
-            <span class="overview-card-title">البرامج التعليمية</span>
-            <div class="overview-card-num">@Model.ActiveStudyProgramsCount <span class="total-ref">/ @Model.StudyProgramsCount</span></div>
-            <div class="overview-card-sub">برنامج تعليمي نشط</div>
-        </div>
-    </div>
+    </a>
 </div>
 
-<!-- الصف الثاني: إنجازات القرآن الكريم (حفظ، مراجعة، تجويد) -->
-<div class="dashboard-section-card">
-    <div class="dashboard-section-header">
-        <div class="d-flex align-center gap-sm">
-            <div class="section-icon-box --emerald">
-                <i class='bx bx-book-heart'></i>
-            </div>
+<!-- Row 2: Clean Data Visualizations (Quran Performance + Demographics & Attendance Pulse) -->
+<div class="saas-analytics-grid">
+    <!-- Quran Achievement Comparison Chart -->
+    <div class="saas-panel">
+        <div class="saas-panel-header">
             <div>
-                <h3 class="dashboard-section-title">إنجازات القرآن الكريم للفترة المختارة</h3>
-                <p class="dashboard-section-sub">تفاصيل الحفظ والمراجعة والتجويد بالصفحات والأجزاء المحسوبة</p>
+                <h3 class="saas-panel-title">
+                    <i class='bx bx-book-heart'></i>
+                    @(isArabic ? "إنجازات القرآن الكريم" : "Quran Achievements")
+                </h3>
+                <p class="saas-panel-sub">@(isArabic ? "مقارنة الحفظ والمراجعة والتجويد بالصفحات والأجزاء للفترة المختارة" : "Memorization, revision, and tajwid breakdown for the selected period")</p>
             </div>
-        </div>
-    </div>
-    <div class="dashboard-section-body">
-        <div class="quran-metrics-grid">
-            <!-- الحفظ -->
-            <div class="metric-pillar --pillar-memorization">
-                <div class="pillar-header">
-                    <span class="pillar-tag --tag-gold"><i class='bx bx-bookmark'></i> مسار الحفظ</span>
-                    <span class="pillar-badge">إتقان جديد</span>
-                </div>
-                <div class="pillar-main-val">
-                    <span class="num">@Model.MemorizationPages.ToString("0.##")</span>
-                    <span class="unit">صفحة</span>
-                </div>
-                <div class="pillar-meta">
-                    <div class="meta-row">
-                        <span>إجمالي الأجزاء المحفوظة:</span>
-                        <span class="fw-bold">@Model.MemorizationParts.ToString("0.##") جزء</span>
-                    </div>
-                    <div class="pillar-progress-track">
-                        <div class="pillar-progress-fill --gold" style="width: @(Math.Min(100, Model.MemorizationParts / 30.0 * 100))%"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- المراجعة -->
-            <div class="metric-pillar --pillar-revision">
-                <div class="pillar-header">
-                    <span class="pillar-tag --tag-teal"><i class='bx bx-rotate-left'></i> مسار المراجعة</span>
-                    <span class="pillar-badge">تثبيت واستذكار</span>
-                </div>
-                <div class="pillar-main-val">
-                    <span class="num">@Model.RevisionPages.ToString("0.##")</span>
-                    <span class="unit">صفحة</span>
-                </div>
-                <div class="pillar-meta">
-                    <div class="meta-row">
-                        <span>إجمالي المراجعة:</span>
-                        <span class="fw-bold">@Model.RevisionParts.ToString("0.##") جزء</span>
-                    </div>
-                    <div class="meta-row text-muted fs-xs">
-                        <span>منها أجزاء مستقلة:</span>
-                        <span>@Model.RevisionJuzParts.ToString("0.##") جزء</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- التجويد والإتقان -->
-            <div class="metric-pillar --pillar-tajwid">
-                <div class="pillar-header">
-                    <span class="pillar-tag --tag-indigo"><i class='bx bx-microphone'></i> التجويد والتلاوة</span>
-                    <span class="pillar-badge">ضبط مخارج وصفات</span>
-                </div>
-                <div class="pillar-main-val">
-                    <span class="num">@Model.TajwidPages.ToString("0.##")</span>
-                    <span class="unit">صفحة</span>
-                </div>
-                <div class="pillar-meta">
-                    <div class="meta-row">
-                        <span>إجمالي أجزاء التجويد:</span>
-                        <span class="fw-bold">@Model.TajwidParts.ToString("0.##") جزء</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- الصف الثالث: المتون العلمية والمناهج المصاحبة -->
-<div class="dashboard-section-card">
-    <div class="dashboard-section-header">
-        <div class="d-flex align-center gap-sm">
-            <div class="section-icon-box --teal">
-                <i class='bx bx-library'></i>
-            </div>
-            <div>
-                <h3 class="dashboard-section-title">المتون العلمية والمنظومات</h3>
-                <p class="dashboard-section-sub">متابعة إنجاز المتون وحلقات المدارسة بمختلف الوحدات (أبيات، أسطر، صفحات، أحاديث، أبواب)</p>
-            </div>
-        </div>
-        <div class="d-flex align-center gap-xs">
-            <span class="badge" style="background: var(--admin-primary-surface); color: var(--admin-primary); font-weight: 600; padding: 6px 12px; border-radius: var(--admin-radius-full);">
-                @Model.MatnsCount متن متاح بالمكتبة
+            <span class="saas-pill-badge --accent">
+                @totalQuranPages.ToString("0.##") @(isArabic ? "صفحة" : "pages") · @totalQuranParts.ToString("0.##") @(isArabic ? "جزء" : "juz")
             </span>
         </div>
+        <div class="saas-panel-body">
+            <!-- Minimalist Horizontal Bar Visualization -->
+            <div class="saas-bar-chart" role="img" aria-label="@(isArabic ? "مخطط إنجازات القرآن الكريم" : "Quran achievements bar chart")">
+                <div class="saas-chart-row">
+                    <div class="saas-chart-row-head">
+                        <span class="saas-chart-row-label">
+                            <span class="saas-chart-dot --mem"></span>
+                            @(isArabic ? "الحفظ الجديد" : "Memorization")
+                        </span>
+                        <span class="saas-chart-row-val">
+                            <strong>@Model.MemorizationPages.ToString("0.##")</strong>
+                            <span>@(isArabic ? $"صفحة ({Model.MemorizationParts:0.##} جزء)" : $"pages ({Model.MemorizationParts:0.##} juz)")</span>
+                        </span>
+                    </div>
+                    <div class="saas-chart-track">
+                        <div class="saas-chart-fill --mem" style="width: @(inv(memBarPct))%"></div>
+                    </div>
+                </div>
+
+                <div class="saas-chart-row">
+                    <div class="saas-chart-row-head">
+                        <span class="saas-chart-row-label">
+                            <span class="saas-chart-dot --rev"></span>
+                            @(isArabic ? "المراجعة والتثبيت" : "Revision")
+                        </span>
+                        <span class="saas-chart-row-val">
+                            <strong>@Model.RevisionPages.ToString("0.##")</strong>
+                            <span>@(isArabic ? $"صفحة ({Model.RevisionParts:0.##} جزء)" : $"pages ({Model.RevisionParts:0.##} juz)")</span>
+                        </span>
+                    </div>
+                    <div class="saas-chart-track">
+                        <div class="saas-chart-fill --rev" style="width: @(inv(revBarPct))%"></div>
+                    </div>
+                </div>
+
+                <div class="saas-chart-row">
+                    <div class="saas-chart-row-head">
+                        <span class="saas-chart-row-label">
+                            <span class="saas-chart-dot --taj"></span>
+                            @(isArabic ? "التجويد والتلاوة" : "Tajwid & Recitation")
+                        </span>
+                        <span class="saas-chart-row-val">
+                            <strong>@Model.TajwidPages.ToString("0.##")</strong>
+                            <span>@(isArabic ? $"صفحة ({Model.TajwidParts:0.##} جزء)" : $"pages ({Model.TajwidParts:0.##} juz)")</span>
+                        </span>
+                    </div>
+                    <div class="saas-chart-track">
+                        <div class="saas-chart-fill --taj" style="width: @(inv(tajBarPct))%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Structured 3-Pillar Metric Summary Strip -->
+            <div class="saas-metric-strip">
+                <div class="saas-strip-cell">
+                    <span class="saas-strip-k">@(isArabic ? "أجزاء الحفظ" : "Memorized Juz")</span>
+                    <span class="saas-strip-v">@Model.MemorizationParts.ToString("0.##") <small>@(isArabic ? "جزء" : "juz")</small></span>
+                    <span class="saas-strip-sub">@(isArabic ? "تراكمي الفترة المختارة" : "Selected period total")</span>
+                </div>
+                <div class="saas-strip-cell">
+                    <span class="saas-strip-k">@(isArabic ? "أجزاء المراجعة" : "Reviewed Juz")</span>
+                    <span class="saas-strip-v">@Model.RevisionParts.ToString("0.##") <small>@(isArabic ? "جزء" : "juz")</small></span>
+                    <span class="saas-strip-sub">@(isArabic ? $"منها {Model.RevisionJuzParts:0.##} جزء مستقل" : $"Incl. {Model.RevisionJuzParts:0.##} standalone juz")</span>
+                </div>
+                <div class="saas-strip-cell">
+                    <span class="saas-strip-k">@(isArabic ? "أجزاء التجويد" : "Tajwid Juz")</span>
+                    <span class="saas-strip-v">@Model.TajwidParts.ToString("0.##") <small>@(isArabic ? "جزء" : "juz")</small></span>
+                    <span class="saas-strip-sub">@(isArabic ? "ضبط مخارج وتلاوة" : "Recitation mastery")</span>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="dashboard-section-body">
-        <div class="matn-metrics-grid">
-            <div class="matn-metric-box">
-                <div class="matn-metric-icon --green"><i class='bx bx-book-bookmark'></i></div>
-                <div class="matn-metric-data">
-                    <span class="label">حفظ المتون</span>
-                    @{
-                        var memActiveUnits = Model.MatnMemorizationUnits?.GetActiveUnits() ?? new List<(string Label, decimal Value)>();
-                    }
-                    @if (memActiveUnits.Count == 1)
+
+    <!-- Demographics Donut + Today's Operational Attendance Pulse -->
+    <div class="saas-panel">
+        <div class="saas-panel-header">
+            <div>
+                <h3 class="saas-panel-title">
+                    <i class='bx bx-pie-chart-alt-2'></i>
+                    @(isArabic ? "توزيع الطلاب وحضور اليوم" : "Students & Daily Pulse")
+                </h3>
+                <p class="saas-panel-sub">@(isArabic ? "نسبة الذكور والإناث وحالة الدوام اليوم" : "Gender split and scheduled attendance")</p>
+            </div>
+        </div>
+        <div class="saas-panel-body">
+            <!-- Minimalist SVG Donut Chart -->
+            <div class="saas-donut-wrap">
+                <svg class="saas-donut-svg" viewBox="0 0 112 112" aria-label="@(isArabic ? "مخطط توزيع الطلاب" : "Student gender distribution chart")">
+                    <circle cx="56" cy="56" r="42" fill="none" stroke="#eef0f2" stroke-width="10" />
+                    @if (totalStudents > 0)
                     {
-                        var single = memActiveUnits[0];
-                        <div class="val">@single.Value.ToString("0.#") <span class="sub">@single.Label</span></div>
+                        <circle cx="56" cy="56" r="42" fill="none"
+                                stroke="#94b8a6" stroke-width="10"
+                                stroke-dasharray="@inv(femaleDash) @inv(donutCircumference)"
+                                stroke-dashoffset="@inv(-maleDash)"
+                                transform="rotate(-90 56 56)" />
+                        <circle cx="56" cy="56" r="42" fill="none"
+                                stroke="#1b5e42" stroke-width="10"
+                                stroke-dasharray="@inv(maleDash) @inv(donutCircumference)"
+                                stroke-dashoffset="0"
+                                transform="rotate(-90 56 56)" />
                     }
-                    else if (memActiveUnits.Count > 1)
-                    {
-                        <div class="val-chips-wrap">
-                            @foreach (var u in memActiveUnits)
-                            {
-                                <span class="matn-unit-chip"><strong>@u.Value.ToString("0.#")</strong> @u.Label</span>
-                            }
-                        </div>
-                    }
-                    else if (Model.MatnMemorizationVerses > 0)
-                    {
-                        <div class="val">@Model.MatnMemorizationVerses.ToString("0.#") <span class="sub">بيت</span></div>
-                    }
-                    else
-                    {
-                        <div class="val">@Model.MatnMemorizationAssignments <span class="sub">ورد</span></div>
-                    }
-                    <span class="hint">@Model.MatnMemorizationAssignments ورد مسند</span>
+                    <text x="56" y="54" text-anchor="middle" class="saas-donut-center-num">@totalStudents</text>
+                    <text x="56" y="68" text-anchor="middle" class="saas-donut-center-lbl">@(isArabic ? "طالب" : "Students")</text>
+                </svg>
+
+                <div class="saas-donut-legend">
+                    <div class="saas-legend-row">
+                        <span class="saas-legend-key">
+                            <span class="saas-legend-swatch --male"></span>
+                            @(isArabic ? "الذكور" : "Male")
+                        </span>
+                        <span class="saas-legend-val">
+                            @Model.MaleStudentsCount
+                            <span class="saas-legend-pct">(@malePercent%)</span>
+                        </span>
+                    </div>
+                    <div class="saas-legend-row">
+                        <span class="saas-legend-key">
+                            <span class="saas-legend-swatch --female"></span>
+                            @(isArabic ? "الإناث" : "Female")
+                        </span>
+                        <span class="saas-legend-val">
+                            @Model.FemaleStudentsCount
+                            <span class="saas-legend-pct">(@femalePercent%)</span>
+                        </span>
+                    </div>
                 </div>
             </div>
 
-            <div class="matn-metric-box">
-                <div class="matn-metric-icon --gold"><i class='bx bx-refresh'></i></div>
-                <div class="matn-metric-data">
-                    <span class="label">مراجعة المتون</span>
-                    @{
-                        var revActiveUnits = Model.MatnRevisionUnits?.GetActiveUnits() ?? new List<(string Label, decimal Value)>();
-                    }
-                    @if (revActiveUnits.Count == 1)
-                    {
-                        var single = revActiveUnits[0];
-                        <div class="val">@single.Value.ToString("0.#") <span class="sub">@single.Label</span></div>
-                    }
-                    else if (revActiveUnits.Count > 1)
-                    {
-                        <div class="val-chips-wrap">
-                            @foreach (var u in revActiveUnits)
-                            {
-                                <span class="matn-unit-chip"><strong>@u.Value.ToString("0.#")</strong> @u.Label</span>
-                            }
-                        </div>
-                    }
-                    else if (Model.MatnRevisionVerses > 0)
-                    {
-                        <div class="val">@Model.MatnRevisionVerses.ToString("0.#") <span class="sub">بيت</span></div>
-                    }
-                    else
-                    {
-                        <div class="val">@Model.MatnRevisionAssignments <span class="sub">ورد</span></div>
-                    }
-                    <span class="hint">@Model.MatnRevisionAssignments ورد مراجع</span>
+            <div class="saas-pulse-divider"></div>
+
+            <!-- Scheduled Attendance Today -->
+            <div class="saas-pulse-list">
+                <div class="saas-pulse-item">
+                    <div class="saas-pulse-head">
+                        <span>@(isArabic ? "حضور الطلاب اليوم" : "Student Attendance Today")</span>
+                        <strong>@(Model.ExpectedAttendanceToday > 0 ? $"{Model.AttendedToday} / {Model.ExpectedAttendanceToday} ({studentAttRate}%)" : "—")</strong>
+                    </div>
+                    <div class="saas-mini-bar">
+                        <div class="saas-mini-bar-fill" style="width: @(studentAttRate)%"></div>
+                    </div>
+                </div>
+
+                <div class="saas-pulse-item">
+                    <div class="saas-pulse-head">
+                        <span>@(isArabic ? "حضور المعلمين اليوم" : "Teacher Attendance Today")</span>
+                        <strong>@(Model.ExpectedTeachersToday > 0 ? $"{Model.AttendedTeachersToday} / {Model.ExpectedTeachersToday} ({teacherAttRate}%)" : "—")</strong>
+                    </div>
+                    <div class="saas-mini-bar">
+                        <div class="saas-mini-bar-fill" style="width: @(teacherAttRate)%; background: #4b7a67;"></div>
+                    </div>
+                </div>
+
+                <div class="saas-pulse-note">
+                    <i class='bx bx-info-circle'></i>
+                    <span>@(isArabic ? "تُحتسب الحلقات المجدولة ليوم الدوام الحالي فقط." : "Calculated only for classes scheduled today.")</span>
                 </div>
             </div>
+        </div>
+    </div>
+</div>
 
-            <div class="matn-metric-box">
-                <div class="matn-metric-icon --purple"><i class='bx bx-chalkboard'></i></div>
-                <div class="matn-metric-data">
-                    <span class="label">مدارسة وشرح</span>
-                    <div class="val">@Model.MatnMudarasahAssignments <span class="sub">جلسة</span></div>
-                    <span class="hint">جلسات إتقان وفهم</span>
-                </div>
-            </div>
+<!-- Row 3: Matns & Scientific Texts Summary Strip -->
+<div class="saas-panel">
+    <div class="saas-panel-header">
+        <div>
+            <h3 class="saas-panel-title">
+                <i class='bx bx-library'></i>
+                @(isArabic ? "المتون العلمية والمنظومات" : "Scientific Texts (Matns)")
+            </h3>
+            <p class="saas-panel-sub">@(isArabic ? "متابعة حفظ ومراجعة ومدارسة المتون بمختلف الوحدات المعتمدة" : "Memorization, revision, and study progress across all configured units")</p>
+        </div>
+        <div class="d-flex align-center gap-sm flex-wrap">
+            <span class="saas-pill-badge">
+                @Model.MatnsCount @(isArabic ? "متن في المكتبة" : "matns in library")
+            </span>
+            <a asp-area="Admin" asp-controller="Matns" asp-action="Index" class="btn btn-outline btn-sm">
+                @(isArabic ? "إدارة المكتبة" : "Manage Library")
+            </a>
+        </div>
+    </div>
 
-            <div class="matn-metric-box">
-                <div class="matn-metric-icon --blue"><i class='bx bx-check-double'></i></div>
-                <div class="matn-metric-data">
-                    <span class="label">إجمالي إنجاز المتون</span>
-                    <div class="val">@Model.MatnCompletedAssignments <span class="sub">من @Model.MatnTotalAssignments</span></div>
-                    <span class="hint">معدل إكمال @(Model.MatnTotalAssignments > 0 ? Math.Round((double)Model.MatnCompletedAssignments / Model.MatnTotalAssignments * 100, 0) : 0)%</span>
+    <div class="saas-matn-grid">
+        <div class="saas-matn-cell">
+            <span class="saas-matn-label"><i class='bx bx-book-bookmark'></i> @(isArabic ? "حفظ المتون" : "Matn Memorization")</span>
+            @{
+                var memActiveUnits = Model.MatnMemorizationUnits?.GetActiveUnits() ?? new List<(string Label, decimal Value)>();
+            }
+            @if (memActiveUnits.Count == 1)
+            {
+                <div class="saas-matn-val">@memActiveUnits[0].Value.ToString("0.#") <span class="sub">@memActiveUnits[0].Label</span></div>
+            }
+            else if (memActiveUnits.Count > 1)
+            {
+                <div class="saas-matn-chips">
+                    @foreach (var u in memActiveUnits)
+                    {
+                        <span class="saas-unit-chip"><strong>@u.Value.ToString("0.#")</strong> @u.Label</span>
+                    }
                 </div>
+            }
+            else if (Model.MatnMemorizationVerses > 0)
+            {
+                <div class="saas-matn-val">@Model.MatnMemorizationVerses.ToString("0.#") <span class="sub">@(isArabic ? "بيت" : "verses")</span></div>
+            }
+            else
+            {
+                <div class="saas-matn-val">@Model.MatnMemorizationAssignments <span class="sub">@(isArabic ? "ورد" : "wirds")</span></div>
+            }
+            <span class="saas-matn-hint">@Model.MatnMemorizationAssignments @(isArabic ? "ورد مسند" : "assigned")</span>
+        </div>
+
+        <div class="saas-matn-cell">
+            <span class="saas-matn-label"><i class='bx bx-refresh'></i> @(isArabic ? "مراجعة المتون" : "Matn Revision")</span>
+            @{
+                var revActiveUnits = Model.MatnRevisionUnits?.GetActiveUnits() ?? new List<(string Label, decimal Value)>();
+            }
+            @if (revActiveUnits.Count == 1)
+            {
+                <div class="saas-matn-val">@revActiveUnits[0].Value.ToString("0.#") <span class="sub">@revActiveUnits[0].Label</span></div>
+            }
+            else if (revActiveUnits.Count > 1)
+            {
+                <div class="saas-matn-chips">
+                    @foreach (var u in revActiveUnits)
+                    {
+                        <span class="saas-unit-chip"><strong>@u.Value.ToString("0.#")</strong> @u.Label</span>
+                    }
+                </div>
+            }
+            else if (Model.MatnRevisionVerses > 0)
+            {
+                <div class="saas-matn-val">@Model.MatnRevisionVerses.ToString("0.#") <span class="sub">@(isArabic ? "بيت" : "verses")</span></div>
+            }
+            else
+            {
+                <div class="saas-matn-val">@Model.MatnRevisionAssignments <span class="sub">@(isArabic ? "ورد" : "wirds")</span></div>
+            }
+            <span class="saas-matn-hint">@Model.MatnRevisionAssignments @(isArabic ? "ورد مراجع" : "reviewed")</span>
+        </div>
+
+        <div class="saas-matn-cell">
+            <span class="saas-matn-label"><i class='bx bx-chalkboard'></i> @(isArabic ? "مدارسة وشرح" : "Mudarasah Sessions")</span>
+            <div class="saas-matn-val">@Model.MatnMudarasahAssignments <span class="sub">@(isArabic ? "جلسة" : "sessions")</span></div>
+            <span class="saas-matn-hint">@(isArabic ? "جلسات فهم وإتقان" : "Study & explanation")</span>
+        </div>
+
+        <div class="saas-matn-cell">
+            <span class="saas-matn-label"><i class='bx bx-check-double'></i> @(isArabic ? "نسبة إكمال المتون" : "Completion Rate")</span>
+            <div class="saas-matn-val">@matnCompletionRate% <span class="sub">(@Model.MatnCompletedAssignments / @Model.MatnTotalAssignments)</span></div>
+            <div class="saas-mini-bar" style="margin-top: 2px;">
+                <div class="saas-mini-bar-fill" style="width: @(matnCompletionRate)%"></div>
             </div>
         </div>
     </div>

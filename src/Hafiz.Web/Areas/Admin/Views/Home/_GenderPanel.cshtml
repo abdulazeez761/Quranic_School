@@ -1,38 +1,44 @@
 @model Hafiz.DTOs.Dashboard.DashboardStatsDto
 @{
+    var isArabic = System.Threading.Thread.CurrentThread.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
     int totalStudents = Model.MaleStudentsCount + Model.FemaleStudentsCount;
     double malePercent = totalStudents > 0
         ? Math.Round((double)Model.MaleStudentsCount / totalStudents * 100, 1)
         : 0;
     double femalePercent = totalStudents > 0
-        ? Math.Round((double)Model.FemaleStudentsCount / totalStudents * 100, 1)
+        ? Math.Round(100 - malePercent, 1)
         : 0;
 }
 
-<div class="card card-standard">
-    <div class="card-header">
-        <h3 class="card-title">توزيع الطلاب</h3>
+<div class="saas-panel">
+    <div class="saas-panel-header">
+        <h3 class="saas-panel-title">@(isArabic ? "توزيع الطلاب" : "Student Distribution")</h3>
     </div>
-    <div class="card-body">
-        <div class="dashboard-gender-row">
-            <span class="text-medium">الذكور</span>
-            <span class="value">@malePercent%</span>
+    <div class="saas-panel-body">
+        <div class="saas-pulse-list">
+            <div class="saas-pulse-item">
+                <div class="saas-pulse-head">
+                    <span>@(isArabic ? "الذكور" : "Male")</span>
+                    <strong>@Model.MaleStudentsCount (@malePercent%)</strong>
+                </div>
+                <div class="saas-mini-bar">
+                    <div class="saas-mini-bar-fill" style="width: @(malePercent)%"></div>
+                </div>
+            </div>
+            <div class="saas-pulse-item">
+                <div class="saas-pulse-head">
+                    <span>@(isArabic ? "الإناث" : "Female")</span>
+                    <strong>@Model.FemaleStudentsCount (@femalePercent%)</strong>
+                </div>
+                <div class="saas-mini-bar">
+                    <div class="saas-mini-bar-fill" style="width: @(femalePercent)%; background: #94b8a6;"></div>
+                </div>
+            </div>
         </div>
-        <div class="dashboard-gender-bar">
-            <div class="fill --male" style="width: @(malePercent)%"></div>
-        </div>
-
-        <div class="dashboard-gender-row" style="margin-top: var(--space-lg);">
-            <span class="text-medium">الإناث</span>
-            <span class="value">@femalePercent%</span>
-        </div>
-        <div class="dashboard-gender-bar">
-            <div class="fill --female" style="width: @(femalePercent)%"></div>
-        </div>
-
-        <div class="dashboard-total-row" style="margin-top: var(--space-lg);">
-            <span class="text-medium">إجمالي الطلاب</span>
-            <span class="value">@totalStudents</span>
+        <div class="saas-pulse-divider"></div>
+        <div class="saas-pulse-head">
+            <span>@(isArabic ? "إجمالي الطلاب" : "Total Students")</span>
+            <strong>@totalStudents</strong>
         </div>
     </div>
 </div>

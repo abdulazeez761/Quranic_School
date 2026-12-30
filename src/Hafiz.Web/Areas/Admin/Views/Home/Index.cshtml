@@ -3,72 +3,129 @@
 @model Hafiz.DTOs.Dashboard.DashboardStatsDto
 @{
     ViewData["Title"] = Localizer["PageTitle"].Value;
-}
+    var isArabic = System.Threading.Thread.CurrentThread.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
 
-<div class="dashboard-header">
-    <div>
-        <h2 class="dashboard-header-title">
-            <i class='bx bx-bar-chart-alt-2'></i>
-            إحصائيات المركز
-        </h2>
-        <p class="dashboard-header-subtitle">إحصائيات الحفظ والمراجعة والتجويد محسوبة حسب وحدات الورد (صفحات / أجزاء / آيات).</p>
-    </div>
-    <div class="dashboard-period-group" role="tablist" aria-label="فترة الإحصائيات">
-        <a asp-action="Index" asp-route-period="@DashboardPeriod.AllTime"
-           class="btn @(Model.SelectedPeriod == DashboardPeriod.AllTime ? "btn-primary" : "btn-outline")">
-            إجمالي تراكمي
-        </a>
-        <a asp-action="Index" asp-route-period="@DashboardPeriod.Month"
-           class="btn @(Model.SelectedPeriod == DashboardPeriod.Month ? "btn-primary" : "btn-outline")">
-            هذا الشهر
-        </a>
-        <a asp-action="Index" asp-route-period="@DashboardPeriod.Today"
-           class="btn @(Model.SelectedPeriod == DashboardPeriod.Today ? "btn-primary" : "btn-outline")">
-            اليوم
-        </a>
-    </div>
-</div>
-
-<partial name="_KpiCards" model="Model" />
-
-@{
     var quranWirdsViewData = new ViewDataDictionary(ViewData)
     {
-        ["Title"] = "أوراد القرآن الكريم",
-        ["Subtitle"] = "أحدث أوراد الحفظ والمراجعة للقرآن الكريم اليوم",
+        ["Title"] = isArabic ? "أوراد القرآن الكريم" : "Quran Wirds",
+        ["Subtitle"] = isArabic ? "أحدث أوراد الحفظ والمراجعة والتجويد اليوم" : "Latest memorization, revision & tajwid logs today",
         ["HeaderIcon"] = "bx bx-book-heart",
     };
     var matnsViewData = new ViewDataDictionary(ViewData)
     {
-        ["Title"] = "أوراد المتون العلمية",
-        ["Subtitle"] = "أحدث أوراد حفظ ومراجعة ومدارسة المتون اليوم",
+        ["Title"] = isArabic ? "أوراد المتون العلمية" : "Matn Wirds",
+        ["Subtitle"] = isArabic ? "أحدث أوراد حفظ ومراجعة ومدارسة المتون اليوم" : "Latest matn memorization, revision & study logs today",
         ["HeaderIcon"] = "bx bx-book-bookmark",
     };
     var sanadViewData = new ViewDataDictionary(ViewData)
     {
-        ["Title"] = "أوراد السند والإجازة",
-        ["Subtitle"] = "أحدث أوراد الإسناد بالسند المتصل والإجازة اليوم",
+        ["Title"] = isArabic ? "أوراد السند والإجازة" : "Sanad & Ijaza",
+        ["Subtitle"] = isArabic ? "أحدث أوراد الإسناد بالسند المتصل والإجازة اليوم" : "Latest connected chain & ijaza recitation logs today",
         ["HeaderIcon"] = "bx bx-award",
     };
-    var attendanceCounter = Model.ExpectedAttendanceToday > 0 ?
-               $"📊 الطلاب: {Model.AttendedToday} من {Model.ExpectedAttendanceToday} | المعلمون: {Model.AttendedTeachersToday} من {Model.ExpectedTeachersToday}" :
-                 "لا حلقات مجدولة اليوم";
+    var attendanceCounter = Model.ExpectedAttendanceToday > 0
+        ? (isArabic
+            ? $"الطلاب: {Model.AttendedToday}/{Model.ExpectedAttendanceToday} · المعلمون: {Model.AttendedTeachersToday}/{Model.ExpectedTeachersToday}"
+            : $"Students: {Model.AttendedToday}/{Model.ExpectedAttendanceToday} · Teachers: {Model.AttendedTeachersToday}/{Model.ExpectedTeachersToday}")
+        : (isArabic ? "لا حلقات مجدولة اليوم" : "No scheduled classes today");
     var attendanceViewData = new ViewDataDictionary(ViewData)
     {
-        ["Title"] = "الحضور والغياب",
-        ["Subtitle"] = "تسجيل حضور الطلاب والمعلمين في الحلقات",
+        ["Title"] = isArabic ? "الحضور والغياب" : "Attendance",
+        ["Subtitle"] = isArabic ? "تسجيل حضور الطلاب والمعلمين في الحلقات المجدولة اليوم" : "Student and teacher attendance for today's scheduled classes",
         ["HeaderIcon"] = "bx bx-user-check",
         ["CounterText"] = attendanceCounter,
     };
 }
 
-<div class="dashboard-secondary-grid">
-    @await Html.PartialAsync("_ActivityFeed", Model.WirdsActivity, quranWirdsViewData)
-    @await Html.PartialAsync("_ActivityFeed", Model.MatnsActivity, matnsViewData)
-    @await Html.PartialAsync("_ActivityFeed", Model.SanadActivity, sanadViewData)
-    @await Html.PartialAsync("_ActivityFeed", Model.AttendanceActivity, attendanceViewData)
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin/v2/dashboard.css" asp-append-version="true" />
+}
+
+<!-- Dashboard Header & Period Filter -->
+<div class="saas-dash-header">
+    <div class="saas-dash-heading">
+        <h1>@(isArabic ? "إحصائيات المركز" : "Institute Overview")</h1>
+        <p>@(isArabic ? "ملخص الأداء القرآني والمتون العلمية ونشاط الحضور في المركز." : "Quran memorization, scientific texts, and live attendance overview.")</p>
+    </div>
+
+    <div class="saas-segmented" role="tablist" aria-label="@(isArabic ? "فترة الإحصائيات" : "Statistics period")">
+        <a asp-action="Index" asp-route-period="@DashboardPeriod.AllTime"
+           role="tab" aria-selected="@(Model.SelectedPeriod == DashboardPeriod.AllTime ? "true" : "false")"
+           class="saas-segmented-item @(Model.SelectedPeriod == DashboardPeriod.AllTime ? "is-active" : "")">
+            @(isArabic ? "إجمالي تراكمي" : "All Time")
+        </a>
+        <a asp-action="Index" asp-route-period="@DashboardPeriod.Month"
+           role="tab" aria-selected="@(Model.SelectedPeriod == DashboardPeriod.Month ? "true" : "false")"
+           class="saas-segmented-item @(Model.SelectedPeriod == DashboardPeriod.Month ? "is-active" : "")">
+            @(isArabic ? "هذا الشهر" : "This Month")
+        </a>
+        <a asp-action="Index" asp-route-period="@DashboardPeriod.Today"
+           role="tab" aria-selected="@(Model.SelectedPeriod == DashboardPeriod.Today ? "true" : "false")"
+           class="saas-segmented-item @(Model.SelectedPeriod == DashboardPeriod.Today ? "is-active" : "")">
+            @(isArabic ? "اليوم" : "Today")
+        </a>
+    </div>
 </div>
+
+<!-- KPIs + Minimalist Visualizations -->
+<partial name="_KpiCards" model="Model" />
+
+<!-- Today's Activity Feeds with Category Focus Tabs -->
+<section class="saas-activity-section" aria-label="@(isArabic ? "سجل نشاط اليوم" : "Today's Activity")">
+    <div class="saas-activity-bar">
+        <h2>@(isArabic ? "سجل نشاط اليوم" : "Today's Activity")</h2>
+        <div class="saas-segmented" role="tablist" id="activityFilterTabs" aria-label="@(isArabic ? "تصفية الأنشطة" : "Filter activity feeds")">
+            <button type="button" class="saas-segmented-item is-active" data-feed-filter="all" role="tab" aria-selected="true">
+                @(isArabic ? "الكل" : "All")
+            </button>
+            <button type="button" class="saas-segmented-item" data-feed-filter="0" role="tab" aria-selected="false">
+                @(isArabic ? "القرآن" : "Quran") (@Model.WirdsActivity.TotalToday)
+            </button>
+            <button type="button" class="saas-segmented-item" data-feed-filter="2" role="tab" aria-selected="false">
+                @(isArabic ? "المتون" : "Matns") (@Model.MatnsActivity.TotalToday)
+            </button>
+            <button type="button" class="saas-segmented-item" data-feed-filter="3" role="tab" aria-selected="false">
+                @(isArabic ? "السند" : "Sanad") (@Model.SanadActivity.TotalToday)
+            </button>
+            <button type="button" class="saas-segmented-item" data-feed-filter="1" role="tab" aria-selected="false">
+                @(isArabic ? "الحضور" : "Attendance") (@Model.AttendanceActivity.TotalToday)
+            </button>
+        </div>
+    </div>
+
+    <div class="saas-activity-grid" id="dashboardActivityGrid">
+        @await Html.PartialAsync("_ActivityFeed", Model.WirdsActivity, quranWirdsViewData)
+        @await Html.PartialAsync("_ActivityFeed", Model.AttendanceActivity, attendanceViewData)
+        @await Html.PartialAsync("_ActivityFeed", Model.MatnsActivity, matnsViewData)
+        @await Html.PartialAsync("_ActivityFeed", Model.SanadActivity, sanadViewData)
+    </div>
+</section>
 
 @section Scripts {
     <script src="~/js/admin/dashboardActivity.js" asp-append-version="true"></script>
+    <script>
+        (function () {
+            const tabs = document.querySelectorAll('#activityFilterTabs [data-feed-filter]');
+            const grid = document.getElementById('dashboardActivityGrid');
+            if (!tabs.length || !grid) return;
+
+            const feeds = grid.querySelectorAll('[data-activity-feed]');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.dataset.feedFilter;
+                    tabs.forEach(t => {
+                        const active = t === tab;
+                        t.classList.toggle('is-active', active);
+                        t.setAttribute('aria-selected', String(active));
+                    });
+
+                    const isAll = target === 'all';
+                    grid.classList.toggle('is-single', !isAll);
+                    feeds.forEach(feed => {
+                        feed.hidden = !isAll && feed.getAttribute('data-category') !== target;
+                    });
+                });
+            });
+        })();
+    </script>
 }
