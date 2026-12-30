@@ -326,6 +326,22 @@ namespace Hafiz.Migrations
                     b.ToTable("Institutes");
                 });
 
+            modelBuilder.Entity("Hafiz.Domain.Entities.InstituteSettings", b =>
+                {
+                    b.Property<Guid>("InstituteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("InstituteId");
+
+                    b.ToTable("InstituteSettings");
+                });
+
             modelBuilder.Entity("Hafiz.Domain.Entities.Matn", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1233,6 +1249,9 @@ namespace Hafiz.Migrations
                     b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int?>("ArchiveReason")
+                        .HasColumnType("int");
+
                     b.Property<Guid?>("ClassId")
                         .HasColumnType("uniqueidentifier");
 
@@ -1256,6 +1275,9 @@ namespace Hafiz.Migrations
 
                     b.Property<Guid?>("ParentId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("RestoredAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<decimal>("ReviewedPages")
                         .HasColumnType("decimal(7,2)");
@@ -1295,7 +1317,8 @@ namespace Hafiz.Migrations
 
                     b.HasIndex("ClassId");
 
-                    b.HasIndex("StudentId");
+                    b.HasIndex("StudentId", "Status", "Date")
+                        .HasDatabaseName("IX_StudentAttendances_Student_Status_Date");
 
                     b.ToTable("StudentAttendances");
                 });
@@ -1708,6 +1731,56 @@ namespace Hafiz.Migrations
                         .HasForeignKey("ManagerId");
 
                     b.Navigation("Manager");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.InstituteSettings", b =>
+                {
+                    b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
+                        .WithOne("Settings")
+                        .HasForeignKey("Hafiz.Domain.Entities.InstituteSettings", "InstituteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.OwnsOne("Hafiz.Domain.Entities.StudentInactivitySettings", "StudentInactivity", b1 =>
+                        {
+                            b1.Property<Guid>("InstituteSettingsInstituteId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<bool>("AutoArchiveEnabled")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bit")
+                                .HasDefaultValue(false);
+
+                            b1.Property<bool>("CountExcusedAsActive")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bit")
+                                .HasDefaultValue(true);
+
+                            b1.Property<DateTime?>("LastRunAtUtc")
+                                .HasColumnType("datetime2");
+
+                            b1.Property<bool>("RequireRecordedAbsence")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bit")
+                                .HasDefaultValue(true);
+
+                            b1.Property<int>("ThresholdDays")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int")
+                                .HasDefaultValue(30);
+
+                            b1.HasKey("InstituteSettingsInstituteId");
+
+                            b1.ToTable("InstituteSettings");
+
+                            b1.WithOwner()
+                                .HasForeignKey("InstituteSettingsInstituteId");
+                        });
+
+                    b.Navigation("Institute");
+
+                    b.Navigation("StudentInactivity")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Hafiz.Domain.Entities.Matn", b =>
@@ -2179,6 +2252,8 @@ namespace Hafiz.Migrations
             modelBuilder.Entity("Hafiz.Domain.Entities.Institute", b =>
                 {
                     b.Navigation("Classes");
+
+                    b.Navigation("Settings");
 
                     b.Navigation("Users");
                 });

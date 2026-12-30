@@ -50,6 +50,7 @@ namespace Hafiz.Infrastructure.Extensions
             services.AddScoped<IStudentMatnProgressRepository, StudentMatnProgressRepository>();
             services.AddScoped<ICertificateTemplateRepository, CertificateTemplateRepository>();
             services.AddScoped<ICertificateRepository, CertificateRepository>();
+            services.AddScoped<IInstituteSettingsRepository, InstituteSettingsRepository>();
 
             // Sanad & Ijaza Repositories
             services.AddScoped<IQuranRiwayaRepository, QuranRiwayaRepository>();
@@ -68,7 +69,10 @@ namespace Hafiz.Infrastructure.Extensions
             services.AddScoped<IQRCodeService, QRCodeService>();
 
             // Static Reference Data Provider (Singleton in-memory cache)
-            services.AddSingleton<Hafiz.Application.Interfaces.Data.IMatnDataProvider, MatnDataProvider>();
+            services.AddSingleton<
+                Hafiz.Application.Interfaces.Data.IMatnDataProvider,
+                MatnDataProvider
+            >();
 
             return services;
         }

@@ -1,8 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
+using Hafiz.Application.DTO.Settings;
 using Hafiz.Data;
+using Hafiz.Domain.Entities;
+using Hafiz.Domain.Enums;
 using Hafiz.DTOs;
 using Hafiz.Models;
 using Hafiz.Models.enums;
@@ -142,7 +146,13 @@ namespace Hafiz.Repositories
             if (student.ClassId.HasValue && student.ClassId != Guid.Empty)
             {
                 var legacyClass = await _context.Classes.FindAsync(student.ClassId.Value);
-                if (legacyClass != null && (!studentInstituteId.HasValue || legacyClass.InstituteId == studentInstituteId.Value))
+                if (
+                    legacyClass != null
+                    && (
+                        !studentInstituteId.HasValue
+                        || legacyClass.InstituteId == studentInstituteId.Value
+                    )
+                )
                 {
                     existingStudent.ClassId = student.ClassId;
                 }
@@ -150,9 +160,16 @@ namespace Hafiz.Repositories
 
             if (student.ParentId.HasValue && student.ParentId != Guid.Empty)
             {
-                var parent = await _context.Parents.Include(p => p.ParentInfo)
+                var parent = await _context
+                    .Parents.Include(p => p.ParentInfo)
                     .FirstOrDefaultAsync(p => p.UserId == student.ParentId.Value);
-                if (parent != null && (!studentInstituteId.HasValue || parent.ParentInfo?.InstituteId == studentInstituteId.Value))
+                if (
+                    parent != null
+                    && (
+                        !studentInstituteId.HasValue
+                        || parent.ParentInfo?.InstituteId == studentInstituteId.Value
+                    )
+                )
                 {
                     existingStudent.ParentId = student.ParentId;
                 }
@@ -172,7 +189,13 @@ namespace Hafiz.Repositories
                 foreach (var classId in student.ClassesIds)
                 {
                     var classEntity = await _context.Classes.FindAsync(classId);
-                    if (classEntity != null && (!studentInstituteId.HasValue || classEntity.InstituteId == studentInstituteId.Value))
+                    if (
+                        classEntity != null
+                        && (
+                            !studentInstituteId.HasValue
+                            || classEntity.InstituteId == studentInstituteId.Value
+                        )
+                    )
                     {
                         existingStudent.Classes.Add(classEntity);
                     }
@@ -317,6 +340,9 @@ namespace Hafiz.Repositories
             student.IsDeleted = false;
             student.DeletedAt = null;
             student.DeletedBy = null;
+            student.RestoredAt = DateTime.UtcNow;
+            student.ArchiveReason = null;
+
             if (student.StudentInfo != null)
             {
                 student.StudentInfo.IsDeleted = false;
@@ -366,6 +392,108 @@ namespace Hafiz.Repositories
             var archivedCount = await query.CountAsync(s => s.IsDeleted);
 
             return (activeCount, archivedCount);
+        }
+
+        private IQueryable<Student> BuildInactiveStudentsQuery(
+            Guid instituteId,
+            StudentInactivitySettings settings
+        )
+        {
+            var cutoffDate = DateTime.UtcNow.Date.AddDays(-settings.ThresholdDays);
+            var activeStatuses = settings.CountExcusedAsActive
+                ? new[]
+                {
+                    AttendanceStatus.Present,
+                    AttendanceStatus.Late,
+                    AttendanceStatus.Excused,
+                }
+                : new[] { AttendanceStatus.Present, AttendanceStatus.Late };
+
+            var query = _context
+                .Students.Where(s => s.StudentInfo.InstituteId == instituteId)
+                .Where(s => s.StudentInfo.CreatedAt < cutoffDate)
+                .Where(s => s.RestoredAt == null || s.RestoredAt < cutoffDate)
+                .Where(s =>
+                    !s.Attendances.Any(a =>
+                        a.Date >= cutoffDate && activeStatuses.Contains(a.Status)
+                    )
+                );
+
+            if (settings.RequireRecordedAbsence)
+            {
+                query = query.Where(s =>
+                    s.Attendances.Any(a =>
+                        a.Date >= cutoffDate && a.Status == AttendanceStatus.Absent
+                    )
+                );
+            }
+
+            return query;
+        }
+
+        public async Task<List<InactiveStudentPreviewDto>> GetInactiveStudentsPreviewAsync(
+            Guid instituteId,
+            StudentInactivitySettings settings,
+            CancellationToken ct = default
+        )
+        {
+            var activeStatuses = settings.CountExcusedAsActive
+                ? new[]
+                {
+                    AttendanceStatus.Present,
+                    AttendanceStatus.Late,
+                    AttendanceStatus.Excused,
+                }
+                : new[] { AttendanceStatus.Present, AttendanceStatus.Late };
+
+            return await BuildInactiveStudentsQuery(instituteId, settings)
+                .AsNoTracking()
+                .Select(s => new InactiveStudentPreviewDto(
+                    s.UserId,
+                    (s.StudentInfo.FirstName + " " + s.StudentInfo.SecondName).Trim(),
+                    s.Classes.Select(c => c.Name).ToList(),
+                    s.Attendances.Where(a => activeStatuses.Contains(a.Status))
+                        .Select(a => (DateTime?)a.Date)
+                        .Max(),
+                    s.StudentInfo.CreatedAt
+                ))
+                .ToListAsync(ct);
+        }
+
+        public async Task<int> ArchiveInactiveStudentsAsync(
+            Guid instituteId,
+            StudentInactivitySettings settings,
+            CancellationToken ct = default
+        )
+        {
+            var studentsToArchive = await BuildInactiveStudentsQuery(instituteId, settings)
+                .Include(s => s.StudentInfo)
+                .Include(s => s.Classes)
+                .ToListAsync(ct);
+
+            if (studentsToArchive.Count == 0)
+                return 0;
+
+            var nowUtc = DateTime.UtcNow;
+            foreach (var student in studentsToArchive)
+            {
+                student.Classes.Clear();
+                student.ClassId = null;
+                student.IsDeleted = true;
+                student.DeletedAt = nowUtc;
+                student.DeletedBy = null;
+                student.ArchiveReason = StudentArchiveReason.AutoInactive;
+
+                if (student.StudentInfo != null)
+                {
+                    student.StudentInfo.IsDeleted = true;
+                    student.StudentInfo.DeletedAt = nowUtc;
+                    student.StudentInfo.DeletedBy = null;
+                }
+            }
+
+            await _context.SaveChangesAsync(ct);
+            return studentsToArchive.Count;
         }
     }
 }

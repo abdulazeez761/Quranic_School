@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
+using Hafiz.Application.DTO.Settings;
+using Hafiz.Domain.Entities;
 using Hafiz.DTOs;
 using Hafiz.Models;
 using Hafiz.Models.enums;
@@ -45,5 +48,16 @@ namespace Hafiz.Repositories.Interfaces
         Task<IEnumerable<Student>> GetArchivedByInstituteAsync(Guid instituteId);
         Task<IEnumerable<Student>> GetArchivedAsync();
         Task<(int activeCount, int archivedCount)> GetCountsAsync(Guid? instituteId = null);
+        Task<List<InactiveStudentPreviewDto>> GetInactiveStudentsPreviewAsync(
+            Guid instituteId,
+            StudentInactivitySettings settings,
+            CancellationToken ct = default
+        );
+
+        Task<int> ArchiveInactiveStudentsAsync(
+            Guid instituteId,
+            StudentInactivitySettings settings,
+            CancellationToken ct = default
+        );
     }
 }
