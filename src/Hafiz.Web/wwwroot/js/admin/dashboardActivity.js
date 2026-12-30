@@ -52,7 +52,9 @@
         button.innerHTML = originalLabel;
         button.disabled = false;
       } else {
-        button.remove();
+        const footer = button.closest('[data-activity-footer]');
+        if (footer) footer.remove();
+        else button.remove();
       }
     } catch (err) {
       console.error('Failed to load more activity', err);

@@ -70,8 +70,15 @@
 <!-- KPIs + Minimalist Visualizations -->
 <partial name="_KpiCards" model="Model" />
 
+@{
+    var totalActivityToday = Model.WirdsActivity.TotalToday
+        + Model.MatnsActivity.TotalToday
+        + Model.SanadActivity.TotalToday
+        + Model.AttendanceActivity.TotalToday;
+}
+
 <!-- Today's Activity Feeds with Category Focus Tabs -->
-<section class="saas-activity-section" aria-label="@(isArabic ? "سجل نشاط اليوم" : "Today's Activity")">
+<section class="saas-activity-section" id="today-activity" data-today-activity-total="@totalActivityToday" aria-label="@(isArabic ? "سجل نشاط اليوم" : "Today's Activity")">
     <div class="saas-activity-bar">
         <h2>@(isArabic ? "سجل نشاط اليوم" : "Today's Activity")</h2>
         <div class="saas-segmented" role="tablist" id="activityFilterTabs" aria-label="@(isArabic ? "تصفية الأنشطة" : "Filter activity feeds")">

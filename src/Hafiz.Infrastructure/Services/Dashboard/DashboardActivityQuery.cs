@@ -265,7 +265,8 @@ namespace Hafiz.Infrastructure.Services.Dashboard
                 }
 
                 var studentName = $"{m.First} {m.Second}".Trim();
-                var classPart = string.IsNullOrWhiteSpace(m.ClassName) ? "" : $" · حلقة {m.ClassName}";
+                var formattedClass = DashboardActivityFormatter.FormatClassName(m.ClassName);
+                var classPart = string.IsNullOrEmpty(formattedClass) ? "" : $" · {formattedClass}";
                 var subtitle = $"{studentName}{classPart} · {details}".Trim(' ', '·');
 
                 return new DashboardActivityItem
@@ -327,7 +328,7 @@ namespace Hafiz.Infrastructure.Services.Dashboard
             {
                 Kind = DashboardActivityKind.StudentAttendance,
                 Title = "تسجيل حضور طلاب",
-                Subtitle = $"حلقة {r.Name}",
+                Subtitle = DashboardActivityFormatter.FormatClassName(r.Name),
                 Counts = new AttendanceCountsSummary
                 {
                     Present = r.Present,

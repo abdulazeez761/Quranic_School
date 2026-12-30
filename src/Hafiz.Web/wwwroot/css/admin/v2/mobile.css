@@ -668,6 +668,18 @@
     padding: 14px 16px;
   }
 
+  body.admin-portal .dashboard-feed .card-header {
+    padding: 12px 14px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+
+  body.admin-portal .dashboard-feed .card-body {
+    padding: 12px 14px 14px;
+  }
+
   body.admin-portal .saas-donut-wrap {
     flex-direction: row;
     align-items: center;
@@ -680,12 +692,18 @@
   }
 
   body.admin-portal .dashboard-activity {
-    max-height: 320px;
+    max-height: 340px;
   }
 
   body.admin-portal .dashboard-activity-time {
     display: inline-block !important;
     font-size: 11px;
+  }
+
+  body.admin-portal .saas-notif-refresh {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
   }
 
   /* ── Student Details & Student Progress Mobile Polish ─────────────────── */

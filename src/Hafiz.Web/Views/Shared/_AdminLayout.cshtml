@@ -328,13 +328,23 @@
                         </button>
                         <div class="saas-popover saas-notif-popover" id="notificationsPopover" role="region" aria-label="@(isArabic ? "أحدث الأنشطة" : "Recent Activity")">
                             <div class="saas-notif-header">
-                                <span class="saas-popover-title">@(isArabic ? "نشاط المركز اليوم" : "Today's Activity")</span>
-                                <span class="saas-popover-sub">@(isArabic ? "محدّث لحظياً" : "Live")</span>
+                                <div class="saas-notif-header-start">
+                                    <span class="saas-popover-title">@(isArabic ? "نشاط المركز اليوم" : "Today's Activity")</span>
+                                    <span class="saas-notif-count" id="notificationsCountBadge" hidden>0</span>
+                                </div>
+                                <div class="saas-notif-header-end">
+                                    <span class="saas-popover-sub">@(isArabic ? "محدّث لحظياً" : "Live")</span>
+                                    <button type="button" class="saas-notif-refresh" id="notificationsRefreshBtn"
+                                            title="@(isArabic ? "تحديث الأنشطة" : "Refresh activity")"
+                                            aria-label="@(isArabic ? "تحديث الأنشطة" : "Refresh activity")">
+                                        <i class='bx bx-refresh' aria-hidden="true"></i>
+                                    </button>
+                                </div>
                             </div>
                             <div class="saas-notif-body" id="notificationsBody"></div>
                             <div class="saas-notif-footer">
                                 <a asp-area="Admin" asp-controller="Reports" asp-action="Daily">@Localizer["Daily_Reports"]</a>
-                                <a asp-area="Admin" asp-controller="Home" asp-action="Index">@(isArabic ? "عرض الكل" : "View all")</a>
+                                <a href="@Url.Action("Index", "Home", new { area = "Admin" })#today-activity">@(isArabic ? "عرض الكل" : "View all")</a>
                             </div>
                         </div>
                     </div>

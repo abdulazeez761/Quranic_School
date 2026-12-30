@@ -8,6 +8,17 @@ namespace Hafiz.Infrastructure.Services.Dashboard
     /// </summary>
     internal static class DashboardActivityFormatter
     {
+        public static string FormatClassName(string? className)
+        {
+            if (string.IsNullOrWhiteSpace(className))
+                return string.Empty;
+
+            var trimmed = className.Trim();
+            return trimmed.StartsWith("حلقة", StringComparison.Ordinal)
+                ? trimmed
+                : $"حلقة {trimmed}";
+        }
+
         public static string BuildWirdSubtitle(
             string first,
             string second,
@@ -17,9 +28,10 @@ namespace Hafiz.Infrastructure.Services.Dashboard
         )
         {
             var studentName = $"{first} {second}".Trim();
-            var head = string.IsNullOrWhiteSpace(className)
+            var formattedClass = FormatClassName(className);
+            var head = string.IsNullOrEmpty(formattedClass)
                 ? studentName
-                : $"{studentName} — حلقة {className}";
+                : $"{studentName} — {formattedClass}";
             if (amount is null || unit is null)
                 return head;
 
@@ -43,7 +55,10 @@ namespace Hafiz.Infrastructure.Services.Dashboard
         )
         {
             var teacherName = $"{first} {second}".Trim();
-            return $"{teacherName} — حلقة {className}";
+            var formattedClass = FormatClassName(className);
+            return string.IsNullOrEmpty(formattedClass)
+                ? teacherName
+                : $"{teacherName} — {formattedClass}";
         }
     }
 }

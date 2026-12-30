@@ -3,6 +3,9 @@
 
 @model DashboardActivityPage
 
+@{
+    var isArabic = System.Threading.Thread.CurrentThread.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+}
 @functions {
     static (string modifier, string icon) StyleFor(DashboardActivityKind kind) => kind switch
     {
@@ -19,22 +22,22 @@
         DashboardActivityKind.TeacherAttendance => ("--teacher", "bx bx-chalkboard"),
         _ => ("", "bx bx-time"),
     };
-    string FormatTimestamp(DateTime ts, HttpContext httpContext)
+    string FormatTimestamp(DateTime ts, HttpContext httpContext, bool arabic)
     {
         var userNow = TimeZoneHelper.GetUserNow(httpContext);
         var userTs = ts.ToUserTime(httpContext);
         var diff = userNow - userTs;
-        if (diff.TotalMinutes < 1) return "الآن";
-        if (diff.TotalMinutes < 60) return $"منذ {(int)diff.TotalMinutes} د";
-        if (diff.TotalHours < 24) return $"منذ {(int)diff.TotalHours} س";
+        if (diff.TotalMinutes < 1) return arabic ? "الآن" : "Now";
+        if (diff.TotalMinutes < 60) return arabic ? $"منذ {(int)diff.TotalMinutes} د" : $"{(int)diff.TotalMinutes}m ago";
+        if (diff.TotalHours < 24) return arabic ? $"منذ {(int)diff.TotalHours} س" : $"{(int)diff.TotalHours}h ago";
         return userTs.ToString("HH:mm");
     }
-    static (string label, string cssClass) TeacherStatusStyle(AttendanceStatus status) => status switch
+    static (string label, string cssClass) TeacherStatusStyle(AttendanceStatus status, bool arabic) => status switch
     {
-        AttendanceStatus.Present => ("حاضر", "--present"),
-        AttendanceStatus.Absent  => ("غائب", "--absent"),
-        AttendanceStatus.Late    => ("متأخر", "--late"),
-        AttendanceStatus.Excused => ("بعذر", "--excused"),
+        AttendanceStatus.Present => (arabic ? "حاضر" : "Present", "--present"),
+        AttendanceStatus.Absent  => (arabic ? "غائب" : "Absent", "--absent"),
+        AttendanceStatus.Late    => (arabic ? "متأخر" : "Late", "--late"),
+        AttendanceStatus.Excused => (arabic ? "بعذر" : "Excused", "--excused"),
         _ => (status.ToString(), ""),
     };
 }
@@ -44,7 +47,7 @@
 {
     var (mod, icon) = StyleFor(item.Kind);
 
-    <div class="dashboard-activity-item @mod">
+    <div class="dashboard-activity-item @mod" data-timestamp="@item.Timestamp.ToUniversalTime().ToString("O")" data-category="@((int)Model.Category)">
         <div class="dashboard-activity-icon"><i class='@icon'></i></div>
         <div class="dashboard-activity-body">
             <div class="dashboard-activity-title">@item.Title</div>
@@ -53,26 +56,26 @@
                 @if (item.Counts is { } c)
                 {
                     <span class="attendance-counts">
-                        <span class="attendance-count --present" title="حاضر">حاضر: @c.Present</span>
-                        <span class="attendance-count --absent"  title="غائب">غائب: @c.Absent</span>
-                        <span class="attendance-count --excused" title="معذور">معذور: @c.Excused</span>
-                        <span class="attendance-count --late"    title="متأخر">متأخر: @c.Late</span>
-                        <span class="attendance-count --total"   title="إجمالي طلاب الحلقة">من أصل: @c.Total</span>
+                        <span class="attendance-count --present" title="@(isArabic ? "حاضر" : "Present")">@(isArabic ? "حاضر" : "Present"): @c.Present</span>
+                        <span class="attendance-count --absent"  title="@(isArabic ? "غائب" : "Absent")">@(isArabic ? "غائب" : "Absent"): @c.Absent</span>
+                        <span class="attendance-count --excused" title="@(isArabic ? "معذور" : "Excused")">@(isArabic ? "معذور" : "Excused"): @c.Excused</span>
+                        <span class="attendance-count --late"    title="@(isArabic ? "متأخر" : "Late")">@(isArabic ? "متأخر" : "Late"): @c.Late</span>
+                        <span class="attendance-count --total"   title="@(isArabic ? "إجمالي طلاب الحلقة" : "Class total")">@(isArabic ? "من أصل" : "Total"): @c.Total</span>
                     </span>
                 }
                 @if (item.TeacherStatus is { } s)
                 {
-                    var (label, css) = TeacherStatusStyle(s);
+                    var (label, css) = TeacherStatusStyle(s, isArabic);
                     <span class="attendance-count @css">@label</span>
                 }
             </div>
         </div>
         <span class="dashboard-activity-time" title="@item.Timestamp.ToUserTime(Context).ToString("yyyy/MM/dd HH:mm")">
-            @FormatTimestamp(item.Timestamp, Context)
+            @FormatTimestamp(item.Timestamp, Context, isArabic)
         </span>
     </div>
 }
 
 @* حاوية بيانات وحيدة تنقل حالة "تحميل المزيد" إلى الـJS بعد ردّ AJAX. *@
 <div class="dashboard-activity-state" data-has-more="@(Model.HasMore ? "true" : "false")"
-     data-next-page="@Model.NextPage" hidden></div>
+     data-next-page="@Model.NextPage" data-total-today="@Model.TotalToday" hidden></div>

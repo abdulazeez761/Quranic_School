@@ -44,13 +44,16 @@
                 <partial name="_ActivityItems" model="Model" />
             </div>
 
-            <div class="dashboard-feed-footer" data-activity-footer>
-                <button type="button" class="btn btn-outline btn-sm dashboard-load-more" data-activity-load-more
-                        data-next-page="@Model.NextPage" @(Model.HasMore ? "" : "hidden")>
-                    <i class='bx bx-chevron-down'></i>
-                    <span>@(isArabic ? "تحميل المزيد" : "Load more")</span>
-                </button>
-            </div>
+            @if (Model.HasMore)
+            {
+                <div class="dashboard-feed-footer" data-activity-footer>
+                    <button type="button" class="btn btn-outline btn-sm dashboard-load-more" data-activity-load-more
+                            data-next-page="@Model.NextPage">
+                        <i class='bx bx-chevron-down'></i>
+                        <span>@(isArabic ? "تحميل المزيد" : "Load more")</span>
+                    </button>
+                </div>
+            }
         }
     </div>
 </div>

@@ -231,3 +231,8 @@ body.admin-portal .visually-hidden {
   white-space: nowrap;
   border: 0;
 }
+
+/* Guarantee the native HTML [hidden] attribute always wins over component display rules */
+body.admin-portal [hidden] {
+  display: none !important;
+}

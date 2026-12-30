@@ -255,7 +255,19 @@
     const triggers = document.querySelectorAll('[data-popover-target]');
     const isMobileSheet = () => window.innerWidth <= 768;
     const popoverHomes = new Map();
-    let notifLoaded = false;
+    let lastNotifFetch = 0;
+    const NOTIF_TTL_MS = 30000;
+
+    // Sync initial bell dot state on Dashboard where today's total is already rendered
+    const dashActivitySection = document.getElementById('today-activity');
+    const initialDot = document.getElementById('notificationsDot');
+    if (dashActivitySection && initialDot) {
+      const totalToday = parseInt(
+        dashActivitySection.getAttribute('data-today-activity-total') || '0',
+        10
+      );
+      initialDot.hidden = totalToday === 0;
+    }
 
     // Remember original wrapper parent for each popover so it restores cleanly on desktop resize
     document.querySelectorAll('.saas-popover[id]').forEach((pop) => {
@@ -339,12 +351,25 @@
         btn.setAttribute('aria-expanded', String(willOpen));
         syncBackdrop();
 
-        if (willOpen && targetId === 'notificationsPopover' && !notifLoaded) {
-          notifLoaded = true;
+        if (
+          willOpen &&
+          targetId === 'notificationsPopover' &&
+          Date.now() - lastNotifFetch > NOTIF_TTL_MS
+        ) {
+          lastNotifFetch = Date.now();
           loadRecentActivityNotifications();
         }
       });
     });
+
+    const refreshBtn = document.getElementById('notificationsRefreshBtn');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lastNotifFetch = Date.now();
+        loadRecentActivityNotifications(true);
+      });
+    }
 
     // Swipe down on any mobile bottom-sheet popover to dismiss
     document.querySelectorAll('.saas-popover').forEach((sheet) => {
@@ -391,51 +416,101 @@
     });
   }
 
-  async function loadRecentActivityNotifications() {
+  async function loadRecentActivityNotifications(isManualRefresh) {
     const bodyEl = document.getElementById('notificationsBody');
     const dotEl = document.getElementById('notificationsDot');
+    const countEl = document.getElementById('notificationsCountBadge');
+    const refreshIcon = document.querySelector('#notificationsRefreshBtn i');
     if (!bodyEl) return;
 
     const ar = isArabic();
-    bodyEl.innerHTML = `<div class="saas-notif-empty"><i class='bx bx-loader-alt bx-spin'></i><div>${ar ? 'جارٍ تحميل أحدث الأنشطة...' : 'Loading recent activity...'}</div></div>`;
+    if (refreshIcon) refreshIcon.classList.add('bx-spin');
+
+    if (!isManualRefresh || !bodyEl.querySelector('.dashboard-activity-item')) {
+      bodyEl.innerHTML = `
+        <div class="saas-notif-skeleton-list" aria-busy="true">
+          ${[1, 2, 3]
+            .map(
+              () => `
+            <div class="saas-notif-skeleton">
+              <div class="saas-skel-box saas-skel-icon"></div>
+              <div class="saas-skel-lines">
+                <div class="saas-skel-box saas-skel-line" style="width: 58%;"></div>
+                <div class="saas-skel-box saas-skel-line" style="width: 84%;"></div>
+              </div>
+            </div>`
+            )
+            .join('')}
+        </div>`;
+    }
 
     try {
-      const [wirdsRes, attRes] = await Promise.all([
-        fetch('/Admin/Home/LoadActivity?category=0&page=1', {
-          headers: { 'X-Requested-With': 'XMLHttpRequest' },
-          credentials: 'same-origin',
-        }),
-        fetch('/Admin/Home/LoadActivity?category=1&page=1', {
-          headers: { 'X-Requested-With': 'XMLHttpRequest' },
-          credentials: 'same-origin',
-        }),
-      ]);
+      // Backend DashboardActivityQuery uses 0-based paging (page=0 is the first page).
+      // Fetch all 4 activity categories: 0=QuranWirds, 1=Attendance, 2=Matns, 3=Sanad.
+      const categories = [0, 1, 2, 3];
+      const responses = await Promise.all(
+        categories.map((cat) =>
+          fetch(`/Admin/Home/LoadActivity?category=${cat}&page=0`, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            credentials: 'same-origin',
+            cache: 'no-store',
+          })
+        )
+      );
 
-      const container = document.createElement('div');
-      let itemCount = 0;
+      const collected = [];
+      let totalTodayAcrossCategories = 0;
 
-      for (const res of [wirdsRes, attRes]) {
+      for (const res of responses) {
         if (!res.ok) continue;
         const html = await res.text();
         const tmp = document.createElement('div');
         tmp.innerHTML = html;
-        tmp.querySelectorAll('.dashboard-activity-item').forEach((item, idx) => {
-          if (idx < 4) {
-            container.appendChild(item.cloneNode(true));
-            itemCount++;
-          }
+
+        const stateEl = tmp.querySelector('.dashboard-activity-state');
+        if (stateEl) {
+          const catTotal = parseInt(stateEl.getAttribute('data-total-today') || '0', 10);
+          if (!Number.isNaN(catTotal)) totalTodayAcrossCategories += catTotal;
+        }
+
+        tmp.querySelectorAll('.dashboard-activity-item').forEach((item) => {
+          const tsRaw = item.getAttribute('data-timestamp') || '';
+          const tsMs = tsRaw ? Date.parse(tsRaw) : 0;
+          collected.push({
+            node: item.cloneNode(true),
+            ts: Number.isNaN(tsMs) ? 0 : tsMs,
+          });
         });
       }
 
-      if (itemCount === 0) {
+      // Sort newest-first across all categories and display up to 12 recent items
+      collected.sort((a, b) => b.ts - a.ts);
+      const visibleItems = collected.slice(0, 12);
+      const badgeTotal = Math.max(totalTodayAcrossCategories, collected.length);
+
+      if (countEl) {
+        if (badgeTotal > 0) {
+          countEl.textContent = badgeTotal > 99 ? '99+' : String(badgeTotal);
+          countEl.hidden = false;
+        } else {
+          countEl.hidden = true;
+        }
+      }
+
+      if (dotEl) {
+        dotEl.hidden = badgeTotal === 0;
+      }
+
+      if (visibleItems.length === 0) {
         bodyEl.innerHTML = `
           <div class="saas-notif-empty">
             <i class='bx bx-bell-off'></i>
             <div style="font-weight: 600; color: var(--s-text); margin-bottom: 2px;">${ar ? 'لا توجد أنشطة مسجلة اليوم بعد' : 'No activity recorded today yet'}</div>
-            <div>${ar ? 'ستظهر هنا أحدث الأوراد وتسجيلات الحضور فور حدوثها.' : 'Latest wirds and attendance logs will appear here.'}</div>
+            <div>${ar ? 'ستظهر هنا أحدث الأوراد والمتون والسند وتسجيلات الحضور فور حدوثها.' : 'Latest wirds, matns, sanad, and attendance logs will appear here.'}</div>
           </div>`;
-        if (dotEl) dotEl.style.display = 'none';
       } else {
+        const container = document.createElement('div');
+        visibleItems.forEach(({ node }) => container.appendChild(node));
         bodyEl.innerHTML = '';
         bodyEl.appendChild(container);
       }
@@ -445,6 +520,10 @@
           <i class='bx bx-error-circle'></i>
           <div>${ar ? 'تعذر تحميل الأنشطة حالياً.' : 'Unable to load activity right now.'}</div>
         </div>`;
+    } finally {
+      if (refreshIcon) {
+        window.setTimeout(() => refreshIcon.classList.remove('bx-spin'), 250);
+      }
     }
   }
 

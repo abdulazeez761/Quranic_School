@@ -918,26 +918,217 @@ body.admin-portal .saas-notif-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding: 12px 14px;
   border-bottom: 1px solid var(--s-border-subtle);
 }
 
+body.admin-portal .saas-notif-header-start,
+body.admin-portal .saas-notif-header-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.admin-portal .saas-notif-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--s-radius-full);
+  background: var(--s-accent-soft);
+  border: 1px solid var(--s-accent-border);
+  color: var(--s-accent);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+body.admin-portal .saas-notif-refresh {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--s-radius-sm);
+  border: 1px solid var(--s-border);
+  background: var(--s-surface);
+  color: var(--s-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background var(--s-fast), color var(--s-fast), border-color var(--s-fast);
+}
+
+body.admin-portal .saas-notif-refresh:hover {
+  background: var(--s-surface-subtle);
+  color: var(--s-text);
+  border-color: var(--s-border-strong);
+}
+
 body.admin-portal .saas-notif-body {
-  max-height: 340px;
+  max-height: 360px;
   overflow-y: auto;
   padding: 8px;
 }
 
+/* Self-contained minimalist activity item styling so notifications render cleanly on ALL pages */
 body.admin-portal .saas-notif-body .dashboard-activity-item {
-  padding: 8px 10px;
-  margin-bottom: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 10px;
+  margin-bottom: 2px;
   border: 1px solid transparent;
+  border-bottom: 1px solid var(--s-border-subtle);
   border-radius: var(--s-radius-md);
+  background: transparent;
+  transition: background var(--s-fast), border-color var(--s-fast);
+}
+
+body.admin-portal .saas-notif-body .dashboard-activity-item:last-child {
+  border-bottom-color: transparent;
+  margin-bottom: 0;
 }
 
 body.admin-portal .saas-notif-body .dashboard-activity-item:hover {
   background: var(--s-surface-subtle);
   border-color: var(--s-border-subtle);
+}
+
+body.admin-portal .saas-notif-body .dashboard-activity-icon {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: var(--s-radius-sm);
+  background: var(--s-surface-subtle) !important;
+  border: 1px solid var(--s-border-subtle);
+  color: var(--s-text-secondary) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+body.admin-portal .saas-notif-body .dashboard-activity-item.--memorization .dashboard-activity-icon,
+body.admin-portal .saas-notif-body .dashboard-activity-item.--matn-memorization .dashboard-activity-icon,
+body.admin-portal .saas-notif-body .dashboard-activity-item.--sanad-memorization .dashboard-activity-icon {
+  background: var(--s-accent-soft) !important;
+  border-color: var(--s-accent-border);
+  color: var(--s-accent) !important;
+}
+
+body.admin-portal .saas-notif-body .dashboard-activity-body {
+  flex: 1;
+  min-width: 0;
+}
+
+body.admin-portal .saas-notif-body .dashboard-activity-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--s-text);
+  margin-bottom: 2px;
+  line-height: 1.35;
+}
+
+body.admin-portal .saas-notif-body .dashboard-activity-subtitle {
+  font-size: 12px;
+  color: var(--s-text-muted);
+  line-height: 1.45;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+body.admin-portal .saas-notif-body .dashboard-activity-time {
+  font-size: 11px;
+  color: var(--s-text-faint);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-top: 2px;
+  display: inline-block !important;
+}
+
+body.admin-portal .saas-notif-body .attendance-counts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+body.admin-portal .saas-notif-body .attendance-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: var(--s-radius-full);
+}
+
+body.admin-portal .saas-notif-body .attendance-count.--present {
+  background: var(--s-success-bg);
+  color: var(--s-success);
+}
+
+body.admin-portal .saas-notif-body .attendance-count.--absent {
+  background: var(--s-danger-bg);
+  color: var(--s-danger);
+}
+
+body.admin-portal .saas-notif-body .attendance-count.--late {
+  background: var(--s-warning-bg);
+  color: var(--s-warning);
+}
+
+body.admin-portal .saas-notif-body .attendance-count.--excused,
+body.admin-portal .saas-notif-body .attendance-count.--total {
+  background: var(--s-surface-subtle);
+  color: var(--s-text-secondary);
+}
+
+/* Skeleton Loader for Notifications */
+body.admin-portal .saas-notif-skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 2px;
+}
+
+body.admin-portal .saas-notif-skeleton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+}
+
+body.admin-portal .saas-skel-box {
+  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+  background-size: 200% 100%;
+  animation: saasSkelShimmer 1.3s ease-in-out infinite;
+  border-radius: var(--s-radius-sm);
+}
+
+body.admin-portal .saas-skel-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+body.admin-portal .saas-skel-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body.admin-portal .saas-skel-line {
+  height: 10px;
+}
+
+@keyframes saasSkelShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
 body.admin-portal .saas-notif-footer {

@@ -644,8 +644,9 @@ body.admin-portal .dashboard-feed .card-header {
   margin: 0;
   border-bottom: 1px solid var(--s-border-subtle);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
   gap: 10px;
   flex-wrap: wrap;
 }
@@ -654,6 +655,7 @@ body.admin-portal .dashboard-feed .card-title {
   font-size: 14px;
   font-weight: 600;
   color: var(--s-text);
+  margin: 0;
 }
 
 body.admin-portal .dashboard-feed .card-title i {
