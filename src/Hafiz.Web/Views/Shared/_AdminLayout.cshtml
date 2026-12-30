@@ -391,6 +391,22 @@
                                     <span>@(isArabic ? "إعدادات المركز" : "Institute Settings")</span>
                                 </a>
                             }
+                            <div class="profile-mobile-lang-row" style="display: none;">
+                                <span class="d-inline-flex align-center gap-xs" style="font-size: 13.5px; font-weight: 500; color: var(--s-text-secondary);">
+                                    <i class='bx bx-globe' style="font-size: 18px; color: var(--s-text-muted);"></i>
+                                    <span>@(isArabic ? "اللغة" : "Language")</span>
+                                </span>
+                                <span class="profile-mobile-lang-pills">
+                                    <a href="#" data-lang="ar" class="language-option @(isArabic ? "active" : "")">
+                                        <i class='bx bx-check'></i>
+                                        <span>العربية</span>
+                                    </a>
+                                    <a href="#" data-lang="en" class="language-option @(!isArabic ? "active" : "")">
+                                        <i class='bx bx-check'></i>
+                                        <span>English</span>
+                                    </a>
+                                </span>
+                            </div>
                             <div class="saas-popover-sep"></div>
                             <a asp-area="" asp-controller="Auth" asp-action="Logout" class="saas-popover-item --danger" role="menuitem">
                                 <i class='bx bx-log-out'></i>

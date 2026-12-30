@@ -354,26 +354,29 @@ body.admin-portal .sidebar-footer-bar {
 
 body.admin-portal .sidebar-expand-rail-btn {
   display: none;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--s-radius-md);
+  border: 1px solid var(--s-border);
+  background: var(--s-surface);
   align-items: center;
   justify-content: center;
-  color: var(--s-text-muted);
+  color: var(--s-text-secondary);
   font-size: 18px;
 }
 
 body.admin-portal .sidebar-expand-rail-btn:hover {
   background: var(--s-surface-subtle);
+  border-color: var(--s-border-strong);
   color: var(--s-text);
 }
 
 body.admin-portal.sidebar-collapsed .sidebar-expand-rail-btn {
-  display: inline-flex;
+  display: inline-flex !important;
 }
 
 body.admin-portal.sidebar-collapsed .sidebar-logout-link {
-  display: none;
+  display: none !important;
 }
 
 body.admin-portal .sidebar-logout-link {
@@ -1307,11 +1310,17 @@ body.admin-portal .admin-bottom-nav-item.active i {
   /* Restore expanded labels inside drawer even if desktop rail was collapsed */
   body.admin-portal.sidebar-collapsed .sidebar .sidebar-brand-text,
   body.admin-portal.sidebar-collapsed .sidebar .sidebar-nav-group-title,
-  body.admin-portal.sidebar-collapsed .sidebar .sidebar-nav-label,
-  body.admin-portal.sidebar-collapsed .sidebar .sidebar-logout-link {
+  body.admin-portal.sidebar-collapsed .sidebar .sidebar-nav-label {
     display: flex;
     opacity: 1;
     width: auto;
+    pointer-events: auto;
+  }
+
+  body.admin-portal.sidebar-collapsed .sidebar .sidebar-logout-link {
+    display: inline-flex !important;
+    opacity: 1;
+    width: 100%;
     pointer-events: auto;
   }
 

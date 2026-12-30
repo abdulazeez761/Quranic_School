@@ -250,11 +250,17 @@
     }
   }
 
-  // ── 4. Topbar Popovers, Mobile Bottom-Sheet Backdrop & Live Notifications ─
+  // ── 4. Topbar Popovers, Mobile Bottom-Sheet Portal & Live Notifications ──
   function initPopovers() {
     const triggers = document.querySelectorAll('[data-popover-target]');
     const isMobileSheet = () => window.innerWidth <= 768;
+    const popoverHomes = new Map();
     let notifLoaded = false;
+
+    // Remember original wrapper parent for each popover so it restores cleanly on desktop resize
+    document.querySelectorAll('.saas-popover[id]').forEach((pop) => {
+      popoverHomes.set(pop.id, pop.parentElement);
+    });
 
     let sheetBackdrop = document.getElementById('saasSheetBackdrop');
     if (!sheetBackdrop) {
@@ -265,10 +271,29 @@
       document.body.appendChild(sheetBackdrop);
     }
 
+    function portalPopoversForViewport() {
+      const mobile = isMobileSheet();
+      popoverHomes.forEach((home, id) => {
+        const pop = document.getElementById(id);
+        if (!pop || !home) return;
+        if (mobile) {
+          pop.classList.add('is-mobile-sheet');
+          if (pop.parentElement !== document.body) {
+            document.body.appendChild(pop);
+          }
+        } else {
+          pop.classList.remove('is-mobile-sheet');
+          if (pop.parentElement !== home) {
+            home.appendChild(pop);
+          }
+        }
+      });
+    }
+
+    portalPopoversForViewport();
+
     function syncBackdrop() {
-      const hasOpenPopover =
-        document.querySelector('.saas-popover.is-open') !== null ||
-        document.querySelector('#languageMenu.show') !== null;
+      const hasOpenPopover = document.querySelector('.saas-popover.is-open') !== null;
       const shouldShow = isMobileSheet() && hasOpenPopover;
       sheetBackdrop.classList.toggle('is-open', shouldShow);
       if (shouldShow) {
@@ -295,27 +320,10 @@
 
     sheetBackdrop.addEventListener('click', () => closeAllPopovers(null));
 
-    // Sync backdrop when language switcher opens/closes on mobile
-    const langToggle = document.getElementById('languageToggle');
-    if (langToggle) {
-      langToggle.addEventListener('click', () => {
-        setTimeout(() => {
-          const isOpen = document.getElementById('languageMenu')?.classList.contains('show');
-          if (isOpen) {
-            document.querySelectorAll('.saas-popover.is-open').forEach((p) => {
-              p.classList.remove('is-open');
-              const b = document.querySelector(`[data-popover-target="${p.id}"]`);
-              if (b) b.setAttribute('aria-expanded', 'false');
-            });
-          }
-          syncBackdrop();
-        }, 0);
-      });
-    }
-
     triggers.forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
+        portalPopoversForViewport();
         const targetId = btn.getAttribute('data-popover-target');
         const popover = document.getElementById(targetId);
         if (!popover) return;
@@ -323,6 +331,10 @@
         const willOpen = !popover.classList.contains('is-open');
         closeAllPopovers(willOpen ? targetId : null);
 
+        if (willOpen) {
+          // Force layout reflow so bottom-sheet slide-up transition plays smoothly
+          void popover.offsetHeight;
+        }
         popover.classList.toggle('is-open', willOpen);
         btn.setAttribute('aria-expanded', String(willOpen));
         syncBackdrop();
@@ -335,7 +347,7 @@
     });
 
     // Swipe down on any mobile bottom-sheet popover to dismiss
-    document.querySelectorAll('.saas-popover, #languageMenu').forEach((sheet) => {
+    document.querySelectorAll('.saas-popover').forEach((sheet) => {
       let startY = 0;
       sheet.addEventListener(
         'touchstart',
@@ -351,14 +363,18 @@
           if (!isMobileSheet() || !startY) return;
           const dy = e.changedTouches[0].clientY - startY;
           startY = 0;
-          if (dy > 65) closeAllPopovers(null);
+          if (dy > 60) closeAllPopovers(null);
         },
         { passive: true }
       );
     });
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.topbar-popover-wrap') && !e.target.closest('.topbar-lang-wrap')) {
+      if (
+        !e.target.closest('.topbar-popover-wrap') &&
+        !e.target.closest('.topbar-lang-wrap') &&
+        !e.target.closest('.saas-popover')
+      ) {
         closeAllPopovers(null);
       }
     });
@@ -369,7 +385,10 @@
       }
     });
 
-    window.addEventListener('resize', syncBackdrop);
+    window.addEventListener('resize', () => {
+      portalPopoversForViewport();
+      syncBackdrop();
+    });
   }
 
   async function loadRecentActivityNotifications() {

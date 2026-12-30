@@ -109,67 +109,89 @@
     gap: 14px;
   }
 
-  /* Crisp Mobile Topbar */
+  /* Crisp Mobile Topbar — solid surface (avoids backdrop-filter fixed-child bug) & spacious title */
   body.admin-portal .saas-topbar {
+    background: var(--s-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     gap: 8px;
     padding: 0 12px;
+  }
+
+  body.admin-portal .saas-topbar-start {
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
   }
 
   body.admin-portal .topbar-crumb-current {
     font-size: 14.5px;
     font-weight: 700;
+    color: var(--s-text);
   }
 
   body.admin-portal .saas-topbar-end {
-    gap: 4px;
+    gap: 2px;
+    flex-shrink: 0;
   }
 
-  body.admin-portal .topbar-divider {
+  body.admin-portal .topbar-divider,
+  body.admin-portal .topbar-lang-wrap {
     display: none;
   }
 
+  body.admin-portal .topbar-menu-btn {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  /* Clean frameless mobile topbar action icons so page title gets full breathing room */
   body.admin-portal .topbar-search-trigger,
   body.admin-portal .topbar-quick-add-btn,
-  body.admin-portal .topbar-icon-btn,
-  body.admin-portal .topbar-menu-btn {
-    width: 38px;
-    min-width: 38px;
-    height: 38px;
+  body.admin-portal .topbar-icon-btn {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
     padding: 0;
+    border-color: transparent;
+    background: transparent;
     justify-content: center;
   }
 
-  body.admin-portal .topbar-lang-wrap .language-btn {
-    width: 38px;
-    height: 38px;
-    padding: 0;
-    justify-content: center;
+  body.admin-portal .topbar-search-trigger i,
+  body.admin-portal .topbar-quick-add-btn i,
+  body.admin-portal .topbar-icon-btn i {
+    font-size: 19px;
+    color: var(--s-text-secondary);
   }
 
-  body.admin-portal .topbar-lang-wrap .language-btn #currentLang,
-  body.admin-portal .topbar-lang-wrap .language-btn .bx-chevron-down {
-    display: none;
+  body.admin-portal .topbar-quick-add-btn i {
+    color: var(--s-accent);
+    font-size: 21px;
   }
 
   body.admin-portal .topbar-profile-btn {
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     padding: 0;
     justify-content: center;
   }
 
   body.admin-portal .topbar-avatar {
-    width: 30px;
-    height: 30px;
-    font-size: 12.5px;
+    width: 28px;
+    height: 28px;
+    font-size: 11.5px;
   }
 
   /* ── Native Bottom Sheet Backdrop for Mobile Popovers ─────────────────── */
   body.admin-portal .saas-sheet-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 1055;
-    background: rgba(17, 24, 39, 0.42);
+    z-index: 2040;
+    background: rgba(17, 24, 39, 0.48);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
     opacity: 0;
@@ -184,14 +206,10 @@
     pointer-events: auto;
   }
 
-  /* Transform Topbar Popovers & Language Menu into Full-Width Mobile Bottom Sheets */
-  body.admin-portal .saas-popover,
-  body.admin-portal .saas-notif-popover,
-  body.admin-portal[dir='ltr'] .saas-popover,
-  body.admin-portal[dir='rtl'] .saas-popover,
-  body.admin-portal .topbar-lang-wrap .language-menu,
-  body.admin-portal[dir='ltr'] .topbar-lang-wrap .language-menu,
-  body.admin-portal[dir='rtl'] .topbar-lang-wrap .language-menu {
+  /* Transform Portaled Topbar Popovers into True Viewport-Pinned Bottom Sheets */
+  body.admin-portal > .saas-popover,
+  body.admin-portal > .saas-notif-popover,
+  body.admin-portal .saas-popover.is-mobile-sheet {
     position: fixed !important;
     top: auto !important;
     bottom: 0 !important;
@@ -202,12 +220,13 @@
     max-width: 100% !important;
     min-width: 0 !important;
     margin: 0 !important;
+    background: var(--s-surface) !important;
     border: none !important;
     border-top: 1px solid var(--s-border) !important;
     border-radius: 18px 18px 0 0 !important;
-    padding: 12px 12px calc(16px + env(safe-area-inset-bottom, 0px)) !important;
-    box-shadow: 0 -10px 32px rgba(17, 24, 39, 0.16) !important;
-    z-index: 1065 !important;
+    padding: 12px 14px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 -12px 36px rgba(17, 24, 39, 0.18) !important;
+    z-index: 2060 !important;
     max-height: 78dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -215,8 +234,8 @@
     transition: transform 240ms var(--s-ease), opacity 180ms ease, visibility 180ms ease;
   }
 
-  body.admin-portal .saas-popover::before,
-  body.admin-portal .topbar-lang-wrap .language-menu::before {
+  body.admin-portal > .saas-popover::before,
+  body.admin-portal .saas-popover.is-mobile-sheet::before {
     content: '';
     display: block;
     width: 36px;
@@ -226,15 +245,14 @@
     margin: 0 auto 10px;
   }
 
-  body.admin-portal .saas-popover.is-open,
-  body.admin-portal .topbar-lang-wrap .language-menu.show {
+  body.admin-portal > .saas-popover.is-open,
+  body.admin-portal .saas-popover.is-mobile-sheet.is-open {
     transform: translateY(0) !important;
     opacity: 1 !important;
     visibility: visible !important;
   }
 
-  body.admin-portal .saas-popover-item,
-  body.admin-portal .topbar-lang-wrap .language-option {
+  body.admin-portal .saas-popover-item {
     min-height: 46px;
     padding: 10px 12px;
     font-size: 14.5px;
@@ -245,18 +263,56 @@
     font-size: 19px;
   }
 
-  body.admin-portal .saas-notif-popover {
-    padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  body.admin-portal .saas-notif-popover.is-mobile-sheet {
+    padding: 12px 0 calc(14px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   body.admin-portal .saas-notif-body {
     max-height: 52dvh;
-    padding: 8px 12px;
+    padding: 8px 14px;
   }
 
   body.admin-portal .saas-notif-footer {
     padding: 12px 16px;
     font-size: 13.5px;
+  }
+
+  /* Language row inside Profile sheet on mobile */
+  body.admin-portal .profile-mobile-lang-row {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  body.admin-portal .profile-mobile-lang-pills {
+    display: inline-flex;
+    gap: 4px;
+    background: var(--s-surface-subtle);
+    padding: 3px;
+    border-radius: var(--s-radius-md);
+    border: 1px solid var(--s-border);
+  }
+
+  body.admin-portal .profile-mobile-lang-pills .language-option {
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    border-radius: var(--s-radius-sm);
+    color: var(--s-text-secondary);
+    text-decoration: none;
+  }
+
+  body.admin-portal .profile-mobile-lang-pills .language-option i {
+    display: none;
+  }
+
+  body.admin-portal .profile-mobile-lang-pills .language-option.active {
+    background: var(--s-surface);
+    color: var(--s-accent);
+    font-weight: 600;
+    box-shadow: var(--s-shadow-xs);
   }
 
   /* ── Command Palette Mobile Ergonomics (Keyboard-Safe Top Sheet) ──────── */
