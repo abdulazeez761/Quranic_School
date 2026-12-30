@@ -15,12 +15,18 @@
 
     var chipClass = isConnected ? "status-connected" : "status-disconnected";
     var chipText = isConnected
-        ? (Model.LastWirdDate?.ToString("yyyy-MM-dd") ?? Localizer["LastActive"].Value)
+        ? (Model.LastWirdDate?.ToString("yyyy-MM-dd")
+            ?? Model.LastAttendanceDate?.ToString("yyyy-MM-dd")
+            ?? Localizer["LastActive"].Value)
         : Localizer["InactiveWarning"].Value;
 
     var lastWirdText = Model.LastWirdDate.HasValue
         ? $"{Localizer["LastWird"].Value}: {Model.LastWirdDate.Value:yyyy-MM-dd}"
-        : Localizer["NoCompletedWirds"].Value;
+        : Localizer["NoAssignedWirds"].Value;
+
+    var lastActivityTooltip = Model.LastAttendanceDate.HasValue
+        ? $"{Localizer["LastAttendance"].Value}: {Model.LastAttendanceDate.Value:yyyy-MM-dd}"
+        : null;
 }
 
 <div class="report-row-mobile" data-accordion-item>
@@ -126,7 +132,7 @@
             </div>
 
             <div class="row-mobile-footer">
-                <span class="last-active @(Model.IsInactiveWarning ? "warning" : "")">
+                <span class="last-active @(Model.IsInactiveWarning ? "warning" : "")" title="@lastActivityTooltip">
                     <i class='bx bx-time-five'></i>
                     <span>@lastWirdText</span>
                 </span>

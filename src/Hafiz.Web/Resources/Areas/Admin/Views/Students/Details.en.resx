@@ -948,4 +948,13 @@
   <data name="TajwidPages" xml:space="preserve">
     <value>Tajwid pages</value>
   </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Ayah" xml:space="preserve">
+    <value>Ayah</value>
+  </data>
+  <data name="NotSpecified" xml:space="preserve">
+    <value>Not specified</value>
+  </data>
 </root>

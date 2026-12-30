@@ -320,6 +320,12 @@
   <data name="NoCompletedWirds" xml:space="preserve">
     <value>No completed wirds</value>
   </data>
+  <data name="NoAssignedWirds" xml:space="preserve">
+    <value>No assigned wirds</value>
+  </data>
+  <data name="LastAttendance" xml:space="preserve">
+    <value>Last attendance</value>
+  </data>
   <data name="ViewDetails" xml:space="preserve">
     <value>View details</value>
   </data>

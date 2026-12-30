@@ -948,4 +948,13 @@
   <data name="TajwidPages" xml:space="preserve">
     <value>صفحات تجويد</value>
   </data>
+  <data name="Amount" xml:space="preserve">
+    <value>المقدار</value>
+  </data>
+  <data name="Ayah" xml:space="preserve">
+    <value>آية</value>
+  </data>
+  <data name="NotSpecified" xml:space="preserve">
+    <value>غير محدد</value>
+  </data>
 </root>

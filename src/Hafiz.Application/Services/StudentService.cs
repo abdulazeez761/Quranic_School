@@ -189,15 +189,42 @@ namespace Hafiz.Services
                 if (student.DateOfBirth.Date > DateTime.Today.AddYears(-age))
                     age--;
 
-                var lastWird = student
-                    .wirds.Where(w => w.Status != AssignmentStatus.notSet)
+                var lastAssignedWird =
+                    wirdsList
+                        .Where(w => !w.IsUpcoming)
+                        .Select(w => (DateTime?)w.AssignedDate)
+                        .Max()
+                    ?? wirdsList.Select(w => (DateTime?)w.AssignedDate).Max();
+
+                var lastCompletedWird = wirdsList
+                    .Where(w => w.Status != AssignmentStatus.notSet || w.IsCompleted)
                     .Select(w => (DateTime?)w.AssignedDate)
                     .Max();
 
-                bool isInactiveWarning = false;
-                if (lastWird.HasValue)
+                var lastActiveAttendance = attendanceList
+                    .Where(a =>
+                        a.Status == AttendanceStatus.Present || a.Status == AttendanceStatus.Late
+                    )
+                    .Select(a => (DateTime?)a.Date)
+                    .Max();
+
+                DateTime? lastActivityDate = (lastAssignedWird, lastActiveAttendance) switch
                 {
-                    isInactiveWarning = (DateTime.Today - lastWird.Value.Date).TotalDays > 20;
+                    (DateTime w, DateTime a) => w.Date >= a.Date ? w : a,
+                    (DateTime w, null) => w,
+                    (null, DateTime a) => a,
+                    _ => null,
+                };
+
+                bool isInactiveWarning;
+                if (lastActivityDate.HasValue)
+                {
+                    isInactiveWarning = (DateTime.Today - lastActivityDate.Value.Date).TotalDays > 20;
+                }
+                else
+                {
+                    var baselineDate = student.RestoredAt ?? student.StudentInfo.CreatedAt;
+                    isInactiveWarning = (DateTime.Today - baselineDate.Date).TotalDays > 20;
                 }
 
                 reportRows.Add(
@@ -212,14 +239,18 @@ namespace Hafiz.Services
                         ReviewedPages = student.ReviewedPages,
                         TajwidPages = totalTajwidPages,
                         TotalWirds = wirdsList.Count,
-                        CompletedWirds = wirdsList.Count(w => w.Status != AssignmentStatus.notSet),
+                        CompletedWirds = wirdsList.Count(w =>
+                            w.Status != AssignmentStatus.notSet || w.IsCompleted
+                        ),
                         AttendanceRate =
                             totalAtt > 0 ? Math.Round((double)presentCount / totalAtt * 100, 1) : 0,
                         TotalAttendance = totalAtt,
                         IsHafiz = WirdPageCalculator.IsHafiz(student),
                         TajwidLevel = student.TajwidLevel,
                         Age = age,
-                        LastWirdDate = lastWird,
+                        LastWirdDate = lastAssignedWird,
+                        LastCompletedWirdDate = lastCompletedWird,
+                        LastAttendanceDate = lastActiveAttendance,
                         IsInactiveWarning = isInactiveWarning,
                         UnreadNotesCount = unreadNotesCounts.TryGetValue(
                             student.UserId,

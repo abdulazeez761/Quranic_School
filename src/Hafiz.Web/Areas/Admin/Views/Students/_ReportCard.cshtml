@@ -13,7 +13,11 @@
 
     var lastWirdText = Model.LastWirdDate.HasValue
         ? $"{Localizer["LastWird"].Value}: {Model.LastWirdDate.Value:yyyy-MM-dd}"
-        : Localizer["NoCompletedWirds"].Value;
+        : Localizer["NoAssignedWirds"].Value;
+
+    var lastActivityTooltip = Model.LastAttendanceDate.HasValue
+        ? $"{Localizer["LastAttendance"].Value}: {Model.LastAttendanceDate.Value:yyyy-MM-dd}"
+        : null;
 }
 
 <a asp-action="Details" asp-route-id="@Model.StudentId" class="report-card">
@@ -91,7 +95,7 @@
     </div>
 
     <div class="report-card-footer">
-        <span class="last-active-status @(Model.IsInactiveWarning ? "warning" : "")">
+        <span class="last-active-status @(Model.IsInactiveWarning ? "warning" : "")" title="@lastActivityTooltip">
             <i class='bx bx-time-five'></i>
             @lastWirdText
         </span>

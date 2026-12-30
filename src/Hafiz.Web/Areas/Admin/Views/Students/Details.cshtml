@@ -603,21 +603,90 @@
                                                             </div>
                                                         </div>
                                                     </div>
+                                                    @{
+                                                        var fromParts = new List<string>();
+                                                        if (wird.FromSurah.HasValue && wird.FromSurah.Value != Surah.NONE)
+                                                        {
+                                                            var surahStr = Formatting.GetLocalizedSurahName(wird.FromSurah.Value);
+                                                            if (!string.IsNullOrWhiteSpace(wird.FromAyah))
+                                                            {
+                                                                surahStr += $" ({Localizer["Ayah"].Value} {wird.FromAyah})";
+                                                            }
+                                                            fromParts.Add(surahStr);
+                                                        }
+                                                        else if (!string.IsNullOrWhiteSpace(wird.FromAyah))
+                                                        {
+                                                            fromParts.Add($"{Localizer["Ayah"].Value} {wird.FromAyah}");
+                                                        }
+                                                        if (wird.FromJuz.HasValue)
+                                                        {
+                                                            fromParts.Add($"{Localizer["Juz"].Value} {wird.FromJuz.Value}");
+                                                        }
+                                                        if (wird.FromPage.HasValue)
+                                                        {
+                                                            fromParts.Add($"{Localizer["Page"].Value} {wird.FromPage.Value}");
+                                                        }
+
+                                                        var toParts = new List<string>();
+                                                        if (wird.ToSurah.HasValue && wird.ToSurah.Value != Surah.NONE)
+                                                        {
+                                                            var surahStr = Formatting.GetLocalizedSurahName(wird.ToSurah.Value);
+                                                            if (wird.ToAyah.HasValue)
+                                                            {
+                                                                surahStr += $" ({Localizer["Ayah"].Value} {wird.ToAyah.Value})";
+                                                            }
+                                                            toParts.Add(surahStr);
+                                                        }
+                                                        else if (wird.ToAyah.HasValue)
+                                                        {
+                                                            toParts.Add($"{Localizer["Ayah"].Value} {wird.ToAyah.Value}");
+                                                        }
+                                                        if (wird.ToJuz.HasValue)
+                                                        {
+                                                            toParts.Add($"{Localizer["Juz"].Value} {wird.ToJuz.Value}");
+                                                        }
+                                                        if (wird.ToPage.HasValue)
+                                                        {
+                                                            toParts.Add($"{Localizer["Page"].Value} {wird.ToPage.Value}");
+                                                        }
+
+                                                        var hasAmount = wird.Amount.HasValue && wird.Amount.Value > 0;
+                                                        var amountUnitText = Formatting.GetLocalizedUnitName(wird.AmountUnit);
+                                                    }
                                                     <div class="wird-content">
-                                                        <div class="wird-range">
-                                                            <span class="range-label">@Localizer["From"]:</span>
-                                                            <span class="range-value">
-                                                                @Formatting.GetLocalizedSurahName(wird.FromSurah ?? Surah.NONE) (@wird.FromAyah)
-                                                                - @Localizer["Page"] @wird.FromPage
-                                                            </span>
-                                                        </div>
-                                                        <div class="wird-range">
-                                                            <span class="range-label">@Localizer["To"]:</span>
-                                                            <span class="range-value">
-                                                                @Formatting.GetLocalizedSurahName(wird.ToSurah ?? Surah.NONE) (@wird.ToAyah)
-                                                                - @Localizer["Page"] @wird.ToPage
-                                                            </span>
-                                                        </div>
+                                                        @if (hasAmount)
+                                                        {
+                                                            <div class="wird-range">
+                                                                <span class="range-label">@Localizer["Amount"]:</span>
+                                                                <span class="range-value">
+                                                                    <strong>@wird.Amount!.Value.ToString("0.##")</strong>
+                                                                    @if (!string.IsNullOrEmpty(amountUnitText))
+                                                                    {
+                                                                        @(" " + amountUnitText)
+                                                                    }
+                                                                </span>
+                                                            </div>
+                                                        }
+                                                        @if (fromParts.Any())
+                                                        {
+                                                            <div class="wird-range">
+                                                                <span class="range-label">@Localizer["From"]:</span>
+                                                                <span class="range-value">@string.Join(" — ", fromParts)</span>
+                                                            </div>
+                                                        }
+                                                        @if (toParts.Any())
+                                                        {
+                                                            <div class="wird-range">
+                                                                <span class="range-label">@Localizer["To"]:</span>
+                                                                <span class="range-value">@string.Join(" — ", toParts)</span>
+                                                            </div>
+                                                        }
+                                                        @if (!hasAmount && !fromParts.Any() && !toParts.Any())
+                                                        {
+                                                            <div class="wird-range">
+                                                                <span class="range-value text-medium">@Localizer["NotSpecified"]</span>
+                                                            </div>
+                                                        }
                                                         @if (!string.IsNullOrEmpty(wird.Note))
                                                         {
                                                             <div class="wird-note">

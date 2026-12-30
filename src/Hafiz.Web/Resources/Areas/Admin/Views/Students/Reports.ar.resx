@@ -320,6 +320,12 @@
   <data name="NoCompletedWirds" xml:space="preserve">
     <value>لا يوجد أوراد مكتملة</value>
   </data>
+  <data name="NoAssignedWirds" xml:space="preserve">
+    <value>لا يوجد أوراد مسندة</value>
+  </data>
+  <data name="LastAttendance" xml:space="preserve">
+    <value>آخر حضور</value>
+  </data>
   <data name="ViewDetails" xml:space="preserve">
     <value>عرض التفاصيل</value>
   </data>

@@ -33,6 +33,8 @@ namespace Hafiz.DTOs.Student
         public TajwidLevel TajwidLevel { get; set; }
         public int Age { get; set; }
         public DateTime? LastWirdDate { get; set; }
+        public DateTime? LastCompletedWirdDate { get; set; }
+        public DateTime? LastAttendanceDate { get; set; }
         public bool IsInactiveWarning { get; set; }
         public int UnreadNotesCount { get; set; }
     }
