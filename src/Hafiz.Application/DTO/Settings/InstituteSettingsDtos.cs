@@ -26,7 +26,7 @@ namespace Hafiz.Application.DTO.Settings
         public int ThresholdDays { get; set; } = 30;
 
         public bool CountExcusedAsActive { get; set; } = true;
-        public bool RequireRecordedAbsence { get; set; } = true;
+        public bool RequireRecordedAbsence { get; set; } = false;
     }
 
     public sealed record InactiveStudentPreviewDto(

@@ -1762,7 +1762,7 @@ namespace Hafiz.Migrations
                             b1.Property<bool>("RequireRecordedAbsence")
                                 .ValueGeneratedOnAdd()
                                 .HasColumnType("bit")
-                                .HasDefaultValue(true);
+                                .HasDefaultValue(false);
 
                             b1.Property<int>("ThresholdDays")
                                 .ValueGeneratedOnAdd()

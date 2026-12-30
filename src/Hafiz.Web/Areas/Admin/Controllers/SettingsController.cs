@@ -98,7 +98,8 @@ namespace Hafiz.Areas.Admin.Controllers
         public async Task<IActionResult> PreviewInactiveStudents(
             int thresholdDays = 30,
             bool countExcusedAsActive = true,
-            bool requireRecordedAbsence = true,
+            bool requireRecordedAbsence = false,
+            bool useSaved = false,
             CancellationToken ct = default
         )
         {
@@ -106,12 +107,30 @@ namespace Hafiz.Areas.Admin.Controllers
             if (!instituteId.HasValue)
                 return Forbid();
 
-            var draft = new UpdateStudentInactivitySettingsDto
+            UpdateStudentInactivitySettingsDto? draft = null;
+            int appliedDays;
+            bool appliedExcused;
+            bool appliedRequireAbsence;
+
+            if (useSaved)
             {
-                ThresholdDays = Math.Clamp(thresholdDays, 7, 365),
-                CountExcusedAsActive = countExcusedAsActive,
-                RequireRecordedAbsence = requireRecordedAbsence,
-            };
+                var snapshot = await _settingsService.GetAsync(instituteId.Value, ct);
+                appliedDays = snapshot.StudentInactivity.ThresholdDays;
+                appliedExcused = snapshot.StudentInactivity.CountExcusedAsActive;
+                appliedRequireAbsence = snapshot.StudentInactivity.RequireRecordedAbsence;
+            }
+            else
+            {
+                appliedDays = Math.Clamp(thresholdDays, 7, 365);
+                appliedExcused = countExcusedAsActive;
+                appliedRequireAbsence = requireRecordedAbsence;
+                draft = new UpdateStudentInactivitySettingsDto
+                {
+                    ThresholdDays = appliedDays,
+                    CountExcusedAsActive = appliedExcused,
+                    RequireRecordedAbsence = appliedRequireAbsence,
+                };
+            }
 
             var students = await _inactivityService.PreviewAsync(instituteId.Value, draft, ct);
 
@@ -126,7 +145,16 @@ namespace Hafiz.Areas.Admin.Controllers
                 createdAt = s.CreatedAt.ToUserTime(HttpContext).ToString("yyyy-MM-dd"),
             });
 
-            return Json(new { count = students.Count, students = payload });
+            return Json(
+                new
+                {
+                    count = students.Count,
+                    thresholdDays = appliedDays,
+                    countExcusedAsActive = appliedExcused,
+                    requireRecordedAbsence = appliedRequireAbsence,
+                    students = payload,
+                }
+            );
         }
 
         [HttpPost]

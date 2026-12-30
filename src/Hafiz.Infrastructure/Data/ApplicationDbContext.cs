@@ -713,7 +713,7 @@ public class ApplicationDbContext : DbContext
                     owned.Property(p => p.AutoArchiveEnabled).HasDefaultValue(false);
                     owned.Property(p => p.ThresholdDays).HasDefaultValue(30);
                     owned.Property(p => p.CountExcusedAsActive).HasDefaultValue(true);
-                    owned.Property(p => p.RequireRecordedAbsence).HasDefaultValue(true);
+                    owned.Property(p => p.RequireRecordedAbsence).HasDefaultValue(false);
                 }
             );
         });

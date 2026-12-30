@@ -11,7 +11,7 @@ namespace Hafiz.Domain.Entities
 
         public bool CountExcusedAsActive { get; set; } = true;
 
-        public bool RequireRecordedAbsence { get; set; } = true;
+        public bool RequireRecordedAbsence { get; set; } = false;
 
         public DateTime? LastRunAtUtc { get; set; }
     }

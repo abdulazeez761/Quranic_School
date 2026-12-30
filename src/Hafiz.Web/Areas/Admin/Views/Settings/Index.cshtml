@@ -119,22 +119,107 @@
         border-radius: var(--radius-sm, 8px);
     }
 
-    .preview-panel {
+    /* Popup Modal */
+    .hafiz-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.55);
+        backdrop-filter: blur(2px);
         display: none;
-        margin-top: var(--space-lg);
-        border: 1px solid var(--border-light, #e5e7eb);
-        border-radius: var(--radius-md, 10px);
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 1055;
+    }
+
+    .hafiz-modal-backdrop.show {
+        display: flex;
+        animation: modalFadeIn 0.18s ease-out;
+    }
+
+    .hafiz-modal-dialog {
+        background: #fff;
+        border-radius: 14px;
+        width: 100%;
+        max-width: 780px;
+        max-height: 85vh;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
         overflow: hidden;
     }
 
-    .preview-panel-header {
+    .hafiz-modal-header {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        padding: 12px 16px;
-        background: var(--bg-soft, #f8fafc);
-        border-bottom: 1px solid var(--border-light, #e5e7eb);
-        font-weight: 600;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 20px;
+        background: #f8fafc;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .hafiz-modal-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .hafiz-modal-close {
+        border: none;
+        background: transparent;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        color: #64748b;
+        cursor: pointer;
+    }
+
+    .hafiz-modal-close:hover {
+        background: #e2e8f0;
+        color: #0f172a;
+    }
+
+    .hafiz-modal-criteria {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 20px;
+        background: #f1f5f9;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 0.82rem;
+    }
+
+    .criteria-chip {
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        border-radius: 999px;
+        padding: 3px 10px;
+        color: #334155;
+    }
+
+    .hafiz-modal-body {
+        padding: 16px 20px;
+        overflow-y: auto;
+        flex: 1;
+    }
+
+    .hafiz-modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 12px 20px;
+        background: #f8fafc;
+        border-top: 1px solid #e5e7eb;
     }
 
     .preview-table {
@@ -145,15 +230,26 @@
 
     .preview-table th,
     .preview-table td {
-        padding: 10px 14px;
-        border-bottom: 1px solid var(--border-light, #f1f5f9);
+        padding: 10px 12px;
+        border-bottom: 1px solid #f1f5f9;
         text-align: right;
     }
 
     .preview-table th {
-        background: #fff;
-        color: var(--text-medium, #6b7280);
+        background: #f8fafc;
+        color: #475569;
         font-weight: 600;
+        position: sticky;
+        top: 0;
+    }
+
+    .preview-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    @@keyframes modalFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
     }
 </style>
 
@@ -258,9 +354,9 @@
                     <label class="settings-checkbox-card">
                         <input asp-for="StudentInactivity.RequireRecordedAbsence" id="requireAbsenceInput" type="checkbox" />
                         <div>
-                            <div style="font-weight: 600;">اشتراط وجود غياب مسجّل خلال المدة (حماية أيام العطل)</div>
+                            <div style="font-weight: 600;">اشتراط وجود غياب مسجّل خلال المدة (اختياري لحماية أيام العطل)</div>
                             <div class="text-medium" style="font-size: 0.85rem;">
-                                يمنع أرشفة الطلاب خلال الإجازات أو العطل الرسمية التي لا يُسجَّل فيها حضور أو غياب في المركز.
+                                إذا فُعّل، لن يُؤرشف الطالب إلا إذا سُجِّل له غياب فعلي خلال آخر مدة عدم النشاط. اتركه غير مفعّل لأرشفة أي طالب لم يحضر منذ أكثر من المدة المحددة (حتى لو توقف تسجيل الغياب له).
                             </div>
                         </div>
                     </label>
@@ -315,49 +411,68 @@
                 </div>
             </form>
 
-            <!-- Manual Run Form (separate POST to keep actions isolated) -->
+            <!-- Manual Run Form (confirmed via SweetAlert2 popup modal) -->
             <div class="mt-md pt-md border-top d-flex justify-between align-center flex-wrap gap-sm">
                 <div class="text-medium" style="font-size: 0.85rem;">
                     يمكنك تشغيل الفحص والأرشفة الآن مباشرةً وفق الإعدادات المحفوظة دون انتظار التوقيت اليومي.
                 </div>
-                <form asp-action="RunInactivityArchiveNow"
-                      method="post"
-                      onsubmit="return confirm('سيتم إزالة الطلاب غير النشطين (وفق الإعدادات المحفوظة) من جميع الحلقات ونقلهم إلى الأرشيف. هل تريد المتابعة؟');">
+                <form asp-action="RunInactivityArchiveNow" method="post" id="runNowForm">
                     @Html.AntiForgeryToken()
-                    <button type="submit" class="btn btn-outline btn-sm" style="border-color: var(--warning, #d97706); color: var(--warning, #d97706);">
+                    <button type="button" class="btn btn-outline btn-sm" id="runNowBtn" style="border-color: var(--warning, #d97706); color: var(--warning, #d97706);">
                         <i class='bx bx-play-circle'></i>
                         <span>تشغيل الأرشفة الآن</span>
                     </button>
                 </form>
             </div>
+        </div>
+    </div>
+</div>
 
-            <!-- Live Preview Results -->
-            <div class="preview-panel" id="previewPanel">
-                <div class="preview-panel-header">
-                    <span id="previewTitle">الطلاب المطابقون لمعايير عدم النشاط</span>
-                    <button type="button" class="btn btn-outline btn-sm" id="closePreviewBtn">
-                        <i class='bx bx-x'></i>
-                    </button>
-                </div>
-                <div id="previewBody" style="padding: 12px 16px;"></div>
-            </div>
+<!-- Preview Popup Modal -->
+<div class="hafiz-modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="hafiz-modal-dialog">
+        <div class="hafiz-modal-header">
+            <h4 class="hafiz-modal-title" id="previewModalTitle">
+                <i class='bx bx-user-x' style="color: var(--primary-green); font-size: 1.35rem;"></i>
+                <span id="previewTitleText">الطلاب المتأثرون</span>
+            </h4>
+            <button type="button" class="hafiz-modal-close" id="closePreviewModalBtn" aria-label="إغلاق">
+                <i class='bx bx-x'></i>
+            </button>
+        </div>
+        <div class="hafiz-modal-criteria" id="previewCriteriaBar"></div>
+        <div class="hafiz-modal-body" id="previewModalBody"></div>
+        <div class="hafiz-modal-footer">
+            <span class="text-medium" style="font-size: 0.82rem;">
+                هذه معاينة فقط — لن يتم تعديل أي بيانات حتى تضغط «تشغيل الأرشفة الآن» أو عند التشغيل اليومي التلقائي.
+            </span>
+            <button type="button" class="btn btn-outline btn-sm" id="closePreviewModalFooterBtn">إغلاق</button>
         </div>
     </div>
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const thresholdInput = document.getElementById('thresholdDaysInput');
             const countExcusedInput = document.getElementById('countExcusedInput');
             const requireAbsenceInput = document.getElementById('requireAbsenceInput');
             const presetPills = document.querySelectorAll('.preset-pill');
+
             const previewBtn = document.getElementById('previewBtn');
-            const previewPanel = document.getElementById('previewPanel');
-            const previewTitle = document.getElementById('previewTitle');
-            const previewBody = document.getElementById('previewBody');
-            const closePreviewBtn = document.getElementById('closePreviewBtn');
+            const previewModal = document.getElementById('previewModal');
+            const previewTitleText = document.getElementById('previewTitleText');
+            const previewCriteriaBar = document.getElementById('previewCriteriaBar');
+            const previewModalBody = document.getElementById('previewModalBody');
+            const closePreviewModalBtn = document.getElementById('closePreviewModalBtn');
+            const closePreviewModalFooterBtn = document.getElementById('closePreviewModalFooterBtn');
+
+            const runNowBtn = document.getElementById('runNowBtn');
+            const runNowForm = document.getElementById('runNowForm');
+
+            const previewUrlBase = '@Url.Action("PreviewInactiveStudents", "Settings", new { area = "Admin" })';
 
             function syncPresetPills() {
                 const current = parseInt(thresholdInput.value, 10);
@@ -377,34 +492,66 @@
             thresholdInput.addEventListener('input', syncPresetPills);
             syncPresetPills();
 
-            closePreviewBtn.addEventListener('click', () => {
-                previewPanel.style.display = 'none';
+            function openPreviewModal() {
+                previewModal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closePreviewModal() {
+                previewModal.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+
+            closePreviewModalBtn.addEventListener('click', closePreviewModal);
+            closePreviewModalFooterBtn.addEventListener('click', closePreviewModal);
+            previewModal.addEventListener('click', (e) => {
+                if (e.target === previewModal) closePreviewModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && previewModal.classList.contains('show')) {
+                    closePreviewModal();
+                }
             });
 
+            // 1. Live Preview inside Popup Modal
             previewBtn.addEventListener('click', async () => {
                 const days = parseInt(thresholdInput.value, 10) || 30;
                 const countExcused = countExcusedInput.checked;
                 const requireAbsence = requireAbsenceInput.checked;
 
                 previewBtn.disabled = true;
-                previewPanel.style.display = 'block';
-                previewTitle.textContent = 'جاري فحص الطلاب...';
-                previewBody.innerHTML = '<div class="text-medium">يرجى الانتظار...</div>';
+                previewTitleText.textContent = 'جاري فحص الطلاب...';
+                previewCriteriaBar.innerHTML = '';
+                previewModalBody.innerHTML = '<div class="text-center text-medium" style="padding: 32px 0;"><i class="bx bx-loader-alt bx-spin" style="font-size: 1.75rem;"></i><div class="mt-sm">يرجى الانتظار...</div></div>';
+                openPreviewModal();
 
                 try {
-                    const url = `@Url.Action("PreviewInactiveStudents", "Settings", new { area = "Admin" })`
-                        + `?thresholdDays=${encodeURIComponent(days)}`
-                        + `&countExcusedAsActive=${encodeURIComponent(countExcused)}`
-                        + `&requireRecordedAbsence=${encodeURIComponent(requireAbsence)}`;
-
+                    const url = `${previewUrlBase}?thresholdDays=${encodeURIComponent(days)}&countExcusedAsActive=${encodeURIComponent(countExcused)}&requireRecordedAbsence=${encodeURIComponent(requireAbsence)}`;
                     const response = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
                     if (!response.ok) throw new Error('Request failed');
 
                     const data = await response.json();
-                    previewTitle.textContent = `الطلاب المتأثرون (${data.count} طالب)`;
+                    previewTitleText.textContent = `الطلاب المتأثرون (${data.count} طالب)`;
+                    previewCriteriaBar.innerHTML = `
+                        <span class="criteria-chip">المدة: <strong>${data.thresholdDays} يوماً</strong></span>
+                        <span class="criteria-chip">الغياب بعذر: <strong>${data.countExcusedAsActive ? 'يُعدّ نشاطاً' : 'لا يُعدّ نشاطاً'}</strong></span>
+                        <span class="criteria-chip">اشتراط غياب مسجّل خلال المدة: <strong>${data.requireRecordedAbsence ? 'نعم' : 'لا'}</strong></span>
+                    `;
 
                     if (!data.students || data.students.length === 0) {
-                        previewBody.innerHTML = '<div class="alert alert-success" style="margin: 0;">لا يوجد طلاب غير نشطين مطابقون لهذه المعايير حالياً.</div>';
+                        const hint = data.requireRecordedAbsence
+                            ? `<div class="alert alert-info mt-md" style="font-size: 0.85rem; margin-bottom: 0;">
+                                   <i class='bx bx-info-circle'></i>
+                                   <span>ملاحظة: خيار <strong>«اشتراط وجود غياب مسجّل خلال المدة»</strong> مفعّل حالياً؛ لذلك لن يظهر الطلاب الذين توقف تسجيل حضورهم وغيابهم قبل أكثر من ${data.thresholdDays} يوماً. جرّب إلغاء تفعيله ثم المعاينة مجدداً.</span>
+                               </div>`
+                            : '';
+
+                        previewModalBody.innerHTML = `
+                            <div class="alert alert-success" style="margin: 0;">
+                                <i class='bx bx-check-circle'></i>
+                                لا يوجد طلاب غير نشطين مطابقون لهذه المعايير حالياً.
+                            </div>
+                            ${hint}`;
                         return;
                     }
 
@@ -424,7 +571,7 @@
                         </tr>`;
                     }).join('');
 
-                    previewBody.innerHTML = `
+                    previewModalBody.innerHTML = `
                         <div style="overflow-x: auto;">
                             <table class="preview-table">
                                 <thead>
@@ -439,10 +586,72 @@
                             </table>
                         </div>`;
                 } catch (err) {
-                    previewTitle.textContent = 'تعذر تحميل المعاينة';
-                    previewBody.innerHTML = '<div class="alert alert-danger" style="margin: 0;">حدث خطأ أثناء جلب قائمة الطلاب. حاول مرة أخرى.</div>';
+                    previewTitleText.textContent = 'تعذر تحميل المعاينة';
+                    previewModalBody.innerHTML = '<div class="alert alert-danger" style="margin: 0;">حدث خطأ أثناء جلب قائمة الطلاب. حاول مرة أخرى.</div>';
                 } finally {
                     previewBtn.disabled = false;
+                }
+            });
+
+            // 2. Run Now with SweetAlert2 Confirmation Popup Modal
+            runNowBtn.addEventListener('click', async () => {
+                runNowBtn.disabled = true;
+
+                try {
+                    const response = await fetch(`${previewUrlBase}?useSaved=true`, {
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    });
+                    if (!response.ok) throw new Error('Request failed');
+                    const data = await response.json();
+
+                    if (data.count === 0) {
+                        const extraHint = data.requireRecordedAbsence
+                            ? `<p style="margin-top: 8px; font-size: 0.88rem; color: #64748b;">ملاحظة: خيار «اشتراط وجود غياب مسجّل خلال المدة» مفعّل حالياً في الإعدادات المحفوظة — ألغِ تفعيله واحفظ الإعدادات إذا أردت شمول الطلاب المنقطعين منذ أكثر من ${data.thresholdDays} يوماً بدون غياب مسجّل حديث.</p>`
+                            : '';
+
+                        await Swal.fire({
+                            title: 'لا يوجد طلاب للأرشفة',
+                            html: `<p style="margin:0;">لا يوجد طلاب غير نشطين مطابقون للإعدادات المحفوظة حالياً (مدة عدم النشاط: <strong>${data.thresholdDays} يوماً</strong>).</p>${extraHint}`,
+                            icon: 'info',
+                            confirmButtonColor: '#198754',
+                            confirmButtonText: 'حسناً'
+                        });
+                        return;
+                    }
+
+                    const sampleNames = data.students.slice(0, 5).map(s => `<li>${escapeHtml(s.fullName)}</li>`).join('');
+                    const moreCount = data.count > 5 ? `<div style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">و ${data.count - 5} طلاب آخرين...</div>` : '';
+
+                    const result = await Swal.fire({
+                        title: 'تأكيد أرشفة الطلاب غير النشطين',
+                        html: `
+                            <div style="text-align: right;">
+                                <p>سيتم إزالة <strong>${data.count} طالب</strong> من جميع الحلقات ونقلهم إلى الأرشيف وفق الإعدادات المحفوظة (مدة عدم النشاط: <strong>${data.thresholdDays} يوماً</strong>):</p>
+                                <ul style="margin: 8px 0; padding-right: 20px; max-height: 140px; overflow-y: auto;">${sampleNames}</ul>
+                                ${moreCount}
+                            </div>
+                        `,
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d97706',
+                        cancelButtonColor: '#6c757d',
+                        confirmButtonText: `نعم، أرشف الآن (${data.count})`,
+                        cancelButtonText: 'إلغاء'
+                    });
+
+                    if (result.isConfirmed) {
+                        runNowForm.submit();
+                    }
+                } catch (err) {
+                    await Swal.fire({
+                        title: 'حدث خطأ',
+                        text: 'تعذر فحص الطلاب غير النشطين حالياً. حاول مرة أخرى.',
+                        icon: 'error',
+                        confirmButtonColor: '#198754',
+                        confirmButtonText: 'حسناً'
+                    });
+                } finally {
+                    runNowBtn.disabled = false;
                 }
             });
 
