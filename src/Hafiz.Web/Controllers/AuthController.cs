@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Hafiz.DTOs;
 using Hafiz.Models;
 using Hafiz.Services.Interfaces;
+using Hafiz.Web.Extensions;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
@@ -87,7 +88,9 @@ namespace Hafiz.Controllers
                 new AuthenticationProperties
                 {
                     IsPersistent = true,
-                    ExpiresUtc = DateTime.UtcNow.AddDays(30),
+                    AllowRefresh = true,
+                    IssuedUtc = DateTimeOffset.UtcNow,
+                    ExpiresUtc = DateTimeOffset.UtcNow.Add(ServiceExtensions.AuthCookieLifetime),
                 }
             );
         }
@@ -131,7 +134,7 @@ namespace Hafiz.Controllers
         [HttpGet]
         public async Task<IActionResult> Logout()
         {
-            await HttpContext.SignOutAsync();
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             return RedirectToAction("Index", "Home");
         }
 

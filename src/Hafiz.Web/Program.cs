@@ -13,7 +13,11 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 //adding services to the container
-builder.Services.AddHafizServices(builder.Environment.EnvironmentName);
+builder.Services.AddHafizServices(
+    builder.Configuration,
+    builder.Environment.ContentRootPath,
+    builder.Environment.EnvironmentName
+);
 
 // Custom service registrations
 builder.Services.AddApplication();

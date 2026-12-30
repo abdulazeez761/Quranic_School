@@ -383,10 +383,11 @@ usersecrets.json
 *.db-shm
 *.db-wal
 
-# ── Runtime Upload folders ─────────────────────────────────────────────────
+# ── Runtime Upload & DataProtection Key folders ────────────────────────────
 **/wwwroot/uploads/
 **/Uploads/
 ExcelUploads/
+**/App_Data/DataProtectionKeys/
 
 # ── OS generated files ─────────────────────────────────────────────────────
 .DS_Store
