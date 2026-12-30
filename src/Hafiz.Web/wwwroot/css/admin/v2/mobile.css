@@ -1,0 +1,809 @@
+/* ==========================================================================
+   Hafiz Admin Portal — Dedicated Mobile & Tablet UX Layer
+   Native-feeling mobile SaaS ergonomics:
+   - 44px touch targets & iOS 16px anti-zoom inputs
+   - Bottom-sheet popovers & thumb-zone confirmation dialogs
+   - Compact 2x2 KPI grids above the fold
+   - Swipeable single-line tab & filter rails
+   - Preserved horizontal input groups (+962, password eye toggle)
+   - Harmonized mobile cards (Students, Reports, Daily, Wirds, Attendance)
+   - Safe-area inset clearance above bottom navigation bar
+   ========================================================================== */
+
+/* ── Global Touch & Tap Ergonomics ──────────────────────────────────────── */
+@media (hover: none) and (pointer: coarse) {
+  body.admin-portal button,
+  body.admin-portal a,
+  body.admin-portal [role='button'],
+  body.admin-portal label {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  body.admin-portal .btn:active,
+  body.admin-portal .record-btn:active,
+  body.admin-portal .saas-kpi-card:active,
+  body.admin-portal .topbar-icon-btn:active,
+  body.admin-portal .topbar-menu-btn:active,
+  body.admin-portal .topbar-quick-add-btn:active,
+  body.admin-portal .admin-bottom-nav-item:active {
+    transform: scale(0.97) !important;
+    transition: transform 90ms ease !important;
+  }
+}
+
+/* ── Tablet & Mobile Shell Clearance (<= 1024px) ────────────────────────── */
+@media (max-width: 1024px) {
+  body.admin-portal .saas-topbar {
+    height: 54px;
+    min-height: 54px;
+    padding: 0 14px;
+  }
+
+  body.admin-portal .topbar-menu-btn,
+  body.admin-portal .topbar-icon-btn,
+  body.admin-portal .topbar-quick-add-btn,
+  body.admin-portal .topbar-search-trigger {
+    min-height: 38px;
+    height: 38px;
+  }
+
+  body.admin-portal .topbar-menu-btn,
+  body.admin-portal .topbar-icon-btn {
+    width: 38px;
+    min-width: 38px;
+  }
+
+  /* Sidebar Drawer: comfortable 44px touch items & smooth native scrolling */
+  body.admin-portal .sidebar .sidebar-nav-list {
+    padding: 10px 12px 24px;
+    overscroll-behavior: contain;
+  }
+
+  body.admin-portal .sidebar .sidebar-nav-list a {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 14.5px;
+    gap: 12px;
+  }
+
+  body.admin-portal .sidebar .sidebar-nav-list a i {
+    font-size: 20px;
+    width: 20px;
+    min-width: 20px;
+  }
+
+  body.admin-portal .sidebar .sidebar-mobile-close {
+    width: 38px;
+    height: 38px;
+  }
+
+  body.admin-portal .sidebar-footer-bar {
+    padding: 12px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.admin-portal .sidebar-logout-link {
+    min-height: 44px;
+    font-size: 14px !important;
+  }
+}
+
+/* ── Phone Experience (<= 768px) ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Re-enable clean text selection on mobile content (overrides legacy mobile-optimization.css) */
+  body.admin-portal {
+    -webkit-user-select: auto;
+    user-select: auto;
+    padding-bottom: calc(var(--s-bottom-nav-h) + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Extra breathing room at bottom so final cards/submit buttons clear the bottom nav */
+  body.admin-portal .content,
+  body.admin-portal[dir='rtl'] .content,
+  html[dir='rtl'] body.admin-portal .content {
+    padding: 14px 12px 28px;
+  }
+
+  body.admin-portal .main-content {
+    gap: 14px;
+  }
+
+  /* Crisp Mobile Topbar */
+  body.admin-portal .saas-topbar {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  body.admin-portal .topbar-crumb-current {
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+
+  body.admin-portal .saas-topbar-end {
+    gap: 4px;
+  }
+
+  body.admin-portal .topbar-divider {
+    display: none;
+  }
+
+  body.admin-portal .topbar-search-trigger,
+  body.admin-portal .topbar-quick-add-btn,
+  body.admin-portal .topbar-icon-btn,
+  body.admin-portal .topbar-menu-btn {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  body.admin-portal .topbar-lang-wrap .language-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  body.admin-portal .topbar-lang-wrap .language-btn #currentLang,
+  body.admin-portal .topbar-lang-wrap .language-btn .bx-chevron-down {
+    display: none;
+  }
+
+  body.admin-portal .topbar-profile-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  body.admin-portal .topbar-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 12.5px;
+  }
+
+  /* ── Native Bottom Sheet Backdrop for Mobile Popovers ─────────────────── */
+  body.admin-portal .saas-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1055;
+    background: rgba(17, 24, 39, 0.42);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms ease, visibility 180ms ease;
+  }
+
+  body.admin-portal .saas-sheet-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* Transform Topbar Popovers & Language Menu into Full-Width Mobile Bottom Sheets */
+  body.admin-portal .saas-popover,
+  body.admin-portal .saas-notif-popover,
+  body.admin-portal[dir='ltr'] .saas-popover,
+  body.admin-portal[dir='rtl'] .saas-popover,
+  body.admin-portal .topbar-lang-wrap .language-menu,
+  body.admin-portal[dir='ltr'] .topbar-lang-wrap .language-menu,
+  body.admin-portal[dir='rtl'] .topbar-lang-wrap .language-menu {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    inset-inline: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-top: 1px solid var(--s-border) !important;
+    border-radius: 18px 18px 0 0 !important;
+    padding: 12px 12px calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 -10px 32px rgba(17, 24, 39, 0.16) !important;
+    z-index: 1065 !important;
+    max-height: 78dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateY(100%);
+    transition: transform 240ms var(--s-ease), opacity 180ms ease, visibility 180ms ease;
+  }
+
+  body.admin-portal .saas-popover::before,
+  body.admin-portal .topbar-lang-wrap .language-menu::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--s-border-strong);
+    margin: 0 auto 10px;
+  }
+
+  body.admin-portal .saas-popover.is-open,
+  body.admin-portal .topbar-lang-wrap .language-menu.show {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  body.admin-portal .saas-popover-item,
+  body.admin-portal .topbar-lang-wrap .language-option {
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 14.5px;
+    border-radius: var(--s-radius-md);
+  }
+
+  body.admin-portal .saas-popover-item i {
+    font-size: 19px;
+  }
+
+  body.admin-portal .saas-notif-popover {
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.admin-portal .saas-notif-body {
+    max-height: 52dvh;
+    padding: 8px 12px;
+  }
+
+  body.admin-portal .saas-notif-footer {
+    padding: 12px 16px;
+    font-size: 13.5px;
+  }
+
+  /* ── Command Palette Mobile Ergonomics (Keyboard-Safe Top Sheet) ──────── */
+  body.admin-portal .cmd-backdrop {
+    padding: 10px 10px 16px;
+    align-items: flex-start;
+  }
+
+  body.admin-portal .cmd-dialog {
+    max-height: calc(100dvh - 28px);
+    border-radius: var(--s-radius-xl);
+  }
+
+  body.admin-portal .cmd-input-wrap {
+    padding: 12px 14px;
+  }
+
+  body.admin-portal .cmd-input {
+    font-size: 16px !important; /* Prevents iOS Safari zoom */
+  }
+
+  body.admin-portal .cmd-item {
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 14.5px;
+  }
+
+  body.admin-portal .cmd-esc,
+  body.admin-portal .cmd-footer {
+    display: none;
+  }
+
+  /* ── Confirmation Modal -> Thumb-Zone Bottom Sheet on Mobile ──────────── */
+  body.admin-portal .saas-confirm-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  body.admin-portal .saas-confirm-dialog {
+    max-width: 100%;
+    border-radius: 18px 18px 0 0;
+    border-bottom: none;
+    animation: mobileSheetUp 220ms var(--s-ease);
+  }
+
+  body.admin-portal .saas-confirm-body {
+    padding: 20px 18px 16px;
+  }
+
+  body.admin-portal .saas-confirm-footer {
+    padding: 12px 18px calc(16px + env(safe-area-inset-bottom, 0px));
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  body.admin-portal .saas-confirm-footer .btn {
+    width: 100%;
+    min-height: 44px;
+    height: 44px;
+    font-size: 14.5px;
+  }
+
+  @keyframes mobileSheetUp {
+    from { transform: translateY(28px); opacity: 0.6; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* ── Compact 2x2 KPI Grids Above the Fold ─────────────────────────────── */
+  body.admin-portal .saas-kpi-grid,
+  body.admin-portal .grid-auto-fit,
+  body.admin-portal .grid-4,
+  body.admin-portal .prog-kpi-grid,
+  body.admin-portal .matn-kpi-grid,
+  body.admin-portal .sanad-kpi-grid,
+  body.admin-portal .stats-grid,
+  body.admin-portal .wr-stats,
+  body.admin-portal .dr-kpi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  body.admin-portal .saas-kpi-card {
+    padding: 13px 13px 11px;
+    gap: 8px;
+  }
+
+  body.admin-portal .saas-kpi-label,
+  body.admin-portal .card-stat-label {
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+
+  body.admin-portal .saas-kpi-value,
+  body.admin-portal .card-stat-value,
+  body.admin-portal .prog-kpi-value,
+  body.admin-portal .matn-kpi-value,
+  body.admin-portal .sanad-kpi-card .sanad-kpi-val,
+  body.admin-portal .admin-student-reports .stat-content h3 {
+    font-size: 21px !important;
+  }
+
+  body.admin-portal .saas-kpi-unit {
+    font-size: 11.5px;
+  }
+
+  body.admin-portal .saas-kpi-icon,
+  body.admin-portal .card-stat-icon,
+  body.admin-portal .prog-kpi-icon,
+  body.admin-portal .matn-kpi-icon,
+  body.admin-portal .sanad-kpi-icon-box,
+  body.admin-portal .admin-student-reports .stat-icon {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    font-size: 15px !important;
+  }
+
+  body.admin-portal .saas-kpi-foot {
+    padding-top: 8px;
+    font-size: 11px;
+  }
+
+  body.admin-portal .card-stat,
+  body.admin-portal .prog-kpi-card,
+  body.admin-portal .matn-kpi-card,
+  body.admin-portal .sanad-kpi-card {
+    padding: 12px 13px !important;
+    gap: 8px !important;
+  }
+
+  /* ── Page Headers & Action Buttons on Mobile ──────────────────────────── */
+  body.admin-portal .section-title {
+    font-size: 18px;
+  }
+
+  body.admin-portal .saas-dash-heading h1 {
+    font-size: 18.5px;
+  }
+
+  body.admin-portal .main-content > .d-flex.justify-between > .btn-group,
+  body.admin-portal .wr-header .wr-actions,
+  body.admin-portal .cert-admin-header .cert-header-actions {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+  }
+
+  body.admin-portal .main-content > .d-flex.justify-between > .btn-group .btn,
+  body.admin-portal .wr-header .wr-actions .btn,
+  body.admin-portal .cert-admin-header .cert-header-actions .btn {
+    width: 100%;
+    min-height: 42px;
+    height: 42px;
+  }
+
+  /* ── Swipeable Single-Line Tab & Segmented Control Rails ──────────────── */
+  body.admin-portal .archive-nav-tabs,
+  body.admin-portal .saas-segmented,
+  body.admin-portal .filter-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body.admin-portal .archive-nav-tabs::-webkit-scrollbar,
+  body.admin-portal .saas-segmented::-webkit-scrollbar,
+  body.admin-portal .filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  body.admin-portal .archive-nav-tab,
+  body.admin-portal .saas-segmented-item,
+  body.admin-portal .admin-student-details .tab-btn,
+  body.admin-portal .sanad-admin-tab-btn,
+  body.admin-portal .prog-filter-chip,
+  body.admin-portal .matn-cat-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 38px;
+    scroll-snap-align: start;
+  }
+
+  /* ── iOS Anti-Zoom Inputs (16px) & Preserved Horizontal Input Groups ──── */
+  body.admin-portal .form-input,
+  body.admin-portal .form-select,
+  body.admin-portal .form-textarea,
+  body.admin-portal .form-control,
+  body.admin-portal .table-search input,
+  body.admin-portal .matn-search-input,
+  body.admin-portal .sanad-search-input,
+  body.admin-portal input[type='text'],
+  body.admin-portal input[type='search'],
+  body.admin-portal input[type='email'],
+  body.admin-portal input[type='password'],
+  body.admin-portal input[type='number'],
+  body.admin-portal input[type='date'],
+  body.admin-portal input[type='time'],
+  body.admin-portal select,
+  body.admin-portal textarea {
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+
+  body.admin-portal .select2-container--default .select2-selection--single,
+  body.admin-portal .select2-container--default .select2-selection--multiple {
+    min-height: 44px !important;
+    font-size: 16px !important;
+    display: flex;
+    align-items: center;
+  }
+
+  /* CRITICAL FIX: Keep +962 prefix & password toggle button inline on phones! */
+  body.admin-portal .input-group {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 0 !important;
+  }
+
+  body.admin-portal .input-group .form-input,
+  body.admin-portal .input-group input {
+    width: auto !important;
+    flex: 1 1 auto !important;
+    min-width: 0;
+    margin-bottom: 0 !important;
+  }
+
+  body.admin-portal .input-group .input-group-text,
+  body.admin-portal .input-group button.input-group-text {
+    width: auto !important;
+    min-width: 46px;
+    min-height: 44px;
+    margin-bottom: 0 !important;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  body.admin-portal[dir='ltr'] .input-group > :first-child {
+    border-radius: var(--s-radius-md) 0 0 var(--s-radius-md) !important;
+  }
+
+  body.admin-portal[dir='ltr'] .input-group > :last-child {
+    border-radius: 0 var(--s-radius-md) var(--s-radius-md) 0 !important;
+  }
+
+  body.admin-portal[dir='rtl'] .input-group > :first-child {
+    border-radius: 0 var(--s-radius-md) var(--s-radius-md) 0 !important;
+  }
+
+  body.admin-portal[dir='rtl'] .input-group > :last-child {
+    border-radius: var(--s-radius-md) 0 0 var(--s-radius-md) !important;
+  }
+
+  /* Form Footer Action Ergonomics */
+  body.admin-portal .form-actions {
+    flex-direction: column-reverse !important;
+    gap: 10px !important;
+  }
+
+  body.admin-portal .form-actions .btn {
+    width: 100% !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    font-size: 14.5px !important;
+  }
+
+  /* ── Directory Cards & Touch Actions ──────────────────────────────────── */
+  body.admin-portal .table-toolbar {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  body.admin-portal .table-search {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+
+  body.admin-portal .table-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  body.admin-portal .table-filters select {
+    grid-column: 1 / -1;
+    width: 100% !important;
+  }
+
+  body.admin-portal .table-filters .btn {
+    min-height: 42px;
+    height: 42px;
+    width: 100%;
+  }
+
+  body.admin-portal .record-btn {
+    min-height: 42px !important;
+    height: 42px !important;
+    font-size: 13.5px;
+  }
+
+  body.admin-portal .record-btn-delete {
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+  }
+
+  /* ── Pagination Mobile Polish ─────────────────────────────────────────── */
+  body.admin-portal .table-footer,
+  body.admin-portal .pagination-wrapper {
+    padding: 12px;
+    gap: 10px;
+    align-items: center;
+  }
+
+  body.admin-portal .table-info {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  body.admin-portal .pagination-size-select {
+    min-height: 36px !important;
+    height: 36px !important;
+    font-size: 14px !important;
+  }
+
+  body.admin-portal .table-pagination {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 5px;
+  }
+
+  body.admin-portal .table-pagination button,
+  body.admin-portal .table-pagination a,
+  body.admin-portal .pagination-nav-btn,
+  body.admin-portal .pagination-num-btn {
+    min-width: 38px;
+    height: 38px;
+    font-size: 13.5px;
+  }
+
+  /* ── Dashboard Charts & Activity Mobile Polish ────────────────────────── */
+  body.admin-portal .saas-panel-header,
+  body.admin-portal .saas-panel-body {
+    padding: 14px 16px;
+  }
+
+  body.admin-portal .saas-donut-wrap {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  body.admin-portal .saas-donut-svg {
+    width: 92px;
+    height: 92px;
+  }
+
+  body.admin-portal .dashboard-activity {
+    max-height: 320px;
+  }
+
+  body.admin-portal .dashboard-activity-time {
+    display: inline-block !important;
+    font-size: 11px;
+  }
+
+  /* ── Student Details & Student Progress Mobile Polish ─────────────────── */
+  body.admin-portal .student-detail-header {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  body.admin-portal .student-detail-header .header-actions {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px !important;
+  }
+
+  body.admin-portal .student-detail-header .header-actions .btn,
+  body.admin-portal .student-detail-header .header-actions .back-btn {
+    width: 100%;
+    min-height: 40px;
+    height: 40px;
+    justify-content: center;
+    font-size: 12.5px;
+    padding: 0 10px;
+  }
+
+  body.admin-portal .student-detail-header .header-actions .back-btn {
+    grid-column: 1 / -1;
+  }
+
+  /* Harmonize Student Progress Mobile Accordion Cards */
+  body.admin-portal .report-row-mobile {
+    border: 1px solid var(--s-border);
+    border-radius: var(--s-radius-lg);
+    box-shadow: var(--s-shadow-xs);
+    transform: none !important;
+  }
+
+  body.admin-portal .report-row-mobile.open {
+    border-color: var(--s-accent);
+  }
+
+  body.admin-portal .row-mobile-summary {
+    min-height: 48px;
+  }
+
+  body.admin-portal .row-mobile-summary .avatar-circle {
+    background: var(--s-accent-soft) !important;
+    color: var(--s-accent) !important;
+    border: 1px solid var(--s-accent-border);
+    border-radius: var(--s-radius-md) !important;
+    box-shadow: none !important;
+  }
+
+  body.admin-portal .row-mobile-progress .progress-bar-fill {
+    background: var(--s-accent) !important;
+  }
+
+  body.admin-portal .row-mobile-details-link {
+    min-height: 42px;
+    background: var(--s-accent-soft);
+    border-color: var(--s-accent-border);
+    color: var(--s-accent);
+    font-size: 13px;
+  }
+
+  /* ── Daily Reports & Wird Reports Mobile Polish ───────────────────────── */
+  body.admin-portal .dr-toolbar {
+    position: static; /* Maximize reading viewport on phones */
+  }
+
+  body.admin-portal .dr-toolbar-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.admin-portal .dr-toolbar-row .btn-group {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  body.admin-portal .daily-reports .table-responsive-cards tr,
+  body.admin-portal .wr-mcard {
+    border: 1px solid var(--s-border);
+    border-radius: var(--s-radius-lg);
+    box-shadow: var(--s-shadow-xs);
+  }
+
+  body.admin-portal .daily-reports .table-responsive-cards td.dr-card-name,
+  body.admin-portal .wr-mcard-head {
+    background: var(--s-surface-subtle);
+    border-bottom: 1px solid var(--s-border-subtle);
+  }
+
+  /* ── Teacher Attendance Mobile Table Ergonomics ───────────────────────── */
+  body.admin-portal .table-attendance {
+    min-width: 580px;
+  }
+
+  body.admin-portal .table-attendance th:nth-child(2),
+  body.admin-portal .table-attendance td:nth-child(2) {
+    position: sticky;
+    inset-inline-start: 0;
+    background: var(--s-surface);
+    z-index: 2;
+    box-shadow: 2px 0 6px -2px rgba(17, 24, 39, 0.06);
+  }
+
+  body.admin-portal[dir='rtl'] .table-attendance th:nth-child(2),
+  body.admin-portal[dir='rtl'] .table-attendance td:nth-child(2) {
+    box-shadow: -2px 0 6px -2px rgba(17, 24, 39, 0.06);
+  }
+
+  body.admin-portal .table-attendance thead th:nth-child(2) {
+    background: var(--s-surface-subtle);
+    z-index: 12;
+  }
+
+  body.admin-portal .attendance-radio {
+    padding: 6px;
+  }
+
+  body.admin-portal .radio-custom {
+    width: 28px;
+    height: 28px;
+  }
+
+  body.admin-portal .radio-custom::after {
+    width: 14px;
+    height: 14px;
+  }
+
+  body.admin-portal .table-attendance .hours-input {
+    min-width: 68px;
+    min-height: 38px !important;
+    font-size: 15px !important;
+  }
+
+  /* ── Mobile Bottom Navigation Polish ──────────────────────────────────── */
+  body.admin-portal .admin-bottom-nav {
+    padding-inline: 4px;
+  }
+
+  body.admin-portal .admin-bottom-nav-item {
+    position: relative;
+    border-radius: var(--s-radius-md);
+    min-height: 50px;
+  }
+
+  body.admin-portal .admin-bottom-nav-item.active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24%;
+    right: 24%;
+    height: 2.5px;
+    border-radius: 0 0 999px 999px;
+    background: var(--s-accent);
+  }
+}
+
+/* ── Extra-Small Phones (<= 360px) ──────────────────────────────────────── */
+@media (max-width: 360px) {
+  body.admin-portal .saas-kpi-grid,
+  body.admin-portal .grid-auto-fit,
+  body.admin-portal .grid-4,
+  body.admin-portal .prog-kpi-grid,
+  body.admin-portal .matn-kpi-grid,
+  body.admin-portal .sanad-kpi-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  body.admin-portal .saas-donut-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

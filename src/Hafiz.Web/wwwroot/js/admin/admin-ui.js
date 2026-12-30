@@ -250,10 +250,33 @@
     }
   }
 
-  // ── 4. Topbar Popovers & Live Activity Notifications ─────────────────────
+  // ── 4. Topbar Popovers, Mobile Bottom-Sheet Backdrop & Live Notifications ─
   function initPopovers() {
     const triggers = document.querySelectorAll('[data-popover-target]');
+    const isMobileSheet = () => window.innerWidth <= 768;
     let notifLoaded = false;
+
+    let sheetBackdrop = document.getElementById('saasSheetBackdrop');
+    if (!sheetBackdrop) {
+      sheetBackdrop = document.createElement('div');
+      sheetBackdrop.id = 'saasSheetBackdrop';
+      sheetBackdrop.className = 'saas-sheet-backdrop';
+      sheetBackdrop.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(sheetBackdrop);
+    }
+
+    function syncBackdrop() {
+      const hasOpenPopover =
+        document.querySelector('.saas-popover.is-open') !== null ||
+        document.querySelector('#languageMenu.show') !== null;
+      const shouldShow = isMobileSheet() && hasOpenPopover;
+      sheetBackdrop.classList.toggle('is-open', shouldShow);
+      if (shouldShow) {
+        document.body.style.overflow = 'hidden';
+      } else if (!document.getElementById('sidebar')?.classList.contains('active')) {
+        document.body.style.overflow = '';
+      }
+    }
 
     function closeAllPopovers(exceptId) {
       document.querySelectorAll('.saas-popover.is-open').forEach((pop) => {
@@ -262,6 +285,31 @@
           const btn = document.querySelector(`[data-popover-target="${pop.id}"]`);
           if (btn) btn.setAttribute('aria-expanded', 'false');
         }
+      });
+      if (exceptId !== 'languageMenu') {
+        document.getElementById('languageMenu')?.classList.remove('show');
+        document.getElementById('languageToggle')?.classList.remove('active');
+      }
+      syncBackdrop();
+    }
+
+    sheetBackdrop.addEventListener('click', () => closeAllPopovers(null));
+
+    // Sync backdrop when language switcher opens/closes on mobile
+    const langToggle = document.getElementById('languageToggle');
+    if (langToggle) {
+      langToggle.addEventListener('click', () => {
+        setTimeout(() => {
+          const isOpen = document.getElementById('languageMenu')?.classList.contains('show');
+          if (isOpen) {
+            document.querySelectorAll('.saas-popover.is-open').forEach((p) => {
+              p.classList.remove('is-open');
+              const b = document.querySelector(`[data-popover-target="${p.id}"]`);
+              if (b) b.setAttribute('aria-expanded', 'false');
+            });
+          }
+          syncBackdrop();
+        }, 0);
       });
     }
 
@@ -277,6 +325,7 @@
 
         popover.classList.toggle('is-open', willOpen);
         btn.setAttribute('aria-expanded', String(willOpen));
+        syncBackdrop();
 
         if (willOpen && targetId === 'notificationsPopover' && !notifLoaded) {
           notifLoaded = true;
@@ -285,8 +334,31 @@
       });
     });
 
+    // Swipe down on any mobile bottom-sheet popover to dismiss
+    document.querySelectorAll('.saas-popover, #languageMenu').forEach((sheet) => {
+      let startY = 0;
+      sheet.addEventListener(
+        'touchstart',
+        (e) => {
+          if (!isMobileSheet() || sheet.scrollTop > 0) return;
+          startY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      sheet.addEventListener(
+        'touchend',
+        (e) => {
+          if (!isMobileSheet() || !startY) return;
+          const dy = e.changedTouches[0].clientY - startY;
+          startY = 0;
+          if (dy > 65) closeAllPopovers(null);
+        },
+        { passive: true }
+      );
+    });
+
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.topbar-popover-wrap')) {
+      if (!e.target.closest('.topbar-popover-wrap') && !e.target.closest('.topbar-lang-wrap')) {
         closeAllPopovers(null);
       }
     });
@@ -296,6 +368,8 @@
         closeAllPopovers(null);
       }
     });
+
+    window.addEventListener('resize', syncBackdrop);
   }
 
   async function loadRecentActivityNotifications() {
@@ -632,6 +706,84 @@
     });
   }
 
+  // ── 9. Mobile UX Enhancements (Drawer Swipe, Active Tab Centering, Bottom Nav)
+  function initMobileUX() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    // Close any open popovers/sheets when opening mobile sidebar drawer
+    ['sidebarToggle', 'bottomNavMenuToggle'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('click', () => {
+        document.querySelectorAll('.saas-popover.is-open').forEach((p) => p.classList.remove('is-open'));
+        document.getElementById('languageMenu')?.classList.remove('show');
+        document.getElementById('languageToggle')?.classList.remove('active');
+        document.getElementById('saasSheetBackdrop')?.classList.remove('is-open');
+      });
+    });
+
+    // Swipe toward edge to close mobile navigation drawer
+    if (sidebar && overlay) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      sidebar.addEventListener(
+        'touchstart',
+        (e) => {
+          if (window.innerWidth > 1024 || !sidebar.classList.contains('active')) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      sidebar.addEventListener(
+        'touchend',
+        (e) => {
+          if (!touchStartX || !sidebar.classList.contains('active')) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+          touchStartX = 0;
+          touchStartY = 0;
+
+          if (dy > 60) return;
+          const rtl = document.documentElement.dir === 'rtl';
+          const swipedToClose = rtl ? dx > 55 : dx < -55;
+          if (swipedToClose) {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    // Highlight "More" in mobile bottom nav when current page isn't one of the 4 quick tabs
+    const bottomNav = document.querySelector('.admin-bottom-nav');
+    const moreBtn = document.getElementById('bottomNavMenuToggle');
+    if (bottomNav && moreBtn) {
+      const hasActiveLink = bottomNav.querySelector('a.admin-bottom-nav-item.active') !== null;
+      if (!hasActiveLink) {
+        moreBtn.classList.add('active');
+      }
+    }
+
+    // Keep active horizontal tab visible in mobile tab rails
+    if (window.innerWidth <= 768) {
+      document
+        .querySelectorAll(
+          '.archive-nav-tabs .active, .admin-student-details .tab-btn.active, .sanad-admin-tab-btn.active, .prog-filter-chip.active, .matn-cat-pill.active, .filter-tabs .active'
+        )
+        .forEach((activeTab) => {
+          try {
+            activeTab.scrollIntoView({ inline: 'center', block: 'nearest' });
+          } catch {
+            /* ignore older browsers */
+          }
+        });
+    }
+  }
+
   // Expose public API
   window.AdminUI = {
     toast: showToast,
@@ -645,5 +797,6 @@
     initCommandPalette();
     initFormGuards();
     initRecordListEnhancements();
+    initMobileUX();
   });
 })();
