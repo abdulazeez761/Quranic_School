@@ -25,12 +25,31 @@
     string FormatTimestamp(DateTime ts, HttpContext httpContext, bool arabic)
     {
         var userNow = TimeZoneHelper.GetUserNow(httpContext);
+
+        // Date-only entries (e.g. StudentAttendance / TeacherAttendance stored at 00:00:00)
+        if (ts.Kind != DateTimeKind.Utc && ts.TimeOfDay == TimeSpan.Zero)
+        {
+            return ts.Date == userNow.Date
+                ? (arabic ? "اليوم" : "Today")
+                : ts.ToString("yyyy/MM/dd");
+        }
+
         var userTs = ts.ToUserTime(httpContext);
         var diff = userNow - userTs;
+        if (diff.TotalMinutes < -1) return userTs.ToString("HH:mm");
         if (diff.TotalMinutes < 1) return arabic ? "الآن" : "Now";
         if (diff.TotalMinutes < 60) return arabic ? $"منذ {(int)diff.TotalMinutes} د" : $"{(int)diff.TotalMinutes}m ago";
         if (diff.TotalHours < 24) return arabic ? $"منذ {(int)diff.TotalHours} س" : $"{(int)diff.TotalHours}h ago";
         return userTs.ToString("HH:mm");
+    }
+
+    string FormatTimestampTooltip(DateTime ts, HttpContext httpContext)
+    {
+        if (ts.Kind != DateTimeKind.Utc && ts.TimeOfDay == TimeSpan.Zero)
+        {
+            return ts.ToString("yyyy/MM/dd");
+        }
+        return ts.ToUserTime(httpContext).ToString("yyyy/MM/dd HH:mm");
     }
     static (string label, string cssClass) TeacherStatusStyle(AttendanceStatus status, bool arabic) => status switch
     {
@@ -70,7 +89,7 @@
                 }
             </div>
         </div>
-        <span class="dashboard-activity-time" title="@item.Timestamp.ToUserTime(Context).ToString("yyyy/MM/dd HH:mm")">
+        <span class="dashboard-activity-time" title="@FormatTimestampTooltip(item.Timestamp, Context)">
             @FormatTimestamp(item.Timestamp, Context, isArabic)
         </span>
     </div>

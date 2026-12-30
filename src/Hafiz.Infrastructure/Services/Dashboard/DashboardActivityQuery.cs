@@ -46,7 +46,7 @@ namespace Hafiz.Infrastructure.Services.Dashboard
                 _ => await FetchQuranWirdsAsync(instituteId, from, toExclusive),
             };
 
-            all = all.OrderByDescending(a => a.Timestamp).ToList();
+            all = all.OrderByDescending(a => a.Timestamp.ToUniversalTime()).ToList();
             var slice = all.Skip(page * pageSize).Take(pageSize).ToList();
 
             return new DashboardActivityPage
@@ -148,7 +148,8 @@ namespace Hafiz.Infrastructure.Services.Dashboard
                     r.Amount,
                     r.AmountUnit
                 ),
-                Timestamp = r.AssignedDate,
+                // WirdAssignments.AssignedDate يُخزّن بالتوقيت المحلي (GetUserNow / DateTime.Now)
+                Timestamp = DateTime.SpecifyKind(r.AssignedDate, DateTimeKind.Local),
             }).ToList();
         }
 
@@ -169,6 +170,7 @@ namespace Hafiz.Infrastructure.Services.Dashboard
                 .Select(s => new
                 {
                     s.AssignedDate,
+                    s.CreatedAt,
                     s.Amount,
                     s.AmountUnit,
                     First = s.Student.StudentInfo.FirstName,
@@ -192,7 +194,9 @@ namespace Hafiz.Infrastructure.Services.Dashboard
                     s.Amount,
                     s.AmountUnit
                 ),
-                Timestamp = s.AssignedDate,
+                Timestamp = s.AssignedDate.TimeOfDay == TimeSpan.Zero
+                    ? DateTime.SpecifyKind(s.CreatedAt, DateTimeKind.Utc)
+                    : DateTime.SpecifyKind(s.AssignedDate, DateTimeKind.Local),
             }).ToList();
         }
 
@@ -274,7 +278,10 @@ namespace Hafiz.Infrastructure.Services.Dashboard
                     Kind = kind,
                     Title = title,
                     Subtitle = subtitle,
-                    Timestamp = m.AssignedDate,
+                    // MatnAssignmentService يخزّن AssignedDate بـ DateTime.UtcNow (أو تاريخ منتصف الليل بدون وقت عند اختيار تاريخ فقط)
+                    Timestamp = m.AssignedDate.TimeOfDay == TimeSpan.Zero
+                        ? DateTime.SpecifyKind(m.AssignedDate, DateTimeKind.Local)
+                        : DateTime.SpecifyKind(m.AssignedDate, DateTimeKind.Utc),
                 };
             }).ToList();
         }
@@ -337,7 +344,8 @@ namespace Hafiz.Infrastructure.Services.Dashboard
                     Late = r.Late,
                     Total = r.total,
                 },
-                Timestamp = r.Date,
+                // StudentAttendances.Date تاريخ فقط بالتوقيت المحلي (00:00:00)
+                Timestamp = DateTime.SpecifyKind(r.Date, DateTimeKind.Local),
             });
         }
 
@@ -377,7 +385,7 @@ namespace Hafiz.Infrastructure.Services.Dashboard
                     r.ClassName
                 ),
                 TeacherStatus = r.Status,
-                Timestamp = r.Date,
+                Timestamp = DateTime.SpecifyKind(r.Date, DateTimeKind.Local),
             });
         }
 

@@ -36,12 +36,14 @@ namespace Hafiz.Web.Helpers
             }
         }
 
-        public static DateTime ToUserTime(this DateTime utcDateTime, HttpContext context)
+        public static DateTime ToUserTime(this DateTime dateTime, HttpContext context)
         {
-            var utc =
-                utcDateTime.Kind == DateTimeKind.Utc
-                    ? utcDateTime
-                    : DateTime.SpecifyKind(utcDateTime, DateTimeKind.Utc);
+            var utc = dateTime.Kind switch
+            {
+                DateTimeKind.Utc => dateTime,
+                DateTimeKind.Local => dateTime.ToUniversalTime(),
+                _ => DateTime.SpecifyKind(dateTime, DateTimeKind.Utc),
+            };
 
             var userTimeZone = GetUserTimeZone(context);
             return TimeZoneInfo.ConvertTimeFromUtc(utc, userTimeZone);
