@@ -239,11 +239,14 @@
                                                         </button>
                                                     </form>
                                                 }
-                                                <form asp-action="RemoveMatn" method="post" style="display: inline;" onsubmit="return confirm('هل أنت متأكد من فك ارتباط هذا المتن من البرنامج؟ لن يتم حذف المتن من المكتبة العامة.');">
+                                                <form asp-action="RemoveMatn" method="post" style="display: inline;"
+                                                      data-admin-confirm="هل أنت متأكد من فك ارتباط المتن «@m.Title» من هذا البرنامج؟ لن يتم حذف المتن من المكتبة العامة."
+                                                      data-confirm-title="فك ارتباط المتن"
+                                                      data-confirm-ok="فك الارتباط">
                                                     @Html.AntiForgeryToken()
                                                     <input type="hidden" name="programId" value="@Model.Id" />
                                                     <input type="hidden" name="matnId" value="@m.Id" />
-                                                    <button type="submit" class="btn btn-outline btn-sm text-danger" title="إزالة من البرنامج" style="padding: 4px 8px; border-color: #fca5a5;">
+                                                    <button type="submit" class="btn btn-outline-danger btn-sm" title="إزالة من البرنامج">
                                                         <i class='bx bx-trash'></i>
                                                     </button>
                                                 </form>
@@ -336,7 +339,10 @@
                                             <div></div>
                                         }
 
-                                        <form asp-action="RemoveMatn" method="post" onsubmit="return confirm('هل أنت متأكد من فك ارتباط هذا المتن من البرنامج؟ لن يتم حذف المتن من المكتبة العامة.');">
+                                        <form asp-action="RemoveMatn" method="post"
+                                              data-admin-confirm="هل أنت متأكد من فك ارتباط المتن «@m.Title» من هذا البرنامج؟ لن يتم حذف المتن من المكتبة العامة."
+                                              data-confirm-title="فك ارتباط المتن"
+                                              data-confirm-ok="فك الارتباط">
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="programId" value="@Model.Id" />
                                             <input type="hidden" name="matnId" value="@m.Id" />

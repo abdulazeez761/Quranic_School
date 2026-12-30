@@ -1029,6 +1029,22 @@ body.admin-portal .field-validation-error {
   color: var(--s-danger);
 }
 
+/* Hide empty ASP.NET MVC validation summary boxes so forms never show blank red alerts */
+body.admin-portal .validation-summary-valid {
+  display: none !important;
+}
+
+body.admin-portal .validation-summary-errors ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  list-style: disc;
+}
+
+body.admin-portal .validation-summary-errors li {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 body.admin-portal .input-validation-error,
 body.admin-portal .is-invalid {
   border-color: var(--s-danger) !important;

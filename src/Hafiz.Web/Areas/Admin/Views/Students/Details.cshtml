@@ -1694,6 +1694,18 @@
                                 }
                             });
                             return;
+                        } else if (window.AdminUI) {
+                            const choice = await window.AdminUI.confirm({
+                                title: 'شهادة مسجلة مسبقاً',
+                                message: `تم إصدار شهادة مسبقاً لمتن (${matnTitle}) برقم (${data.certificateNumber}) بتاريخ (${data.issueDate || 'سابق'}). هل ترغب بعرض الشهادة السابقة الآن؟`,
+                                confirmText: 'عرض الشهادة السابقة',
+                                cancelText: 'فتح نافذة الإصدار',
+                                tone: 'warning',
+                            });
+                            if (choice) {
+                                window.open(data.viewUrl, '_blank');
+                                return;
+                            }
                         } else {
                             const choice = window.confirm(`تنبيه: تم إصدار شهادة مسبقاً لمتن (${matnTitle}) برقم (${data.certificateNumber}) بتاريخ (${data.issueDate || 'سابق'}).\n\nاضغط [موافق / OK] لعرض الشهادة السابقة مباشرة.\nاضغط [إلغاء / Cancel] لفتح نافذة تأكيد الإصدار.`);
                             if (choice) {
@@ -1836,6 +1848,18 @@
                                 }
                             });
                             return;
+                        } else if (window.AdminUI) {
+                            const choice = await window.AdminUI.confirm({
+                                title: 'شهادة تقديرية مسجلة مسبقاً',
+                                message: `توجد شهادة تقديرية مسجلة مسبقاً لهذا الطالب برقم (${data.certificateNumber}). هل ترغب بعرض الشهادة السابقة الآن؟`,
+                                confirmText: 'عرض الشهادة السابقة',
+                                cancelText: 'فتح نافذة الإصدار',
+                                tone: 'warning',
+                            });
+                            if (choice) {
+                                window.open(data.viewUrl, '_blank');
+                                return;
+                            }
                         } else {
                             const choice = window.confirm(`تنبيه: توجد شهادة تقديرية مسجلة مسبقاً لهذا الطالب برقم (${data.certificateNumber}).\n\nاضغط [موافق / OK] لعرض الشهادة السابقة.\nاضغط [إلغاء / Cancel] لفتح نافذة الإصدار.`);
                             if (choice) {
@@ -2092,7 +2116,8 @@
                 const matnId = document.getElementById('adminModalMatnId').value;
 
                 if (!matnId) {
-                    alert('يرجى تحديد المتن أولاً من القائمة.');
+                    if (window.AdminUI) window.AdminUI.toast('يرجى تحديد المتن أولاً من القائمة.', 'warning');
+                    else alert('يرجى تحديد المتن أولاً من القائمة.');
                     return;
                 }
 
@@ -2138,13 +2163,17 @@
                         url.searchParams.set('tab', 'matns');
                         window.location.href = url.toString();
                     } else {
-                        alert(data.message || 'تعذر حفظ البيانات.');
+                        const errMsg = data.message || 'تعذر حفظ البيانات.';
+                        if (window.AdminUI) window.AdminUI.toast(errMsg, 'error');
+                        else alert(errMsg);
                         btn.disabled = false;
                         btn.innerHTML = '<i class="bx bx-save me-1"></i> حفظ التعديلات والدرجة';
                     }
                 } catch (err) {
                     console.error(err);
-                    alert('حدث خطأ في الاتصال بالخادم: ' + (err.message || ''));
+                    const netMsg = 'حدث خطأ في الاتصال بالخادم: ' + (err.message || '');
+                    if (window.AdminUI) window.AdminUI.toast(netMsg, 'error');
+                    else alert(netMsg);
                     btn.disabled = false;
                     btn.innerHTML = '<i class="bx bx-save me-1"></i> حفظ التعديلات والدرجة';
                 }

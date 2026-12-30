@@ -790,9 +790,16 @@
                             window.loadVersionConfigIntoBuilder(data.version.configurationJson, versionNumber);
                         }
                         modalController.close(document.getElementById('designerVersionsModal'));
+                        if (window.AdminUI) {
+                            window.AdminUI.toast('تم تحميل إعدادات النسخة رقم ' + versionNumber + ' في المحرر.', 'info');
+                        }
                     }
                 } catch (e) {
-                    alert('تعذّر تحميل إعدادات النسخة: ' + e.message);
+                    if (window.AdminUI) {
+                        window.AdminUI.toast('تعذّر تحميل إعدادات النسخة: ' + e.message, 'error');
+                    } else {
+                        alert('تعذّر تحميل إعدادات النسخة: ' + e.message);
+                    }
                 }
             };
 

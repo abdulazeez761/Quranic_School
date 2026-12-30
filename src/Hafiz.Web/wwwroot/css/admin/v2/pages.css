@@ -873,3 +873,160 @@ body.admin-portal .hafiz-modal-footer {
   background: var(--s-surface-subtle);
   border-top: 1px solid var(--s-border-subtle);
 }
+
+/* ── 8. Modals Harmonization (Sanad, Certificates, Student Details) ─────── */
+body.admin-portal .modal-content {
+  border-radius: var(--s-radius-xl);
+  border: 1px solid var(--s-border);
+  box-shadow: var(--s-shadow-lg);
+  background: var(--s-surface);
+  overflow: hidden;
+}
+
+body.admin-portal .sanad-modal-header,
+body.admin-portal .modal-header {
+  background: var(--s-surface);
+  border-bottom: 1px solid var(--s-border-subtle);
+}
+
+body.admin-portal .sanad-modal-header-danger {
+  background: var(--s-danger-bg);
+  border-bottom: 1px solid var(--s-danger-border);
+}
+
+body.admin-portal .sanad-modal-header-icon {
+  background: var(--s-accent-soft);
+  border: 1px solid var(--s-accent-border);
+  color: var(--s-accent);
+  border-radius: var(--s-radius-md);
+}
+
+body.admin-portal .sanad-modal-header-icon-danger {
+  background: #ffffff;
+  border: 1px solid var(--s-danger-border);
+  color: var(--s-danger);
+  border-radius: var(--s-radius-md);
+}
+
+body.admin-portal .sanad-modal-close-btn {
+  border-radius: var(--s-radius-sm);
+  border: 1px solid var(--s-border);
+  background: var(--s-surface);
+  color: var(--s-text-muted);
+  transition: background var(--s-fast), color var(--s-fast);
+}
+
+body.admin-portal .sanad-modal-close-btn:hover {
+  background: var(--s-surface-subtle);
+  color: var(--s-text);
+}
+
+body.admin-portal .sanad-form-control {
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-md);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--s-text);
+  background: var(--s-surface);
+  transition: border-color var(--s-fast), box-shadow var(--s-fast);
+}
+
+body.admin-portal .sanad-form-control:focus {
+  border-color: var(--s-accent);
+  box-shadow: 0 0 0 3px var(--s-accent-ring);
+  outline: none;
+}
+
+body.admin-portal .sanad-modal-footer,
+body.admin-portal .modal-footer {
+  background: var(--s-surface-subtle);
+  border-top: 1px solid var(--s-border-subtle);
+}
+
+body.admin-portal .sanad-btn-primary {
+  background: var(--s-accent);
+  border: 1px solid var(--s-accent);
+  border-radius: var(--s-radius-md);
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(27, 94, 66, 0.2);
+}
+
+body.admin-portal .sanad-btn-primary:hover {
+  background: var(--s-accent-hover);
+  border-color: var(--s-accent-hover);
+}
+
+body.admin-portal .sanad-btn-cancel {
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-md);
+  color: var(--s-text-secondary);
+  font-weight: 500;
+}
+
+body.admin-portal .sanad-btn-cancel:hover {
+  background: var(--s-surface-hover);
+  color: var(--s-text);
+}
+
+body.admin-portal .sanad-btn-danger-submit {
+  background: var(--s-danger);
+  border: 1px solid var(--s-danger);
+  border-radius: var(--s-radius-md);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* ── 9. Study Programs Syllabus Edit Cards & Box ────────────────────────── */
+body.admin-portal .prog-add-matn-box {
+  background: var(--s-surface-subtle);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+}
+
+body.admin-portal .prog-syllabus-card {
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .prog-syllabus-order-pill {
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+  border: 1px solid var(--s-accent-border);
+}
+
+/* ── 10. Certificate Builder Clean SaaS Controls ────────────────────────── */
+body.admin-portal .builder-panel,
+body.admin-portal .preview-panel {
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .builder-section {
+  border-bottom: 1px solid var(--s-border-subtle);
+}
+
+body.admin-portal .editor-view-switcher {
+  background: var(--s-surface-subtle);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-md);
+  padding: 3px;
+}
+
+body.admin-portal .editor-view-btn {
+  border-radius: var(--s-radius-sm);
+  color: var(--s-text-secondary);
+  font-weight: 500;
+}
+
+body.admin-portal .editor-view-btn.active {
+  background: var(--s-surface);
+  color: var(--s-text);
+  font-weight: 600;
+  box-shadow: var(--s-shadow-xs);
+}
