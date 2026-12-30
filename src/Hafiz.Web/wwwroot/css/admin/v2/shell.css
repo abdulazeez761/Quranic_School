@@ -71,7 +71,14 @@ body.admin-portal.sidebar-collapsed .sidebar .sidebar-user-meta {
 
 body.admin-portal.sidebar-collapsed .sidebar .sidebar-brand {
   justify-content: center;
-  padding-inline: 10px;
+  padding: 0;
+  gap: 0;
+}
+
+body.admin-portal.sidebar-collapsed .sidebar .sidebar-brand-link {
+  flex: 0 0 auto;
+  justify-content: center;
+  gap: 0;
 }
 
 body.admin-portal.sidebar-collapsed .sidebar .sidebar-collapse-btn {
@@ -101,14 +108,37 @@ body.admin-portal .sidebar-brand {
   flex-shrink: 0;
 }
 
-body.admin-portal .sidebar-brand-link {
+body.admin-portal .sidebar .sidebar-brand-link {
   display: flex;
   align-items: center;
+  flex-direction: row !important;
   gap: 10px;
   min-width: 0;
+  padding: 0 !important;
+  margin: 0 !important;
   text-decoration: none;
   color: var(--s-text);
+  background: transparent !important;
+  border-radius: var(--s-radius-md);
+  overflow: visible;
+  transform: none !important;
   flex: 1;
+}
+
+body.admin-portal .sidebar .sidebar-brand-link::before {
+  display: none !important;
+}
+
+body.admin-portal .sidebar .sidebar-brand-link:hover,
+body.admin-portal .sidebar .sidebar-brand-link:focus-visible {
+  background: transparent !important;
+  color: var(--s-text);
+  transform: none !important;
+}
+
+body.admin-portal .sidebar .sidebar-brand-link i {
+  min-width: auto;
+  transform: none !important;
 }
 
 body.admin-portal .sidebar-brand-mark {
@@ -1499,6 +1529,18 @@ body.admin-portal .admin-bottom-nav-item.active i {
   }
 
   /* Restore expanded labels inside drawer even if desktop rail was collapsed */
+  body.admin-portal.sidebar-collapsed .sidebar .sidebar-brand {
+    justify-content: space-between;
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  body.admin-portal.sidebar-collapsed .sidebar .sidebar-brand-link {
+    flex: 1;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
   body.admin-portal.sidebar-collapsed .sidebar .sidebar-brand-text,
   body.admin-portal.sidebar-collapsed .sidebar .sidebar-nav-group-title,
   body.admin-portal.sidebar-collapsed .sidebar .sidebar-nav-label {
