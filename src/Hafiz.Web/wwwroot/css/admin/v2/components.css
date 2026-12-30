@@ -511,6 +511,16 @@ body.admin-portal .table-search input {
   transition: background var(--s-fast), border-color var(--s-fast), box-shadow var(--s-fast);
 }
 
+body.admin-portal[dir='ltr'] .table-search input {
+  padding-left: 34px;
+  padding-right: 12px;
+}
+
+body.admin-portal[dir='rtl'] .table-search input {
+  padding-right: 34px;
+  padding-left: 12px;
+}
+
 body.admin-portal .table-search input:focus {
   background: var(--s-surface);
   border-color: var(--s-accent);
@@ -1154,6 +1164,11 @@ body.admin-portal .admin-empty-state {
   padding: 48px 20px;
   text-align: center;
   color: var(--s-text-muted);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 body.admin-portal .record-empty i,

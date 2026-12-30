@@ -20,7 +20,11 @@
 
     button.disabled = true;
     const originalLabel = button.innerHTML;
-    button.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i><span>جاري التحميل...</span>";
+    const isArabic =
+      document.documentElement.dir === 'rtl' ||
+      (document.documentElement.lang &&
+        document.documentElement.lang.toLowerCase().startsWith('ar'));
+    button.innerHTML = `<i class='bx bx-loader-alt bx-spin'></i><span>${isArabic ? 'جارٍ التحميل...' : 'Loading...'}</span>`;
 
     try {
       const url = `${ENDPOINT}?category=${encodeURIComponent(category)}&page=${nextPage}`;
