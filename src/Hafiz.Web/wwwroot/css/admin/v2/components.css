@@ -1,0 +1,1227 @@
+/* ==========================================================================
+   Hafiz Admin Portal — Minimalist SaaS Reusable Components
+   Scoped to `body.admin-portal`. Unifies buttons, cards, KPIs, tables,
+   record grids/lists, forms, Select2, pagination, alerts, badges, & modals.
+   ========================================================================== */
+
+/* ── Page Header Standardization ────────────────────────────────────────── */
+body.admin-portal .section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--s-text);
+  margin: 0 0 2px;
+  line-height: 1.3;
+}
+
+body.admin-portal .section-title i {
+  font-size: 21px;
+  color: var(--s-accent) !important;
+}
+
+body.admin-portal .section-title + .text-medium,
+body.admin-portal .section-description {
+  font-size: 13.5px;
+  color: var(--s-text-muted) !important;
+  margin: 0;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+body.admin-portal .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--s-radius-md);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  border: 1px solid transparent;
+  box-shadow: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--s-fast), color var(--s-fast), border-color var(--s-fast), box-shadow var(--s-fast);
+  transform: none !important;
+}
+
+body.admin-portal .btn i {
+  font-size: 16px;
+  line-height: 1;
+}
+
+body.admin-portal .btn-sm {
+  height: 32px;
+  padding: 0 11px;
+  font-size: 13px;
+  border-radius: var(--s-radius-sm);
+}
+
+body.admin-portal .btn-sm i {
+  font-size: 15px;
+}
+
+body.admin-portal .btn-lg {
+  height: 42px;
+  padding: 0 18px;
+  font-size: 14.5px;
+}
+
+body.admin-portal .btn-primary {
+  background: var(--s-accent);
+  color: #ffffff;
+  border-color: var(--s-accent);
+  box-shadow: 0 1px 2px rgba(27, 94, 66, 0.2);
+}
+
+body.admin-portal .btn-primary:hover {
+  background: var(--s-accent-hover);
+  border-color: var(--s-accent-hover);
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(27, 94, 66, 0.22);
+}
+
+body.admin-portal .btn-primary:active {
+  background: var(--s-accent-active);
+}
+
+body.admin-portal .btn-secondary {
+  background: var(--s-surface-subtle);
+  color: var(--s-text);
+  border-color: var(--s-border);
+}
+
+body.admin-portal .btn-secondary:hover {
+  background: var(--s-surface-hover);
+  border-color: var(--s-border-strong);
+  color: var(--s-text);
+}
+
+body.admin-portal .btn-outline,
+body.admin-portal .btn-outline-secondary,
+body.admin-portal .btn-light {
+  background: var(--s-surface);
+  color: var(--s-text-secondary);
+  border: 1px solid var(--s-border);
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .btn-outline:hover,
+body.admin-portal .btn-outline-secondary:hover,
+body.admin-portal .btn-light:hover {
+  background: var(--s-surface-subtle);
+  border-color: var(--s-border-strong);
+  color: var(--s-text);
+}
+
+body.admin-portal .btn-outline-primary {
+  background: var(--s-surface);
+  color: var(--s-accent);
+  border: 1px solid var(--s-accent-border);
+}
+
+body.admin-portal .btn-outline-primary:hover {
+  background: var(--s-accent-soft);
+  color: var(--s-accent-hover);
+  border-color: var(--s-accent);
+}
+
+body.admin-portal .btn-outline-success {
+  background: var(--s-surface);
+  color: var(--s-success);
+  border: 1px solid var(--s-success-border);
+}
+
+body.admin-portal .btn-outline-success:hover {
+  background: var(--s-success-bg);
+  border-color: var(--s-success);
+  color: var(--s-success);
+}
+
+body.admin-portal .btn-outline-danger {
+  background: var(--s-surface);
+  color: var(--s-danger);
+  border: 1px solid var(--s-danger-border);
+}
+
+body.admin-portal .btn-outline-danger:hover {
+  background: var(--s-danger-bg);
+  border-color: var(--s-danger);
+  color: var(--s-danger);
+}
+
+body.admin-portal .btn-outline-warning {
+  background: var(--s-surface);
+  color: var(--s-warning);
+  border: 1px solid var(--s-warning-border);
+}
+
+body.admin-portal .btn-outline-warning:hover {
+  background: var(--s-warning-bg);
+  border-color: var(--s-warning);
+  color: var(--s-warning);
+}
+
+body.admin-portal .btn-ghost {
+  background: transparent;
+  color: var(--s-text-secondary);
+  border-color: transparent;
+}
+
+body.admin-portal .btn-ghost:hover {
+  background: var(--s-surface-subtle);
+  color: var(--s-text);
+}
+
+body.admin-portal .btn-danger {
+  background: var(--s-danger);
+  color: #ffffff;
+  border-color: var(--s-danger);
+}
+
+body.admin-portal .btn-danger:hover {
+  background: #991b1b;
+  border-color: #991b1b;
+  color: #ffffff;
+}
+
+body.admin-portal .btn-success {
+  background: var(--s-accent);
+  color: #ffffff;
+  border-color: var(--s-accent);
+}
+
+body.admin-portal .btn-success:hover {
+  background: var(--s-accent-hover);
+  color: #ffffff;
+}
+
+body.admin-portal .btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── Minimalist Surface Cards ───────────────────────────────────────────── */
+body.admin-portal .card {
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+  transition: border-color var(--s-fast), box-shadow var(--s-fast);
+}
+
+body.admin-portal .card:hover {
+  transform: none;
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .card-standard {
+  padding: 20px;
+}
+
+body.admin-portal .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--s-border-subtle);
+  background: transparent;
+}
+
+body.admin-portal .card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--s-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+body.admin-portal .card-title i {
+  font-size: 18px;
+  color: var(--s-text-muted);
+}
+
+body.admin-portal .card-footer {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--s-border-subtle);
+  background: transparent;
+}
+
+/* ── Minimalist KPI Stat Cards (Restrained, High-Contrast Typography) ───── */
+body.admin-portal .grid-auto-fit,
+body.admin-portal .grid-4 {
+  gap: 14px;
+}
+
+body.admin-portal .card-stat {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .card-stat:hover {
+  border-color: var(--s-border-strong);
+  box-shadow: var(--s-shadow-sm);
+}
+
+/* Tame all legacy rainbow gradient / loud inline icon boxes inside KPI cards */
+body.admin-portal .card-stat-icon {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  border-radius: var(--s-radius-md) !important;
+  background: var(--s-surface-subtle) !important;
+  color: var(--s-text-secondary) !important;
+  border: 1px solid var(--s-border-subtle) !important;
+  box-shadow: none !important;
+  font-size: 18px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.admin-portal .card-stat-content {
+  min-width: 0;
+  flex: 1;
+}
+
+body.admin-portal .card-stat-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--s-text-muted);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+body.admin-portal .card-stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--s-text);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+body.admin-portal .card-stat-change {
+  margin-top: 6px;
+  padding: 2px 7px;
+  border-radius: var(--s-radius-full);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+body.admin-portal .card-stat-change.positive {
+  background: var(--s-success-bg);
+  color: var(--s-success);
+}
+
+body.admin-portal .card-stat-change.negative {
+  background: var(--s-danger-bg);
+  color: var(--s-danger);
+}
+
+/* ── Alerts (Clean Inline Notification Banners) ─────────────────────────── */
+body.admin-portal .alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--s-radius-md);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+body.admin-portal .alert i {
+  font-size: 18px !important;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+body.admin-portal .alert-success {
+  background: var(--s-success-bg);
+  border: 1px solid var(--s-success-border);
+  color: var(--s-success);
+}
+
+body.admin-portal .alert-danger {
+  background: var(--s-danger-bg);
+  border: 1px solid var(--s-danger-border);
+  color: var(--s-danger);
+}
+
+body.admin-portal .alert-warning {
+  background: var(--s-warning-bg);
+  border: 1px solid var(--s-warning-border);
+  color: var(--s-warning);
+}
+
+body.admin-portal .alert-info {
+  background: var(--s-info-bg);
+  border: 1px solid var(--s-info-border);
+  color: var(--s-info);
+}
+
+body.admin-portal .alert-dismiss-btn {
+  margin-inline-start: auto;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--s-radius-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+body.admin-portal .alert-dismiss-btn:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* ── Segmented Archive Navigation Tabs ──────────────────────────────────── */
+body.admin-portal .archive-nav-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  background: var(--s-surface-subtle);
+  padding: 3px;
+  border-radius: var(--s-radius-md);
+  gap: 3px;
+  border: 1px solid var(--s-border);
+  margin-bottom: 0;
+  width: fit-content;
+  max-width: 100%;
+}
+
+body.admin-portal .archive-nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--s-radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--s-text-secondary);
+  text-decoration: none;
+  transition: background var(--s-fast), color var(--s-fast), box-shadow var(--s-fast);
+}
+
+body.admin-portal .archive-nav-tab i {
+  font-size: 15px;
+  color: var(--s-text-muted);
+}
+
+body.admin-portal .archive-nav-tab:hover {
+  color: var(--s-text);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+body.admin-portal .archive-nav-tab.active {
+  background: var(--s-surface);
+  color: var(--s-text);
+  font-weight: 600;
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .archive-nav-tab.active i {
+  color: var(--s-accent);
+}
+
+body.admin-portal .archive-nav-tab .tab-count-pill {
+  min-width: 20px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: var(--s-radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--s-border-subtle);
+  color: var(--s-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+body.admin-portal .archive-nav-tab.active .tab-count-pill {
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+}
+
+body.admin-portal .tab-count-pill--warning {
+  background: var(--s-warning-bg) !important;
+  color: var(--s-warning) !important;
+}
+
+/* ── Tables, Toolbars & Pagination ──────────────────────────────────────── */
+body.admin-portal .table-container {
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+  overflow: hidden;
+}
+
+body.admin-portal .table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--s-border-subtle);
+  background: var(--s-surface);
+  flex-wrap: wrap;
+}
+
+body.admin-portal .table-search {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 360px;
+}
+
+body.admin-portal .table-search input {
+  width: 100%;
+  height: 34px;
+  padding: 0 12px;
+  padding-inline-start: 34px;
+  padding-inline-end: 12px;
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-md);
+  background: var(--s-surface-subtle);
+  color: var(--s-text);
+  font-size: 13px;
+  transition: background var(--s-fast), border-color var(--s-fast), box-shadow var(--s-fast);
+}
+
+body.admin-portal .table-search input:focus {
+  background: var(--s-surface);
+  border-color: var(--s-accent);
+  box-shadow: 0 0 0 3px var(--s-accent-ring);
+}
+
+body.admin-portal .table-search i {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 11px;
+  inset-inline-end: auto;
+  right: auto;
+  left: auto;
+  transform: translateY(-50%);
+  color: var(--s-text-faint);
+  font-size: 16px;
+}
+
+body.admin-portal[dir='ltr'] .table-search i {
+  left: 11px;
+  right: auto;
+}
+
+body.admin-portal[dir='rtl'] .table-search i {
+  right: 11px;
+  left: auto;
+}
+
+body.admin-portal .table-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+body.admin-portal .table-filters .form-select,
+body.admin-portal .record-sort-select {
+  height: 32px;
+  padding: 0 10px;
+  font-size: 13px;
+  width: auto;
+  min-width: 135px;
+  background-color: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-sm);
+  color: var(--s-text-secondary);
+}
+
+/* Grid / Table-Row View Switcher */
+body.admin-portal .view-mode-switcher {
+  display: inline-flex;
+  align-items: center;
+  background: var(--s-surface-subtle);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+body.admin-portal .view-mode-btn {
+  width: 28px;
+  height: 26px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--s-text-muted);
+  font-size: 16px;
+}
+
+body.admin-portal .view-mode-btn:hover {
+  color: var(--s-text);
+}
+
+body.admin-portal .view-mode-btn.active {
+  background: var(--s-surface);
+  color: var(--s-accent);
+  box-shadow: var(--s-shadow-xs);
+}
+
+/* Clean Enterprise Data Table */
+body.admin-portal .table {
+  font-size: 13.5px;
+}
+
+body.admin-portal .table thead {
+  background: var(--s-surface-subtle);
+}
+
+body.admin-portal .table th {
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--s-text-muted);
+  border-bottom: 1px solid var(--s-border);
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+body.admin-portal .table td {
+  padding: 12px 16px;
+  color: var(--s-text);
+  border-bottom: 1px solid var(--s-border-subtle);
+  vertical-align: middle;
+}
+
+body.admin-portal .table tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* Pagination */
+body.admin-portal .table-footer,
+body.admin-portal .pagination-wrapper {
+  padding: 12px 16px;
+  border-top: 1px solid var(--s-border-subtle);
+  background: var(--s-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+body.admin-portal .pagination-count-text {
+  font-size: 13px;
+  color: var(--s-text-muted);
+}
+
+body.admin-portal .pagination-count-text strong {
+  color: var(--s-text);
+  font-weight: 600;
+}
+
+body.admin-portal .pagination-size-select {
+  height: 32px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  border-color: var(--s-border) !important;
+  border-radius: var(--s-radius-sm) !important;
+  color: var(--s-text) !important;
+}
+
+body.admin-portal .table-pagination button,
+body.admin-portal .table-pagination a,
+body.admin-portal .pagination-nav-btn,
+body.admin-portal .pagination-num-btn {
+  min-width: 32px;
+  height: 32px;
+  border-radius: var(--s-radius-sm);
+  border: 1px solid var(--s-border);
+  background: var(--s-surface);
+  color: var(--s-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+body.admin-portal .table-pagination a:hover:not(.active),
+body.admin-portal .pagination-nav-btn:hover:not(.disabled),
+body.admin-portal .pagination-num-btn:hover:not(.active) {
+  background: var(--s-surface-subtle);
+  color: var(--s-text);
+  border-color: var(--s-border-strong);
+}
+
+body.admin-portal .pagination-num-btn.active {
+  background: var(--s-accent);
+  border-color: var(--s-accent);
+  color: #ffffff !important;
+}
+
+/* ── Record Grid (Minimalist Cards + Scannable Enterprise List Mode) ────── */
+body.admin-portal .record-grid {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 12px;
+  background: var(--s-surface);
+}
+
+body.admin-portal .record-card {
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: none;
+  transition: border-color var(--s-fast), box-shadow var(--s-fast);
+  transform: none !important;
+}
+
+body.admin-portal .record-card:hover {
+  border-color: var(--s-border-strong);
+  box-shadow: var(--s-shadow-sm);
+}
+
+body.admin-portal .record-card-header {
+  padding: 14px 16px 12px;
+  gap: 12px;
+}
+
+/* Neutral understated initials avatar (no rainbow gradients) */
+body.admin-portal .record-avatar,
+body.admin-portal .record-avatar--0,
+body.admin-portal .record-avatar--1,
+body.admin-portal .record-avatar--2,
+body.admin-portal .record-avatar--3,
+body.admin-portal .record-avatar--4 {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: var(--s-radius-md);
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+  border: 1px solid var(--s-accent-border);
+}
+
+body.admin-portal .record-avatar--1,
+body.admin-portal .record-avatar--4 {
+  background: var(--s-surface-subtle);
+  color: var(--s-text-secondary);
+  border-color: var(--s-border);
+}
+
+body.admin-portal .record-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--s-text);
+}
+
+body.admin-portal .record-badge {
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border-radius: var(--s-radius-full);
+}
+
+body.admin-portal .record-badge--green {
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+  border: 1px solid var(--s-accent-border);
+}
+
+body.admin-portal .record-badge--gold {
+  background: var(--s-surface-subtle);
+  color: var(--s-text-secondary);
+  border: 1px solid var(--s-border);
+}
+
+body.admin-portal .record-badge--empty {
+  background: var(--s-surface-subtle);
+  color: var(--s-text-muted);
+  border: 1px solid var(--s-border-subtle);
+}
+
+body.admin-portal .record-badge--archived {
+  background: var(--s-warning-bg);
+  color: var(--s-warning);
+  border: 1px solid var(--s-warning-border);
+}
+
+body.admin-portal .record-info {
+  padding: 10px 16px;
+  gap: 8px;
+  border-top: 1px solid var(--s-border-subtle);
+  border-bottom: 1px solid var(--s-border-subtle);
+  background: #fcfcfd;
+}
+
+body.admin-portal .record-info-row {
+  font-size: 12.5px;
+  color: var(--s-text-secondary);
+  gap: 7px;
+}
+
+body.admin-portal .record-info-row i {
+  font-size: 14px;
+  color: var(--s-text-faint);
+}
+
+body.admin-portal .record-actions {
+  padding: 10px 14px;
+  gap: 6px;
+  border-top: none;
+  background: var(--s-surface);
+}
+
+body.admin-portal .record-btn {
+  min-height: 34px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--s-radius-sm);
+  font-size: 12.5px;
+  font-weight: 500;
+  gap: 5px;
+}
+
+body.admin-portal .record-btn i {
+  font-size: 15px;
+}
+
+body.admin-portal .record-btn-view {
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+  border: 1px solid var(--s-accent-border);
+}
+
+body.admin-portal .record-btn-view:hover {
+  background: var(--s-accent-soft-hover);
+  color: var(--s-accent-hover);
+}
+
+body.admin-portal .record-btn-edit {
+  background: var(--s-surface);
+  color: var(--s-text-secondary);
+  border: 1px solid var(--s-border);
+}
+
+body.admin-portal .record-btn-edit:hover {
+  background: var(--s-surface-subtle);
+  color: var(--s-text);
+  border-color: var(--s-border-strong);
+}
+
+body.admin-portal .record-btn-delete {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  background: var(--s-surface);
+  color: var(--s-text-muted);
+  border: 1px solid var(--s-border);
+}
+
+body.admin-portal .record-btn-delete:hover {
+  background: var(--s-danger-bg);
+  color: var(--s-danger);
+  border-color: var(--s-danger-border);
+}
+
+body.admin-portal .record-btn-restore {
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+  border: 1px solid var(--s-accent-border);
+}
+
+body.admin-portal .record-btn-restore:hover {
+  background: var(--s-accent-soft-hover);
+}
+
+/* Scannable Table-Row List Mode on Desktop/Tablet */
+@media (min-width: 820px) {
+  body.admin-portal .record-grid.is-list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+
+  body.admin-portal .record-grid.is-list-view .record-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    border-bottom: 1px solid var(--s-border-subtle);
+    border-radius: 0;
+    padding: 10px 16px;
+    gap: 16px;
+    box-shadow: none;
+  }
+
+  body.admin-portal .record-grid.is-list-view .record-card:last-child {
+    border-bottom: none;
+  }
+
+  body.admin-portal .record-grid.is-list-view .record-card:hover {
+    background: #f9fafb;
+    box-shadow: none;
+  }
+
+  body.admin-portal .record-grid.is-list-view .record-card-header {
+    padding: 0;
+    flex: 1.35;
+    min-width: 220px;
+  }
+
+  body.admin-portal .record-grid.is-list-view .record-avatar {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    font-size: 13.5px;
+  }
+
+  body.admin-portal .record-grid.is-list-view .record-info {
+    flex: 1.6;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+
+  body.admin-portal .record-grid.is-list-view .record-actions {
+    padding: 0;
+    flex-shrink: 0;
+    background: transparent;
+  }
+
+  body.admin-portal .record-grid.is-list-view .record-btn-view,
+  body.admin-portal .record-grid.is-list-view .record-btn-edit {
+    flex: 0 0 auto;
+  }
+}
+
+/* ── Forms, Inputs, Validation & Select2 ────────────────────────────────── */
+body.admin-portal .admin-form-container {
+  max-width: 820px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+body.admin-portal .form-group {
+  margin-bottom: 16px;
+}
+
+body.admin-portal .form-row {
+  gap: 16px;
+}
+
+body.admin-portal .form-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--s-text);
+}
+
+body.admin-portal .form-label i {
+  font-size: 15px;
+  color: var(--s-text-muted);
+}
+
+body.admin-portal .form-input,
+body.admin-portal .form-select,
+body.admin-portal .form-textarea,
+body.admin-portal .form-control {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 11px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--s-text);
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-md);
+  box-shadow: var(--s-shadow-xs);
+  transition: border-color var(--s-fast), box-shadow var(--s-fast);
+}
+
+body.admin-portal .form-input-sm {
+  min-height: 34px;
+  height: 34px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+body.admin-portal .form-input:hover,
+body.admin-portal .form-select:hover,
+body.admin-portal .form-textarea:hover,
+body.admin-portal .form-control:hover {
+  border-color: var(--s-border-strong);
+}
+
+body.admin-portal .form-input:focus,
+body.admin-portal .form-select:focus,
+body.admin-portal .form-textarea:focus,
+body.admin-portal .form-control:focus {
+  outline: none;
+  border-color: var(--s-accent);
+  box-shadow: 0 0 0 3px var(--s-accent-ring);
+}
+
+body.admin-portal .input-group-text {
+  background: var(--s-surface-subtle);
+  border: 1px solid var(--s-border);
+  color: var(--s-text-muted);
+  font-size: 13px;
+  padding: 0 11px;
+}
+
+body.admin-portal .helper-text {
+  font-size: 12px;
+  color: var(--s-text-muted);
+  margin-top: 5px;
+}
+
+body.admin-portal .form-feedback-invalid,
+body.admin-portal .field-validation-error {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--s-danger);
+}
+
+body.admin-portal .input-validation-error,
+body.admin-portal .is-invalid {
+  border-color: var(--s-danger) !important;
+}
+
+body.admin-portal .input-validation-error:focus,
+body.admin-portal .is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12) !important;
+}
+
+body.admin-portal .divider {
+  height: 1px;
+  background: var(--s-border-subtle);
+  margin: 22px 0;
+}
+
+body.admin-portal .form-actions {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  gap: 8px;
+}
+
+/* Day Checkboxes (Classes Create/Edit) */
+body.admin-portal .day-checkbox {
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-md);
+  padding: 10px 12px;
+  background: var(--s-surface);
+  transition: border-color var(--s-fast), background var(--s-fast);
+}
+
+body.admin-portal .day-checkbox:hover {
+  border-color: var(--s-border-strong);
+  background: var(--s-surface-subtle);
+  transform: none;
+  box-shadow: none;
+}
+
+body.admin-portal .day-checkbox:has(input:checked) {
+  border-color: var(--s-accent);
+  background: var(--s-accent-soft);
+}
+
+body.admin-portal .day-checkbox-custom {
+  width: 18px;
+  height: 18px;
+  border-width: 1.5px;
+  border-radius: 5px;
+}
+
+body.admin-portal .day-checkbox-custom i {
+  font-size: 13px;
+}
+
+body.admin-portal .day-label {
+  font-size: 13.5px;
+  color: var(--s-text);
+}
+
+/* Select2 Harmonization */
+body.admin-portal .select2-container--default .select2-selection--single,
+body.admin-portal .select2-container--default .select2-selection--multiple {
+  min-height: 38px;
+  border: 1px solid var(--s-border) !important;
+  border-radius: var(--s-radius-md) !important;
+  background: var(--s-surface) !important;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+}
+
+body.admin-portal .select2-container--default.select2-container--focus .select2-selection--single,
+body.admin-portal .select2-container--default.select2-container--focus .select2-selection--multiple,
+body.admin-portal .select2-container--default.select2-container--open .select2-selection--single {
+  border-color: var(--s-accent) !important;
+  box-shadow: 0 0 0 3px var(--s-accent-ring) !important;
+}
+
+body.admin-portal .select2-container--default .select2-selection--multiple .select2-selection__choice {
+  background: var(--s-accent-soft);
+  border: 1px solid var(--s-accent-border);
+  color: var(--s-accent);
+  border-radius: var(--s-radius-xs);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 2px 8px;
+}
+
+body.admin-portal .select2-dropdown {
+  border: 1px solid var(--s-border) !important;
+  border-radius: var(--s-radius-md) !important;
+  box-shadow: var(--s-shadow-popover) !important;
+  overflow: hidden;
+}
+
+body.admin-portal .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+  background: var(--s-accent) !important;
+}
+
+/* ── Empty States ───────────────────────────────────────────────────────── */
+body.admin-portal .record-empty,
+body.admin-portal .table-empty,
+body.admin-portal .admin-empty-state {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--s-text-muted);
+}
+
+body.admin-portal .record-empty i,
+body.admin-portal .table-empty i {
+  font-size: 36px;
+  color: var(--s-text-faint);
+}
+
+body.admin-portal .record-empty-title,
+body.admin-portal .table-empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--s-text);
+  margin: 4px 0;
+}
+
+/* ── SweetAlert2 Minimalist SaaS Theme Override ─────────────────────────── */
+body.admin-portal .swal2-popup {
+  border-radius: var(--s-radius-xl) !important;
+  border: 1px solid var(--s-border) !important;
+  box-shadow: var(--s-shadow-lg) !important;
+  font-family: var(--font-sans) !important;
+  padding: 22px !important;
+}
+
+body.admin-portal .swal2-title {
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  color: var(--s-text) !important;
+}
+
+body.admin-portal .swal2-html-container {
+  font-size: 13.5px !important;
+  color: var(--s-text-secondary) !important;
+  line-height: 1.55 !important;
+}
+
+body.admin-portal .swal2-styled {
+  border-radius: var(--s-radius-md) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  padding: 9px 18px !important;
+  box-shadow: none !important;
+}
+
+/* ── Mobile Responsive Overrides ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  body.admin-portal .view-mode-switcher {
+    display: none;
+  }
+
+  body.admin-portal .record-grid {
+    padding: 12px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  body.admin-portal .card-standard {
+    padding: 16px;
+  }
+
+  body.admin-portal .card-stat {
+    padding: 14px;
+  }
+
+  body.admin-portal .card-stat-value {
+    font-size: 21px;
+  }
+
+  body.admin-portal .table-toolbar {
+    padding: 12px;
+  }
+
+  body.admin-portal .table-filters {
+    width: 100%;
+  }
+
+  body.admin-portal .table-filters .form-select,
+  body.admin-portal .record-sort-select {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  body.admin-portal .card {
+    border-radius: var(--s-radius-lg) !important;
+    border: 1px solid var(--s-border) !important;
+    box-shadow: var(--s-shadow-xs) !important;
+  }
+
+  body.admin-portal .card-stat {
+    flex-direction: row-reverse;
+    text-align: start;
+  }
+
+  body.admin-portal .btn {
+    min-height: 38px;
+  }
+}

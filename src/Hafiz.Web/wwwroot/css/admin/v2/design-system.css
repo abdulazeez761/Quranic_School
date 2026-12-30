@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Hafiz Admin Portal — Minimalist SaaS Design System Tokens & Base
+   Inspired by Linear, Stripe, Vercel, and Notion.
+   Scoped strictly to `body.admin-portal` so other portals remain untouched.
+   ========================================================================== */
+
+body.admin-portal {
+  /* Typography: Inter for Latin/numbers + Cairo for crisp Arabic */
+  --font-sans: 'Inter', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Override legacy font tokens inside Admin Portal */
+  --font-base: var(--font-sans);
+  --font-arabic: var(--font-sans);
+
+  /* Neutral Canvas & Surfaces */
+  --s-bg: #f8f9fa;
+  --s-surface: #ffffff;
+  --s-surface-subtle: #f4f5f6;
+  --s-surface-hover: #f1f3f5;
+  --s-surface-active: #ebeef1;
+
+  /* Hairline Borders */
+  --s-border: #e5e7eb;
+  --s-border-subtle: #eef0f2;
+  --s-border-strong: #d1d5db;
+
+  /* Text Hierarchy */
+  --s-text: #111827;
+  --s-text-secondary: #4b5563;
+  --s-text-muted: #6b7280;
+  --s-text-faint: #9ca3af;
+
+  /* Single Restrained Accent — Deep Emerald Forest */
+  --s-accent: #1b5e42;
+  --s-accent-hover: #154a34;
+  --s-accent-active: #103a28;
+  --s-accent-soft: #eef6f2;
+  --s-accent-soft-hover: #e1efe8;
+  --s-accent-border: #c5dfd2;
+  --s-accent-ring: rgba(27, 94, 66, 0.14);
+
+  /* Semantic Status (Muted, high-contrast tints) */
+  --s-success: #15803d;
+  --s-success-bg: #f0fdf4;
+  --s-success-border: #dcfce7;
+
+  --s-warning: #b45309;
+  --s-warning-bg: #fffbeb;
+  --s-warning-border: #fef3c7;
+
+  --s-danger: #b91c1c;
+  --s-danger-bg: #fef2f2;
+  --s-danger-border: #fee2e2;
+
+  --s-info: #0369a1;
+  --s-info-bg: #f0f9ff;
+  --s-info-border: #e0f2fe;
+
+  /* Elevation — Soft, barely-there SaaS shadows */
+  --s-shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --s-shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.03);
+  --s-shadow-md: 0 4px 12px rgba(17, 24, 39, 0.06), 0 2px 4px rgba(17, 24, 39, 0.03);
+  --s-shadow-lg: 0 12px 28px -4px rgba(17, 24, 39, 0.1), 0 4px 10px -2px rgba(17, 24, 39, 0.04);
+  --s-shadow-popover: 0 10px 30px -5px rgba(17, 24, 39, 0.12), 0 0 0 1px rgba(17, 24, 39, 0.05);
+
+  /* Consistent Spacing Scale */
+  --s-space-1: 4px;
+  --s-space-2: 8px;
+  --s-space-3: 12px;
+  --s-space-4: 16px;
+  --s-space-5: 20px;
+  --s-space-6: 24px;
+  --s-space-8: 32px;
+
+  /* Consistent Subtle Radii */
+  --s-radius-xs: 4px;
+  --s-radius-sm: 6px;
+  --s-radius-md: 8px;
+  --s-radius-lg: 10px;
+  --s-radius-xl: 12px;
+  --s-radius-full: 9999px;
+
+  /* Shell Layout Dimensions */
+  --s-sidebar-w: 252px;
+  --s-sidebar-collapsed-w: 68px;
+  --s-topbar-h: 58px;
+  --s-content-max: 1380px;
+  --s-bottom-nav-h: 62px;
+
+  /* Transitions */
+  --s-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --s-fast: 140ms ease;
+  --s-base: 200ms var(--s-ease);
+
+  /* Remap legacy variables inside admin portal so older views inherit seamlessly */
+  --primary-green: var(--s-accent);
+  --secondary-green: #2b7355;
+  --dark-green: var(--s-accent-hover);
+  --accent-gold: #a16207;
+  --gradient-brand: var(--s-accent);
+  --white: var(--s-surface);
+  --light-gray: var(--s-bg);
+  --text-dark: var(--s-text);
+  --text-medium: var(--s-text-secondary);
+  --text-light: var(--s-text-faint);
+  --text-muted: var(--s-text-muted);
+  --border-color: var(--s-border);
+  --success: var(--s-success);
+  --danger: var(--s-danger);
+  --warning: var(--s-warning);
+  --info: var(--s-info);
+  --shadow-sm: var(--s-shadow-xs);
+  --shadow-md: var(--s-shadow-xs);
+  --shadow-lg: var(--s-shadow-md);
+  --shadow-xl: var(--s-shadow-lg);
+  --shadow-hover: var(--s-shadow-sm);
+  --radius-sm: var(--s-radius-sm);
+  --radius-md: var(--s-radius-md);
+  --radius-lg: var(--s-radius-lg);
+  --radius-xl: var(--s-radius-xl);
+
+  --admin-primary: var(--s-accent);
+  --admin-primary-hover: var(--s-accent-hover);
+  --admin-primary-active: var(--s-accent-active);
+  --admin-primary-light: #2b7355;
+  --admin-primary-surface: var(--s-accent-soft);
+  --admin-primary-border: var(--s-accent-border);
+  --admin-bg: var(--s-bg);
+  --admin-surface: var(--s-surface);
+  --admin-surface-subtle: var(--s-surface-subtle);
+  --admin-surface-hover: var(--s-surface-hover);
+  --admin-border: var(--s-border);
+  --admin-border-subtle: var(--s-border-subtle);
+  --admin-border-focus: var(--s-accent);
+  --admin-text-primary: var(--s-text);
+  --admin-text-secondary: var(--s-text-secondary);
+  --admin-text-muted: var(--s-text-muted);
+  --admin-shadow-xs: var(--s-shadow-xs);
+  --admin-shadow-sm: var(--s-shadow-sm);
+  --admin-shadow-md: var(--s-shadow-md);
+  --admin-shadow-lg: var(--s-shadow-lg);
+  --admin-radius-sm: var(--s-radius-sm);
+  --admin-radius-md: var(--s-radius-md);
+  --admin-radius-lg: var(--s-radius-lg);
+  --admin-radius-xl: var(--s-radius-xl);
+  --sidebar-width: var(--s-sidebar-w);
+  --admin-sidebar-width: var(--s-sidebar-w);
+
+  /* Body typography & canvas */
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  background-color: var(--s-bg);
+  color: var(--s-text);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.admin-portal[dir='ltr'] {
+  letter-spacing: -0.006em;
+}
+
+/* Crisp tabular numbers for metrics, dates, counts */
+body.admin-portal .tabular-nums,
+body.admin-portal td,
+body.admin-portal .card-stat-value,
+body.admin-portal .kpi-value,
+body.admin-portal .overview-card-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Headings hierarchy */
+body.admin-portal h1,
+body.admin-portal h2,
+body.admin-portal h3,
+body.admin-portal h4 {
+  color: var(--s-text);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+body.admin-portal[dir='rtl'] h1,
+body.admin-portal[dir='rtl'] h2,
+body.admin-portal[dir='rtl'] h3,
+body.admin-portal[dir='rtl'] h4 {
+  letter-spacing: 0;
+}
+
+/* Refined focus accessibility */
+body.admin-portal :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 2px;
+}
+
+body.admin-portal :is(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--s-accent);
+  box-shadow: 0 0 0 3px var(--s-accent-ring);
+}
+
+/* Subtle SaaS Scrollbar */
+body.admin-portal ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+body.admin-portal ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.admin-portal ::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 999px;
+}
+
+body.admin-portal ::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Screen-reader helper */
+body.admin-portal .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

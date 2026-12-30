@@ -1,265 +1,459 @@
 <!DOCTYPE html>
 @{
-    var isArabic = System.Threading.Thread.CurrentThread.CurrentCulture.Name.StartsWith("ar");
+    var cultureName = System.Threading.Thread.CurrentThread.CurrentCulture.Name;
+    var isArabic = cultureName.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    var useSelect2 = ViewData["UseSelect2"] as bool? == true;
+    var pageTitle = ViewData["Title"]?.ToString();
+    var userFullName = User.Identity?.Name;
+    if (string.IsNullOrWhiteSpace(userFullName))
+    {
+        userFullName = isArabic ? "مدير المركز" : "Administrator";
+    }
+    var userUsername = User.FindFirst("Username")?.Value ?? "";
+    var nameParts = userFullName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    var userInitials = nameParts.Length >= 2
+        ? $"{nameParts[0][0]}{nameParts[1][0]}"
+        : (userFullName.Length > 0 ? userFullName[..1] : "A");
 }
 
-<html lang="@System.Threading.Thread.CurrentThread.CurrentCulture.Name" dir="@(isArabic ? "rtl" : "ltr")">
+<html lang="@cultureName" dir="@(isArabic ? "rtl" : "ltr")">
 
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#24583e" />
+    <meta name="theme-color" content="#1b5e42" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="#24583e" />
-    <title>@ViewData["Title"] - @Localizer["title"]</title>
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>@pageTitle - @Localizer["title"]</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
     <partial name="_AdminStyles" />
     <link rel="stylesheet" href="~/css/admin/mobile-optimization.css" asp-append-version="true" />
-    @if (ViewData["UseSelect2"] != null && (bool)ViewData["UseSelect2"])
+
+    <!-- Minimalist SaaS Admin Portal Design System (scoped to body.admin-portal) -->
+    <link rel="stylesheet" href="~/css/admin/v2/design-system.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin/v2/shell.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin/v2/components.css" asp-append-version="true" />
+
+    @if (useSelect2)
     {
         <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     }
     <link rel="icon" type="image/svg+xml"
-          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path fill='%2324583e' d='M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.2C6.5 60.9 0 71.7 0 83.8V394.1c0 11.9 12.8 20.2 24.1 16.5C55.6 399.8 95.2 384 144 384c46.6 0 80.4 11.6 105.6 23.5zM288 78.6V456c0 11.4 11.7 19.3 22.4 15.5C335.6 459.6 369.4 448 416 448c48.8 0 84.4 15.8 119.9 26.6C547.2 478.3 560 470 560 458.1V83.8c0-12.1-6.5-22.9-18.1-27.6C513.7 45.3 466.5 32 416 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11z'/></svg>" />
+          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path fill='%231b5e42' d='M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.2C6.5 60.9 0 71.7 0 83.8V394.1c0 11.9 12.8 20.2 24.1 16.5C55.6 399.8 95.2 384 144 384c46.6 0 80.4 11.6 105.6 23.5zM288 78.6V456c0 11.4 11.7 19.3 22.4 15.5C335.6 459.6 369.4 448 416 448c48.8 0 84.4 15.8 119.9 26.6C547.2 478.3 560 470 560 458.1V83.8c0-12.1-6.5-22.9-18.1-27.6C513.7 45.3 466.5 32 416 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11z'/></svg>" />
     <link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png" />
+    @RenderSection("Styles", required: false)
 </head>
 
-<body dir="@(isArabic ? "rtl" : "ltr")">
-    <!-- Mobile Top App Header -->
-    <header class="admin-mobile-header" aria-label="شريط الجوال">
-        <div class="admin-mobile-brand">
-            <div class="admin-mobile-brand-icon">
-                <i class='bx bxs-book-heart'></i>
-            </div>
-            <div>
-                <h1 class="admin-mobile-brand-title">@Localizer["title"]</h1>
-                <p class="admin-mobile-brand-subtitle">لوحة إدارة المركز</p>
-            </div>
-        </div>
-        <div style="display: flex; align-items: center; gap: 8px;">
-            <button class="admin-mobile-toggle-btn" id="sidebarToggle" aria-label="قائمة التنقل">
-                <i class='bx bx-menu'></i>
-            </button>
-        </div>
-    </header>
-
-    <!-- Sidebar Overlay for Mobile -->
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+<body class="admin-portal" dir="@(isArabic ? "rtl" : "ltr")">
+    <!-- Sidebar Overlay for Tablet/Mobile Drawer -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
     <div class="admin-container">
-
-        <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main Navigation">
-            <div class="logo">
-                <i class='bx bxs-book-heart' style="font-size: 28px; color: var(--admin-accent-gold, #c28e2e); margin-inline-end: 8px;"></i>
-                <h2>@Localizer["title"]</h2>
+        <!-- Minimalist Navigation Sidebar -->
+        <aside class="sidebar" id="sidebar" role="navigation" aria-label="@(isArabic ? "القائمة الرئيسية" : "Main Navigation")">
+            <div class="sidebar-brand">
+                <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="sidebar-brand-link">
+                    <span class="sidebar-brand-mark" aria-hidden="true">
+                        <i class='bx bxs-book-heart'></i>
+                    </span>
+                    <span class="sidebar-brand-text">
+                        <span class="sidebar-brand-name">@Localizer["title"]</span>
+                        <span class="sidebar-brand-sub">@(isArabic ? "إدارة المركز القرآني" : "Institute Console")</span>
+                    </span>
+                </a>
+                <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn"
+                        title="@(isArabic ? "طي القائمة الجانبية" : "Collapse sidebar")"
+                        aria-label="@(isArabic ? "طي القائمة الجانبية" : "Collapse sidebar")">
+                    <i class='bx @(isArabic ? "bx-chevrons-right" : "bx-chevrons-left")'></i>
+                </button>
+                <button type="button" class="sidebar-mobile-close" id="sidebarMobileClose"
+                        aria-label="@(isArabic ? "إغلاق القائمة" : "Close navigation")">
+                    <i class='bx bx-x'></i>
+                </button>
             </div>
 
             <nav>
-                <ul id="navigatorContainer">
-                    <!-- المجموعة 1: نظرة عامة -->
-                    <li class="sidebar-nav-group-title">نظرة عامة</li>
+                <ul id="navigatorContainer" class="sidebar-nav-list">
+                    <!-- Overview -->
+                    <li class="sidebar-nav-group-title">@(isArabic ? "نظرة عامة" : "Overview")</li>
                     <li class="@IsActive("Home", "Index", "Admin")">
                         <a asp-area="Admin" asp-controller="Home" asp-action="Index"
-                               aria-current="@(IsActive("Home", "Index", "Admin") == "active" ? "page" : "")">
+                           title="@Localizer["Institute_Info"]"
+                           aria-current="@(IsActive("Home", "Index", "Admin") == "active" ? "page" : null)">
                             <i class='bx bx-home-alt-2' aria-hidden="true"></i>
-                            <span>@Localizer["Institute_Info"]</span>
+                            <span class="sidebar-nav-label">@Localizer["Institute_Info"]</span>
                         </a>
                     </li>
 
-                    <!-- المجموعة 2: إدارة الأشخاص -->
-                    <li class="sidebar-nav-group-title">الأشخاص والمنتسبون</li>
+                    <!-- People -->
+                    <li class="sidebar-nav-group-title">@(isArabic ? "الأشخاص والمنتسبون" : "People")</li>
                     <li class="@IsActive("Students", "Index", "Admin")">
                         <a asp-area="Admin" asp-controller="Students" asp-action="Index"
-                               aria-current="@(IsActive("Students", "Index", "Admin") == "active" ? "page" : "")">
+                           title="@Localizer["Student_Management"]"
+                           aria-current="@(IsActive("Students", "Index", "Admin") == "active" ? "page" : null)">
                             <i class='bx bx-user' aria-hidden="true"></i>
-                            <span>@Localizer["Student_Management"]</span>
+                            <span class="sidebar-nav-label">@Localizer["Student_Management"]</span>
                         </a>
                     </li>
                     <li class="@IsActive("Teachers", "Index", "Admin")">
                         <a asp-area="Admin" asp-controller="Teachers" asp-action="Index"
-                               aria-current="@(IsActive("Teachers", "Index", "Admin") == "active" ? "page" : "")">
+                           title="@Localizer["Teacher_Management"]"
+                           aria-current="@(IsActive("Teachers", "Index", "Admin") == "active" ? "page" : null)">
                             <i class='bx bx-chalkboard' aria-hidden="true"></i>
-                            <span>@Localizer["Teacher_Management"]</span>
+                            <span class="sidebar-nav-label">@Localizer["Teacher_Management"]</span>
                         </a>
                     </li>
                     <li class="@IsActive("Parents", "Index", "Admin")">
                         <a asp-area="Admin" asp-controller="Parents" asp-action="Index"
-                               aria-current="@(IsActive("Parents", "Index", "Admin") == "active" ? "page" : "")">
+                           title="@Localizer["Parent_Management"]"
+                           aria-current="@(IsActive("Parents", "Index", "Admin") == "active" ? "page" : null)">
                             <i class='bx bx-user-circle' aria-hidden="true"></i>
-                            <span>@Localizer["Parent_Management"]</span>
+                            <span class="sidebar-nav-label">@Localizer["Parent_Management"]</span>
                         </a>
                     </li>
 
-                    <!-- المجموعة 3: التعليم والحلقات -->
-                    <li class="sidebar-nav-group-title">التعليم والقرآن</li>
+                    <!-- Education & Quran -->
+                    <li class="sidebar-nav-group-title">@(isArabic ? "التعليم والقرآن" : "Academics")</li>
                     <li class="@IsActive("Classes", "Index", "Admin")">
                         <a asp-area="Admin" asp-controller="Classes" asp-action="Index"
-                               aria-current="@(IsActive("Classes", "Index", "Admin") == "active" ? "page" : "")">
+                           title="@Localizer["Session_Management"]"
+                           aria-current="@(IsActive("Classes", "Index", "Admin") == "active" ? "page" : null)">
                             <i class='bx bx-group' aria-hidden="true"></i>
-                            <span>@Localizer["Session_Management"]</span>
+                            <span class="sidebar-nav-label">@Localizer["Session_Management"]</span>
                         </a>
                     </li>
                     <li class="@IsActive("StudyPrograms", "Index", "Admin")">
                         <a asp-area="Admin" asp-controller="StudyPrograms" asp-action="Index"
-                               aria-current="@(IsActive("StudyPrograms", "Index", "Admin") == "active" ? "page" : "")">
+                           title="@(isArabic ? "البرامج التعليمية" : "Study Programs")"
+                           aria-current="@(IsActive("StudyPrograms", "Index", "Admin") == "active" ? "page" : null)">
                             <i class='bx bx-book-open' aria-hidden="true"></i>
-                            <span>البرامج التعليمية</span>
+                            <span class="sidebar-nav-label">@(isArabic ? "البرامج التعليمية" : "Study Programs")</span>
                         </a>
                     </li>
                     <li class="@IsActive("Matns", "Index", "Admin")">
                         <a asp-area="Admin" asp-controller="Matns" asp-action="Index"
-                               aria-current="@(IsActive("Matns", "Index", "Admin") == "active" ? "page" : "")">
+                           title="@(isArabic ? "مكتبة المتون" : "Matns Library")"
+                           aria-current="@(IsActive("Matns", "Index", "Admin") == "active" ? "page" : null)">
                             <i class='bx bx-library' aria-hidden="true"></i>
-                            <span>مكتبة المتون</span>
+                            <span class="sidebar-nav-label">@(isArabic ? "مكتبة المتون" : "Matns Library")</span>
                         </a>
                     </li>
                     <li class="@IsActive("SanadManagement", "Index", "Admin")">
                         <a asp-area="Admin" asp-controller="SanadManagement" asp-action="Index"
-                               aria-current="@(IsActive("SanadManagement", "Index", "Admin") == "active" ? "page" : "")">
+                           title="@(isArabic ? "الإسناد والإجازات" : "Sanad & Ijaza")"
+                           aria-current="@(IsActive("SanadManagement", "Index", "Admin") == "active" ? "page" : null)">
                             <i class='bx bx-award' aria-hidden="true"></i>
-                            <span>الإسناد والإجازات</span>
+                            <span class="sidebar-nav-label">@(isArabic ? "الإسناد والإجازات" : "Sanad & Ijaza")</span>
                         </a>
                     </li>
                     <li class="@IsActive("CertificateTemplates", "Index", "Admin")">
-                        <a asp-area="Admin" asp-controller="CertificateTemplates" asp-action="Index">
+                        <a asp-area="Admin" asp-controller="CertificateTemplates" asp-action="Index"
+                           title="@(isArabic ? "قوالب الشهادات" : "Certificate Templates")"
+                           aria-current="@(IsActive("CertificateTemplates", "Index", "Admin") == "active" ? "page" : null)">
                             <i class='bx bx-palette' aria-hidden="true"></i>
-                            <span>قوالب الشهادات</span>
+                            <span class="sidebar-nav-label">@(isArabic ? "قوالب الشهادات" : "Certificate Templates")</span>
                         </a>
                     </li>
                     <li class="@IsActive("CertificatesManagement", "Index", "Admin")">
-                        <a asp-area="Admin" asp-controller="CertificatesManagement" asp-action="Index">
+                        <a asp-area="Admin" asp-controller="CertificatesManagement" asp-action="Index"
+                           title="@(isArabic ? "إدارة الشهادات" : "Certificates")"
+                           aria-current="@(IsActive("CertificatesManagement", "Index", "Admin") == "active" ? "page" : null)">
                             <i class='bx bx-certification' aria-hidden="true"></i>
-                            <span>إدارة الشهادات</span>
+                            <span class="sidebar-nav-label">@(isArabic ? "إدارة الشهادات" : "Certificates")</span>
                         </a>
                     </li>
 
-                    <!-- المجموعة 4: التقارير -->
-                    <li class="sidebar-nav-group-title">التقارير والمتابعة</li>
+                    <!-- Reports & Attendance -->
+                    <li class="sidebar-nav-group-title">@(isArabic ? "التقارير والحضور" : "Reports & Attendance")</li>
                     <li class="@IsActive("Reports", "Daily", "Admin")">
                         <a asp-area="Admin" asp-controller="Reports" asp-action="Daily"
-                               aria-current="@(IsActive("Reports", "Daily", "Admin") == "active" ? "page" : "")">
+                           title="@Localizer["Daily_Reports"]"
+                           aria-current="@(IsActive("Reports", "Daily", "Admin") == "active" ? "page" : null)">
                             <i class='bx bx-calendar-event' aria-hidden="true"></i>
-                            <span>@Localizer["Daily_Reports"]</span>
+                            <span class="sidebar-nav-label">@Localizer["Daily_Reports"]</span>
                         </a>
                     </li>
                     <li class="@IsActive("Reports", "Wirds", "Admin")">
                         <a asp-area="Admin" asp-controller="Reports" asp-action="Wirds"
-                               aria-current="@(IsActive("Reports", "Wirds", "Admin") == "active" ? "page" : "")">
+                           title="@Localizer["Wird_Reports"]"
+                           aria-current="@(IsActive("Reports", "Wirds", "Admin") == "active" ? "page" : null)">
                             <i class='bx bx-book-bookmark' aria-hidden="true"></i>
-                            <span>@Localizer["Wird_Reports"]</span>
+                            <span class="sidebar-nav-label">@Localizer["Wird_Reports"]</span>
                         </a>
                     </li>
                     <li class="@IsActive("Students", "Reports", "Admin")">
                         <a asp-area="Admin" asp-controller="Students" asp-action="Reports"
-                               aria-current="@(IsActive("Students", "Reports", "Admin") == "active" ? "page" : "")">
+                           title="@(isArabic ? "تقارير تقدم الطلاب" : "Student Progress")"
+                           aria-current="@(IsActive("Students", "Reports", "Admin") == "active" ? "page" : null)">
                             <i class='bx bx-bar-chart-alt-2' aria-hidden="true"></i>
-                            <span>تقارير تقدم الطلاب</span>
+                            <span class="sidebar-nav-label">@(isArabic ? "تقارير تقدم الطلاب" : "Student Progress")</span>
                         </a>
                     </li>
-
-                    <!-- المجموعة 5: الحضور والغياب (read-only link) -->
-                    <li class="sidebar-nav-group-title">الحضور والغياب</li>
                     <li class="@IsActive("TeacherAttendance", "Index", "Admin")">
                         <a asp-area="Admin" asp-controller="TeacherAttendance" asp-action="Index"
-                               aria-current="@(IsActive("TeacherAttendance", "Index", "Admin") == "active" ? "page" : "")">
+                           title="@Localizer["Teacher_Attendance"]"
+                           aria-current="@(IsActive("TeacherAttendance", "Index", "Admin") == "active" ? "page" : null)">
                             <i class='bx bx-user-check' aria-hidden="true"></i>
-                            <span>@Localizer["Teacher_Attendance"]</span>
+                            <span class="sidebar-nav-label">@Localizer["Teacher_Attendance"]</span>
                         </a>
                     </li>
 
                     @if (User.IsInRole("Admin"))
                     {
-                        <!-- المجموعة 6: إعدادات المركز -->
-                        <li class="sidebar-nav-group-title">إعدادات المركز</li>
+                        <!-- Institute Settings -->
+                        <li class="sidebar-nav-group-title">@(isArabic ? "النظام" : "System")</li>
                         <li class="@IsActive("Settings", "Index", "Admin")">
                             <a asp-area="Admin" asp-controller="Settings" asp-action="Index"
-                                   aria-current="@(IsActive("Settings", "Index", "Admin") == "active" ? "page" : "")">
+                               title="@(isArabic ? "إعدادات المركز" : "Settings")"
+                               aria-current="@(IsActive("Settings", "Index", "Admin") == "active" ? "page" : null)">
                                 <i class='bx bx-cog' aria-hidden="true"></i>
-                                <span>الإعدادات</span>
+                                <span class="sidebar-nav-label">@(isArabic ? "الإعدادات" : "Settings")</span>
                             </a>
                         </li>
                     }
                 </ul>
 
-                <div class="sidebar-footer">
-                    <div class="language-switcher">
-                        <button class="language-btn" id="languageToggle" aria-label="Switch Language">
-                            <i class='bx bx-globe'></i>
-                            <span id="currentLang">العربية</span>
-                            <i class='bx bx-chevron-down'></i>
+                <div class="sidebar-footer-bar">
+                    <button type="button" class="sidebar-expand-rail-btn" id="sidebarExpandBtn"
+                            title="@(isArabic ? "توسيع القائمة" : "Expand sidebar")"
+                            aria-label="@(isArabic ? "توسيع القائمة" : "Expand sidebar")">
+                        <i class='bx @(isArabic ? "bx-chevrons-left" : "bx-chevrons-right")'></i>
+                    </button>
+
+                    <a asp-area="" asp-controller="Auth" asp-action="Logout" class="logout sidebar-logout-link">
+                        <i class='bx bx-log-out' aria-hidden="true"></i>
+                        <span class="sidebar-nav-label">@Localizer["LogOut"]</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace Column -->
+        <div class="admin-shell-main">
+            <!-- Minimal Sticky Top Navigation Bar -->
+            <header class="saas-topbar" role="banner">
+                <div class="saas-topbar-start">
+                    <button type="button" class="topbar-menu-btn" id="sidebarToggle"
+                            aria-label="@(isArabic ? "فتح قائمة التنقل" : "Toggle navigation")">
+                        <i class='bx bx-menu'></i>
+                    </button>
+                    <nav class="topbar-breadcrumb" aria-label="Breadcrumb">
+                        <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="topbar-crumb-root">@Localizer["title"]</a>
+                        @if (!string.IsNullOrWhiteSpace(pageTitle))
+                        {
+                            <span class="topbar-crumb-sep" aria-hidden="true">/</span>
+                            <span class="topbar-crumb-current">@pageTitle</span>
+                        }
+                    </nav>
+                </div>
+
+                <div class="saas-topbar-end">
+                    <!-- Command Palette / Global Search Trigger -->
+                    <button type="button" class="topbar-search-trigger" id="cmdPaletteTrigger"
+                            aria-label="@(isArabic ? "بحث وانتقال سريع" : "Quick search and navigation")">
+                        <span class="topbar-search-trigger-left">
+                            <i class='bx bx-search' aria-hidden="true"></i>
+                            <span class="topbar-search-trigger-label">@(isArabic ? "بحث سريع أو انتقال..." : "Search or jump to...")</span>
+                        </span>
+                        <kbd class="topbar-kbd">Ctrl K</kbd>
+                    </button>
+
+                    <!-- Quick Create Action Menu -->
+                    <div class="topbar-popover-wrap">
+                        <button type="button" class="topbar-quick-add-btn"
+                                data-popover-target="quickAddPopover"
+                                aria-expanded="false"
+                                aria-haspopup="menu"
+                                title="@(isArabic ? "إضافة سريعة" : "Quick create")">
+                            <i class='bx bx-plus' aria-hidden="true"></i>
+                            <span class="topbar-quick-add-label">@(isArabic ? "جديد" : "New")</span>
+                        </button>
+                        <div class="saas-popover" id="quickAddPopover" role="menu">
+                            <div class="saas-popover-head">
+                                <span class="saas-popover-title">@(isArabic ? "إنشاء سريع" : "Quick Create")</span>
+                            </div>
+                            <a asp-area="Admin" asp-controller="Students" asp-action="Create" class="saas-popover-item" role="menuitem">
+                                <i class='bx bx-user-plus'></i>
+                                <span>@(isArabic ? "طالب جديد" : "New Student")</span>
+                            </a>
+                            <a asp-area="Admin" asp-controller="Teachers" asp-action="Create" class="saas-popover-item" role="menuitem">
+                                <i class='bx bx-chalkboard'></i>
+                                <span>@(isArabic ? "معلم جديد" : "New Teacher")</span>
+                            </a>
+                            <a asp-area="Admin" asp-controller="Parents" asp-action="Create" class="saas-popover-item" role="menuitem">
+                                <i class='bx bx-user-circle'></i>
+                                <span>@(isArabic ? "ولي أمر جديد" : "New Parent")</span>
+                            </a>
+                            <div class="saas-popover-sep"></div>
+                            <a asp-area="Admin" asp-controller="Classes" asp-action="Create" class="saas-popover-item" role="menuitem">
+                                <i class='bx bx-group'></i>
+                                <span>@(isArabic ? "حلقة جديدة" : "New Class")</span>
+                            </a>
+                            <a asp-area="Admin" asp-controller="StudyPrograms" asp-action="Create" class="saas-popover-item" role="menuitem">
+                                <i class='bx bx-book-open'></i>
+                                <span>@(isArabic ? "برنامج تعليمي" : "Study Program")</span>
+                            </a>
+                            <a asp-area="Admin" asp-controller="Matns" asp-action="Create" class="saas-popover-item" role="menuitem">
+                                <i class='bx bx-library'></i>
+                                <span>@(isArabic ? "متن علمي" : "Scientific Matn")</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Today's Activity Notifications Popover -->
+                    <div class="topbar-popover-wrap">
+                        <button type="button" class="topbar-icon-btn"
+                                data-popover-target="notificationsPopover"
+                                aria-expanded="false"
+                                aria-haspopup="true"
+                                title="@(isArabic ? "نشاط اليوم" : "Today's activity")"
+                                aria-label="@(isArabic ? "نشاط اليوم" : "Today's activity")">
+                            <i class='bx bx-bell' aria-hidden="true"></i>
+                            <span class="topbar-notif-dot" id="notificationsDot" aria-hidden="true"></span>
+                        </button>
+                        <div class="saas-popover saas-notif-popover" id="notificationsPopover" role="region" aria-label="@(isArabic ? "أحدث الأنشطة" : "Recent Activity")">
+                            <div class="saas-notif-header">
+                                <span class="saas-popover-title">@(isArabic ? "نشاط المركز اليوم" : "Today's Activity")</span>
+                                <span class="saas-popover-sub">@(isArabic ? "محدّث لحظياً" : "Live")</span>
+                            </div>
+                            <div class="saas-notif-body" id="notificationsBody"></div>
+                            <div class="saas-notif-footer">
+                                <a asp-area="Admin" asp-controller="Reports" asp-action="Daily">@Localizer["Daily_Reports"]</a>
+                                <a asp-area="Admin" asp-controller="Home" asp-action="Index">@(isArabic ? "عرض الكل" : "View all")</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Language Switcher (Preserves languageSwitcher.js IDs) -->
+                    <div class="topbar-lang-wrap language-switcher">
+                        <button type="button" class="language-btn" id="languageToggle" aria-label="Switch Language">
+                            <i class='bx bx-globe' aria-hidden="true"></i>
+                            <span id="currentLang">@(isArabic ? "العربية" : "English")</span>
+                            <i class='bx bx-chevron-down' aria-hidden="true"></i>
                         </button>
                         <ul class="language-menu" id="languageMenu">
                             <li>
-                                <a href="#" data-lang="ar" class="language-option active">
+                                <a href="#" data-lang="ar" class="language-option @(isArabic ? "active" : "")">
                                     <i class='bx bx-check'></i>
                                     <span>العربية</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="#" data-lang="en" class="language-option">
+                                <a href="#" data-lang="en" class="language-option @(!isArabic ? "active" : "")">
                                     <i class='bx bx-check'></i>
                                     <span>English</span>
                                 </a>
                             </li>
                         </ul>
                     </div>
+
+                    <span class="topbar-divider" aria-hidden="true"></span>
+
+                    <!-- Profile Menu -->
+                    <div class="topbar-popover-wrap">
+                        <button type="button" class="topbar-profile-btn"
+                                data-popover-target="profilePopover"
+                                aria-expanded="false"
+                                aria-haspopup="menu">
+                            <span class="topbar-avatar" aria-hidden="true">@userInitials</span>
+                            <span class="topbar-profile-name">@userFullName</span>
+                        </button>
+                        <div class="saas-popover" id="profilePopover" role="menu">
+                            <div class="saas-popover-head">
+                                <span class="saas-popover-title">@userFullName</span>
+                                <span class="saas-popover-sub">
+                                    @(string.IsNullOrWhiteSpace(userUsername) ? (isArabic ? "مدير المركز" : "Admin") : $"@{userUsername}")
+                                </span>
+                            </div>
+                            <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="saas-popover-item" role="menuitem">
+                                <i class='bx bx-home-alt-2'></i>
+                                <span>@Localizer["Institute_Info"]</span>
+                            </a>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a asp-area="Admin" asp-controller="Settings" asp-action="Index" class="saas-popover-item" role="menuitem">
+                                    <i class='bx bx-cog'></i>
+                                    <span>@(isArabic ? "إعدادات المركز" : "Institute Settings")</span>
+                                </a>
+                            }
+                            <div class="saas-popover-sep"></div>
+                            <a asp-area="" asp-controller="Auth" asp-action="Logout" class="saas-popover-item --danger" role="menuitem">
+                                <i class='bx bx-log-out'></i>
+                                <span>@Localizer["LogOut"]</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
+            </header>
 
-                <a asp-area="" asp-controller="Auth" asp-action="Logout" class="logout">
-                    <i class='bx bx-log-out' aria-hidden="true"></i>
-                    <span>@Localizer["LogOut"]</span>
-                </a>
-            </nav>
-        </aside>
+            <!-- Main Page Content -->
+            <main class="content" role="main">
+                <section class="main-content">
+                    @RenderBody()
+                </section>
+            </main>
+        </div>
+    </div>
 
-        <!-- Main Content -->
-        <main class="content" role="main">
-            <section class="main-content">
-                @RenderBody()
-            </section>
-        </main>
+    <!-- Command Palette Modal (Ctrl+K) -->
+    <div class="cmd-backdrop" id="cmdPaletteBackdrop" role="dialog" aria-modal="true" aria-label="@(isArabic ? "البحث السريع" : "Command Palette")">
+        <div class="cmd-dialog">
+            <div class="cmd-input-wrap">
+                <i class='bx bx-search' aria-hidden="true"></i>
+                <input type="text" class="cmd-input" id="cmdPaletteInput"
+                       placeholder="@(isArabic ? "ابحث عن صفحة، إجراء سريع، طالب أو حلقة..." : "Search pages, quick actions, students or classes...")"
+                       autocomplete="off" />
+                <span class="cmd-esc">ESC</span>
+            </div>
+            <div class="cmd-results" id="cmdPaletteResults"></div>
+            <div class="cmd-footer">
+                <span>@(isArabic ? "استخدم الأسهم للتنقل و Enter للفتح" : "Use arrow keys to navigate and Enter to open")</span>
+                <span class="tabular-nums">Ctrl + K</span>
+            </div>
+        </div>
     </div>
 
     <!-- Mobile Bottom Navigation Bar -->
-    <nav class="admin-bottom-nav" aria-label="التنقل السريع للجوال">
+    <nav class="admin-bottom-nav" aria-label="@(isArabic ? "التنقل السريع للجوال" : "Mobile Quick Navigation")">
         <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="admin-bottom-nav-item @(IsActive("Home", "Index", "Admin"))">
             <i class='bx bx-home-alt-2'></i>
-            <span>الرئيسية</span>
+            <span>@(isArabic ? "الرئيسية" : "Home")</span>
         </a>
         <a asp-area="Admin" asp-controller="Students" asp-action="Index" class="admin-bottom-nav-item @(IsActive("Students", "Index", "Admin"))">
             <i class='bx bx-user'></i>
-            <span>الطلاب</span>
+            <span>@(isArabic ? "الطلاب" : "Students")</span>
         </a>
         <a asp-area="Admin" asp-controller="Classes" asp-action="Index" class="admin-bottom-nav-item @(IsActive("Classes", "Index", "Admin"))">
             <i class='bx bx-group'></i>
-            <span>الحلقات</span>
+            <span>@(isArabic ? "الحلقات" : "Classes")</span>
         </a>
         <a asp-area="Admin" asp-controller="Reports" asp-action="Daily" class="admin-bottom-nav-item @(IsActive("Reports", "Daily", "Admin"))">
             <i class='bx bx-calendar-event'></i>
-            <span>التقارير</span>
+            <span>@(isArabic ? "التقارير" : "Reports")</span>
         </a>
-        <button type="button" class="admin-bottom-nav-item" id="bottomNavMenuToggle" aria-label="المزيد من الخيارات">
+        <button type="button" class="admin-bottom-nav-item" id="bottomNavMenuToggle" aria-label="@(isArabic ? "المزيد من الخيارات" : "More options")">
             <i class='bx bx-grid-alt'></i>
-            <span>المزيد</span>
+            <span>@(isArabic ? "المزيد" : "More")</span>
         </button>
     </nav>
 
-<script src="~/lib/jquery/dist/jquery.min.js" asp-append-version="true"></script>
-<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
-<script src="~/js/site.js" asp-append-version="true"></script>
-<script src="~/js/admin-layout.js" asp-append-version="true"></script>
-<script src="~/js/languageSwitcher.js" asp-append-version="true"></script>
-@if (ViewData["UseSelect2"] != null && (bool)ViewData["UseSelect2"])
-{
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-}
+    <script src="~/lib/jquery/dist/jquery.min.js" asp-append-version="true"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/admin-layout.js" asp-append-version="true"></script>
+    <script src="~/js/languageSwitcher.js" asp-append-version="true"></script>
+    <script src="~/js/admin/admin-ui.js" asp-append-version="true"></script>
+    @if (useSelect2)
+    {
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    }
 
     @RenderSection("Scripts", required: false)
 

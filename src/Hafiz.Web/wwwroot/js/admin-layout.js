@@ -40,7 +40,7 @@ if (sidebar && sidebarOverlay) {
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      if (window.innerWidth > 992) {
+      if (window.innerWidth > 1024) {
         sidebar.classList.remove('active');
         sidebarOverlay.classList.remove('active');
         document.body.style.overflow = '';
@@ -61,7 +61,7 @@ if (sidebar && sidebarOverlay) {
 
       // Don't close on logout button in some cases, but close on nav links
       if (
-        window.innerWidth <= 992 &&
+        window.innerWidth <= 1024 &&
         !link.classList.contains('logout') &&
         !isLanguageToggle &&
         !isLanguageMenu
