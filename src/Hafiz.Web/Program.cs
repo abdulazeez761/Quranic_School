@@ -22,6 +22,9 @@ builder.Services.AddInfrastructure(builder.Configuration);
 // Scheduled daily database backup → Google Drive
 builder.Services.AddHostedService<Hafiz.Web.BackgroundServices.DailyBackupService>();
 
+// Scheduled daily check → auto-archive inactive students per institute settings
+builder.Services.AddHostedService<Hafiz.Web.BackgroundServices.InactiveStudentArchiverService>();
+
 var app = builder.Build();
 app.UseHafizMiddlewares();
 
@@ -38,9 +41,11 @@ using (var scope = app.Services.CreateScope())
     await Hafiz.Infrastructure.Data.Sanad.RiwayatSeed.SeedAsync(context);
 
     var certificateTemplates = scope.ServiceProvider.GetRequiredService<Hafiz.Application.Interfaces.Services.ICertificateTemplateService>();
+    var instituteSettings = scope.ServiceProvider.GetRequiredService<Hafiz.Application.Interfaces.Services.IInstituteSettingsService>();
     foreach (var institute in context.Institutes.ToList())
     {
         await certificateTemplates.SeedDefaultTemplatesForInstituteAsync(institute.Id);
+        await instituteSettings.EnsureExistsAsync(institute.Id);
     }
 
     if (!context.Users.Any(u => u.Role == Hafiz.Models.UserRole.SuperAdmin))

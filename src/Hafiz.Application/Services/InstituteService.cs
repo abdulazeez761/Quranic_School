@@ -15,18 +15,21 @@ namespace Hafiz.Services
         private readonly IUserRepository _userRepository;
         private readonly IPasswordHasher _passwordHasher;
         private readonly ICertificateTemplateService _certificateTemplates;
+        private readonly IInstituteSettingsService _instituteSettingsService;
 
         public InstituteService(
             IInstituteRepository instituteRepository,
             IUserRepository userRepository,
             IPasswordHasher passwordHasher,
-            ICertificateTemplateService certificateTemplates
+            ICertificateTemplateService certificateTemplates,
+            IInstituteSettingsService instituteSettingsService
         )
         {
             _instituteRepository = instituteRepository;
             _userRepository = userRepository;
             _passwordHasher = passwordHasher;
             _certificateTemplates = certificateTemplates;
+            _instituteSettingsService = instituteSettingsService;
         }
 
         public Task<List<Institute>> GetAllAsync()
@@ -55,6 +58,7 @@ namespace Hafiz.Services
             };
             var createdInstitute = await _instituteRepository.CreateAsync(institute);
             await _certificateTemplates.SeedDefaultTemplatesForInstituteAsync(createdInstitute.Id);
+            await _instituteSettingsService.EnsureExistsAsync(createdInstitute.Id);
             return createdInstitute;
         }
 

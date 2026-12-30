@@ -24,6 +24,7 @@ namespace Hafiz.Web.Extensions
         )
         {
             services.AddHttpContextAccessor();
+            services.AddMemoryCache();
             services.AddScoped<IUserTimeProvider, UserTimeProvider>();
 
             services

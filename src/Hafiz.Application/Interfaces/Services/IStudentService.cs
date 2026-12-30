@@ -47,5 +47,6 @@ namespace Hafiz.Services.Interfaces
         public Task<IEnumerable<Student>> GetArchivedByInstituteAsync(Guid instituteId);
         public Task<IEnumerable<Student>> GetArchivedAsync();
         public Task<(int activeCount, int archivedCount)> GetCountsAsync(Guid? instituteId = null);
+        public Task<int> GetAutoArchivedCountAsync(Guid? instituteId = null);
     }
 }

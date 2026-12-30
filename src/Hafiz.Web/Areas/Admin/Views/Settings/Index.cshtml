@@ -1,0 +1,456 @@
+@model Hafiz.Web.Models.InstituteSettingsViewModel
+@{
+    ViewData["Title"] = "إعدادات المركز";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .settings-container {
+        max-width: 920px;
+        margin: 0 auto;
+    }
+
+    .settings-switch-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--space-md);
+        padding: var(--space-md);
+        border: 1px solid var(--border-light, #e5e7eb);
+        border-radius: var(--radius-md, 10px);
+        background: var(--bg-soft, #f9fafb);
+    }
+
+    .settings-toggle {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 28px;
+        flex-shrink: 0;
+    }
+
+    .settings-toggle input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .settings-toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background-color: #cbd5e1;
+        transition: 0.25s;
+        border-radius: 999px;
+    }
+
+    .settings-toggle-slider::before {
+        position: absolute;
+        content: "";
+        height: 22px;
+        width: 22px;
+        right: 3px;
+        bottom: 3px;
+        background-color: #fff;
+        transition: 0.25s;
+        border-radius: 50%;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .settings-toggle input:checked + .settings-toggle-slider {
+        background-color: var(--primary-green, #198754);
+    }
+
+    .settings-toggle input:checked + .settings-toggle-slider::before {
+        transform: translateX(-22px);
+    }
+
+    .preset-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .preset-pill {
+        border: 1px solid var(--border-light, #d1d5db);
+        background: #fff;
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+    .preset-pill:hover,
+    .preset-pill.active {
+        border-color: var(--primary-green, #198754);
+        background: rgba(25, 135, 84, 0.1);
+        color: var(--primary-green, #198754);
+        font-weight: 600;
+    }
+
+    .settings-checkbox-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+        border: 1px solid var(--border-light, #e5e7eb);
+        border-radius: var(--radius-md, 10px);
+        cursor: pointer;
+    }
+
+    .settings-checkbox-card input[type="checkbox"] {
+        margin-top: 4px;
+        width: 18px;
+        height: 18px;
+        accent-color: var(--primary-green, #198754);
+        flex-shrink: 0;
+    }
+
+    .settings-meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+        font-size: 0.875rem;
+        color: var(--text-medium, #6b7280);
+        padding: 10px 14px;
+        background: var(--bg-soft, #f9fafb);
+        border-radius: var(--radius-sm, 8px);
+    }
+
+    .preview-panel {
+        display: none;
+        margin-top: var(--space-lg);
+        border: 1px solid var(--border-light, #e5e7eb);
+        border-radius: var(--radius-md, 10px);
+        overflow: hidden;
+    }
+
+    .preview-panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        background: var(--bg-soft, #f8fafc);
+        border-bottom: 1px solid var(--border-light, #e5e7eb);
+        font-weight: 600;
+    }
+
+    .preview-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+
+    .preview-table th,
+    .preview-table td {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border-light, #f1f5f9);
+        text-align: right;
+    }
+
+    .preview-table th {
+        background: #fff;
+        color: var(--text-medium, #6b7280);
+        font-weight: 600;
+    }
+</style>
+
+<div class="settings-container">
+    <!-- Alerts -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success mb-md d-flex align-center gap-sm">
+            <i class='bx bx-check-circle' style="font-size: 1.25rem;"></i>
+            <span>@TempData["SuccessMessage"]</span>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger mb-md d-flex align-center gap-sm">
+            <i class='bx bx-error-circle' style="font-size: 1.25rem;"></i>
+            <span>@TempData["ErrorMessage"]</span>
+        </div>
+    }
+
+    <!-- Page Header -->
+    <div class="d-flex justify-between align-center mb-lg flex-wrap gap-md">
+        <div>
+            <h2 class="section-title mb-xs" style="display: flex; align-items: center; gap: 8px;">
+                <i class='bx bx-cog' style="color: var(--primary-green);"></i>
+                <span>إعدادات المركز</span>
+            </h2>
+            <p class="text-medium" style="margin: 0;">
+                تخصيص قواعد العمل والأتمتة الخاصة بمركزك بشكل مستقل.
+            </p>
+        </div>
+    </div>
+
+    <!-- Section: Student Inactivity Auto-Archive -->
+    <div class="card card-standard mb-lg">
+        <div class="card-header d-flex justify-between align-center flex-wrap gap-sm">
+            <h3 class="card-title" style="display: flex; align-items: center; gap: 8px; margin: 0;">
+                <i class='bx bx-user-x' style="color: var(--primary-green);"></i>
+                <span>أرشفة الطلاب غير النشطين تلقائياً</span>
+            </h3>
+            <span class="record-badge @(Model.StudentInactivity.AutoArchiveEnabled ? "record-badge--green" : "record-badge--archived")">
+                <i class='bx @(Model.StudentInactivity.AutoArchiveEnabled ? "bx-check-circle" : "bx-pause-circle")'></i>
+                <span>@(Model.StudentInactivity.AutoArchiveEnabled ? "مفعّل" : "متوقف")</span>
+            </span>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="UpdateStudentInactivity" method="post" id="inactivitySettingsForm">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-md" role="alert"></div>
+
+                <!-- Enable/Disable Switch -->
+                <div class="settings-switch-row mb-md">
+                    <div>
+                        <label for="autoArchiveSwitch" style="font-weight: 600; display: block; margin-bottom: 4px; cursor: pointer;">
+                            تفعيل الأرشفة التلقائية اليومية
+                        </label>
+                        <p class="text-medium" style="margin: 0; font-size: 0.875rem;">
+                            عند التفعيل، يفحص النظام الطلاب يومياً؛ وأي طالب يتجاوز مدة عدم النشاط يتم إزالته من جميع الحلقات ونقله إلى الأرشيف.
+                        </p>
+                    </div>
+                    <label class="settings-toggle" aria-label="تفعيل الأرشفة التلقائية">
+                        <input asp-for="StudentInactivity.AutoArchiveEnabled" id="autoArchiveSwitch" type="checkbox" />
+                        <span class="settings-toggle-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Threshold Days -->
+                <div class="form-group mb-md">
+                    <label asp-for="StudentInactivity.ThresholdDays" class="form-label" style="font-weight: 600;">
+                        مدة عدم النشاط بالأيام <span class="text-danger">*</span>
+                    </label>
+                    <input asp-for="StudentInactivity.ThresholdDays"
+                           id="thresholdDaysInput"
+                           type="number"
+                           min="7"
+                           max="365"
+                           class="form-input"
+                           style="max-width: 220px;"
+                           required />
+                    <span asp-validation-for="StudentInactivity.ThresholdDays" class="form-error text-danger" style="font-size: var(--font-size-xs);"></span>
+                    <div class="preset-pills" aria-label="مدد مقترحة">
+                        <button type="button" class="preset-pill" data-days="14">14 يوماً (أسبوعان)</button>
+                        <button type="button" class="preset-pill" data-days="30">30 يوماً (شهر)</button>
+                        <button type="button" class="preset-pill" data-days="60">60 يوماً (شهران)</button>
+                        <button type="button" class="preset-pill" data-days="90">90 يوماً (3 أشهر)</button>
+                    </div>
+                </div>
+
+                <!-- Rules -->
+                <div class="d-flex flex-column gap-sm mb-md" style="display: flex; flex-direction: column; gap: 10px;">
+                    <label class="settings-checkbox-card">
+                        <input asp-for="StudentInactivity.CountExcusedAsActive" id="countExcusedInput" type="checkbox" />
+                        <div>
+                            <div style="font-weight: 600;">اعتبار الغياب بعذر نشاطاً</div>
+                            <div class="text-medium" style="font-size: 0.85rem;">
+                                عند التفعيل، لن يُعدّ الطالب منقطعاً إذا كان لديه غياب بعذر خلال المدة المحددة (الحضور والتأخر يُعدّان نشاطاً دائماً).
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="settings-checkbox-card">
+                        <input asp-for="StudentInactivity.RequireRecordedAbsence" id="requireAbsenceInput" type="checkbox" />
+                        <div>
+                            <div style="font-weight: 600;">اشتراط وجود غياب مسجّل خلال المدة (حماية أيام العطل)</div>
+                            <div class="text-medium" style="font-size: 0.85rem;">
+                                يمنع أرشفة الطلاب خلال الإجازات أو العطل الرسمية التي لا يُسجَّل فيها حضور أو غياب في المركز.
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Grace Period Note -->
+                <div class="alert alert-info mb-md d-flex align-center gap-sm" style="font-size: 0.875rem;">
+                    <i class='bx bx-shield-quarter' style="font-size: 1.25rem; flex-shrink: 0;"></i>
+                    <span>
+                        الطلاب المسجَّلون حديثاً أو المستعادون من الأرشيف يحصلون تلقائياً على فترة سماح كاملة تساوي مدة عدم النشاط قبل شمولهم بالأرشفة.
+                    </span>
+                </div>
+
+                <!-- Metadata -->
+                <div class="settings-meta-bar mb-lg">
+                    <span>
+                        <i class='bx bx-time-five'></i>
+                        آخر تشغيل للأرشفة التلقائية:
+                        <strong>@(Model.LastAutoArchiveRunAtLocal.HasValue ? Model.LastAutoArchiveRunAtLocal.Value.ToString("yyyy-MM-dd HH:mm") : "لم يتم التشغيل بعد")</strong>
+                    </span>
+                    @if (Model.UpdatedAtLocal.HasValue)
+                    {
+                        <span>
+                            <i class='bx bx-edit-alt'></i>
+                            آخر تحديث للإعدادات:
+                            <strong>@Model.UpdatedAtLocal.Value.ToString("yyyy-MM-dd HH:mm")</strong>
+                        </span>
+                    }
+                </div>
+
+                <!-- Actions -->
+                <div class="d-flex justify-between align-center flex-wrap gap-sm border-top pt-md">
+                    <div class="d-flex gap-sm flex-wrap">
+                        <button type="submit" class="btn btn-primary">
+                            <i class='bx bx-check'></i>
+                            <span>حفظ الإعدادات</span>
+                        </button>
+                        <button type="button" class="btn btn-outline" id="previewBtn">
+                            <i class='bx bx-show'></i>
+                            <span>معاينة الطلاب المتأثرين</span>
+                        </button>
+                    </div>
+                    <a asp-area="Admin"
+                       asp-controller="Students"
+                       asp-action="Index"
+                       asp-route-archived="true"
+                       asp-route-archiveReason="@Hafiz.Domain.Enums.StudentArchiveReason.AutoInactive"
+                       class="btn btn-outline">
+                        <i class='bx bx-archive'></i>
+                        <span>عرض الطلاب المؤرشفين تلقائياً (@Model.AutoArchivedStudentsCount)</span>
+                    </a>
+                </div>
+            </form>
+
+            <!-- Manual Run Form (separate POST to keep actions isolated) -->
+            <div class="mt-md pt-md border-top d-flex justify-between align-center flex-wrap gap-sm">
+                <div class="text-medium" style="font-size: 0.85rem;">
+                    يمكنك تشغيل الفحص والأرشفة الآن مباشرةً وفق الإعدادات المحفوظة دون انتظار التوقيت اليومي.
+                </div>
+                <form asp-action="RunInactivityArchiveNow"
+                      method="post"
+                      onsubmit="return confirm('سيتم إزالة الطلاب غير النشطين (وفق الإعدادات المحفوظة) من جميع الحلقات ونقلهم إلى الأرشيف. هل تريد المتابعة؟');">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline btn-sm" style="border-color: var(--warning, #d97706); color: var(--warning, #d97706);">
+                        <i class='bx bx-play-circle'></i>
+                        <span>تشغيل الأرشفة الآن</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Live Preview Results -->
+            <div class="preview-panel" id="previewPanel">
+                <div class="preview-panel-header">
+                    <span id="previewTitle">الطلاب المطابقون لمعايير عدم النشاط</span>
+                    <button type="button" class="btn btn-outline btn-sm" id="closePreviewBtn">
+                        <i class='bx bx-x'></i>
+                    </button>
+                </div>
+                <div id="previewBody" style="padding: 12px 16px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const thresholdInput = document.getElementById('thresholdDaysInput');
+            const countExcusedInput = document.getElementById('countExcusedInput');
+            const requireAbsenceInput = document.getElementById('requireAbsenceInput');
+            const presetPills = document.querySelectorAll('.preset-pill');
+            const previewBtn = document.getElementById('previewBtn');
+            const previewPanel = document.getElementById('previewPanel');
+            const previewTitle = document.getElementById('previewTitle');
+            const previewBody = document.getElementById('previewBody');
+            const closePreviewBtn = document.getElementById('closePreviewBtn');
+
+            function syncPresetPills() {
+                const current = parseInt(thresholdInput.value, 10);
+                presetPills.forEach(pill => {
+                    const days = parseInt(pill.dataset.days, 10);
+                    pill.classList.toggle('active', days === current);
+                });
+            }
+
+            presetPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    thresholdInput.value = pill.dataset.days;
+                    syncPresetPills();
+                });
+            });
+
+            thresholdInput.addEventListener('input', syncPresetPills);
+            syncPresetPills();
+
+            closePreviewBtn.addEventListener('click', () => {
+                previewPanel.style.display = 'none';
+            });
+
+            previewBtn.addEventListener('click', async () => {
+                const days = parseInt(thresholdInput.value, 10) || 30;
+                const countExcused = countExcusedInput.checked;
+                const requireAbsence = requireAbsenceInput.checked;
+
+                previewBtn.disabled = true;
+                previewPanel.style.display = 'block';
+                previewTitle.textContent = 'جاري فحص الطلاب...';
+                previewBody.innerHTML = '<div class="text-medium">يرجى الانتظار...</div>';
+
+                try {
+                    const url = `@Url.Action("PreviewInactiveStudents", "Settings", new { area = "Admin" })`
+                        + `?thresholdDays=${encodeURIComponent(days)}`
+                        + `&countExcusedAsActive=${encodeURIComponent(countExcused)}`
+                        + `&requireRecordedAbsence=${encodeURIComponent(requireAbsence)}`;
+
+                    const response = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                    if (!response.ok) throw new Error('Request failed');
+
+                    const data = await response.json();
+                    previewTitle.textContent = `الطلاب المتأثرون (${data.count} طالب)`;
+
+                    if (!data.students || data.students.length === 0) {
+                        previewBody.innerHTML = '<div class="alert alert-success" style="margin: 0;">لا يوجد طلاب غير نشطين مطابقون لهذه المعايير حالياً.</div>';
+                        return;
+                    }
+
+                    const rows = data.students.map(s => {
+                        const classesText = s.classes && s.classes.length > 0
+                            ? s.classes.map(escapeHtml).join('، ')
+                            : '<span class="text-medium">بدون حلقات</span>';
+                        const lastActive = s.lastActiveDate
+                            ? escapeHtml(s.lastActiveDate)
+                            : '<span class="text-medium">لا يوجد حضور مسجّل</span>';
+
+                        return `<tr>
+                            <td><strong>${escapeHtml(s.fullName)}</strong></td>
+                            <td>${classesText}</td>
+                            <td>${lastActive}</td>
+                            <td>${escapeHtml(s.createdAt)}</td>
+                        </tr>`;
+                    }).join('');
+
+                    previewBody.innerHTML = `
+                        <div style="overflow-x: auto;">
+                            <table class="preview-table">
+                                <thead>
+                                    <tr>
+                                        <th>اسم الطالب</th>
+                                        <th>الحلقات التي سيُزال منها</th>
+                                        <th>آخر حضور نشط</th>
+                                        <th>تاريخ التسجيل</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rows}</tbody>
+                            </table>
+                        </div>`;
+                } catch (err) {
+                    previewTitle.textContent = 'تعذر تحميل المعاينة';
+                    previewBody.innerHTML = '<div class="alert alert-danger" style="margin: 0;">حدث خطأ أثناء جلب قائمة الطلاب. حاول مرة أخرى.</div>';
+                } finally {
+                    previewBtn.disabled = false;
+                }
+            });
+
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text ?? '';
+                return div.innerHTML;
+            }
+        });
+    </script>
+}

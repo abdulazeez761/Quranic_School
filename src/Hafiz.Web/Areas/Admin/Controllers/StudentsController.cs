@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Hafiz.Application.Common;
 using Hafiz.Application.Extensions;
 using Hafiz.Common.Helper;
+using Hafiz.Domain.Enums;
 using Hafiz.DTOs;
 using Hafiz.DTOs.Student;
 using Hafiz.Models;
@@ -62,12 +63,18 @@ namespace Hafiz.Areas.Admin.Controllers
         [HttpGet]
         public async Task<IActionResult> Index(
             bool archived = false,
+            StudentArchiveReason? archiveReason = null,
             int page = 1,
             int pageSize = 12,
             string? search = null,
             Guid? classId = null
         )
         {
+            if (archiveReason.HasValue)
+            {
+                archived = true;
+            }
+
             var instituteId = GetInstituteId();
             IEnumerable<StudentModel> students;
 
@@ -76,6 +83,11 @@ namespace Hafiz.Areas.Admin.Controllers
                 students = instituteId.HasValue
                     ? await _studentService.GetArchivedByInstituteAsync(instituteId.Value)
                     : await _studentService.GetArchivedAsync();
+
+                if (archiveReason.HasValue)
+                {
+                    students = students.Where(s => s.ArchiveReason == archiveReason.Value);
+                }
             }
             else
             {
@@ -146,9 +158,12 @@ namespace Hafiz.Areas.Admin.Controllers
             var pagedStudents = filtered.ToPagedResult(page, pageSize);
 
             var (activeCount, archivedCount) = await _studentService.GetCountsAsync(instituteId);
+            var autoArchivedCount = await _studentService.GetAutoArchivedCountAsync(instituteId);
             ViewBag.IsArchived = archived;
+            ViewBag.ArchiveReason = archiveReason;
             ViewBag.ActiveCount = activeCount;
             ViewBag.ArchivedCount = archivedCount;
+            ViewBag.AutoArchivedCount = autoArchivedCount;
             ViewBag.Search = search;
             ViewBag.ClassId = classId;
 

@@ -30,6 +30,8 @@ namespace Hafiz.Application.Extensions
             services.AddScoped<ICertificateTemplateService, CertificateTemplateService>();
             services.AddScoped<ICertificateIssuanceService, CertificateIssuanceService>();
             services.AddScoped<IMatnReferenceService, MatnReferenceService>();
+            services.AddScoped<IInstituteSettingsService, InstituteSettingsService>();
+            services.AddScoped<IStudentInactivityService, StudentInactivityService>();
 
             // Sanad & Ijaza Services
             services.AddScoped<IQuranRiwayaService, QuranRiwayaService>();

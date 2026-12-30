@@ -173,6 +173,19 @@
                             <span>@Localizer["Teacher_Attendance"]</span>
                         </a>
                     </li>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <!-- المجموعة 6: إعدادات المركز -->
+                        <li class="sidebar-nav-group-title">إعدادات المركز</li>
+                        <li class="@IsActive("Settings", "Index", "Admin")">
+                            <a asp-area="Admin" asp-controller="Settings" asp-action="Index"
+                                   aria-current="@(IsActive("Settings", "Index", "Admin") == "active" ? "page" : "")">
+                                <i class='bx bx-cog' aria-hidden="true"></i>
+                                <span>الإعدادات</span>
+                            </a>
+                        </li>
+                    }
                 </ul>
 
                 <div class="sidebar-footer">

@@ -48,6 +48,7 @@ namespace Hafiz.Repositories.Interfaces
         Task<IEnumerable<Student>> GetArchivedByInstituteAsync(Guid instituteId);
         Task<IEnumerable<Student>> GetArchivedAsync();
         Task<(int activeCount, int archivedCount)> GetCountsAsync(Guid? instituteId = null);
+        Task<int> GetAutoArchivedCountAsync(Guid? instituteId = null);
         Task<List<InactiveStudentPreviewDto>> GetInactiveStudentsPreviewAsync(
             Guid instituteId,
             StudentInactivitySettings settings,

@@ -353,5 +353,10 @@ namespace Hafiz.Services
         {
             return _studentRepository.GetCountsAsync(instituteId);
         }
+
+        public Task<int> GetAutoArchivedCountAsync(Guid? instituteId = null)
+        {
+            return _studentRepository.GetAutoArchivedCountAsync(instituteId);
+        }
     }
 }

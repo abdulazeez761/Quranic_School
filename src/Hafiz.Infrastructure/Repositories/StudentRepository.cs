@@ -394,6 +394,20 @@ namespace Hafiz.Repositories
             return (activeCount, archivedCount);
         }
 
+        public async Task<int> GetAutoArchivedCountAsync(Guid? instituteId = null)
+        {
+            var query = _context
+                .Students.IgnoreQueryFilters()
+                .Where(s => s.IsDeleted && s.ArchiveReason == StudentArchiveReason.AutoInactive);
+
+            if (instituteId.HasValue)
+            {
+                query = query.Where(s => s.StudentInfo.InstituteId == instituteId.Value);
+            }
+
+            return await query.CountAsync();
+        }
+
         private IQueryable<Student> BuildInactiveStudentsQuery(
             Guid instituteId,
             StudentInactivitySettings settings
