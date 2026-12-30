@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Hafiz.Domain.Common;
+using Hafiz.Domain.Enums;
 using Hafiz.Models.enums;
 
 namespace Hafiz.Models
@@ -57,12 +58,19 @@ namespace Hafiz.Models
             new List<StudentAttendance>();
 
         public ICollection<WirdAssignment> wirds { get; set; } = new List<WirdAssignment>();
-        public ICollection<Hafiz.Domain.Entities.StudentSanadTrack> SanadTracks { get; set; } = new List<Hafiz.Domain.Entities.StudentSanadTrack>();
-        public ICollection<Hafiz.Domain.Entities.StudentSanad> Sanads { get; set; } = new List<Hafiz.Domain.Entities.StudentSanad>();
+        public ICollection<Hafiz.Domain.Entities.StudentSanadTrack> SanadTracks { get; set; } =
+            new List<Hafiz.Domain.Entities.StudentSanadTrack>();
+        public ICollection<Hafiz.Domain.Entities.StudentSanad> Sanads { get; set; } =
+            new List<Hafiz.Domain.Entities.StudentSanad>();
 
         // Implementation of ISoftDeletable
+
         public bool IsDeleted { get; set; } = false;
         public DateTime? DeletedAt { get; set; }
         public Guid? DeletedBy { get; set; }
+
+        // this field prevent the loop of auto archiving ex: if the student last wird was 2mths ago and he is back the system will re archive it auto rearchive it again
+        public DateTime? RestoredAt { get; set; }
+        public StudentArchiveReason? ArchiveReason { get; set; }
     }
 }

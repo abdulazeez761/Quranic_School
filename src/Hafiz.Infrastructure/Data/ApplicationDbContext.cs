@@ -32,6 +32,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<CertificateTemplateVersion> CertificateTemplateVersions { get; set; }
     public DbSet<Certificate> Certificates { get; set; }
     public DbSet<CertificateAuditLog> CertificateAuditLogs { get; set; }
+    public DbSet<InstituteSettings> InstituteSettings { get; set; }
 
     // Sanad & Ijaza System
     public DbSet<QuranRiwaya> QuranRiwayas { get; set; }
@@ -172,7 +173,12 @@ public class ApplicationDbContext : DbContext
         // High-performance composite index for latest-wird and historical queries
         modelBuilder
             .Entity<WirdAssignment>()
-            .HasIndex(w => new { w.StudentId, w.Type, w.AssignedDate })
+            .HasIndex(w => new
+            {
+                w.StudentId,
+                w.Type,
+                w.AssignedDate,
+            })
             .HasDatabaseName("IX_WirdAssignments_Student_Type_Date");
 
         //parent --> student
@@ -276,28 +282,31 @@ public class ApplicationDbContext : DbContext
             .OnDelete(DeleteBehavior.SetNull);
 
         // StudentMatnProgress configurations
-        modelBuilder
-            .Entity<StudentMatnProgress>(entity =>
-            {
-                entity.HasOne(smp => smp.Student)
-                    .WithMany()
-                    .HasForeignKey(smp => smp.StudentId)
-                    .OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<StudentMatnProgress>(entity =>
+        {
+            entity
+                .HasOne(smp => smp.Student)
+                .WithMany()
+                .HasForeignKey(smp => smp.StudentId)
+                .OnDelete(DeleteBehavior.Cascade);
 
-                entity.HasOne(smp => smp.Matn)
-                    .WithMany()
-                    .HasForeignKey(smp => smp.MatnId)
-                    .OnDelete(DeleteBehavior.Restrict);
+            entity
+                .HasOne(smp => smp.Matn)
+                .WithMany()
+                .HasForeignKey(smp => smp.MatnId)
+                .OnDelete(DeleteBehavior.Restrict);
 
-                entity.HasOne(smp => smp.LastUpdatedByTeacher)
-                    .WithMany()
-                    .HasForeignKey(smp => smp.LastUpdatedByTeacherId)
-                    .OnDelete(DeleteBehavior.SetNull);
+            entity
+                .HasOne(smp => smp.LastUpdatedByTeacher)
+                .WithMany()
+                .HasForeignKey(smp => smp.LastUpdatedByTeacherId)
+                .OnDelete(DeleteBehavior.SetNull);
 
-                entity.HasIndex(smp => new { smp.StudentId, smp.MatnId })
-                    .IsUnique()
-                    .HasDatabaseName("IX_StudentMatnProgresses_StudentId_MatnId");
-            });
+            entity
+                .HasIndex(smp => new { smp.StudentId, smp.MatnId })
+                .IsUnique()
+                .HasDatabaseName("IX_StudentMatnProgresses_StudentId_MatnId");
+        });
 
         // Composite Performance & Multi-Tenancy Indexes
         modelBuilder
@@ -322,7 +331,12 @@ public class ApplicationDbContext : DbContext
 
         modelBuilder
             .Entity<MatnAssignment>()
-            .HasIndex(ma => new { ma.StudentId, ma.ClassId, ma.AssignedDate })
+            .HasIndex(ma => new
+            {
+                ma.StudentId,
+                ma.ClassId,
+                ma.AssignedDate,
+            })
             .HasDatabaseName("IX_MatnAssignments_Student_Class_Date");
 
         modelBuilder
@@ -333,17 +347,25 @@ public class ApplicationDbContext : DbContext
         // Certificate Templates
         modelBuilder.Entity<CertificateTemplate>(entity =>
         {
-            entity.HasOne(ct => ct.Institute)
+            entity
+                .HasOne(ct => ct.Institute)
                 .WithMany()
                 .HasForeignKey(ct => ct.InstituteId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasMany(ct => ct.Versions)
+            entity
+                .HasMany(ct => ct.Versions)
                 .WithOne(v => v.Template)
                 .HasForeignKey(v => v.TemplateId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            entity.HasIndex(ct => new { ct.InstituteId, ct.Type, ct.IsDefault })
+            entity
+                .HasIndex(ct => new
+                {
+                    ct.InstituteId,
+                    ct.Type,
+                    ct.IsDefault,
+                })
                 .IsUnique()
                 .HasFilter("[IsDefault] = 1")
                 .HasDatabaseName("IX_CertificateTemplates_Institute_Type_Default");
@@ -352,7 +374,8 @@ public class ApplicationDbContext : DbContext
         // Certificate Template Versions
         modelBuilder.Entity<CertificateTemplateVersion>(entity =>
         {
-            entity.HasIndex(v => new { v.TemplateId, v.VersionNumber })
+            entity
+                .HasIndex(v => new { v.TemplateId, v.VersionNumber })
                 .IsUnique()
                 .HasDatabaseName("IX_CertificateTemplateVersions_Template_Version");
         });
@@ -360,53 +383,64 @@ public class ApplicationDbContext : DbContext
         // Certificates
         modelBuilder.Entity<Certificate>(entity =>
         {
-            entity.HasOne(c => c.Institute)
+            entity
+                .HasOne(c => c.Institute)
                 .WithMany()
                 .HasForeignKey(c => c.InstituteId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(c => c.Student)
+            entity
+                .HasOne(c => c.Student)
                 .WithMany()
                 .HasForeignKey(c => c.StudentId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(c => c.Template)
+            entity
+                .HasOne(c => c.Template)
                 .WithMany(t => t.Certificates)
                 .HasForeignKey(c => c.TemplateId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(c => c.TemplateVersion)
+            entity
+                .HasOne(c => c.TemplateVersion)
                 .WithMany()
                 .HasForeignKey(c => c.TemplateVersionId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasIndex(c => c.VerificationToken)
+            entity
+                .HasIndex(c => c.VerificationToken)
                 .IsUnique()
                 .HasDatabaseName("IX_Certificates_VerificationToken");
 
-            entity.HasIndex(c => new { c.InstituteId, c.CertificateNumber })
+            entity
+                .HasIndex(c => new { c.InstituteId, c.CertificateNumber })
                 .IsUnique()
                 .HasDatabaseName("IX_Certificates_Institute_CertNumber");
 
-            entity.HasIndex(c => new { c.StudentId, c.Type })
+            entity
+                .HasIndex(c => new { c.StudentId, c.Type })
                 .HasDatabaseName("IX_Certificates_Student_Type");
 
-            entity.HasIndex(c => c.SourceEntityId)
+            entity
+                .HasIndex(c => c.SourceEntityId)
                 .HasDatabaseName("IX_Certificates_SourceEntityId");
         });
 
         // Certificate Audit Logs
         modelBuilder.Entity<CertificateAuditLog>(entity =>
         {
-            entity.HasOne(al => al.Institute)
+            entity
+                .HasOne(al => al.Institute)
                 .WithMany()
                 .HasForeignKey(al => al.InstituteId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasIndex(al => new { al.InstituteId, al.EntityId })
+            entity
+                .HasIndex(al => new { al.InstituteId, al.EntityId })
                 .HasDatabaseName("IX_CertificateAuditLogs_Institute_Entity");
 
-            entity.HasIndex(al => al.PerformedAt)
+            entity
+                .HasIndex(al => al.PerformedAt)
                 .HasDatabaseName("IX_CertificateAuditLogs_PerformedAt");
         });
 
@@ -417,39 +451,52 @@ public class ApplicationDbContext : DbContext
         // QuranRiwaya
         modelBuilder.Entity<QuranRiwaya>(entity =>
         {
-            entity.HasOne(r => r.Institute)
+            entity
+                .HasOne(r => r.Institute)
                 .WithMany()
                 .HasForeignKey(r => r.InstituteId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasIndex(r => new { r.InstituteId, r.Qiraah, r.Rawi, r.Tariq })
+            entity
+                .HasIndex(r => new
+                {
+                    r.InstituteId,
+                    r.Qiraah,
+                    r.Rawi,
+                    r.Tariq,
+                })
                 .HasDatabaseName("IX_QuranRiwayas_RiwayaComposite");
         });
 
         // SanadChain
         modelBuilder.Entity<SanadChain>(entity =>
         {
-            entity.HasOne(c => c.Institute)
+            entity
+                .HasOne(c => c.Institute)
                 .WithMany()
                 .HasForeignKey(c => c.InstituteId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(c => c.Teacher)
+            entity
+                .HasOne(c => c.Teacher)
                 .WithMany(t => t.SanadChains)
                 .HasForeignKey(c => c.TeacherId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(c => c.Riwaya)
+            entity
+                .HasOne(c => c.Riwaya)
                 .WithMany(r => r.SanadChains)
                 .HasForeignKey(c => c.RiwayaId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(c => c.VerifiedByUser)
+            entity
+                .HasOne(c => c.VerifiedByUser)
                 .WithMany()
                 .HasForeignKey(c => c.VerifiedBy)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasMany(c => c.Links)
+            entity
+                .HasMany(c => c.Links)
                 .WithOne(l => l.SanadChain)
                 .HasForeignKey(l => l.SanadChainId)
                 .OnDelete(DeleteBehavior.Cascade);
@@ -458,7 +505,8 @@ public class ApplicationDbContext : DbContext
         // SanadChainLink
         modelBuilder.Entity<SanadChainLink>(entity =>
         {
-            entity.HasIndex(l => new { l.SanadChainId, l.Order })
+            entity
+                .HasIndex(l => new { l.SanadChainId, l.Order })
                 .IsUnique()
                 .HasDatabaseName("IX_SanadChainLinks_Chain_Order");
         });
@@ -466,32 +514,38 @@ public class ApplicationDbContext : DbContext
         // StudentSanadTrack
         modelBuilder.Entity<StudentSanadTrack>(entity =>
         {
-            entity.HasOne(t => t.Institute)
+            entity
+                .HasOne(t => t.Institute)
                 .WithMany()
                 .HasForeignKey(t => t.InstituteId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(t => t.Student)
+            entity
+                .HasOne(t => t.Student)
                 .WithMany(s => s.SanadTracks)
                 .HasForeignKey(t => t.StudentId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(t => t.Class)
+            entity
+                .HasOne(t => t.Class)
                 .WithMany()
                 .HasForeignKey(t => t.ClassId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(t => t.MujizTeacher)
+            entity
+                .HasOne(t => t.MujizTeacher)
                 .WithMany()
                 .HasForeignKey(t => t.MujizTeacherId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(t => t.Riwaya)
+            entity
+                .HasOne(t => t.Riwaya)
                 .WithMany(r => r.Tracks)
                 .HasForeignKey(t => t.RiwayaId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(t => t.IntendedChain)
+            entity
+                .HasOne(t => t.IntendedChain)
                 .WithMany()
                 .HasForeignKey(t => t.IntendedChainId)
                 .OnDelete(DeleteBehavior.Restrict);
@@ -500,7 +554,13 @@ public class ApplicationDbContext : DbContext
             entity.Property(t => t.CompletedPages).HasPrecision(6, 2);
 
             // One open track per (Student, Riwaya, TrackType). Open means Active (1), Paused (2), ReadyForFinalExam (3)
-            entity.HasIndex(t => new { t.StudentId, t.RiwayaId, t.TrackType })
+            entity
+                .HasIndex(t => new
+                {
+                    t.StudentId,
+                    t.RiwayaId,
+                    t.TrackType,
+                })
                 .HasFilter("[IsDeleted] = 0 AND [Status] IN (1, 2, 3)")
                 .IsUnique()
                 .HasDatabaseName("IX_StudentSanadTracks_OpenTrack");
@@ -509,22 +569,26 @@ public class ApplicationDbContext : DbContext
         // SanadSession
         modelBuilder.Entity<SanadSession>(entity =>
         {
-            entity.HasOne(s => s.Track)
+            entity
+                .HasOne(s => s.Track)
                 .WithMany(t => t.Sessions)
                 .HasForeignKey(s => s.TrackId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            entity.HasOne(s => s.Student)
+            entity
+                .HasOne(s => s.Student)
                 .WithMany()
                 .HasForeignKey(s => s.StudentId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(s => s.Class)
+            entity
+                .HasOne(s => s.Class)
                 .WithMany()
                 .HasForeignKey(s => s.ClassId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(s => s.Teacher)
+            entity
+                .HasOne(s => s.Teacher)
                 .WithMany()
                 .HasForeignKey(s => s.TeacherId)
                 .OnDelete(DeleteBehavior.Restrict);
@@ -532,22 +596,26 @@ public class ApplicationDbContext : DbContext
             entity.Property(s => s.Amount).HasPrecision(6, 2);
             entity.Property(s => s.EquivalentPages).HasPrecision(5, 2);
 
-            entity.HasIndex(s => new { s.TrackId, s.AssignedDate })
+            entity
+                .HasIndex(s => new { s.TrackId, s.AssignedDate })
                 .HasDatabaseName("IX_SanadSessions_Track_Date");
 
-            entity.HasIndex(s => new { s.ClassId, s.AssignedDate })
+            entity
+                .HasIndex(s => new { s.ClassId, s.AssignedDate })
                 .HasDatabaseName("IX_SanadSessions_Class_Date");
         });
 
         // SanadEvaluation
         modelBuilder.Entity<SanadEvaluation>(entity =>
         {
-            entity.HasOne(e => e.Track)
+            entity
+                .HasOne(e => e.Track)
                 .WithMany(t => t.Evaluations)
                 .HasForeignKey(e => e.TrackId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            entity.HasOne(e => e.ExaminerTeacher)
+            entity
+                .HasOne(e => e.ExaminerTeacher)
                 .WithMany()
                 .HasForeignKey(e => e.ExaminerTeacherId)
                 .OnDelete(DeleteBehavior.Restrict);
@@ -558,54 +626,64 @@ public class ApplicationDbContext : DbContext
         // StudentSanad
         modelBuilder.Entity<StudentSanad>(entity =>
         {
-            entity.HasOne(s => s.Institute)
+            entity
+                .HasOne(s => s.Institute)
                 .WithMany()
                 .HasForeignKey(s => s.InstituteId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(s => s.Student)
+            entity
+                .HasOne(s => s.Student)
                 .WithMany(st => st.Sanads)
                 .HasForeignKey(s => s.StudentId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(s => s.Track)
+            entity
+                .HasOne(s => s.Track)
                 .WithOne(t => t.ResultingSanad)
                 .HasForeignKey<StudentSanad>(s => s.TrackId)
                 .OnDelete(DeleteBehavior.SetNull);
 
-            entity.HasOne(s => s.Riwaya)
+            entity
+                .HasOne(s => s.Riwaya)
                 .WithMany(r => r.StudentSanads)
                 .HasForeignKey(s => s.RiwayaId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(s => s.MujizTeacher)
+            entity
+                .HasOne(s => s.MujizTeacher)
                 .WithMany()
                 .HasForeignKey(s => s.MujizTeacherId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(s => s.SanadChain)
+            entity
+                .HasOne(s => s.SanadChain)
                 .WithMany()
                 .HasForeignKey(s => s.SanadChainId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(s => s.Certificate)
+            entity
+                .HasOne(s => s.Certificate)
                 .WithMany()
                 .HasForeignKey(s => s.CertificateId)
                 .OnDelete(DeleteBehavior.SetNull);
 
-            entity.HasOne(s => s.RevokedByUser)
+            entity
+                .HasOne(s => s.RevokedByUser)
                 .WithMany()
                 .HasForeignKey(s => s.RevokedBy)
                 .OnDelete(DeleteBehavior.Restrict);
 
             entity.Property(s => s.FinalScore).HasPrecision(5, 2);
 
-            entity.HasIndex(s => s.TrackId)
+            entity
+                .HasIndex(s => s.TrackId)
                 .HasFilter("[TrackId] IS NOT NULL")
                 .IsUnique()
                 .HasDatabaseName("IX_StudentSanads_TrackId");
 
-            entity.HasIndex(s => new { s.StudentId, s.RiwayaId })
+            entity
+                .HasIndex(s => new { s.StudentId, s.RiwayaId })
                 .HasDatabaseName("IX_StudentSanads_Student_Riwaya");
         });
 
@@ -616,8 +694,43 @@ public class ApplicationDbContext : DbContext
             entity.Property(p => p.SanadEquivalentPages).HasPrecision(5, 2);
         });
 
+        // Keep query filter aligned with Institute's soft-delete filter
+        modelBuilder.Entity<InstituteSettings>().HasQueryFilter(s => !s.Institute.IsDeleted);
+        modelBuilder.Entity<InstituteSettings>(entity =>
+        {
+            entity.HasKey(s => s.InstituteId);
+
+            entity
+                .HasOne(s => s.Institute)
+                .WithOne(i => i.Settings)
+                .HasForeignKey<InstituteSettings>(s => s.InstituteId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.OwnsOne(
+                s => s.StudentInactivity,
+                owned =>
+                {
+                    owned.Property(p => p.AutoArchiveEnabled).HasDefaultValue(false);
+                    owned.Property(p => p.ThresholdDays).HasDefaultValue(30);
+                    owned.Property(p => p.CountExcusedAsActive).HasDefaultValue(true);
+                    owned.Property(p => p.RequireRecordedAbsence).HasDefaultValue(true);
+                }
+            );
+        });
+        // Composite index to make daily inactivity scans fast
+        modelBuilder
+            .Entity<StudentAttendance>()
+            .HasIndex(a => new
+            {
+                a.StudentId,
+                a.Status,
+                a.Date,
+            })
+            .HasDatabaseName("IX_StudentAttendances_Student_Status_Date");
+
         // Class DefaultRiwaya
-        modelBuilder.Entity<Class>()
+        modelBuilder
+            .Entity<Class>()
             .HasOne(c => c.DefaultRiwaya)
             .WithMany()
             .HasForeignKey(c => c.DefaultRiwayaId)

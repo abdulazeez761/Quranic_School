@@ -40,6 +40,8 @@ namespace Hafiz.Domain.Entities
         public ICollection<User> Users { get; set; } = new List<User>();
         public ICollection<Class> Classes { get; set; } = new List<Class>();
 
+        public InstituteSettings? Settings { get; set; }
+
         // Implementation of ISoftDeletable
         public bool IsDeleted { get; set; } = false;
         public DateTime? DeletedAt { get; set; }
