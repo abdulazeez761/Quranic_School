@@ -3,7 +3,13 @@
     var cultureName = System.Threading.Thread.CurrentThread.CurrentCulture.Name;
     var isArabic = cultureName.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
     var useSelect2 = ViewData["UseSelect2"] as bool? == true;
-    var pageTitle = ViewData["Title"]?.ToString();
+    var pageTitle = ViewData["Title"] switch
+    {
+        Microsoft.AspNetCore.Mvc.Localization.LocalizedHtmlString lhs => lhs.Value,
+        Microsoft.Extensions.Localization.LocalizedString ls => ls.Value,
+        string s => s,
+        var o => o?.ToString()
+    };
     var userFullName = User.Identity?.Name;
     if (string.IsNullOrWhiteSpace(userFullName))
     {
