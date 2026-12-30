@@ -693,8 +693,15 @@
   // ── 7. Safe Form Double-Submit Guard & Dismissible Alerts ────────────────
   function initFormGuards() {
     document.querySelectorAll('form[method="post"]').forEach((form) => {
-      if (form.classList.contains('delete-form') || form.classList.contains('restore-form')) return;
-      form.addEventListener('submit', function () {
+      if (
+        form.classList.contains('delete-form') ||
+        form.classList.contains('restore-form') ||
+        form.hasAttribute('data-admin-confirm')
+      ) {
+        return;
+      }
+      form.addEventListener('submit', function (e) {
+        if (e.defaultPrevented) return;
         // Respect jQuery Validate if active on the form
         if (window.jQuery && window.jQuery.fn && window.jQuery.fn.valid) {
           try {
@@ -705,7 +712,9 @@
         }
         const submitBtn = form.querySelector('button[type="submit"]:not([data-no-loading])');
         if (submitBtn && !submitBtn.disabled) {
-          setTimeout(() => setLoadingState(submitBtn, true), 0);
+          setTimeout(() => {
+            if (!e.defaultPrevented) setLoadingState(submitBtn, true);
+          }, 0);
         }
       });
     });
@@ -882,6 +891,66 @@
     }
   }
 
+  // ── 10. URL Search Hydration & '/' Quick-Search Shortcut ─────────────────
+  function initSearchShortcuts() {
+    const searchSelectors = [
+      '#studentSearch',
+      '#teacherSearch',
+      '#parentSearch',
+      '#classSearch',
+      '#drClassSearch',
+      '#certSearch',
+      '.table-search input',
+      '.matn-search-input',
+      '.sanad-search-input',
+      '#search',
+    ];
+
+    const findPageSearchInput = () => {
+      for (const sel of searchSelectors) {
+        const el = document.querySelector(sel);
+        if (el && el.offsetParent !== null) return el;
+      }
+      return null;
+    };
+
+    // Auto-apply ?search= query parameter when arriving from the Command Palette
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('search');
+      if (q && q.trim()) {
+        const searchInput = findPageSearchInput();
+        if (searchInput && !searchInput.value) {
+          searchInput.value = q.trim();
+          searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }
+    } catch {
+      /* ignore */
+    }
+
+    // Pressing '/' focuses the current page's search bar (Linear/GitHub pattern)
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (e.target?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable) {
+        return;
+      }
+      const searchInput = findPageSearchInput();
+      if (searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select?.();
+      } else {
+        const cmdTrigger = document.getElementById('cmdPaletteTrigger');
+        if (cmdTrigger) {
+          e.preventDefault();
+          cmdTrigger.click();
+        }
+      }
+    });
+  }
+
   // Expose public API
   window.AdminUI = {
     toast: showToast,
@@ -896,5 +965,6 @@
     initFormGuards();
     initRecordListEnhancements();
     initMobileUX();
+    initSearchShortcuts();
   });
 })();

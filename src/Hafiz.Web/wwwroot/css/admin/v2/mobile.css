@@ -842,6 +842,92 @@
     font-size: 15px !important;
   }
 
+  /* ── Daily Reports Stepper & Quick Wird Ranges on Phones ──────────────── */
+  body.admin-portal .dr-date-nav {
+    width: 100%;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+
+  body.admin-portal .dr-date-nav input[type='date'] {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  body.admin-portal .dr-date-step {
+    width: 42px;
+    min-width: 42px;
+    height: 44px;
+    min-height: 44px;
+    flex-shrink: 0;
+  }
+
+  body.admin-portal .dr-date-nav .btn {
+    height: 44px;
+    min-height: 44px;
+    flex-shrink: 0;
+  }
+
+  body.admin-portal .wr-quick-ranges {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 10px;
+  }
+
+  body.admin-portal .wr-quick-ranges::-webkit-scrollbar {
+    display: none;
+  }
+
+  body.admin-portal .wr-quick-ranges-label,
+  body.admin-portal .wr-range-chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  body.admin-portal .wr-range-chip {
+    height: 34px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+
+  /* ── Mobile Modal Ergonomics (Sanad, Certificates, Student Details) ───── */
+  body.admin-portal .modal-dialog {
+    margin: 12px;
+  }
+
+  body.admin-portal .sanad-form-control {
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+
+  body.admin-portal .sanad-modal-footer {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  body.admin-portal .sanad-modal-footer button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* Subtle trailing-edge scroll cue on swipeable tab rails so extra tabs are discoverable */
+  body.admin-portal[dir='rtl'] #activityFilterTabs,
+  body.admin-portal[dir='rtl'] .archive-nav-tabs {
+    mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 100%);
+    padding-inline-end: 20px;
+  }
+
+  body.admin-portal[dir='ltr'] #activityFilterTabs,
+  body.admin-portal[dir='ltr'] .archive-nav-tabs {
+    mask-image: linear-gradient(to left, transparent 0, #000 22px, #000 100%);
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 22px, #000 100%);
+    padding-inline-end: 20px;
+  }
+
   /* ── Mobile Bottom Navigation Polish ──────────────────────────────────── */
   body.admin-portal .admin-bottom-nav {
     padding-inline: 4px;
