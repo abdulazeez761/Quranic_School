@@ -23,19 +23,22 @@ public class SanadSessionService : ISanadSessionService
     private readonly IStudentRepository _studentRepository;
     private readonly IStudentRoutinePlanService _planService;
     private readonly ISanadEvaluationRepository _evaluationRepository;
+    private readonly IStudentAttendanceService _studentAttendanceService;
 
     public SanadSessionService(
         ISanadSessionRepository sessionRepository,
         IStudentSanadTrackRepository trackRepository,
         IStudentRepository studentRepository,
         IStudentRoutinePlanService planService,
-        ISanadEvaluationRepository evaluationRepository)
+        ISanadEvaluationRepository evaluationRepository,
+        IStudentAttendanceService studentAttendanceService)
     {
         _sessionRepository = sessionRepository;
         _trackRepository = trackRepository;
         _studentRepository = studentRepository;
         _planService = planService;
         _evaluationRepository = evaluationRepository;
+        _studentAttendanceService = studentAttendanceService;
     }
 
     public async Task<StudentSanadContextDto> GetStudentSanadContextAsync(Guid studentId, Guid classId)
@@ -192,7 +195,8 @@ public class SanadSessionService : ISanadSessionService
         }
 
         SanadSession sessionToSave;
-        if (dto.SessionId.HasValue && dto.SessionId.Value != Guid.Empty)
+        bool isNewSession = !(dto.SessionId.HasValue && dto.SessionId.Value != Guid.Empty);
+        if (!isNewSession)
         {
             var existing = await _sessionRepository.GetByIdAsync(dto.SessionId.Value);
             if (existing == null || existing.TrackId != track.Id)
@@ -255,7 +259,23 @@ public class SanadSessionService : ISanadSessionService
         // Recalculate track progress
         await _trackRepository.RecalculateTrackProgressAsync(track.Id);
 
-        return (true, "تم حفظ جلسة العرض بنجاح", warning, sessionToSave);
+        var message = "تم حفظ جلسة العرض بنجاح";
+        if (isNewSession && !sessionToSave.IsUpcoming)
+        {
+            var markedPresent = await _studentAttendanceService.EnsureStudentMarkedPresentAsync(
+                dto.StudentId,
+                dto.ClassId,
+                dto.AssignedDate,
+                instituteId
+            );
+
+            if (markedPresent)
+            {
+                message = "تم حفظ جلسة العرض بنجاح (تم تسجيل حضور الطالب تلقائياً)";
+            }
+        }
+
+        return (true, message, warning, sessionToSave);
     }
 
     public async Task<List<SanadSessionDto>> GetSessionsByTrackIdAsync(Guid trackId)

@@ -70,6 +70,23 @@ namespace Hafiz.Application.Services
             InvalidateCache(instituteId);
         }
 
+        public async Task UpdateAttendanceAsync(
+            Guid instituteId,
+            UpdateAttendanceSettingsDto dto,
+            Guid updatedByUserId,
+            CancellationToken ct = default
+        )
+        {
+            var entity = await _repository.GetOrCreateByInstituteIdAsync(instituteId, ct);
+
+            entity.Attendance.AutoMarkPresentOnWird = dto.AutoMarkPresentOnWird;
+            entity.UpdatedAtUtc = DateTime.UtcNow;
+            entity.UpdatedBy = updatedByUserId;
+
+            await _repository.UpdateAsync(entity, ct);
+            InvalidateCache(instituteId);
+        }
+
         public async Task EnsureExistsAsync(Guid instituteId, CancellationToken ct = default)
         {
             await _repository.GetOrCreateByInstituteIdAsync(instituteId, ct);
@@ -83,6 +100,7 @@ namespace Hafiz.Application.Services
         private static InstituteSettingsSnapshot MapToSnapshot(InstituteSettings entity)
         {
             var inactivity = entity.StudentInactivity ?? new StudentInactivitySettings();
+            var attendance = entity.Attendance ?? new AttendanceSettings();
 
             return new InstituteSettingsSnapshot(
                 entity.InstituteId,
@@ -93,6 +111,7 @@ namespace Hafiz.Application.Services
                     inactivity.RequireRecordedAbsence,
                     inactivity.LastRunAtUtc
                 ),
+                new AttendanceSettingsSnapshot(attendance.AutoMarkPresentOnWird),
                 entity.UpdatedAtUtc
             );
         }

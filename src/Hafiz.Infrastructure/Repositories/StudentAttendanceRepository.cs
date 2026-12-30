@@ -21,6 +21,7 @@ namespace Hafiz.Repositories
 
         public async Task AddStudentAttendance(StudentAttendance attendanceInfo)
         {
+            attendanceInfo.Date = attendanceInfo.Date.Date;
             _context.StudentAttendances.Add(attendanceInfo);
             await _context.SaveChangesAsync();
         }
@@ -31,8 +32,13 @@ namespace Hafiz.Repositories
             Guid StudentId
         )
         {
+            var targetDate = date.Date;
+            var nextDate = targetDate.AddDays(1);
             var attendance = await _context.StudentAttendances.FirstOrDefaultAsync(att =>
-                att.StudentId == StudentId && att.ClassId == classId && att.Date == date
+                att.StudentId == StudentId
+                && att.ClassId == classId
+                && att.Date >= targetDate
+                && att.Date < nextDate
             );
             return attendance;
         }

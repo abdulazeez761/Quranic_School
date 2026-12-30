@@ -283,7 +283,49 @@
         </div>
     </div>
 
-    <!-- Section: Student Inactivity Auto-Archive -->
+    <!-- Section 1: Attendance Settings -->
+    <div class="card card-standard mb-lg">
+        <div class="card-header d-flex justify-between align-center flex-wrap gap-sm">
+            <h3 class="card-title" style="display: flex; align-items: center; gap: 8px; margin: 0;">
+                <i class='bx bx-user-check' style="color: var(--primary-green);"></i>
+                <span>إعدادات الحضور والغياب</span>
+            </h3>
+            <span class="record-badge @(Model.Attendance.AutoMarkPresentOnWird ? "record-badge--green" : "record-badge--archived")">
+                <i class='bx @(Model.Attendance.AutoMarkPresentOnWird ? "bx-check-circle" : "bx-pause-circle")'></i>
+                <span>@(Model.Attendance.AutoMarkPresentOnWird ? "مفعّل" : "متوقف")</span>
+            </span>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="UpdateAttendance" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="settings-switch-row mb-md">
+                    <div>
+                        <label for="autoAttendOnWirdSwitch" style="font-weight: 600; display: block; margin-bottom: 4px; cursor: pointer;">
+                            تسجيل حضور الطالب تلقائياً عند إسناد الورد
+                        </label>
+                        <p class="text-medium" style="margin: 0; font-size: 0.875rem;">
+                            بمجرد أن يُسجّل المعلم ورد قرآن أو تسميع متن أو جلسة سند للطالب في الحلقة، يُسجَّل الطالب تلقائياً كـ «حاضر» في نفس اليوم (مع الحفاظ على حالة «متأخر» إن كانت مسجّلة مسبقاً، ودون احتساب الأوراد المُعلَّمة كـ «ورد قادم» فقط).
+                        </p>
+                    </div>
+                    <label class="settings-toggle" aria-label="تسجيل حضور الطالب تلقائياً عند إسناد الورد">
+                        <input asp-for="Attendance.AutoMarkPresentOnWird" id="autoAttendOnWirdSwitch" type="checkbox" />
+                        <span class="settings-toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="d-flex justify-between align-center flex-wrap gap-sm border-top pt-md">
+                    <button type="submit" class="btn btn-primary">
+                        <i class='bx bx-check'></i>
+                        <span>حفظ إعدادات الحضور</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Section 2: Student Inactivity Auto-Archive -->
     <div class="card card-standard mb-lg">
         <div class="card-header d-flex justify-between align-center flex-wrap gap-sm">
             <h3 class="card-title" style="display: flex; align-items: center; gap: 8px; margin: 0;">

@@ -716,6 +716,14 @@ public class ApplicationDbContext : DbContext
                     owned.Property(p => p.RequireRecordedAbsence).HasDefaultValue(false);
                 }
             );
+
+            entity.OwnsOne(
+                s => s.Attendance,
+                owned =>
+                {
+                    owned.Property(p => p.AutoMarkPresentOnWird).HasDefaultValue(true);
+                }
+            );
         });
         // Composite index to make daily inactivity scans fast
         modelBuilder

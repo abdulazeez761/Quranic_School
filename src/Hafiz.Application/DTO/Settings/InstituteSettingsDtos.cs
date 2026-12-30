@@ -12,11 +12,19 @@ namespace Hafiz.Application.DTO.Settings
         DateTime? LastRunAtUtc
     );
 
+    public sealed record AttendanceSettingsSnapshot(bool AutoMarkPresentOnWird);
+
     public sealed record InstituteSettingsSnapshot(
         Guid InstituteId,
         StudentInactivitySettingsSnapshot StudentInactivity,
+        AttendanceSettingsSnapshot Attendance,
         DateTime UpdatedAtUtc
     );
+
+    public class UpdateAttendanceSettingsDto
+    {
+        public bool AutoMarkPresentOnWird { get; set; } = true;
+    }
 
     public class UpdateStudentInactivitySettingsDto
     {

@@ -16,6 +16,13 @@ namespace Hafiz.Application.Interfaces.Services
             CancellationToken ct = default
         );
 
+        Task UpdateAttendanceAsync(
+            Guid instituteId,
+            UpdateAttendanceSettingsDto dto,
+            Guid updatedByUserId,
+            CancellationToken ct = default
+        );
+
         Task EnsureExistsAsync(Guid instituteId, CancellationToken ct = default);
 
         void InvalidateCache(Guid instituteId);

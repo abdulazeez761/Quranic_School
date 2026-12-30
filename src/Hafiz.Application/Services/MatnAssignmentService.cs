@@ -18,19 +18,22 @@ public class MatnAssignmentService : IMatnAssignmentService
     private readonly IStudentRepository _studentRepository;
     private readonly IMatnRepository _matnRepository;
     private readonly IStudentMatnProgressRepository _progressRepository;
+    private readonly IStudentAttendanceService _studentAttendanceService;
 
     public MatnAssignmentService(
         IMatnAssignmentRepository assignmentRepository,
         IClassRepository classRepository,
         IStudentRepository studentRepository,
         IMatnRepository matnRepository,
-        IStudentMatnProgressRepository progressRepository)
+        IStudentMatnProgressRepository progressRepository,
+        IStudentAttendanceService studentAttendanceService)
     {
         _assignmentRepository = assignmentRepository;
         _classRepository = classRepository;
         _studentRepository = studentRepository;
         _matnRepository = matnRepository;
         _progressRepository = progressRepository;
+        _studentAttendanceService = studentAttendanceService;
     }
 
     public async Task<MatnAssignmentDto?> GetByIdAsync(Guid id)
@@ -141,7 +144,23 @@ public class MatnAssignmentService : IMatnAssignmentService
             await ReevaluateProgressAfterAssignmentChangeAsync(assignment.StudentId, assignment.MatnId.Value);
         }
 
-        return (true, "تم رصد التسميع بنجاح.", created.Id);
+        var message = "تم رصد التسميع بنجاح.";
+        if (!assignment.IsUpcoming)
+        {
+            var markedPresent = await _studentAttendanceService.EnsureStudentMarkedPresentAsync(
+                assignment.StudentId,
+                assignment.ClassId,
+                assignment.AssignedDate,
+                cls.InstituteId
+            );
+
+            if (markedPresent)
+            {
+                message = "تم رصد التسميع بنجاح (تم تسجيل حضور الطالب تلقائياً).";
+            }
+        }
+
+        return (true, message, created.Id);
     }
 
     public async Task<(bool Success, string Message)> UpdateAsync(EditMatnAssignmentDto dto, Guid teacherId)

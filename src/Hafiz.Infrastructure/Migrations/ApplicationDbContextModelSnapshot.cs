@@ -1741,6 +1741,24 @@ namespace Hafiz.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.OwnsOne("Hafiz.Domain.Entities.AttendanceSettings", "Attendance", b1 =>
+                        {
+                            b1.Property<Guid>("InstituteSettingsInstituteId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<bool>("AutoMarkPresentOnWird")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bit")
+                                .HasDefaultValue(true);
+
+                            b1.HasKey("InstituteSettingsInstituteId");
+
+                            b1.ToTable("InstituteSettings");
+
+                            b1.WithOwner()
+                                .HasForeignKey("InstituteSettingsInstituteId");
+                        });
+
                     b.OwnsOne("Hafiz.Domain.Entities.StudentInactivitySettings", "StudentInactivity", b1 =>
                         {
                             b1.Property<Guid>("InstituteSettingsInstituteId")
@@ -1776,6 +1794,9 @@ namespace Hafiz.Migrations
                             b1.WithOwner()
                                 .HasForeignKey("InstituteSettingsInstituteId");
                         });
+
+                    b.Navigation("Attendance")
+                        .IsRequired();
 
                     b.Navigation("Institute");
 

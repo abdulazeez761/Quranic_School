@@ -16,11 +16,17 @@ namespace Hafiz.Services
     {
         private readonly IWirdRepository _wirdRepository;
         private readonly IStudentRepository _studentRepository;
+        private readonly IStudentAttendanceService _studentAttendanceService;
 
-        public WirdService(IWirdRepository wirdRepository, IStudentRepository studentRepository)
+        public WirdService(
+            IWirdRepository wirdRepository,
+            IStudentRepository studentRepository,
+            IStudentAttendanceService studentAttendanceService
+        )
         {
             _wirdRepository = wirdRepository;
             _studentRepository = studentRepository;
+            _studentAttendanceService = studentAttendanceService;
         }
 
         public async Task<(bool IsSuccess, string Message)> AddWirdAsync(AssignWirdsBatchDto dto)
@@ -74,12 +80,35 @@ namespace Hafiz.Services
             }
 
             // 3. تنفيذ الحفظ وتحديث صفحات الطالب دفعة واحدة داخل معاملة ذرية موحدة
-            return await _wirdRepository.AddWirdsBatchAtomicAsync(
+            var result = await _wirdRepository.AddWirdsBatchAtomicAsync(
                 dto.Wirds,
                 dto.StudentId,
                 totalMemDelta,
                 totalRevDelta
             );
+
+            // 4. تسجيل حضور الطالب تلقائياً إذا تضمنت الدفعة ورداً لليوم (ليس ورداً قادماً فقط)
+            if (
+                result.IsSuccess
+                && dto.ClassId.HasValue
+                && dto.ClassId.Value != Guid.Empty
+                && dto.Wirds.Any(w => !w.IsUpcoming)
+            )
+            {
+                var markedPresent = await _studentAttendanceService.EnsureStudentMarkedPresentAsync(
+                    dto.StudentId,
+                    dto.ClassId.Value,
+                    assignedDate,
+                    student.StudentInfo?.InstituteId
+                );
+
+                if (markedPresent)
+                {
+                    return (true, $"{result.Message} (تم تسجيل حضور الطالب تلقائياً)");
+                }
+            }
+
+            return result;
         }
 
         public async Task<(bool IsSuccess, string Message)> UpdateWirdAsync(

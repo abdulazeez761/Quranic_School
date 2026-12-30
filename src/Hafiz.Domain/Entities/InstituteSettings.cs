@@ -9,6 +9,7 @@ namespace Hafiz.Domain.Entities
         public Guid InstituteId { get; set; }
 
         public StudentInactivitySettings StudentInactivity { get; set; } = new();
+        public AttendanceSettings Attendance { get; set; } = new();
 
         public DateTime UpdatedAtUtc { get; set; } = DateTime.UtcNow;
         public Guid? UpdatedBy { get; set; }

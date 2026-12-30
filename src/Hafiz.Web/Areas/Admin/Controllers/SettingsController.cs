@@ -73,6 +73,10 @@ namespace Hafiz.Areas.Admin.Controllers
             if (!ModelState.IsValid)
             {
                 var current = await _settingsService.GetAsync(instituteId.Value, ct);
+                model.Attendance = new UpdateAttendanceSettingsDto
+                {
+                    AutoMarkPresentOnWird = current.Attendance.AutoMarkPresentOnWird,
+                };
                 model.LastAutoArchiveRunAtLocal = current.StudentInactivity.LastRunAtUtc.HasValue
                     ? current.StudentInactivity.LastRunAtUtc.Value.ToUserTime(HttpContext)
                     : null;
@@ -91,6 +95,28 @@ namespace Hafiz.Areas.Admin.Controllers
             );
 
             TempData["SuccessMessage"] = "تم حفظ إعدادات أرشفة الطلاب غير النشطين بنجاح.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateAttendance(
+            InstituteSettingsViewModel model,
+            CancellationToken ct
+        )
+        {
+            var instituteId = GetInstituteId();
+            var userId = GetUserId();
+            if (!instituteId.HasValue || !userId.HasValue)
+                return Forbid();
+
+            await _settingsService.UpdateAttendanceAsync(
+                instituteId.Value,
+                model.Attendance,
+                userId.Value,
+                ct
+            );
+
+            TempData["SuccessMessage"] = "تم حفظ إعدادات الحضور والغياب بنجاح.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -190,6 +216,10 @@ namespace Hafiz.Areas.Admin.Controllers
                     ThresholdDays = snapshot.StudentInactivity.ThresholdDays,
                     CountExcusedAsActive = snapshot.StudentInactivity.CountExcusedAsActive,
                     RequireRecordedAbsence = snapshot.StudentInactivity.RequireRecordedAbsence,
+                },
+                Attendance = new UpdateAttendanceSettingsDto
+                {
+                    AutoMarkPresentOnWird = snapshot.Attendance.AutoMarkPresentOnWird,
                 },
                 LastAutoArchiveRunAtLocal = snapshot.StudentInactivity.LastRunAtUtc.HasValue
                     ? snapshot.StudentInactivity.LastRunAtUtc.Value.ToUserTime(HttpContext)
