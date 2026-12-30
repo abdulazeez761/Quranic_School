@@ -1,92 +1,126 @@
-// Search and Filter Functionality
-const searchInput = document.getElementById('searchInput');
-const classFilter = document.getElementById('classFilter');
-const clearFiltersBtn = document.getElementById('clearFilters');
-const recordCards = document.querySelectorAll('.record-card');
-const gridContainer = document.getElementById('teachersGrid');
-const visibleCountSpan = document.getElementById('visibleCount');
+// Search, Filter & CSV Export for Admin Teachers Directory
+(function () {
+  'use strict';
 
-function filterTable() {
-  const searchTerm = searchInput.value.toLowerCase().trim();
-  const selectedClass = classFilter.value.toLowerCase();
-  let visibleCount = 0;
+  const searchInput = document.getElementById('searchInput');
+  const classFilter = document.getElementById('classFilter');
+  const recordCards = document.querySelectorAll('#teachersGrid .record-card');
+  const gridContainer = document.getElementById('teachersGrid');
+  const visibleCountSpan = document.getElementById('visibleCount');
+  const isArabic = () =>
+    document.documentElement.dir === 'rtl' ||
+    (document.documentElement.lang && document.documentElement.lang.startsWith('ar'));
 
-  recordCards.forEach((card) => {
-    const firstName = card.dataset.firstname || '';
-    const secondName = card.dataset.secondname || '';
-    const classes = card.dataset.classes || '';
+  function filterTable() {
+    if (!searchInput || !recordCards.length) return;
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const selectedClass = (classFilter?.value || '').toLowerCase();
+    let visibleCount = 0;
 
-    const matchesSearch =
-      !searchTerm ||
-      firstName.includes(searchTerm) ||
-      secondName.includes(searchTerm);
+    recordCards.forEach((card) => {
+      const firstName = card.dataset.firstname || '';
+      const secondName = card.dataset.secondname || '';
+      const fullName = `${firstName} ${secondName}`.trim();
+      const classes = (card.dataset.classes || '').toLowerCase();
+      const cardText = (card.textContent || '').toLowerCase();
 
-    const matchesClass =
-      !selectedClass || classes.toLowerCase().includes(selectedClass);
+      const matchesSearch =
+        !searchTerm ||
+        fullName.includes(searchTerm) ||
+        classes.includes(searchTerm) ||
+        cardText.includes(searchTerm);
 
-    const isVisible = matchesSearch && matchesClass;
-    card.style.display = isVisible ? '' : 'none';
+      const matchesClass = !selectedClass || classes.includes(selectedClass);
 
-    if (isVisible) visibleCount++;
-  });
+      const isVisible = matchesSearch && matchesClass;
+      card.style.display = isVisible ? '' : 'none';
+      if (isVisible) visibleCount++;
+    });
 
-  // Update visible count
-  if (visibleCountSpan) visibleCountSpan.textContent = visibleCount;
-
-  // Show message if no results
-  if (visibleCount === 0) {
-    showNoResultsMessage();
-  } else {
-    hideNoResultsMessage();
+    if (visibleCountSpan) visibleCountSpan.textContent = visibleCount;
+    if (visibleCount === 0) showNoResultsMessage();
+    else hideNoResultsMessage();
   }
-}
 
-function showNoResultsMessage() {
-  if (!gridContainer) return;
-  let noResults = gridContainer.querySelector('.no-results-card');
-
-  if (!noResults) {
-    noResults = document.createElement('div');
-    noResults.className = 'record-empty no-results-card';
-    noResults.innerHTML = `
-                <i class='bx bx-search-alt'></i>
-                <h3 class="record-empty-title">لا توجد نتائج</h3>
-                <p class="text-medium">لم يتم العثور على مدرسين يطابقون معايير البحث</p>
-                <button class="btn btn-outline mt-md" onclick="clearFilters()">
-                    <i class='bx bx-refresh'></i> مسح الفلاتر
-                </button>
-            `;
-    gridContainer.appendChild(noResults);
+  function showNoResultsMessage() {
+    if (!gridContainer) return;
+    let noResults = gridContainer.querySelector('.no-results-card');
+    if (!noResults) {
+      noResults = document.createElement('div');
+      noResults.className = 'record-empty no-results-card';
+      noResults.innerHTML = isArabic()
+        ? `<i class='bx bx-search-alt'></i>
+           <h3 class="record-empty-title">لا توجد نتائج مطابقة</h3>
+           <p class="text-medium">لم يتم العثور على معلمين يطابقون معايير البحث.</p>
+           <button type="button" class="btn btn-outline btn-sm mt-md" onclick="clearFilters()">
+             <i class='bx bx-refresh'></i> مسح البحث
+           </button>`
+        : `<i class='bx bx-search-alt'></i>
+           <h3 class="record-empty-title">No matching teachers</h3>
+           <p class="text-medium">Try adjusting your search query or clearing filters.</p>
+           <button type="button" class="btn btn-outline btn-sm mt-md" onclick="clearFilters()">
+             <i class='bx bx-refresh'></i> Clear search
+           </button>`;
+      gridContainer.appendChild(noResults);
+    }
+    noResults.style.display = '';
   }
-  noResults.style.display = '';
-}
 
-function hideNoResultsMessage() {
-  const noResults = document.querySelector('.no-results-card');
-  if (noResults) {
-    noResults.style.display = 'none';
+  function hideNoResultsMessage() {
+    const noResults = gridContainer?.querySelector('.no-results-card');
+    if (noResults) noResults.style.display = 'none';
   }
-}
 
-function clearFilters() {
-  searchInput.value = '';
-  classFilter.value = '';
-  filterTable();
-}
+  function clearFilters() {
+    if (searchInput) searchInput.value = '';
+    filterTable();
+  }
 
-// Event Listeners
-searchInput.addEventListener('input', filterTable);
-classFilter.addEventListener('change', filterTable);
-clearFiltersBtn.addEventListener('click', clearFilters);
+  if (searchInput) searchInput.addEventListener('input', filterTable);
+  window.clearFilters = clearFilters;
 
-// Make clearFilters available globally
-window.clearFilters = clearFilters;
+  const exportBtn = document.getElementById('exportBtn');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', function () {
+      const visible = Array.from(recordCards).filter((c) => c.style.display !== 'none');
+      if (!visible.length) {
+        window.AdminUI?.toast(
+          isArabic() ? 'لا توجد سجلات ظاهرة للتصدير.' : 'No visible records to export.',
+          'warning'
+        );
+        return;
+      }
 
-const exportBtn = document.getElementById('exportBtn');
-if (exportBtn) {
-  exportBtn.addEventListener('click', function () {
-    alert('سيتم إضافة وظيفة التصدير قريباً');
-  });
-}
+      const headers = isArabic()
+        ? ['الاسم', 'اسم المستخدم', 'رقم الهاتف', 'الحلقات']
+        : ['Name', 'Username', 'Phone', 'Classes'];
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 
-console.log('✓ Teachers List Page Ready');
+      const rows = visible.map((card) => {
+        const name = card.querySelector('.record-name')?.textContent?.trim() || '';
+        const infoVals = card.querySelectorAll('.record-info-value');
+        const username = infoVals[0]?.textContent?.trim() || '';
+        const phone = infoVals[1]?.textContent?.trim() || '';
+        const classes = card.dataset.classes || '';
+        return [name, username, phone, classes].map(esc).join(',');
+      });
+
+      const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `teachers-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+
+      window.AdminUI?.toast(
+        isArabic()
+          ? `تم تصدير ${visible.length} سجل بنجاح.`
+          : `Exported ${visible.length} records successfully.`,
+        'success'
+      );
+    });
+  }
+})();

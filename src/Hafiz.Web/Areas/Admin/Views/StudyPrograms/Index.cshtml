@@ -216,10 +216,12 @@
                                 <i class='bx bx-edit-alt'></i>
                             </a>
 
-                            <form asp-action="Delete" asp-route-id="@prog.Id" method="post" style="display: inline;"
-                                  onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا البرنامج التعليمي؟');">
+                            <form asp-action="Delete" asp-route-id="@prog.Id" method="post" class="delete-form" style="display: inline;">
                                 @Html.AntiForgeryToken()
-                                <button type="submit" class="prog-action-btn --delete" title="حذف البرنامج">
+                                <button type="submit" class="prog-action-btn --delete" title="حذف البرنامج"
+                                        data-admin-confirm="هل أنت متأكد من رغبتك في حذف البرنامج التعليمي «@prog.Name»؟"
+                                        data-admin-confirm-title="تأكيد حذف البرنامج"
+                                        data-admin-confirm-ok="نعم، احذف البرنامج">
                                     <i class='bx bx-trash'></i>
                                 </button>
                             </form>

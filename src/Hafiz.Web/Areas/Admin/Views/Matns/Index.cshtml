@@ -299,12 +299,14 @@
                                            style="padding: 4px 10px;" title="تعديل المتن">
                                             <i class='bx bx-edit'></i>
                                         </a>
-                                        <form asp-action="Delete" asp-route-id="@matn.Id" method="post" style="display: inline;"
-                                              onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا المتن من مكتبة المركز؟');">
+                                        <form asp-action="Delete" asp-route-id="@matn.Id" method="post" class="delete-form" style="display: inline;">
                                             @Html.AntiForgeryToken()
-                                            <button type="submit" class="btn btn-outline btn-sm"
-                                                    style="color: var(--danger); border-color: rgba(220,53,69,0.3); padding: 4px 10px;"
-                                                    title="حذف المتن">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm"
+                                                    style="padding: 4px 10px;"
+                                                    title="حذف المتن"
+                                                    data-admin-confirm="هل أنت متأكد من رغبتك في حذف المتن «@matn.Title» من مكتبة المركز؟"
+                                                    data-admin-confirm-title="تأكيد حذف المتن"
+                                                    data-admin-confirm-ok="نعم، احذف المتن">
                                                 <i class='bx bx-trash'></i>
                                             </button>
                                         </form>
@@ -409,10 +411,12 @@
                                     <i class='bx bx-edit'></i>
                                     <span>تعديل</span>
                                 </a>
-                                <form asp-action="Delete" asp-route-id="@matn.Id" method="post" style="display: inline;"
-                                      onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا المتن من مكتبة المركز؟');">
+                                <form asp-action="Delete" asp-route-id="@matn.Id" method="post" class="delete-form" style="display: inline;">
                                     @Html.AntiForgeryToken()
-                                    <button type="submit" class="btn btn-outline btn-sm" style="color: var(--danger); border-color: rgba(220,53,69,0.3);">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm"
+                                            data-admin-confirm="هل أنت متأكد من رغبتك في حذف المتن «@matn.Title» من مكتبة المركز؟"
+                                            data-admin-confirm-title="تأكيد حذف المتن"
+                                            data-admin-confirm-ok="نعم، احذف المتن">
                                         <i class='bx bx-trash'></i>
                                         <span>حذف</span>
                                     </button>

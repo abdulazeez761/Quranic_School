@@ -1,69 +1,120 @@
-// Search and Filter Functionality
-const searchInput = document.getElementById('searchInput');
-const typeFilter = document.getElementById('genderFilter');
-const clearFiltersBtn = document.getElementById('clearFilters');
-const recordCards = document.querySelectorAll('.record-card');
-const gridContainer = document.getElementById('classesGrid');
-const visibleCountSpan = document.getElementById('visibleCount');
+// Search, Filter & CSV Export for Admin Classes Directory
+(function () {
+  'use strict';
 
-function filterTable() {
-  const searchTerm = searchInput.value.toLowerCase().trim();
-  const selectedType = typeFilter.value.toLowerCase();
-  let visibleCount = 0;
+  const searchInput = document.getElementById('searchInput');
+  const typeFilter = document.getElementById('genderFilter');
+  const recordCards = document.querySelectorAll('#classesGrid .record-card');
+  const gridContainer = document.getElementById('classesGrid');
+  const visibleCountSpan = document.getElementById('visibleCount');
+  const isArabic = () =>
+    document.documentElement.dir === 'rtl' ||
+    (document.documentElement.lang && document.documentElement.lang.startsWith('ar'));
 
-  recordCards.forEach((card) => {
-    const name = card.dataset.name || '';
-    const gender = card.dataset.gender || '';
+  function filterTable() {
+    if (!searchInput || !recordCards.length) return;
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const selectedType = (typeFilter?.value || '').toLowerCase();
+    let visibleCount = 0;
 
-    const matchesSearch = !searchTerm || name.includes(searchTerm);
-    const matchesType = !selectedType || gender.includes(selectedType);
+    recordCards.forEach((card) => {
+      const name = card.dataset.name || '';
+      const gender = card.dataset.gender || '';
+      const cardText = (card.textContent || '').toLowerCase();
 
-    const isVisible = matchesSearch && matchesType;
-    card.style.display = isVisible ? '' : 'none';
+      const matchesSearch = !searchTerm || name.includes(searchTerm) || cardText.includes(searchTerm);
+      const matchesType = !selectedType || gender.includes(selectedType);
 
-    if (isVisible) visibleCount++;
-  });
+      const isVisible = matchesSearch && matchesType;
+      card.style.display = isVisible ? '' : 'none';
+      if (isVisible) visibleCount++;
+    });
 
-  if (visibleCountSpan) visibleCountSpan.textContent = visibleCount;
-
-  if (visibleCount === 0) showNoResultsMessage();
-  else hideNoResultsMessage();
-}
-
-function showNoResultsMessage() {
-  if (!gridContainer) return;
-  let noResults = gridContainer.querySelector('.no-results-card');
-
-  if (!noResults) {
-    noResults = document.createElement('div');
-    noResults.className = 'record-empty no-results-card';
-    noResults.innerHTML = `
-                <i class='bx bx-search-alt'></i>
-                <h3 class="record-empty-title">لا توجد نتائج</h3>
-                <p class="text-medium">لم يتم العثور على حلقات مطابقة لمعايير البحث</p>
-                <button class="btn btn-outline mt-md" onclick="clearFilters()">
-                    <i class='bx bx-refresh'></i> مسح الفلاتر
-                </button>
-            `;
-    gridContainer.appendChild(noResults);
+    if (visibleCountSpan) visibleCountSpan.textContent = visibleCount;
+    if (visibleCount === 0) showNoResultsMessage();
+    else hideNoResultsMessage();
   }
-  noResults.style.display = '';
-}
 
-function hideNoResultsMessage() {
-  const noResults = document.querySelector('.no-results-card');
-  if (noResults) noResults.style.display = 'none';
-}
+  function showNoResultsMessage() {
+    if (!gridContainer) return;
+    let noResults = gridContainer.querySelector('.no-results-card');
+    if (!noResults) {
+      noResults = document.createElement('div');
+      noResults.className = 'record-empty no-results-card';
+      noResults.innerHTML = isArabic()
+        ? `<i class='bx bx-search-alt'></i>
+           <h3 class="record-empty-title">لا توجد نتائج مطابقة</h3>
+           <p class="text-medium">لم يتم العثور على حلقات مطابقة لمعايير البحث.</p>
+           <button type="button" class="btn btn-outline btn-sm mt-md" onclick="clearFilters()">
+             <i class='bx bx-refresh'></i> مسح البحث
+           </button>`
+        : `<i class='bx bx-search-alt'></i>
+           <h3 class="record-empty-title">No matching classes</h3>
+           <p class="text-medium">Try adjusting your search query or clearing filters.</p>
+           <button type="button" class="btn btn-outline btn-sm mt-md" onclick="clearFilters()">
+             <i class='bx bx-refresh'></i> Clear search
+           </button>`;
+      gridContainer.appendChild(noResults);
+    }
+    noResults.style.display = '';
+  }
 
-function clearFilters() {
-  searchInput.value = '';
-  typeFilter.value = '';
-  filterTable();
-}
+  function hideNoResultsMessage() {
+    const noResults = gridContainer?.querySelector('.no-results-card');
+    if (noResults) noResults.style.display = 'none';
+  }
 
-searchInput.addEventListener('input', filterTable);
-typeFilter.addEventListener('change', filterTable);
-clearFiltersBtn.addEventListener('click', clearFilters);
-window.clearFilters = clearFilters;
+  function clearFilters() {
+    if (searchInput) searchInput.value = '';
+    filterTable();
+  }
 
-console.log('✓ Classes List Page Ready');
+  if (searchInput) searchInput.addEventListener('input', filterTable);
+  window.clearFilters = clearFilters;
+
+  const exportBtn = document.getElementById('exportBtn');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', function () {
+      const visible = Array.from(recordCards).filter((c) => c.style.display !== 'none');
+      if (!visible.length) {
+        window.AdminUI?.toast(
+          isArabic() ? 'لا توجد حلقات ظاهرة للتصدير.' : 'No visible classes to export.',
+          'warning'
+        );
+        return;
+      }
+
+      const headers = isArabic()
+        ? ['اسم الحلقة', 'المعلمون', 'الأيام', 'الوقت', 'عدد الطلاب']
+        : ['Class Name', 'Teachers', 'Days', 'Time', 'Students'];
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+
+      const rows = visible.map((card) => {
+        const name = card.querySelector('.record-name')?.textContent?.trim() || '';
+        const infoRows = card.querySelectorAll('.record-info-row span');
+        const teachers = infoRows[0]?.textContent?.trim() || '';
+        const days = infoRows[1]?.textContent?.trim() || '';
+        const time = infoRows[2]?.textContent?.trim() || '';
+        const students = infoRows[3]?.textContent?.trim() || '';
+        return [name, teachers, days, time, students].map(esc).join(',');
+      });
+
+      const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `classes-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+
+      window.AdminUI?.toast(
+        isArabic()
+          ? `تم تصدير ${visible.length} حلقة بنجاح.`
+          : `Exported ${visible.length} classes successfully.`,
+        'success'
+      );
+    });
+  }
+})();

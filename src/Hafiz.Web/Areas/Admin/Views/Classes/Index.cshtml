@@ -161,41 +161,38 @@
                         <div class="record-avatar record-avatar--@avatarVariant">
                             @cl.Name.Substring(0, 1)
                         </div>
-                            <div class="d-flex align-items-center gap-1 flex-wrap">
-                                <span class="record-name">@cl.Name</span>
+                        <div class="record-identity">
+                            <span class="record-name">@cl.Name</span>
+                            <div class="d-flex align-center gap-xs flex-wrap">
+                                @if (isArchived)
+                                {
+                                    <span class="record-badge record-badge--archived">
+                                        <i class='bx bx-archive'></i>
+                                        <span>@Localizer["Archived"]</span>
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="record-badge @badgeVariant">
+                                        <i class='bx @(isFemale ? "bx-female" : "bx-male")'></i>
+                                        <span>@Localizer[$"Gender_{cl.Gender}"]</span>
+                                    </span>
+                                }
                                 @if (cl.StudyProgram != null)
                                 {
                                     var progType = cl.StudyProgram.Type;
-                                    var badgeStyle = progType == Hafiz.Domain.Enums.ProgramType.Quran ? "background-color: #10b981; color: white;" :
-                                                     progType == Hafiz.Domain.Enums.ProgramType.Matn ? "background-color: #3b82f6; color: white;" :
-                                                     progType == Hafiz.Domain.Enums.ProgramType.Sanad ? "background-color: #6366f1; color: white;" :
-                                                     progType == Hafiz.Domain.Enums.ProgramType.Ijaza ? "background-color: #d97706; color: white;" :
-                                                     "background-color: #64748b; color: white;";
                                     var badgeText = progType == Hafiz.Domain.Enums.ProgramType.Quran ? "قرآن" :
                                                     progType == Hafiz.Domain.Enums.ProgramType.Matn ? "متون" :
                                                     progType == Hafiz.Domain.Enums.ProgramType.Sanad ? "سند" :
                                                     progType == Hafiz.Domain.Enums.ProgramType.Ijaza ? "إجازة" :
                                                     cl.StudyProgram.Name;
-                                    <span class="badge rounded-pill px-2 py-1" style="font-size: 0.75rem; @badgeStyle">
-                                        @badgeText
+                                    <span class="record-badge record-badge--green">
+                                        <span>@badgeText</span>
                                     </span>
                                 }
                             </div>
-                            @if (isArchived)
-                            {
-                                <span class="record-badge record-badge--archived">
-                                    <i class='bx bx-archive'></i>
-                                    <span>@Localizer["Archived"]</span>
-                                </span>
-                            }
-                            else
-                            {
-                                <span class="record-badge @badgeVariant">
-                                    <i class='bx @(isFemale ? "bx-female" : "bx-male")'></i>
-                                    <span>@Localizer[$"Gender_{cl.Gender}"]</span>
-                                </span>
-                            }
                         </div>
+                    </div>
 
                     <div class="record-info">
                         <div class="record-info-row">

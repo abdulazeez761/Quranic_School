@@ -180,10 +180,12 @@
                             }
                             @if (template.CertificatesIssuedCount == 0)
                             {
-                                <form asp-action="Delete" asp-route-id="@template.Id" method="post" class="d-inline"
-                                      onsubmit="return confirm('هل أنت متأكد من حذف هذا القالب نهائياً؟');">
+                                <form asp-action="Delete" asp-route-id="@template.Id" method="post" class="d-inline delete-form">
                                     @Html.AntiForgeryToken()
-                                    <button class="btn btn-outline-danger btn-sm" title="حذف القالب"><i class='bx bx-trash'></i></button>
+                                    <button type="submit" class="btn btn-outline-danger btn-sm" title="حذف القالب"
+                                            data-admin-confirm="هل أنت متأكد من حذف القالب «@template.Name» نهائياً؟"
+                                            data-admin-confirm-title="تأكيد حذف القالب"
+                                            data-admin-confirm-ok="نعم، احذف القالب"><i class='bx bx-trash'></i></button>
                                 </form>
                             }
                         </div>
