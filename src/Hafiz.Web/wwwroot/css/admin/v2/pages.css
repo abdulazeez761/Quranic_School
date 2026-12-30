@@ -1,0 +1,875 @@
+/* ==========================================================================
+   Hafiz Admin Portal — Cohesive Subpage Harmonization
+   Unifies Study Programs, Matns Library, Sanad Management, Certificates,
+   Daily Reports, Wird Reports, Student Reports, Student Details,
+   Teacher Attendance, and Institute Settings under the same minimalist
+   Linear/Stripe/Vercel SaaS design language.
+   ========================================================================== */
+
+/* ── 1. Study Programs & Matns Library ──────────────────────────────────── */
+body.admin-portal .prog-page,
+body.admin-portal .matn-page {
+  gap: 18px;
+  padding-bottom: 16px;
+}
+
+body.admin-portal .prog-header,
+body.admin-portal .matn-header {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+body.admin-portal .prog-header-title,
+body.admin-portal .matn-header-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--s-text);
+}
+
+body.admin-portal .prog-header-title i,
+body.admin-portal .matn-header-title i {
+  color: var(--s-accent);
+  font-size: 21px;
+}
+
+/* Tame rainbow KPI cards in Study Programs & Matns */
+body.admin-portal .prog-kpi-grid,
+body.admin-portal .matn-kpi-grid {
+  gap: 12px;
+}
+
+body.admin-portal .prog-kpi-card,
+body.admin-portal .matn-kpi-card {
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  padding: 15px 16px;
+  box-shadow: var(--s-shadow-xs);
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  transform: none !important;
+}
+
+body.admin-portal .prog-kpi-card:hover,
+body.admin-portal .matn-kpi-card:hover {
+  border-color: var(--s-border-strong);
+  box-shadow: var(--s-shadow-sm);
+}
+
+body.admin-portal .prog-kpi-icon,
+body.admin-portal .matn-kpi-icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: var(--s-radius-md);
+  background: var(--s-surface-subtle) !important;
+  color: var(--s-text-secondary) !important;
+  border: 1px solid var(--s-border-subtle);
+  font-size: 17px;
+}
+
+body.admin-portal .prog-kpi-value,
+body.admin-portal .matn-kpi-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--s-text);
+  font-variant-numeric: tabular-nums;
+}
+
+body.admin-portal .prog-kpi-label,
+body.admin-portal .matn-kpi-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--s-text-muted);
+}
+
+/* Clean filter pills */
+body.admin-portal .prog-filter-bar {
+  background: var(--s-surface-subtle);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-md);
+  padding: 4px;
+  box-shadow: none;
+  gap: 3px;
+}
+
+body.admin-portal .prog-filter-chip,
+body.admin-portal .matn-cat-pill {
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: var(--s-radius-sm);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--s-text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+
+body.admin-portal .matn-cat-pill {
+  background: var(--s-surface);
+  border-color: var(--s-border);
+  border-radius: var(--s-radius-full);
+}
+
+body.admin-portal .prog-filter-chip:hover,
+body.admin-portal .matn-cat-pill:hover {
+  background: var(--s-surface);
+  color: var(--s-text);
+  border-color: var(--s-border-strong);
+}
+
+body.admin-portal .prog-filter-chip.active {
+  background: var(--s-surface);
+  color: var(--s-text);
+  font-weight: 600;
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .matn-cat-pill.active {
+  background: var(--s-accent);
+  color: #ffffff;
+  border-color: var(--s-accent);
+  box-shadow: none;
+}
+
+/* Study program cards */
+body.admin-portal .prog-card {
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+  transform: none !important;
+}
+
+body.admin-portal .prog-card:hover {
+  border-color: var(--s-border-strong);
+  box-shadow: var(--s-shadow-sm);
+}
+
+body.admin-portal .prog-card::before {
+  height: 2px;
+  background: var(--s-border) !important;
+}
+
+body.admin-portal .prog-card.--quran::before {
+  background: var(--s-accent) !important;
+}
+
+body.admin-portal .prog-type-badge {
+  background: var(--s-surface-subtle) !important;
+  color: var(--s-text-secondary) !important;
+  border: 1px solid var(--s-border-subtle);
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 3px 9px;
+}
+
+body.admin-portal .prog-card.--quran .prog-type-badge {
+  background: var(--s-accent-soft) !important;
+  color: var(--s-accent) !important;
+  border-color: var(--s-accent-border);
+}
+
+body.admin-portal .prog-matn-pill {
+  background: var(--s-surface-subtle);
+  color: var(--s-text-secondary);
+  border-color: var(--s-border);
+}
+
+body.admin-portal .prog-card-foot {
+  background: #fcfcfd;
+  border-top: 1px solid var(--s-border-subtle);
+  padding: 12px 16px;
+}
+
+body.admin-portal .prog-status-dot {
+  animation: none;
+}
+
+/* Matn desktop table & toolbar */
+body.admin-portal .matn-toolbar {
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+  padding: 12px 14px;
+}
+
+body.admin-portal .matn-search-input {
+  height: 36px;
+  border-color: var(--s-border);
+  border-radius: var(--s-radius-md);
+  background: var(--s-surface-subtle);
+}
+
+body.admin-portal .matn-search-input:focus {
+  background: var(--s-surface);
+  border-color: var(--s-accent);
+  box-shadow: 0 0 0 3px var(--s-accent-ring);
+}
+
+body.admin-portal .matn-table-wrapper {
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .matn-desktop-table th {
+  background: var(--s-surface-subtle);
+  color: var(--s-text-muted);
+  border-bottom: 1px solid var(--s-border);
+  font-weight: 600;
+}
+
+body.admin-portal .matn-desktop-table td {
+  border-bottom: 1px solid var(--s-border-subtle);
+}
+
+body.admin-portal .matn-avatar-icon {
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+  border: 1px solid var(--s-accent-border);
+  border-radius: var(--s-radius-sm);
+}
+
+/* Clean modals for Study Programs & Matns */
+body.admin-portal .prog-modal-header,
+body.admin-portal .matn-modal-header {
+  background: var(--s-surface) !important;
+  color: var(--s-text) !important;
+  border-bottom: 1px solid var(--s-border-subtle) !important;
+  padding: 16px 20px;
+}
+
+body.admin-portal .prog-modal-header h4,
+body.admin-portal .matn-modal-header h4 {
+  color: var(--s-text) !important;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+body.admin-portal .prog-modal-header h4 i,
+body.admin-portal .matn-modal-header h4 i {
+  color: var(--s-accent);
+}
+
+body.admin-portal .prog-modal-close-btn,
+body.admin-portal .matn-modal-close-btn {
+  background: var(--s-surface-subtle);
+  border: 1px solid var(--s-border);
+  color: var(--s-text-muted);
+  width: 30px;
+  height: 30px;
+  border-radius: var(--s-radius-sm);
+}
+
+body.admin-portal .prog-modal-close-btn:hover,
+body.admin-portal .matn-modal-close-btn:hover {
+  background: var(--s-surface-hover);
+  color: var(--s-text);
+  transform: none;
+}
+
+body.admin-portal .prog-details-modal .modal-content,
+body.admin-portal .matn-details-modal .modal-content {
+  border-radius: var(--s-radius-xl);
+  border: 1px solid var(--s-border);
+  box-shadow: var(--s-shadow-lg);
+}
+
+/* ── 2. Sanad Management ────────────────────────────────────────────────── */
+body.admin-portal .sanad-admin-portal-container {
+  padding: 0 !important;
+}
+
+body.admin-portal .sanad-header-wrapper {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 18px;
+}
+
+body.admin-portal .sanad-header-wrapper::before {
+  display: none;
+}
+
+body.admin-portal .sanad-title-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--s-radius-md);
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+  border: 1px solid var(--s-accent-border);
+  box-shadow: none;
+  font-size: 20px;
+}
+
+body.admin-portal .sanad-btn-primary {
+  background: var(--s-accent);
+  border-radius: var(--s-radius-md);
+  padding: 0 14px;
+  height: 36px;
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(27, 94, 66, 0.2);
+  transform: none !important;
+}
+
+body.admin-portal .sanad-btn-primary:hover {
+  background: var(--s-accent-hover);
+  box-shadow: 0 2px 4px rgba(27, 94, 66, 0.22);
+}
+
+body.admin-portal .sanad-kpi-card {
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+  padding: 16px 18px;
+  transform: none !important;
+}
+
+body.admin-portal .sanad-kpi-card:hover {
+  border-color: var(--s-border-strong);
+  box-shadow: var(--s-shadow-sm);
+}
+
+body.admin-portal .sanad-kpi-card .sanad-kpi-val {
+  color: var(--s-text) !important;
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+body.admin-portal .sanad-kpi-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--s-radius-md);
+  background: var(--s-surface-subtle) !important;
+  color: var(--s-text-secondary) !important;
+  border: 1px solid var(--s-border-subtle);
+  font-size: 18px;
+  transform: none !important;
+}
+
+body.admin-portal .sanad-admin-tabs-wrapper {
+  background: var(--s-surface-subtle);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-md);
+  padding: 4px;
+  margin-bottom: 18px;
+}
+
+body.admin-portal .sanad-admin-tab-btn {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--s-text-secondary);
+  border-radius: var(--s-radius-sm);
+}
+
+body.admin-portal .sanad-admin-tab-btn.active {
+  background: var(--s-surface);
+  color: var(--s-text);
+  font-weight: 600;
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .sanad-admin-tab-btn.active .sanad-tab-badge {
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+}
+
+body.admin-portal .sanad-content-card {
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .sanad-modern-table thead th {
+  background: var(--s-surface-subtle);
+  color: var(--s-text-muted);
+  border-bottom: 1px solid var(--s-border);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 11px 14px;
+}
+
+body.admin-portal .sanad-modern-table tbody td {
+  border-bottom: 1px solid var(--s-border-subtle);
+  font-size: 13.5px;
+  padding: 12px 14px;
+}
+
+body.admin-portal .sanad-progress-bar-fill {
+  background: var(--s-accent);
+}
+
+/* ── 3. Certificates & Templates ────────────────────────────────────────── */
+body.admin-portal .cert-admin-page {
+  padding: 0;
+  max-width: 100%;
+}
+
+body.admin-portal .cert-admin-header {
+  margin-bottom: 18px;
+}
+
+body.admin-portal .cert-admin-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--s-text);
+}
+
+body.admin-portal .cert-admin-header p {
+  font-size: 13.5px;
+  color: var(--s-text-muted);
+  margin-top: 3px;
+}
+
+body.admin-portal .cert-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--s-radius-md);
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+  border: 1px solid var(--s-accent-border);
+  font-size: 18px;
+}
+
+body.admin-portal .builder-panel,
+body.admin-portal .preview-panel,
+body.admin-portal .template-card {
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .filter-tabs {
+  gap: 4px;
+}
+
+body.admin-portal .filter-tabs a {
+  border-radius: var(--s-radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+body.admin-portal .cert-table thead th {
+  background: var(--s-surface-subtle);
+  color: var(--s-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ── 4. Daily Reports & Wird Reports ────────────────────────────────────── */
+body.admin-portal .dr-toolbar {
+  position: sticky;
+  top: calc(var(--s-topbar-h) + 8px);
+  z-index: 20;
+  padding: 12px 16px;
+}
+
+body.admin-portal .dr-class-header {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+body.admin-portal .dr-class-card.dr-expanded .dr-class-header {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--s-border-subtle);
+}
+
+body.admin-portal .dr-chip,
+body.admin-portal .dr-status,
+body.admin-portal .wr-badge {
+  border-radius: var(--s-radius-full);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+}
+
+body.admin-portal .dr-present,
+body.admin-portal .wr-badge-done {
+  background: var(--s-success-bg);
+  color: var(--s-success);
+}
+
+body.admin-portal .dr-late {
+  background: var(--s-warning-bg);
+  color: var(--s-warning);
+}
+
+body.admin-portal .dr-absent {
+  background: var(--s-danger-bg);
+  color: var(--s-danger);
+}
+
+body.admin-portal .dr-excused,
+body.admin-portal .dr-rate {
+  background: var(--s-info-bg);
+  color: var(--s-info);
+}
+
+body.admin-portal .dr-pending,
+body.admin-portal .wr-badge-pending {
+  background: var(--s-surface-subtle);
+  color: var(--s-text-muted);
+}
+
+body.admin-portal .dr-wird {
+  background: var(--s-surface-subtle);
+  border: 1px solid var(--s-border);
+  color: var(--s-text-secondary);
+  border-radius: var(--s-radius-sm);
+  font-size: 12px;
+}
+
+body.admin-portal .dr-wird-done {
+  background: var(--s-accent-soft);
+  border-color: var(--s-accent-border);
+  color: var(--s-accent);
+}
+
+body.admin-portal .wr-filters-card {
+  padding: 18px 20px;
+}
+
+body.admin-portal .wr-field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--s-text-muted);
+}
+
+/* ── 5. Student Progress Reports & Student Details ──────────────────────── */
+body.admin-portal .admin-student-reports,
+body.admin-portal .admin-student-details {
+  padding: 0;
+}
+
+body.admin-portal .admin-student-reports .card-stat {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+body.admin-portal .admin-student-reports .stat-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: var(--s-radius-md);
+  background: var(--s-surface-subtle) !important;
+  color: var(--s-text-secondary) !important;
+  border: 1px solid var(--s-border-subtle);
+  font-size: 18px;
+}
+
+body.admin-portal .admin-student-reports .stat-content h3 {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+body.admin-portal .admin-student-reports .card-filters,
+body.admin-portal .admin-student-reports .reports-toolbar {
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .admin-student-reports .sort-chip {
+  background: var(--s-surface-subtle);
+  border-color: var(--s-border);
+  color: var(--s-text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+body.admin-portal .admin-student-reports .sort-chip.active {
+  background: var(--s-accent);
+  border-color: var(--s-accent);
+  color: #ffffff;
+}
+
+body.admin-portal .admin-student-reports .report-card {
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+  transform: none !important;
+}
+
+body.admin-portal .admin-student-reports .report-card:hover {
+  border-color: var(--s-border-strong);
+  box-shadow: var(--s-shadow-sm);
+}
+
+body.admin-portal .admin-student-reports .report-avatar {
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+  border: 1px solid var(--s-accent-border);
+  border-radius: var(--s-radius-md);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+body.admin-portal .admin-student-reports .report-bar-fill {
+  background: var(--s-accent);
+}
+
+/* Student Details Page */
+body.admin-portal .student-detail-header {
+  padding: 20px 22px;
+  border-radius: var(--s-radius-lg);
+  border: 1px solid var(--s-border);
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .student-detail-header::before {
+  height: 2px;
+  background: var(--s-accent);
+}
+
+body.admin-portal .student-detail-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--s-radius-lg);
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+  border: 1px solid var(--s-accent-border);
+  box-shadow: none;
+  font-size: 28px;
+}
+
+body.admin-portal .student-detail-name {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+body.admin-portal .admin-student-details .tabs-header {
+  background: var(--s-surface-subtle);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-md);
+  padding: 4px;
+  box-shadow: none;
+}
+
+body.admin-portal .admin-student-details .tab-btn {
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--s-radius-sm);
+  color: var(--s-text-secondary);
+}
+
+body.admin-portal .admin-student-details .tab-btn.active {
+  background: var(--s-surface);
+  color: var(--s-text);
+  font-weight: 600;
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .admin-student-details .tab-btn.active i {
+  color: var(--s-accent);
+}
+
+body.admin-portal .admin-student-details .tab-badge {
+  background: var(--s-border);
+  color: var(--s-text-secondary);
+}
+
+body.admin-portal .admin-student-details .tab-btn.active .tab-badge {
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+}
+
+body.admin-portal .admin-student-details .section-card {
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .admin-student-details .section-header {
+  background: var(--s-surface);
+  border-bottom: 1px solid var(--s-border-subtle);
+  padding: 14px 18px;
+}
+
+body.admin-portal .admin-student-details .section-header h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+body.admin-portal .admin-student-details .overview-card {
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .admin-student-details .overview-card .card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--s-radius-md);
+  background: var(--s-surface-subtle) !important;
+  color: var(--s-text-secondary) !important;
+  border: 1px solid var(--s-border-subtle);
+  font-size: 18px;
+}
+
+body.admin-portal .back-btn {
+  height: 36px;
+  padding: 0 12px;
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-md);
+  color: var(--s-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+body.admin-portal .back-btn:hover {
+  background: var(--s-surface-subtle);
+  color: var(--s-text);
+  border-color: var(--s-border-strong);
+}
+
+/* ── 6. Teacher Attendance ──────────────────────────────────────────────── */
+body.admin-portal .attendance-legend {
+  padding: 12px 16px;
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-lg);
+  box-shadow: var(--s-shadow-xs);
+}
+
+body.admin-portal .table-attendance .avatar-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--s-radius-sm) !important;
+  background: var(--s-accent-soft) !important;
+  color: var(--s-accent) !important;
+  border: 1px solid var(--s-accent-border);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+body.admin-portal .radio-custom {
+  width: 24px;
+  height: 24px;
+  border-width: 1.5px;
+}
+
+body.admin-portal .radio-custom::after {
+  width: 12px;
+  height: 12px;
+}
+
+/* ── 7. Institute Settings ──────────────────────────────────────────────── */
+body.admin-portal .settings-container {
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+body.admin-portal .settings-switch-row {
+  background: var(--s-surface-subtle);
+  border: 1px solid var(--s-border-subtle);
+  border-radius: var(--s-radius-md);
+  padding: 14px 16px;
+}
+
+body.admin-portal .settings-toggle {
+  width: 44px;
+  height: 24px;
+}
+
+body.admin-portal .settings-toggle-slider::before {
+  height: 18px;
+  width: 18px;
+  inset-inline-start: 3px;
+  right: auto;
+  bottom: 3px;
+}
+
+body.admin-portal[dir='rtl'] .settings-toggle-slider::before {
+  right: 3px;
+  left: auto;
+}
+
+body.admin-portal[dir='ltr'] .settings-toggle-slider::before {
+  left: 3px;
+  right: auto;
+}
+
+body.admin-portal .settings-toggle input:checked + .settings-toggle-slider {
+  background-color: var(--s-accent);
+}
+
+body.admin-portal[dir='ltr'] .settings-toggle input:checked + .settings-toggle-slider::before {
+  transform: translateX(20px);
+}
+
+body.admin-portal[dir='rtl'] .settings-toggle input:checked + .settings-toggle-slider::before {
+  transform: translateX(-20px);
+}
+
+body.admin-portal .preset-pill {
+  border: 1px solid var(--s-border);
+  background: var(--s-surface);
+  color: var(--s-text-secondary);
+  border-radius: var(--s-radius-full);
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+body.admin-portal .preset-pill:hover,
+body.admin-portal .preset-pill.active {
+  border-color: var(--s-accent);
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+  font-weight: 600;
+}
+
+body.admin-portal .settings-checkbox-card {
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius-md);
+  background: var(--s-surface);
+  transition: border-color var(--s-fast), background var(--s-fast);
+}
+
+body.admin-portal .settings-checkbox-card:hover {
+  border-color: var(--s-border-strong);
+  background: var(--s-surface-subtle);
+}
+
+body.admin-portal .settings-checkbox-card input[type='checkbox'] {
+  accent-color: var(--s-accent);
+}
+
+body.admin-portal .settings-meta-bar {
+  background: var(--s-surface-subtle);
+  border: 1px solid var(--s-border-subtle);
+  border-radius: var(--s-radius-md);
+  font-size: 12.5px;
+  color: var(--s-text-muted);
+}
+
+body.admin-portal .hafiz-modal-dialog {
+  border-radius: var(--s-radius-xl);
+  border: 1px solid var(--s-border);
+  box-shadow: var(--s-shadow-lg);
+}
+
+body.admin-portal .hafiz-modal-header {
+  background: var(--s-surface);
+  border-bottom: 1px solid var(--s-border-subtle);
+}
+
+body.admin-portal .hafiz-modal-footer {
+  background: var(--s-surface-subtle);
+  border-top: 1px solid var(--s-border-subtle);
+}

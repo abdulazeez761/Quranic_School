@@ -1118,6 +1118,35 @@ body.admin-portal .select2-container--default .select2-results__option--highligh
   background: var(--s-accent) !important;
 }
 
+/* Help/Guidance Card beneath forms — calm secondary surface */
+body.admin-portal .admin-form-container > .card + .card {
+  background: var(--s-surface-subtle);
+  border-color: var(--s-border-subtle);
+  box-shadow: none;
+}
+
+body.admin-portal .admin-form-container > .card + .card h4 {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--s-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.admin-portal .admin-form-container > .card + .card .list-disc {
+  font-size: 12.5px;
+  color: var(--s-text-muted);
+  margin-inline-start: 18px;
+  margin-right: 0;
+}
+
+body.admin-portal .admin-form-container .card-body > h4 {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--s-text);
+}
+
 /* ── Empty States ───────────────────────────────────────────────────────── */
 body.admin-portal .record-empty,
 body.admin-portal .table-empty,

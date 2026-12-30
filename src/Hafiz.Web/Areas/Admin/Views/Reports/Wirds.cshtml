@@ -5,6 +5,7 @@
 
 @{
     ViewData["Title"] = Localizer["Title"];
+    ViewData["UseSelect2"] = true;
     var f = Model.Filter;
 
     string TypeLabel(AssignmentType t) => Localizer[$"Type_{t}"].Value;
@@ -69,20 +70,18 @@
     </div>
 
     <!-- تبويبات نوع الورد: القرآن الكريم / المتون العلمية -->
-    <div class="d-flex gap-sm mb-md flex-wrap">
+    <div class="archive-nav-tabs">
         <a asp-action="Wirds" asp-all-route-data="quranRoute"
-           class="btn btn-sm @(Model.ActiveTab == "quran" ? "btn-primary" : "btn-outline")"
-           style="border-radius: var(--radius-full); padding: 8px 18px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+           class="archive-nav-tab @(Model.ActiveTab == "quran" ? "active" : "")">
             <i class='bx bx-book-open'></i>
             <span>أوراد القرآن الكريم</span>
-            <span class="badge" style="background: rgba(255,255,255,0.25); border-radius: 999px; padding: 2px 8px;">@Model.Stats.TotalAssignments</span>
+            <span class="tab-count-pill">@Model.Stats.TotalAssignments</span>
         </a>
         <a asp-action="Wirds" asp-all-route-data="matnRoute"
-           class="btn btn-sm @(Model.ActiveTab == "matn" ? "btn-primary" : "btn-outline")"
-           style="border-radius: var(--radius-full); padding: 8px 18px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+           class="archive-nav-tab @(Model.ActiveTab == "matn" ? "active" : "")">
             <i class='bx bx-library'></i>
             <span>أوراد المتون العلمية</span>
-            <span class="badge" style="background: rgba(255,255,255,0.25); border-radius: 999px; padding: 2px 8px;">@Model.MatnStats.TotalAssignments</span>
+            <span class="tab-count-pill">@Model.MatnStats.TotalAssignments</span>
         </a>
     </div>
 
@@ -693,17 +692,13 @@ else
 
                             @section Scripts {
                                 <script src="~/js/admin-wird-reports.js" asp-append-version="true"></script>
-                                <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-                                <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-                                <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
                                 <script>
                                     $(document).ready(function () {
-                                    $('#StudentId').select2({
-                                    placeholder: "@Localizer["AllStudents"]",
-                                    allowClear: true,
-                                    width: '100%' // Ensures it fits your Bootstrap layout properly
-
-                                    });
+                                        $('#StudentId').select2({
+                                            placeholder: "@Localizer["AllStudents"]",
+                                            allowClear: true,
+                                            width: '100%'
+                                        });
                                     });
                                 </script>
                             }

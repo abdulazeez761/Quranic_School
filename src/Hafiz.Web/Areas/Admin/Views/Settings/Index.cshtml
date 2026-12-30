@@ -655,7 +655,7 @@
                             title: 'لا يوجد طلاب للأرشفة',
                             html: `<p style="margin:0;">لا يوجد طلاب غير نشطين مطابقون للإعدادات المحفوظة حالياً (مدة عدم النشاط: <strong>${data.thresholdDays} يوماً</strong>).</p>${extraHint}`,
                             icon: 'info',
-                            confirmButtonColor: '#198754',
+                            confirmButtonColor: '#1b5e42',
                             confirmButtonText: 'حسناً'
                         });
                         return;
@@ -675,8 +675,8 @@
                         `,
                         icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#d97706',
-                        cancelButtonColor: '#6c757d',
+                        confirmButtonColor: '#b45309',
+                        cancelButtonColor: '#6b7280',
                         confirmButtonText: `نعم، أرشف الآن (${data.count})`,
                         cancelButtonText: 'إلغاء'
                     });
@@ -689,7 +689,7 @@
                         title: 'حدث خطأ',
                         text: 'تعذر فحص الطلاب غير النشطين حالياً. حاول مرة أخرى.',
                         icon: 'error',
-                        confirmButtonColor: '#198754',
+                        confirmButtonColor: '#1b5e42',
                         confirmButtonText: 'حسناً'
                     });
                 } finally {
