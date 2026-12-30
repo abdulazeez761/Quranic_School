@@ -423,6 +423,7 @@ namespace Hafiz.Repositories
                 }
                 : new[] { AttendanceStatus.Present, AttendanceStatus.Late };
 
+            // يُعدّ الطالب نشطاً إذا سُجّل له حضور نشط أو أُسند له ورد (قرآن أو متن أو جلسة سند غير مستقبلية) خلال المدة
             var query = _context
                 .Students.Where(s => s.StudentInfo.InstituteId == instituteId)
                 .Where(s => s.StudentInfo.CreatedAt < cutoffDate)
@@ -430,6 +431,17 @@ namespace Hafiz.Repositories
                 .Where(s =>
                     !s.Attendances.Any(a =>
                         a.Date >= cutoffDate && activeStatuses.Contains(a.Status)
+                    )
+                )
+                .Where(s => !s.wirds.Any(w => !w.IsUpcoming && w.AssignedDate >= cutoffDate))
+                .Where(s =>
+                    !_context.MatnAssignments.Any(m =>
+                        m.StudentId == s.UserId && !m.IsUpcoming && m.AssignedDate >= cutoffDate
+                    )
+                )
+                .Where(s =>
+                    !_context.SanadSessions.Any(ss =>
+                        ss.StudentId == s.UserId && !ss.IsUpcoming && ss.AssignedDate >= cutoffDate
                     )
                 );
 
@@ -443,6 +455,17 @@ namespace Hafiz.Repositories
             }
 
             return query;
+        }
+
+        private static DateTime? MaxDate(params DateTime?[] dates)
+        {
+            DateTime? max = null;
+            foreach (var d in dates)
+            {
+                if (d.HasValue && (!max.HasValue || d.Value > max.Value))
+                    max = d.Value;
+            }
+            return max;
         }
 
         public async Task<List<InactiveStudentPreviewDto>> GetInactiveStudentsPreviewAsync(
@@ -460,18 +483,41 @@ namespace Hafiz.Repositories
                 }
                 : new[] { AttendanceStatus.Present, AttendanceStatus.Late };
 
-            return await BuildInactiveStudentsQuery(instituteId, settings)
+            var rows = await BuildInactiveStudentsQuery(instituteId, settings)
                 .AsNoTracking()
-                .Select(s => new InactiveStudentPreviewDto(
+                .Select(s => new
+                {
                     s.UserId,
-                    (s.StudentInfo.FirstName + " " + s.StudentInfo.SecondName).Trim(),
-                    s.Classes.Select(c => c.Name).ToList(),
-                    s.Attendances.Where(a => activeStatuses.Contains(a.Status))
+                    FullName = (s.StudentInfo.FirstName + " " + s.StudentInfo.SecondName).Trim(),
+                    ClassNames = s.Classes.Select(c => c.Name).ToList(),
+                    LastAttDate = s
+                        .Attendances.Where(a => activeStatuses.Contains(a.Status))
                         .Select(a => (DateTime?)a.Date)
                         .Max(),
-                    s.StudentInfo.CreatedAt
-                ))
+                    LastWirdDate = s
+                        .wirds.Where(w => !w.IsUpcoming)
+                        .Select(w => (DateTime?)w.AssignedDate)
+                        .Max(),
+                    LastMatnDate = _context
+                        .MatnAssignments.Where(m => m.StudentId == s.UserId && !m.IsUpcoming)
+                        .Select(m => (DateTime?)m.AssignedDate)
+                        .Max(),
+                    LastSanadDate = _context
+                        .SanadSessions.Where(ss => ss.StudentId == s.UserId && !ss.IsUpcoming)
+                        .Select(ss => (DateTime?)ss.AssignedDate)
+                        .Max(),
+                    s.StudentInfo.CreatedAt,
+                })
                 .ToListAsync(ct);
+
+            return rows.Select(r => new InactiveStudentPreviewDto(
+                    r.UserId,
+                    r.FullName,
+                    r.ClassNames,
+                    MaxDate(r.LastAttDate, r.LastWirdDate, r.LastMatnDate, r.LastSanadDate),
+                    r.CreatedAt
+                ))
+                .ToList();
         }
 
         public async Task<InactivityPreviewDiagnosticsDto> GetInactivityDiagnosticsAsync(
@@ -503,8 +549,8 @@ namespace Hafiz.Repositories
             int protectedByExcusedCount = 0;
             if (settings.CountExcusedAsActive)
             {
-                // Students whose last Present/Late attendance is before cutoffDate,
-                // yet who were spared only because they had an Excused record >= cutoffDate.
+                // طلاب لم يحضروا ولم يُسند لهم أي ورد منذ قبل cutoffDate،
+                // لكنهم لم يُؤرشفوا فقط لوجود غياب بعذر >= cutoffDate
                 var presentLateStatuses = new[]
                 {
                     AttendanceStatus.Present,
@@ -521,6 +567,19 @@ namespace Hafiz.Repositories
                             a.Date >= cutoffDate && presentLateStatuses.Contains(a.Status)
                         )
                     )
+                    .Where(s => !s.wirds.Any(w => !w.IsUpcoming && w.AssignedDate >= cutoffDate))
+                    .Where(s =>
+                        !_context.MatnAssignments.Any(m =>
+                            m.StudentId == s.UserId && !m.IsUpcoming && m.AssignedDate >= cutoffDate
+                        )
+                    )
+                    .Where(s =>
+                        !_context.SanadSessions.Any(ss =>
+                            ss.StudentId == s.UserId
+                            && !ss.IsUpcoming
+                            && ss.AssignedDate >= cutoffDate
+                        )
+                    )
                     .Where(s =>
                         s.Attendances.Any(a =>
                             a.Date >= cutoffDate && a.Status == AttendanceStatus.Excused
@@ -529,7 +588,7 @@ namespace Hafiz.Repositories
                     .CountAsync(ct);
             }
 
-            // Find the oldest still-active students approaching the threshold (last active >= cutoffDate)
+            // أحدث نشاط (حضور أو ورد) للطلاب الذين ما زالوا ضمن المدة
             var activeStatuses = settings.CountExcusedAsActive
                 ? new[]
                 {
@@ -539,25 +598,42 @@ namespace Hafiz.Repositories
                 }
                 : new[] { AttendanceStatus.Present, AttendanceStatus.Late };
 
-            var approachingDates = await _context
+            var activitySnapshots = await _context
                 .Students.AsNoTracking()
                 .Where(s => s.StudentInfo.InstituteId == instituteId)
                 .Where(s => s.StudentInfo.CreatedAt < cutoffDate)
                 .Where(s => s.RestoredAt == null || s.RestoredAt < cutoffDate)
-                .Select(s =>
-                    s.Attendances.Where(a => activeStatuses.Contains(a.Status))
+                .Select(s => new
+                {
+                    LastAtt = s
+                        .Attendances.Where(a => activeStatuses.Contains(a.Status))
                         .Select(a => (DateTime?)a.Date)
-                        .Max()
-                )
-                .Where(d => d.HasValue && d.Value >= cutoffDate)
+                        .Max(),
+                    LastWird = s
+                        .wirds.Where(w => !w.IsUpcoming)
+                        .Select(w => (DateTime?)w.AssignedDate)
+                        .Max(),
+                    LastMatn = _context
+                        .MatnAssignments.Where(m => m.StudentId == s.UserId && !m.IsUpcoming)
+                        .Select(m => (DateTime?)m.AssignedDate)
+                        .Max(),
+                    LastSanad = _context
+                        .SanadSessions.Where(ss => ss.StudentId == s.UserId && !ss.IsUpcoming)
+                        .Select(ss => (DateTime?)ss.AssignedDate)
+                        .Max(),
+                })
                 .ToListAsync(ct);
+
+            var approachingDates = activitySnapshots
+                .Select(x => MaxDate(x.LastAtt, x.LastWird, x.LastMatn, x.LastSanad))
+                .Where(d => d.HasValue && d.Value.Date >= cutoffDate)
+                .ToList();
 
             int nearestCount = 0;
             DateTime? nearestDate = null;
             int? nearestDaysSince = null;
             int? nearestDaysRemaining = null;
 
-            // Consider students inactive for at least 14 days who haven't crossed ThresholdDays yet
             var staleThreshold = todayUtc.AddDays(-14);
             var staleDates = approachingDates
                 .Where(d => d.HasValue && d.Value.Date <= staleThreshold)

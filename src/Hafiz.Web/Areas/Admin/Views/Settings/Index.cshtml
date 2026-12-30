@@ -358,7 +358,7 @@
                             تفعيل الأرشفة التلقائية اليومية
                         </label>
                         <p class="text-medium" style="margin: 0; font-size: 0.875rem;">
-                            عند التفعيل، يفحص النظام الطلاب يومياً؛ وأي طالب يتجاوز مدة عدم النشاط يتم إزالته من جميع الحلقات ونقله إلى الأرشيف.
+                            عند التفعيل، يفحص النظام الطلاب يومياً؛ وأي طالب لم يُسجّل له حضور أو ورد (قرآن أو متن أو جلسة سند) طوال مدة عدم النشاط يتم إزالته من جميع الحلقات ونقله إلى الأرشيف.
                         </p>
                     </div>
                     <label class="settings-toggle" aria-label="تفعيل الأرشفة التلقائية">
@@ -396,7 +396,7 @@
                         <div>
                             <div style="font-weight: 600;">اعتبار الغياب بعذر نشاطاً</div>
                             <div class="text-medium" style="font-size: 0.85rem;">
-                                عند التفعيل، لن يُعدّ الطالب منقطعاً إذا كان لديه غياب بعذر خلال المدة المحددة (الحضور والتأخر يُعدّان نشاطاً دائماً).
+                                عند التفعيل، لن يُعدّ الطالب منقطعاً إذا كان لديه غياب بعذر خلال المدة المحددة (الحضور والتأخر وإسناد الأوراد تُعدّ نشاطاً دائماً).
                             </div>
                         </div>
                     </label>
@@ -549,10 +549,10 @@
                     notes.push(`<li>خيار <strong>«اشتراط وجود غياب مسجّل خلال المدة»</strong> مفعّل حالياً، ما يستثني <strong>${diag.excludedByRequireAbsenceCount} طالب</strong> توقف تسجيل حضورهم وغيابهم قبل أكثر من ${data.thresholdDays} يوماً.</li>`);
                 }
                 if (diag.protectedByExcusedCount > 0) {
-                    notes.push(`<li>خيار <strong>«اعتبار الغياب بعذر نشاطاً»</strong> يحمي حالياً <strong>${diag.protectedByExcusedCount} طالب</strong> لم يحضروا فعلياً منذ أكثر من ${data.thresholdDays} يوماً ولكن سُجّل لهم غياب بعذر خلال المدة.</li>`);
+                    notes.push(`<li>خيار <strong>«اعتبار الغياب بعذر نشاطاً»</strong> يحمي حالياً <strong>${diag.protectedByExcusedCount} طالب</strong> لم يحضروا ولم يُسند لهم أي ورد منذ أكثر من ${data.thresholdDays} يوماً ولكن سُجّل لهم غياب بعذر خلال المدة.</li>`);
                 }
                 if (diag.nearestInactiveCount > 0 && diag.nearestLastActiveDate) {
-                    notes.push(`<li>أقرب الطلاب للانقطاع: <strong>${diag.nearestInactiveCount} طالب</strong> آخر حضور نشط لهم بتاريخ <strong>${escapeHtml(diag.nearestLastActiveDate)}</strong> (منذ <strong>${diag.nearestDaysSinceActive} يوماً</strong> — يتبقى <strong>${diag.nearestDaysRemaining} يوماً</strong> للوصول إلى حد ${data.thresholdDays} يوماً).</li>`);
+                    notes.push(`<li>أقرب الطلاب للانقطاع: <strong>${diag.nearestInactiveCount} طالب</strong> آخر نشاط (حضور/ورد) لهم بتاريخ <strong>${escapeHtml(diag.nearestLastActiveDate)}</strong> (منذ <strong>${diag.nearestDaysSinceActive} يوماً</strong> — يتبقى <strong>${diag.nearestDaysRemaining} يوماً</strong> للوصول إلى حد ${data.thresholdDays} يوماً).</li>`);
                 }
 
                 if (notes.length === 0) return '';
@@ -720,7 +720,7 @@
                             : '<span class="text-medium">بدون حلقات</span>';
                         const lastActive = s.lastActiveDate
                             ? escapeHtml(s.lastActiveDate)
-                            : '<span class="text-medium">لا يوجد حضور مسجّل</span>';
+                            : '<span class="text-medium">لا يوجد نشاط مسجّل</span>';
 
                         return `<tr>
                             <td><strong>${escapeHtml(s.fullName)}</strong></td>
@@ -737,7 +737,7 @@
                                     <tr>
                                         <th>اسم الطالب</th>
                                         <th>الحلقات التي سيُزال منها</th>
-                                        <th>آخر حضور نشط</th>
+                                        <th>آخر نشاط (حضور / ورد)</th>
                                         <th>تاريخ التسجيل</th>
                                     </tr>
                                 </thead>

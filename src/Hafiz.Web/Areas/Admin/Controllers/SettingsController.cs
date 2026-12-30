@@ -159,7 +159,7 @@ namespace Hafiz.Areas.Admin.Controllers
             if (diagnostics.ProtectedByExcusedCount > 0)
             {
                 parts.Add(
-                    $"خيار «اعتبار الغياب بعذر نشاطاً» يستثني حالياً {diagnostics.ProtectedByExcusedCount} طالب لم يحضروا فعلياً منذ أكثر من {thresholdDays} يوماً ولكن سُجّل لهم عذر حديث."
+                    $"خيار «اعتبار الغياب بعذر نشاطاً» يستثني حالياً {diagnostics.ProtectedByExcusedCount} طالب لم يحضروا ولم يُسند لهم أي ورد منذ أكثر من {thresholdDays} يوماً ولكن سُجّل لهم عذر حديث."
                 );
             }
 
@@ -171,7 +171,7 @@ namespace Hafiz.Areas.Admin.Controllers
             )
             {
                 parts.Add(
-                    $"أقرب الطلاب للانقطاع: {diagnostics.NearestInactiveCount} طالب آخر حضور نشط لهم بتاريخ {diagnostics.NearestLastActiveDate.Value:yyyy-MM-dd} (منذ {diagnostics.NearestDaysSinceActive.Value} يوماً — يتبقى {diagnostics.NearestDaysRemaining.Value} يوماً للوصول إلى حد {thresholdDays} يوماً)."
+                    $"أقرب الطلاب للانقطاع: {diagnostics.NearestInactiveCount} طالب آخر نشاط (حضور/ورد) لهم بتاريخ {diagnostics.NearestLastActiveDate.Value:yyyy-MM-dd} (منذ {diagnostics.NearestDaysSinceActive.Value} يوماً — يتبقى {diagnostics.NearestDaysRemaining.Value} يوماً للوصول إلى حد {thresholdDays} يوماً)."
                 );
             }
 
