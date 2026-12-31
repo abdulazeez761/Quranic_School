@@ -1,111 +1,210 @@
-<!DOCTYPE html>
+@using System.Globalization
+@using Hafiz.Application.Interfaces.Services
+@inject IContactMessageService ContactMessageService
 @{
-    var isArabic = System.Threading.Thread.CurrentThread.CurrentCulture.Name.StartsWith("ar");
+    var cultureName = CultureInfo.CurrentCulture.Name;
+    var isArabic = cultureName.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+    var nextCulture = isArabic ? "en" : "ar";
+    var nextLanguageLabel = isArabic ? "EN" : "العربية";
+
+    var unreadContactsCount = await ContactMessageService.GetUnreadCountAsync();
+    var userFullName = User.Identity?.Name;
+    if (string.IsNullOrWhiteSpace(userFullName))
+    {
+        userFullName = isArabic ? "المشرف العام" : "Super Admin";
+    }
+    var initials = string.Join(
+        "",
+        userFullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => p[0])
+    ).ToUpperInvariant();
+    if (string.IsNullOrEmpty(initials)) initials = "SA";
+
+    var pageTitle = ViewData["Title"]?.ToString() ?? (isArabic ? "لوحة التحكم" : "Dashboard");
+
+    string IsActive(string controller)
+    {
+        var currentController = Context.Request.RouteValues["controller"]?.ToString();
+        var currentArea = Context.Request.RouteValues["area"]?.ToString() ?? "";
+        return string.Equals(controller, currentController, StringComparison.OrdinalIgnoreCase)
+            && string.Equals("SuperAdmin", currentArea, StringComparison.OrdinalIgnoreCase)
+            ? "is-active"
+            : "";
+    }
 }
-
-<html lang="@System.Threading.Thread.CurrentThread.CurrentCulture.Name" dir="@(isArabic ? "rtl" : "ltr")">
-
+<!DOCTYPE html>
+<html lang="@cultureName" dir="@(isArabic ? "rtl" : "ltr")">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#2e8b57" />
+    <meta name="theme-color" content="#1B5E42" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="#2e8b57" />
-    <title>@ViewData["Title"] - لوحة تحكم السوبر أدمن</title>
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>@pageTitle | @(isArabic ? "إدارة النظام — حافظ" : "System Console — Hafiz")</title>
 
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <partial name="_AdminStyles" />
-    <link rel="stylesheet" href="~/css/admin/mobile-optimization.css" asp-append-version="true" />
-    <link rel="icon" type="image/svg+xml"
-          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path fill='%232e8b57' d='M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.2C6.5 60.9 0 71.7 0 83.8V394.1c0 11.9 12.8 20.2 24.1 16.5C55.6 399.8 95.2 384 144 384c46.6 0 80.4 11.6 105.6 23.5zM288 78.6V456c0 11.4 11.7 19.3 22.4 15.5C335.6 459.6 369.4 448 416 448c48.8 0 84.4 15.8 119.9 26.6C547.2 478.3 560 470 560 458.1V83.8c0-12.1-6.5-22.9-18.1-27.6C513.7 45.3 466.5 32 416 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11z'/></svg>" />
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231B5E42'/><path fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M16 9.5C14.2 8.2 11.8 7.8 9 8.2v14.2c2.8-.4 5.2 0 7 1.3m0-14.2c1.8-1.3 4.2-1.7 7-1.3v14.2c-2.8-.4-5.2 0-7 1.3m0-14.2v14.2'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/css/superadmin/superadmin-v2.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
 </head>
+<body class="hafiz-superadmin" dir="@(isArabic ? "rtl" : "ltr")">
+    <div class="sa-overlay" id="saOverlay" aria-hidden="true"></div>
 
-<body>
-    <!-- Mobile Sidebar Toggle -->
-    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Sidebar" style="background-color: var(--primary-green);">
-        <i class='bx bx-menu'></i>
-    </button>
-
-    <!-- Sidebar Overlay for Mobile -->
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-    <div class="admin-container">
-
-        <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main Navigation" style="background-color: #1e3d2f;">
-            <div class="logo" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
-                <h2 style="color: #fff; font-size: 1.3rem;"><i class='bx bxs-shield' style="color: var(--primary-green);"></i> إدارة النظام</h2>
+    <div class="sa-shell">
+        <!-- Architectural Deep Forest Sidebar -->
+        <aside class="sa-sidebar" id="saSidebar" role="navigation" aria-label="@(isArabic ? "القائمة الرئيسية" : "Main navigation")">
+            <div class="sa-sidebar-brand">
+                <a class="sa-brand-link" asp-area="SuperAdmin" asp-controller="Home" asp-action="Index">
+                    <span class="sa-brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 6.2C10.4 5 8.2 4.6 5.5 5v12.8c2.7-.4 4.9 0 6.5 1.2" />
+                            <path d="M12 6.2c1.6-1.2 3.8-1.6 6.5-1.2v12.8c-2.7-.4-4.9 0-6.5 1.2" />
+                            <path d="M12 6.2V19" />
+                        </svg>
+                    </span>
+                    <span class="sa-brand-text">
+                        <span class="sa-brand-name">@(isArabic ? "حافظ" : "Hafiz")</span>
+                        <span class="sa-brand-sub">@(isArabic ? "لوحة المشرف العام" : "SuperAdmin Console")</span>
+                    </span>
+                </a>
+                <button type="button" class="sa-sidebar-close" id="saSidebarClose" aria-label="@(isArabic ? "إغلاق القائمة" : "Close navigation")">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
             </div>
 
-            <nav>
-                <ul id="navigatorContainer">
-                    <li class="@IsActive("Home", "Index")">
-                        <a asp-area="SuperAdmin" asp-controller="Home" asp-action="Index"
-                               aria-current="@(IsActive("Home", "Index") == "active" ? "page" : "")">
-                            <i class='bx bx-grid-alt' aria-hidden="true"></i>
-                            <span>لوحة التحكم</span>
-                        </a>
-                    </li>
-                    <li class="@IsActive("Institutes", "Index")">
-                        <a asp-area="SuperAdmin" asp-controller="Institutes" asp-action="Index"
-                               aria-current="@(IsActive("Institutes", "Index") == "active" ? "page" : "")">
-                            <i class='bx bx-building-house' aria-hidden="true"></i>
-                            <span>إدارة المراكز</span>
-                        </a>
-                    </li>
-                    <li class="@IsActive("Reports", "Wirds")">
-                        <a asp-area="SuperAdmin" asp-controller="Reports" asp-action="Wirds"
-                               aria-current="@(IsActive("Reports", "Wirds") == "active" ? "page" : "")">
-                            <i class='bx bx-book-bookmark' aria-hidden="true"></i>
-                            <span>تقارير الأوراد</span>
-                        </a>
-                    </li>
-                    <li class="@IsActive("Backup", "Index")">
-                        <a asp-area="SuperAdmin" asp-controller="Backup" asp-action="Index"
-                               aria-current="@(IsActive("Backup", "Index") == "active" ? "page" : "")">
-                            <i class='bx bx-data' aria-hidden="true"></i>
-                            <span>النسخ الاحتياطي</span>
-                        </a>
-                    </li>
-                </ul>
+            <nav class="sa-sidebar-nav">
+                <div>
+                    <div class="sa-nav-group-title">@(isArabic ? "الإدارة العامة" : "Platform")</div>
+                    <ul class="sa-nav-list">
+                        <li>
+                            <a class="sa-nav-link @IsActive("Home")" asp-area="SuperAdmin" asp-controller="Home" asp-action="Index">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                                    <rect x="14" y="14" width="7" height="7" rx="1" />
+                                    <rect x="3" y="14" width="7" height="7" rx="1" />
+                                </svg>
+                                <span>@(isArabic ? "لوحة التحكم" : "Dashboard")</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="sa-nav-link @IsActive("Institutes")" asp-area="SuperAdmin" asp-controller="Institutes" asp-action="Index">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 21h18" />
+                                    <path d="M5 21V7l8-4v18" />
+                                    <path d="M19 21V11l-6-4" />
+                                    <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+                                </svg>
+                                <span>@(isArabic ? "إدارة المراكز" : "Institutes")</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="sa-nav-link @IsActive("ContactMessages")" asp-area="SuperAdmin" asp-controller="ContactMessages" asp-action="Index">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                </svg>
+                                <span>@(isArabic ? "رسائل التواصل" : "Contact Requests")</span>
+                                @if (unreadContactsCount > 0)
+                                {
+                                    <span class="sa-nav-badge" aria-label="@unreadContactsCount">@unreadContactsCount</span>
+                                }
+                            </a>
+                        </li>
+                    </ul>
+                </div>
 
-                <a asp-area="" asp-controller="Auth" asp-action="Logout" class="logout" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1); padding-top: var(--space-md);">
-                    <i class='bx bx-log-out' aria-hidden="true"></i>
-                    <span>تسجيل الخروج</span>
-                </a>
+                <div>
+                    <div class="sa-nav-group-title">@(isArabic ? "التقارير والنظام" : "Operations")</div>
+                    <ul class="sa-nav-list">
+                        <li>
+                            <a class="sa-nav-link @IsActive("Reports")" asp-area="SuperAdmin" asp-controller="Reports" asp-action="Wirds">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="18" y1="20" x2="18" y2="10" />
+                                    <line x1="12" y1="20" x2="12" y2="4" />
+                                    <line x1="6" y1="20" x2="6" y2="14" />
+                                </svg>
+                                <span>@(isArabic ? "تقارير الأوراد" : "Wird Reports")</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="sa-nav-link @IsActive("Backup")" asp-area="SuperAdmin" asp-controller="Backup" asp-action="Index">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                                    <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" />
+                                    <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
+                                </svg>
+                                <span>@(isArabic ? "النسخ الاحتياطي" : "Database Backup")</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </nav>
+
+            <div class="sa-sidebar-footer">
+                <a class="sa-nav-link sa-nav-link--danger" asp-area="" asp-controller="Auth" asp-action="Logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    <span>@(isArabic ? "تسجيل الخروج" : "Sign Out")</span>
+                </a>
+            </div>
         </aside>
 
-        <!-- Main Content -->
-        <main class="content" role="main">
-            <section class="main-content">
+        <!-- Main Workspace -->
+        <div class="sa-workspace">
+            <header class="sa-topbar">
+                <div class="sa-topbar-start">
+                    <button type="button" class="sa-menu-toggle" id="saMenuToggle" aria-expanded="false" aria-controls="saSidebar" aria-label="@(isArabic ? "فتح القائمة" : "Toggle menu")">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" y1="7" x2="20" y2="7" />
+                            <line x1="4" y1="12" x2="20" y2="12" />
+                            <line x1="4" y1="17" x2="20" y2="17" />
+                        </svg>
+                    </button>
+                    <span class="sa-topbar-title">@pageTitle</span>
+                </div>
+
+                <div class="sa-topbar-actions">
+                    <form method="post" asp-area="" asp-controller="Home" asp-action="SetLanguage" style="margin: 0;">
+                        <input type="hidden" name="culture" value="@nextCulture" />
+                        <input type="hidden" name="returnUrl" value="@returnUrl" />
+                        <button type="submit" class="sa-lang-toggle">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M2 12h20" />
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                            </svg>
+                            <span>@nextLanguageLabel</span>
+                        </button>
+                    </form>
+
+                    <div class="sa-user-chip">
+                        <span class="sa-user-avatar" aria-hidden="true">@initials</span>
+                        <span>@userFullName</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="sa-main" role="main">
                 @RenderBody()
-            </section>
-        </main>
+            </main>
+        </div>
     </div>
 
-    <!-- JS Scripts -->
     <script src="~/lib/jquery/dist/jquery.min.js" asp-append-version="true"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-    <script src="~/js/admin-layout.js" asp-append-version="true"></script>
-
-    @RenderSection("Scripts", required: false)
-
-@functions {
-    string IsActive(string controller, string action)
-    {
-        var routeData = Context.Request.RouteValues;
-        var currentController = routeData["controller"]?.ToString();
-        var currentAction = routeData["action"]?.ToString();
-        var currentArea = routeData["area"]?.ToString() ?? "";
-
-        return (string.Equals(controller, currentController, StringComparison.OrdinalIgnoreCase) && 
-                string.Equals("SuperAdmin", currentArea, StringComparison.OrdinalIgnoreCase)) ? "active" : "";
-    }
-}
+    <script src="~/js/superadmin/superadmin-ui.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
-
 </html>
