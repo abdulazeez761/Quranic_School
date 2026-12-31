@@ -40,8 +40,8 @@ namespace Hafiz.Application.DTO.SuperAdmin
         [Required(ErrorMessage = "اسم المستخدم مطلوب")]
         [StringLength(50, MinimumLength = 3, ErrorMessage = "اسم المستخدم يجب أن يكون بين 3 و 50 حرفاً")]
         [RegularExpression(
-            @"^[a-zA-Z0-9_-]+$",
-            ErrorMessage = "اسم المستخدم يمكن أن يحتوي فقط على حروف إنجليزية وأرقام وشرطات"
+            @"^[^\s]+$",
+            ErrorMessage = "اسم المستخدم لا يمكن أن يحتوي على مسافات"
         )]
         public string Username { get; set; } = string.Empty;
 
@@ -103,8 +103,8 @@ namespace Hafiz.Application.DTO.SuperAdmin
         [Required(ErrorMessage = "اسم المستخدم مطلوب")]
         [StringLength(50, MinimumLength = 3, ErrorMessage = "اسم المستخدم يجب أن يكون بين 3 و 50 حرفاً")]
         [RegularExpression(
-            @"^[a-zA-Z0-9_-]+$",
-            ErrorMessage = "اسم المستخدم يمكن أن يحتوي فقط على حروف إنجليزية وأرقام وشرطات"
+            @"^[^\s]+$",
+            ErrorMessage = "اسم المستخدم لا يمكن أن يحتوي على مسافات"
         )]
         public string Username { get; set; } = string.Empty;
 

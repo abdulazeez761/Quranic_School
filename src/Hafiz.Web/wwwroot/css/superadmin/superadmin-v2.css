@@ -845,7 +845,7 @@ body.hafiz-superadmin[dir='rtl'] .sa-user-chip {
 /* 2-Column Split Layouts */
 .sa-grid-2-1 {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
   gap: 1.35rem;
   align-items: start;
 }
@@ -1591,7 +1591,8 @@ body.hafiz-superadmin .pagination-nav-btn:disabled {
     transform: translateX(100%);
   }
 
-  .sa-sidebar.is-open {
+  .sa-sidebar.is-open,
+  body.hafiz-superadmin[dir='rtl'] .sa-sidebar.is-open {
     transform: translateX(0);
   }
 

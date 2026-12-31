@@ -15,10 +15,14 @@
     var instituteStats = ViewBag.InstituteStats as Dictionary<Guid, InstituteSummaryStatsDto>
         ?? new Dictionary<Guid, InstituteSummaryStatsDto>();
 
+    string FormatInt(int v) => v.ToString("N0", CultureInfo.InvariantCulture);
+
     string FormatDec(decimal v) =>
         v == Math.Truncate(v)
             ? v.ToString("N0", CultureInfo.InvariantCulture)
             : v.ToString("N1", CultureInfo.InvariantCulture);
+
+    string FormatPct(double v) => v.ToString("0.#", CultureInfo.InvariantCulture);
 
     var completionPct = platformStats.TotalWirdsCount > 0
         ? Math.Round((double)platformStats.CompletedWirdsCount * 100.0 / platformStats.TotalWirdsCount, 1)
@@ -66,11 +70,11 @@
         </span>
         <div>
             <div class="sa-kpi-label">@(isArabic ? "المراكز القرآنية" : "Quranic Institutes")</div>
-            <div class="sa-kpi-value">@platformStats.InstitutesCount.ToString("N0", CultureInfo.InvariantCulture)</div>
+            <div class="sa-kpi-value">@FormatInt(platformStats.InstitutesCount)</div>
             <div class="sa-kpi-sub">
                 @(isArabic
-                    ? $"{platformStats.ActiveInstitutesCount} نشط · {archivedInstitutesCount} مؤرشف"
-                    : $"{platformStats.ActiveInstitutesCount} active · {archivedInstitutesCount} archived")
+                    ? $"{FormatInt(platformStats.ActiveInstitutesCount)} نشط · {FormatInt(archivedInstitutesCount)} مؤرشف"
+                    : $"{FormatInt(platformStats.ActiveInstitutesCount)} active · {FormatInt(archivedInstitutesCount)} archived")
             </div>
         </div>
     </div>
@@ -86,11 +90,11 @@
         </span>
         <div>
             <div class="sa-kpi-label">@(isArabic ? "الطلاب المسجلون" : "Active Students")</div>
-            <div class="sa-kpi-value">@platformStats.StudentsCount.ToString("N0", CultureInfo.InvariantCulture)</div>
+            <div class="sa-kpi-value">@FormatInt(platformStats.StudentsCount)</div>
             <div class="sa-kpi-sub">
                 @(isArabic
-                    ? $"ضمن {platformStats.ClassesCount:N0} حلقة قرآنية"
-                    : $"Across {platformStats.ClassesCount:N0} active circles")
+                    ? $"ضمن {FormatInt(platformStats.ClassesCount)} حلقة قرآنية"
+                    : $"Across {FormatInt(platformStats.ClassesCount)} active circles")
             </div>
         </div>
     </div>
@@ -104,11 +108,11 @@
         </span>
         <div>
             <div class="sa-kpi-label">@(isArabic ? "المعلمون وأولياء الأمور" : "Teachers & Parents")</div>
-            <div class="sa-kpi-value">@platformStats.TeachersCount.ToString("N0", CultureInfo.InvariantCulture)</div>
+            <div class="sa-kpi-value">@FormatInt(platformStats.TeachersCount)</div>
             <div class="sa-kpi-sub">
                 @(isArabic
-                    ? $"معلم · {platformStats.ParentsCount:N0} ولي أمر"
-                    : $"Teachers · {platformStats.ParentsCount:N0} parents")
+                    ? $"معلم · {FormatInt(platformStats.ParentsCount)} ولي أمر"
+                    : $"Teachers · {FormatInt(platformStats.ParentsCount)} parents")
             </div>
         </div>
     </div>
@@ -121,11 +125,11 @@
         </span>
         <div>
             <div class="sa-kpi-label">@(isArabic ? "إجمالي الأوراد المسندة" : "Total Wirds Assigned")</div>
-            <div class="sa-kpi-value">@platformStats.TotalWirdsCount.ToString("N0", CultureInfo.InvariantCulture)</div>
+            <div class="sa-kpi-value">@FormatInt(platformStats.TotalWirdsCount)</div>
             <div class="sa-kpi-sub">
                 @(isArabic
-                    ? $"مكتمل {platformStats.CompletedWirdsCount:N0} ({completionPct:0.#}%)"
-                    : $"{platformStats.CompletedWirdsCount:N0} completed ({completionPct:0.#}%)")
+                    ? $"مكتمل {FormatInt(platformStats.CompletedWirdsCount)} ({FormatPct(completionPct)}%)"
+                    : $"{FormatInt(platformStats.CompletedWirdsCount)} completed ({FormatPct(completionPct)}%)")
             </div>
         </div>
     </div>
@@ -157,11 +161,11 @@
         </span>
         <div>
             <div class="sa-kpi-label">@(isArabic ? "رسائل التواصل الجديدة" : "Unread Inquiries")</div>
-            <div class="sa-kpi-value">@unreadMessagesCount.ToString("N0", CultureInfo.InvariantCulture)</div>
+            <div class="sa-kpi-value">@FormatInt(unreadMessagesCount)</div>
             <div class="sa-kpi-sub">
                 @(isArabic
-                    ? $"من إجمالي {totalMessagesCount:N0} رسالة"
-                    : $"Of {totalMessagesCount:N0} total messages")
+                    ? $"من إجمالي {FormatInt(totalMessagesCount)} رسالة"
+                    : $"Of {FormatInt(totalMessagesCount)} total messages")
             </div>
         </div>
     </div>
@@ -188,12 +192,11 @@
             @if (Model.Any())
             {
                 <div class="sa-table-wrap">
-                    <table class="sa-table" style="min-width: 680px;">
+                    <table class="sa-table" style="min-width: 580px;">
                         <thead>
                             <tr>
                                 <th>@(isArabic ? "المركز والمدير" : "Institute & Manager")</th>
-                                <th>@(isArabic ? "الطلاب / المعلمون" : "Students / Teachers")</th>
-                                <th>@(isArabic ? "الحلقات" : "Circles")</th>
+                                <th>@(isArabic ? "المستخدمون والحلقات" : "People & Circles")</th>
                                 <th>@(isArabic ? "الأوراد" : "Wirds")</th>
                                 <th>@(isArabic ? "الصفحات / الأجزاء" : "Pages / Juz")</th>
                                 <th>@(isArabic ? "الحالة" : "Status")</th>
@@ -214,20 +217,23 @@
                                             @(institute.Manager != null ? $"{institute.Manager.FirstName} {institute.Manager.SecondName}" : (isArabic ? "بلا مدير معيّن" : "No manager"))
                                         </div>
                                     </td>
-                                    <td class="sa-tabular">
-                                        <strong>@s.StudentsCount</strong>
-                                        <span style="color: var(--sa-ink-muted); font-size: 0.8rem;">/ @s.TeachersCount</span>
+                                    <td class="sa-tabular" style="white-space: nowrap;">
+                                        <div style="font-weight: 600; color: var(--sa-ink);">
+                                            @FormatInt(s.StudentsCount) @(isArabic ? "طالب" : "st") · @FormatInt(s.TeachersCount) @(isArabic ? "معلم" : "tr")
+                                        </div>
+                                        <div style="font-size: 0.75rem; color: var(--sa-ink-muted);">
+                                            @FormatInt(s.ClassesCount) @(isArabic ? "حلقة" : "circles")
+                                        </div>
                                     </td>
-                                    <td class="sa-tabular">@s.ClassesCount</td>
-                                    <td class="sa-tabular">
-                                        <div style="font-weight: 600;">@s.TotalWirds.ToString("N0", CultureInfo.InvariantCulture)</div>
+                                    <td class="sa-tabular" style="white-space: nowrap;">
+                                        <div style="font-weight: 600;">@FormatInt(s.TotalWirds)</div>
                                         @if (s.TotalWirds > 0)
                                         {
-                                            <div style="font-size: 0.74rem; color: var(--sa-ink-muted);">@s.CompletionRate.ToString("0.#", CultureInfo.InvariantCulture)% @(isArabic ? "مكتمل" : "done")</div>
+                                            <div style="font-size: 0.74rem; color: var(--sa-ink-muted);">@FormatPct(s.CompletionRate)% @(isArabic ? "مكتمل" : "done")</div>
                                         }
                                     </td>
-                                    <td class="sa-tabular">
-                                        <div style="font-weight: 600;">@FormatDec(s.TotalPagesAssigned) @(isArabic ? "ص" : "p")</div>
+                                    <td class="sa-tabular" style="white-space: nowrap;">
+                                        <div style="font-weight: 600;">@FormatDec(s.TotalPagesAssigned) @(isArabic ? "ص" : "pg")</div>
                                         <div style="font-size: 0.74rem; color: var(--sa-ink-muted);">@FormatDec(s.TotalJuzAssigned) @(isArabic ? "جزء" : "Juz")</div>
                                     </td>
                                     <td>

@@ -11,10 +11,14 @@
     var instituteUsers = ViewBag.InstituteUsers as PagedResult<SuperAdminUserListItemDto>;
     var currentUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
 
+    string FormatInt(int v) => v.ToString("N0", CultureInfo.InvariantCulture);
+
     string FormatDec(decimal v) =>
         v == Math.Truncate(v)
             ? v.ToString("N0", CultureInfo.InvariantCulture)
             : v.ToString("N1", CultureInfo.InvariantCulture);
+
+    string FormatPct(double v) => v.ToString("0.#", CultureInfo.InvariantCulture);
 
     string RoleLabel(UserRole r) => r switch
     {
@@ -190,8 +194,8 @@
             <div class="sa-kpi-value">@stats.TotalWirdsCount.ToString("N0", CultureInfo.InvariantCulture)</div>
             <div class="sa-kpi-sub">
                 @(isArabic
-                    ? $"مكتمل {stats.CompletedWirdsCount:N0} ({stats.CompletionRate:0.#}%) · آخر 30 يوم: {stats.Last30DaysWirdsCount:N0}"
-                    : $"{stats.CompletedWirdsCount:N0} done ({stats.CompletionRate:0.#}%) · 30d: {stats.Last30DaysWirdsCount:N0}")
+                    ? $"مكتمل {FormatInt(stats.CompletedWirdsCount)} ({FormatPct(stats.CompletionRate)}%) · آخر 30 يوم: {FormatInt(stats.Last30DaysWirdsCount)}"
+                    : $"{FormatInt(stats.CompletedWirdsCount)} done ({FormatPct(stats.CompletionRate)}%) · 30d: {FormatInt(stats.Last30DaysWirdsCount)}")
             </div>
         </div>
     </div>
@@ -266,8 +270,8 @@
                     </div>
                     <div class="sa-track-row-meta">
                         @(isArabic
-                            ? $"مكتمل {stats.Memorization.CompletedCount:N0} ({stats.Memorization.CompletionRate:0.#}%) — {FormatDec(stats.Memorization.CompletedPages)} صفحة"
-                            : $"{stats.Memorization.CompletedCount:N0} completed ({stats.Memorization.CompletionRate:0.#}%) — {FormatDec(stats.Memorization.CompletedPages)} pages")
+                            ? $"مكتمل {FormatInt(stats.Memorization.CompletedCount)} ({FormatPct(stats.Memorization.CompletionRate)}%) — {FormatDec(stats.Memorization.CompletedPages)} صفحة"
+                            : $"{FormatInt(stats.Memorization.CompletedCount)} completed ({FormatPct(stats.Memorization.CompletionRate)}%) — {FormatDec(stats.Memorization.CompletedPages)} pages")
                     </div>
                 </div>
 
@@ -285,8 +289,8 @@
                     </div>
                     <div class="sa-track-row-meta">
                         @(isArabic
-                            ? $"مكتمل {stats.Revision.CompletedCount:N0} ({stats.Revision.CompletionRate:0.#}%) — {FormatDec(stats.Revision.CompletedPages)} صفحة"
-                            : $"{stats.Revision.CompletedCount:N0} completed ({stats.Revision.CompletionRate:0.#}%) — {FormatDec(stats.Revision.CompletedPages)} pages")
+                            ? $"مكتمل {FormatInt(stats.Revision.CompletedCount)} ({FormatPct(stats.Revision.CompletionRate)}%) — {FormatDec(stats.Revision.CompletedPages)} صفحة"
+                            : $"{FormatInt(stats.Revision.CompletedCount)} completed ({FormatPct(stats.Revision.CompletionRate)}%) — {FormatDec(stats.Revision.CompletedPages)} pages")
                     </div>
                 </div>
 
@@ -304,8 +308,8 @@
                     </div>
                     <div class="sa-track-row-meta">
                         @(isArabic
-                            ? $"مكتمل {stats.Tajwid.CompletedCount:N0} ({stats.Tajwid.CompletionRate:0.#}%) — {FormatDec(stats.Tajwid.CompletedPages)} صفحة"
-                            : $"{stats.Tajwid.CompletedCount:N0} completed ({stats.Tajwid.CompletionRate:0.#}%) — {FormatDec(stats.Tajwid.CompletedPages)} pages")
+                            ? $"مكتمل {FormatInt(stats.Tajwid.CompletedCount)} ({FormatPct(stats.Tajwid.CompletionRate)}%) — {FormatDec(stats.Tajwid.CompletedPages)} صفحة"
+                            : $"{FormatInt(stats.Tajwid.CompletedCount)} completed ({FormatPct(stats.Tajwid.CompletionRate)}%) — {FormatDec(stats.Tajwid.CompletedPages)} pages")
                     </div>
                 </div>
 
@@ -345,8 +349,8 @@
                     <div class="sa-metric-box-val">@stats.StudentAttendanceRate.ToString("0.#", CultureInfo.InvariantCulture)%</div>
                     <div class="sa-metric-box-sub">
                         @(isArabic
-                            ? $"{stats.StudentAttendancePresentOrLate:N0} من {stats.StudentAttendanceTotal:N0} سجل"
-                            : $"{stats.StudentAttendancePresentOrLate:N0} / {stats.StudentAttendanceTotal:N0} records")
+                            ? $"{FormatInt(stats.StudentAttendancePresentOrLate)} من {FormatInt(stats.StudentAttendanceTotal)} سجل"
+                            : $"{FormatInt(stats.StudentAttendancePresentOrLate)} / {FormatInt(stats.StudentAttendanceTotal)} records")
                     </div>
                 </div>
 
@@ -355,18 +359,18 @@
                     <div class="sa-metric-box-val">@stats.TeacherTotalWorkingHours.ToString("0.#", CultureInfo.InvariantCulture) @(isArabic ? "ساعة" : "hrs")</div>
                     <div class="sa-metric-box-sub">
                         @(isArabic
-                            ? $"{stats.TeacherAttendanceTotal:N0} سجل حضور معلم"
-                            : $"{stats.TeacherAttendanceTotal:N0} teacher sessions")
+                            ? $"{FormatInt(stats.TeacherAttendanceTotal)} سجل حضور معلم"
+                            : $"{FormatInt(stats.TeacherAttendanceTotal)} teacher sessions")
                     </div>
                 </div>
 
                 <div class="sa-metric-box">
                     <div class="sa-metric-box-label">@(isArabic ? "أوراد المتون العلمية" : "Matn Assignments")</div>
-                    <div class="sa-metric-box-val">@stats.MatnAssignmentsCount.ToString("N0", CultureInfo.InvariantCulture)</div>
+                    <div class="sa-metric-box-val">@FormatInt(stats.MatnAssignmentsCount)</div>
                     <div class="sa-metric-box-sub">
                         @(isArabic
-                            ? $"مكتمل {stats.MatnCompletedCount:N0} · {stats.MatnsCatalogCount} متن"
-                            : $"{stats.MatnCompletedCount:N0} done · {stats.MatnsCatalogCount} texts")
+                            ? $"مكتمل {FormatInt(stats.MatnCompletedCount)} · {FormatInt(stats.MatnsCatalogCount)} متن"
+                            : $"{FormatInt(stats.MatnCompletedCount)} done · {FormatInt(stats.MatnsCatalogCount)} texts")
                     </div>
                 </div>
 
