@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Net;
 using System.Net.Mail;
 using System.Security.Claims;
+using Hafiz.Application.DTO.SuperAdmin;
 using Hafiz.Application.Interfaces.Services;
 using Hafiz.Data;
 using Hafiz.Models;
@@ -23,13 +24,15 @@ public class HomeController : Controller
     private readonly IWebHostEnvironment _environment;
     private readonly IConfiguration _configuration;
     private readonly IContactMessageService _contactMessageService;
+    private readonly IPlatformStatsService _platformStatsService;
 
     public HomeController(
         ILogger<HomeController> logger,
         ApplicationDbContext dbContext,
         IWebHostEnvironment environment,
         IConfiguration configuration,
-        IContactMessageService contactMessageService
+        IContactMessageService contactMessageService,
+        IPlatformStatsService platformStatsService
     )
     {
         _logger = logger;
@@ -37,10 +40,11 @@ public class HomeController : Controller
         _environment = environment;
         _configuration = configuration;
         _contactMessageService = contactMessageService;
+        _platformStatsService = platformStatsService;
     }
 
     [HttpGet]
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
         var role = User.FindFirstValue(ClaimTypes.Role);
 
@@ -57,7 +61,17 @@ public class HomeController : Controller
             case nameof(UserRole.SuperAdmin):
                 return RedirectToAction("Index", "Home", new { area = "SuperAdmin" });
             default:
-                return View();
+                PlatformStatsDto stats;
+                try
+                {
+                    stats = await _platformStatsService.GetPlatformStatsAsync();
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning(ex, "Could not load live platform stats for Home page.");
+                    stats = new PlatformStatsDto();
+                }
+                return View(stats);
         }
     }
 

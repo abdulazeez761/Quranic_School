@@ -1,6 +1,15 @@
+@model Hafiz.Application.DTO.SuperAdmin.PlatformStatsDto
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 @{
     ViewData["Title"] = Localizer["PageTitle"].Value;
+    var stats = Model ?? new Hafiz.Application.DTO.SuperAdmin.PlatformStatsDto();
+    string FormatQty(decimal value)
+    {
+        return value == Math.Truncate(value)
+            ? value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)
+            : value.ToString("N1", System.Globalization.CultureInfo.InvariantCulture);
+    }
+    string FormatInt(int value) => value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
 }
 
 <!-- 1. Editorial Hero -->
@@ -8,7 +17,13 @@
     <div class="p-container">
         <div class="p-hero-grid">
             <div>
-                <div class="p-eyebrow">@Localizer["HeroEyebrow"]</div>
+                <div class="p-hero-kicker-row">
+                    <div class="p-eyebrow">@Localizer["HeroEyebrow"]</div>
+                    <span class="p-free-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["HeroFreeBadge"]</span>
+                    </span>
+                </div>
                 <h1 class="p-hero-title">
                     @Localizer["HeroTitlePart1"]
                     <span class="p-hero-title-accent">@Localizer["HeroTitleAccent"]</span>
@@ -105,25 +120,41 @@
     </div>
 </section>
 
-<!-- 2. Factual Platform Scope Strip -->
-<section class="p-scope-strip" aria-label="@Localizer["CapEyebrow"]">
+<!-- 2. Live Platform Impact Statistics Strip -->
+<section class="p-scope-strip p-impact-strip" aria-label="@Localizer["StatsHeading"]">
     <div class="p-container">
-        <div class="p-scope-grid">
-            <div class="p-scope-item">
-                <div class="p-scope-val p-tabular">@Localizer["Scope1Val"]</div>
-                <div class="p-scope-lbl">@Localizer["Scope1Lbl"]</div>
+        <div class="p-impact-head">
+            <div class="p-impact-title-wrap">
+                <span class="p-impact-dot" aria-hidden="true"></span>
+                <span class="p-impact-heading">@Localizer["StatsHeading"]</span>
             </div>
-            <div class="p-scope-item">
-                <div class="p-scope-val p-tabular">@Localizer["Scope2Val"]</div>
-                <div class="p-scope-lbl">@Localizer["Scope2Lbl"]</div>
+            <span class="p-impact-free-note">@Localizer["StatsFreeNote"]</span>
+        </div>
+
+        <div class="p-impact-grid">
+            <div class="p-impact-item">
+                <div class="p-impact-val p-tabular">@FormatInt(stats.InstitutesCount)</div>
+                <div class="p-impact-lbl">@Localizer["StatInstitutes"]</div>
             </div>
-            <div class="p-scope-item">
-                <div class="p-scope-val p-tabular">@Localizer["Scope3Val"]</div>
-                <div class="p-scope-lbl">@Localizer["Scope3Lbl"]</div>
+            <div class="p-impact-item">
+                <div class="p-impact-val p-tabular">@FormatInt(stats.StudentsCount)</div>
+                <div class="p-impact-lbl">@Localizer["StatStudents"]</div>
             </div>
-            <div class="p-scope-item">
-                <div class="p-scope-val p-tabular">@Localizer["Scope4Val"]</div>
-                <div class="p-scope-lbl">@Localizer["Scope4Lbl"]</div>
+            <div class="p-impact-item">
+                <div class="p-impact-val p-tabular">@FormatInt(stats.TeachersCount)</div>
+                <div class="p-impact-lbl">@Localizer["StatTeachers"]</div>
+            </div>
+            <div class="p-impact-item">
+                <div class="p-impact-val p-tabular">@FormatInt(stats.TotalWirdsCount)</div>
+                <div class="p-impact-lbl">@Localizer["StatWirds"]</div>
+            </div>
+            <div class="p-impact-item">
+                <div class="p-impact-val p-tabular">@FormatQty(stats.TotalPagesAssigned)</div>
+                <div class="p-impact-lbl">@Localizer["StatPages"]</div>
+            </div>
+            <div class="p-impact-item">
+                <div class="p-impact-val p-tabular">@FormatQty(stats.TotalJuzAssigned)</div>
+                <div class="p-impact-lbl">@Localizer["StatJuz"]</div>
             </div>
         </div>
     </div>

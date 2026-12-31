@@ -38,14 +38,15 @@
 
   <!-- Hero -->
   <data name="HeroEyebrow" xml:space="preserve"><value>منصة إدارة دور ومراكز التحفيظ</value></data>
+  <data name="HeroFreeBadge" xml:space="preserve"><value>مجانية بالكامل · بدون اشتراكات</value></data>
   <data name="HeroTitlePart1" xml:space="preserve"><value>إدارة منظمة لحلقات القرآن،</value></data>
   <data name="HeroTitleAccent" xml:space="preserve"><value>تجمع المركز والمعلم والأسرة.</value></data>
-  <data name="HeroLead" xml:space="preserve"><value>تُوحّد منصة حافظ إدارة المراكز القرآنية والمعلمين والطلاب وأولياء الأمور في بيئة واضحة وهادئة — لدعم أوراد القرآن اليومية، والتلاوة والتجويد، وبرامج المتون العلمية، ومسارات الأسانيد والإجازات، والفصول الافتراضية، والشهادات الموثّقة.</value></data>
-  <data name="HeroPrimaryCta" xml:space="preserve"><value>تواصل معنا</value></data>
+  <data name="HeroLead" xml:space="preserve"><value>منصة حافظ المجانية بالكامل تُوحّد إدارة المراكز القرآنية والمعلمين والطلاب وأولياء الأمور في بيئة واضحة وهادئة — لدعم أوراد القرآن اليومية، والتلاوة والتجويد، وبرامج المتون العلمية، ومسارات الأسانيد والإجازات، والفصول الافتراضية، والشهادات الموثّقة.</value></data>
+  <data name="HeroPrimaryCta" xml:space="preserve"><value>تواصل معنا لتهيئة مركزك مجاناً</value></data>
   <data name="HeroSecondaryCta" xml:space="preserve"><value>تسجيل الدخول للبوابة</value></data>
-  <data name="HeroMeta1" xml:space="preserve"><value>أوراد القرآن، التجويد، المتون والأسانيد</value></data>
-  <data name="HeroMeta2" xml:space="preserve"><value>فصول مرئية مدمجة داخل المنصة</value></data>
-  <data name="HeroMeta3" xml:space="preserve"><value>عربي وإنجليزي · تطبيق ويب (PWA)</value></data>
+  <data name="HeroMeta1" xml:space="preserve"><value>مجانية 100% لجميع المراكز دون رسوم</value></data>
+  <data name="HeroMeta2" xml:space="preserve"><value>أوراد القرآن، التجويد، المتون والأسانيد</value></data>
+  <data name="HeroMeta3" xml:space="preserve"><value>فصول مرئية مدمجة · تطبيق ويب (PWA)</value></data>
 
   <!-- Workspace Preview Mock -->
   <data name="MockTopbarTitle" xml:space="preserve"><value>متابعة الورد اليومي · حلقة الفجر</value></data>
@@ -70,15 +71,15 @@
   <data name="MockStat3Val" xml:space="preserve"><value>4:30 م</value></data>
   <data name="MockStat3Lbl" xml:space="preserve"><value>الحلقة المباشرة القادمة</value></data>
 
-  <!-- Scope Strip -->
-  <data name="Scope1Val" xml:space="preserve"><value>4 مسارات</value></data>
-  <data name="Scope1Lbl" xml:space="preserve"><value>أوراد القرآن الاعتيادية، التلاوة والتجويد، المتون العلمية، والأسانيد والإجازات</value></data>
-  <data name="Scope2Val" xml:space="preserve"><value>5 بوابات</value></data>
-  <data name="Scope2Lbl" xml:space="preserve"><value>واجهات مخصصة للمشرف العام، إدارة المركز، المعلم، الطالب، وولي الأمر</value></data>
-  <data name="Scope3Val" xml:space="preserve"><value>تعدد المراكز</value></data>
-  <data name="Scope3Lbl" xml:space="preserve"><value>تشغيل مراكز ومعاهد متعددة على نفس المنصة بعزل كامل لبيانات كل مركز</value></data>
-  <data name="Scope4Val" xml:space="preserve"><value>توثيق QR</value></data>
-  <data name="Scope4Lbl" xml:space="preserve"><value>شهادات رقمية مخصّصة وقابلة للتحقق الفوري للقرآن والمتون والإجازات</value></data>
+  <!-- Live Platform Impact Stats -->
+  <data name="StatsHeading" xml:space="preserve"><value>أرقام المنصة المباشرة</value></data>
+  <data name="StatsFreeNote" xml:space="preserve"><value>منصة وقفية مجانية 100% لخدمة كتاب الله ومراكز التحفيظ</value></data>
+  <data name="StatInstitutes" xml:space="preserve"><value>مركز قرآني</value></data>
+  <data name="StatStudents" xml:space="preserve"><value>طالب وطالبة</value></data>
+  <data name="StatTeachers" xml:space="preserve"><value>معلم ومعلمة</value></data>
+  <data name="StatWirds" xml:space="preserve"><value>وِرد مُسند</value></data>
+  <data name="StatPages" xml:space="preserve"><value>صفحة مُسندة</value></data>
+  <data name="StatJuz" xml:space="preserve"><value>جزء مُسند</value></data>
 
   <!-- Core Capabilities -->
   <data name="CapEyebrow" xml:space="preserve"><value>قدرات المنصة</value></data>
@@ -220,9 +221,9 @@
   <data name="Step3Desc" xml:space="preserve"><value>أقِم الحلقات حضورياً أو مرئياً، ووثّق الأوراد والحضور لحظياً، وصدّر تقارير Excel، وأصدِر شهادات برمز QR.</value></data>
 
   <!-- Closing CTA -->
-  <data name="CtaEyebrow" xml:space="preserve"><value>ابدأ بخطوة واضحة</value></data>
-  <data name="CtaTitle" xml:space="preserve"><value>هل أنت مستعد للارتقاء بإدارة مركزك القرآني؟</value></data>
-  <data name="CtaDesc" xml:space="preserve"><value>تواصل مع فريقنا مباشرة لتهيئة مساحة مستقلة لمركزك أو حجز جولة تعريفية شاملة في المنصة.</value></data>
-  <data name="CtaPrimary" xml:space="preserve"><value>تواصل مع فريقنا</value></data>
+  <data name="CtaEyebrow" xml:space="preserve"><value>مجانية بالكامل · بدون اشتراكات</value></data>
+  <data name="CtaTitle" xml:space="preserve"><value>هل أنت مستعد للارتقاء بإدارة مركزك القرآني مجاناً؟</value></data>
+  <data name="CtaDesc" xml:space="preserve"><value>منصة حافظ متاحة مجاناً بالكامل لجميع دور ومراكز تحفيظ القرآن دون أي رسوم أو اشتراكات. تواصل معنا لتهيئة مساحة مستقلة لمركزك فوراً.</value></data>
+  <data name="CtaPrimary" xml:space="preserve"><value>اطلب تهيئة مركزك مجاناً</value></data>
   <data name="CtaSecondary" xml:space="preserve"><value>تسجيل الدخول للبوابة</value></data>
 </root>

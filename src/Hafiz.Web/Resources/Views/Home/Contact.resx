@@ -78,8 +78,8 @@
 
   <!-- FAQ -->
   <data name="FAQ" xml:space="preserve"><value>Common Questions</value></data>
-  <data name="FAQ1Q" xml:space="preserve"><value>How can our center start using Hafiz?</value></data>
-  <data name="FAQ1A" xml:space="preserve"><value>Send us a message through the form on this page or reach us directly by email or phone. Our administration team will configure a dedicated workspace for your center and deliver your initial admin credentials.</value></data>
+  <data name="FAQ1Q" xml:space="preserve"><value>Is the Hafiz platform completely free for Quranic centers?</value></data>
+  <data name="FAQ1A" xml:space="preserve"><value>Yes—Hafiz is 100% free with no subscriptions or hidden fees. Send us a message through the form on this page or reach us directly by email or phone, and our team will provision an isolated workspace and initial admin credentials for your center.</value></data>
   <data name="FAQ2Q" xml:space="preserve"><value>Can our Quranic center use Hafiz for multiple classes and teachers?</value></data>
   <data name="FAQ2A" xml:space="preserve"><value>Yes. Hafiz is architected for multi-center institutes with isolated data per center, dedicated Admin, Teacher, Student, and Parent portals, Excel reports, and verifiable certificates.</value></data>
   <data name="FAQ3Q" xml:space="preserve"><value>How do I get login credentials for my portal?</value></data>

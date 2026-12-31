@@ -38,14 +38,15 @@
 
   <!-- Hero -->
   <data name="HeroEyebrow" xml:space="preserve"><value>Multi-Center Quranic Education Platform</value></data>
+  <data name="HeroFreeBadge" xml:space="preserve"><value>100% Free · No Subscriptions</value></data>
   <data name="HeroTitlePart1" xml:space="preserve"><value>Structured Quran education,</value></data>
   <data name="HeroTitleAccent" xml:space="preserve"><value>built for modern institutes.</value></data>
-  <data name="HeroLead" xml:space="preserve"><value>Hafiz unifies Quranic centers, teachers, students, and parents in one calm workspace—supporting daily Quran wirds, Tajwid &amp; recitation, classical Matn programs, Sanad &amp; Ijazah tracks, live classrooms, and QR-verified certificates.</value></data>
-  <data name="HeroPrimaryCta" xml:space="preserve"><value>Contact Us</value></data>
+  <data name="HeroLead" xml:space="preserve"><value>Hafiz is a completely free platform that unifies Quranic centers, teachers, students, and parents in one calm workspace—supporting daily Quran wirds, Tajwid &amp; recitation, classical Matn programs, Sanad &amp; Ijazah tracks, live classrooms, and QR-verified certificates.</value></data>
+  <data name="HeroPrimaryCta" xml:space="preserve"><value>Onboard Your Center Free</value></data>
   <data name="HeroSecondaryCta" xml:space="preserve"><value>Sign In to Portal</value></data>
-  <data name="HeroMeta1" xml:space="preserve"><value>Quran Wirds, Tajwid, Matn &amp; Sanad</value></data>
-  <data name="HeroMeta2" xml:space="preserve"><value>Built-in Live Classrooms</value></data>
-  <data name="HeroMeta3" xml:space="preserve"><value>Arabic &amp; English · Installable PWA</value></data>
+  <data name="HeroMeta1" xml:space="preserve"><value>100% Free for all institutes &amp; circles</value></data>
+  <data name="HeroMeta2" xml:space="preserve"><value>Quran Wirds, Tajwid, Matn &amp; Sanad</value></data>
+  <data name="HeroMeta3" xml:space="preserve"><value>Built-in Live Classrooms · Installable PWA</value></data>
 
   <!-- Workspace Preview Mock -->
   <data name="MockTopbarTitle" xml:space="preserve"><value>Daily Wird Workspace · Al-Fajr Circle</value></data>
@@ -70,15 +71,15 @@
   <data name="MockStat3Val" xml:space="preserve"><value>4:30 PM</value></data>
   <data name="MockStat3Lbl" xml:space="preserve"><value>Next Live Class</value></data>
 
-  <!-- Scope Strip -->
-  <data name="Scope1Val" xml:space="preserve"><value>4 Tracks</value></data>
-  <data name="Scope1Lbl" xml:space="preserve"><value>Normal Quran wirds, Tajwid &amp; recitation, classical Matns, and Sanad &amp; Ijazah</value></data>
-  <data name="Scope2Val" xml:space="preserve"><value>5 Portals</value></data>
-  <data name="Scope2Lbl" xml:space="preserve"><value>Dedicated workspaces for SuperAdmin, Admin, Teacher, Student &amp; Parent</value></data>
-  <data name="Scope3Val" xml:space="preserve"><value>Multi-Center</value></data>
-  <data name="Scope3Lbl" xml:space="preserve"><value>Operate multiple institutes on one platform with full tenant isolation</value></data>
-  <data name="Scope4Val" xml:space="preserve"><value>QR Verified</value></data>
-  <data name="Scope4Lbl" xml:space="preserve"><value>Customizable digital certificates for Quran, Matn, and Sanad completion</value></data>
+  <!-- Live Platform Impact Stats -->
+  <data name="StatsHeading" xml:space="preserve"><value>Live Platform Statistics</value></data>
+  <data name="StatsFreeNote" xml:space="preserve"><value>100% free platform dedicated to serving Quranic centers &amp; learners</value></data>
+  <data name="StatInstitutes" xml:space="preserve"><value>Quranic Institutes</value></data>
+  <data name="StatStudents" xml:space="preserve"><value>Students</value></data>
+  <data name="StatTeachers" xml:space="preserve"><value>Teachers</value></data>
+  <data name="StatWirds" xml:space="preserve"><value>Wirds Assigned</value></data>
+  <data name="StatPages" xml:space="preserve"><value>Pages Assigned</value></data>
+  <data name="StatJuz" xml:space="preserve"><value>Juz Assigned</value></data>
 
   <!-- Core Capabilities -->
   <data name="CapEyebrow" xml:space="preserve"><value>Core Capabilities</value></data>
@@ -220,9 +221,9 @@
   <data name="Step3Desc" xml:space="preserve"><value>Run in-person or live video sessions, log wirds and attendance instantly, export Excel reports, and verify achievements via QR.</value></data>
 
   <!-- Closing CTA -->
-  <data name="CtaEyebrow" xml:space="preserve"><value>Begin With Clarity</value></data>
-  <data name="CtaTitle" xml:space="preserve"><value>Ready to modernize your Quranic center on Hafiz?</value></data>
-  <data name="CtaDesc" xml:space="preserve"><value>Reach out to our team directly to set up your institute workspace, schedule a walkthrough, or ask any question.</value></data>
-  <data name="CtaPrimary" xml:space="preserve"><value>Contact Our Team</value></data>
+  <data name="CtaEyebrow" xml:space="preserve"><value>100% Free · Zero Fees</value></data>
+  <data name="CtaTitle" xml:space="preserve"><value>Ready to modernize your Quranic center on Hafiz—for free?</value></data>
+  <data name="CtaDesc" xml:space="preserve"><value>Hafiz is completely free for Quranic centers and memorization circles with no subscriptions or hidden charges. Contact our team to provision your isolated institute workspace today.</value></data>
+  <data name="CtaPrimary" xml:space="preserve"><value>Request Free Center Setup</value></data>
   <data name="CtaSecondary" xml:space="preserve"><value>Sign In to Portal</value></data>
 </root>
