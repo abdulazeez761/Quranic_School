@@ -1,6 +1,7 @@
 using Hafiz.Application.Interfaces;
 using Hafiz.Application.Interfaces.Repositories;
 using Hafiz.Application.Interfaces.Services;
+using Hafiz.Application.Interfaces.Services.Points;
 using Hafiz.Data;
 using Hafiz.Infrastructure.Repositories;
 using Hafiz.Infrastructure.Security;
@@ -68,6 +69,15 @@ namespace Hafiz.Infrastructure.Extensions
             services.AddScoped<IPointsSeasonRepository, PointsSeasonRepository>();
             services.AddScoped<IRewardRepository, RewardRepository>();
             services.AddScoped<IRewardRedemptionRepository, RewardRedemptionRepository>();
+
+            // Real-time Server-Sent Events (SSE) Pub/Sub Hub (Singleton per host, tenant-isolated)
+            services.AddSingleton<InMemoryPointsRealtimeHub>();
+            services.AddSingleton<IPointsRealtimeNotifier>(sp =>
+                sp.GetRequiredService<InMemoryPointsRealtimeHub>()
+            );
+            services.AddSingleton<IPointsRealtimeStream>(sp =>
+                sp.GetRequiredService<InMemoryPointsRealtimeHub>()
+            );
 
             // Infrastructure services
             services.AddScoped<IPasswordHasher, PasswordHasher>();

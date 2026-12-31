@@ -1,5 +1,5 @@
 // Service Worker for Hifz PWA
-const CACHE_VERSION = '4.2.0';
+const CACHE_VERSION = '4.3.0';
 const CACHE_NAME = `hifz-v${CACHE_VERSION}`;
 const LAST_CACHE_VERSION_UPDATED_DATE = '2026-12-31'; //? just for info, not used in code
 // Assets to cache immediately on install
@@ -73,6 +73,16 @@ self.addEventListener('fetch', (event) => {
 
   // Skip non-GET requests
   if (event.request.method !== 'GET') return;
+
+  // Never intercept Server-Sent Events (SSE) streams or live JSON snapshot endpoints
+  const acceptHeader = event.request.headers.get('accept') || '';
+  if (
+    acceptHeader.includes('text/event-stream') ||
+    event.request.url.includes('/Stream') ||
+    event.request.url.includes('/Snapshot')
+  ) {
+    return;
+  }
 
   // STRATEGY 1: Network-First for HTML (Navigation)
   // This ensures users always get the latest version of your views

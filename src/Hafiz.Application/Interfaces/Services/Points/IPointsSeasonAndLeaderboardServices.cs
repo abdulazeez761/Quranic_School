@@ -62,4 +62,9 @@ public interface ILeaderboardService
         string token,
         CancellationToken ct = default
     );
+
+    Task<Guid?> ResolvePublicInstituteIdByTokenAsync(
+        string token,
+        CancellationToken ct = default
+    );
 }

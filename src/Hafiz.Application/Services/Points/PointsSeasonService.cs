@@ -16,16 +16,19 @@ public class PointsSeasonService : IPointsSeasonService
 {
     private readonly IPointsSeasonRepository _seasonRepository;
     private readonly IPointsSettingsService _settingsService;
+    private readonly IPointsRealtimeNotifier _realtimeNotifier;
     private readonly ILogger<PointsSeasonService> _logger;
 
     public PointsSeasonService(
         IPointsSeasonRepository seasonRepository,
         IPointsSettingsService settingsService,
+        IPointsRealtimeNotifier realtimeNotifier,
         ILogger<PointsSeasonService> logger
     )
     {
         _seasonRepository = seasonRepository;
         _settingsService = settingsService;
+        _realtimeNotifier = realtimeNotifier;
         _logger = logger;
     }
 
@@ -159,6 +162,11 @@ public class PointsSeasonService : IPointsSeasonService
         };
 
         await _seasonRepository.AddAsync(season, ct);
+        await _realtimeNotifier.PublishInstituteUpdateAsync(
+            instituteId,
+            new PointsRealtimeEvent(PointsRealtimeEventType.SeasonChanged),
+            ct
+        );
 
         return (
             true,
@@ -233,6 +241,11 @@ public class PointsSeasonService : IPointsSeasonService
             return (false, "تم إغلاق هذا الموسم مسبقاً.", null);
 
         var next = await EnsureActiveSeasonAsync(instituteId, now, ct);
+        await _realtimeNotifier.PublishInstituteUpdateAsync(
+            instituteId,
+            new PointsRealtimeEvent(PointsRealtimeEventType.SeasonChanged),
+            ct
+        );
 
         return (
             true,
@@ -280,6 +293,12 @@ public class PointsSeasonService : IPointsSeasonService
                 {
                     await EnsureActiveSeasonAsync(season.InstituteId, now, ct);
                 }
+
+                await _realtimeNotifier.PublishInstituteUpdateAsync(
+                    season.InstituteId,
+                    new PointsRealtimeEvent(PointsRealtimeEventType.SeasonChanged),
+                    ct
+                );
 
                 transitioned++;
             }

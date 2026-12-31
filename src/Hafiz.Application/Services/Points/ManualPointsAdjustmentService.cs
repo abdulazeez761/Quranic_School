@@ -16,13 +16,15 @@ public class ManualPointsAdjustmentService : IManualPointsAdjustmentService
     private readonly IPointsLedgerRepository _ledgerRepository;
     private readonly IPointsSettingsService _settingsService;
     private readonly IPointsSeasonService _seasonService;
+    private readonly IPointsRealtimeNotifier _realtimeNotifier;
 
     public ManualPointsAdjustmentService(
         IStudentRepository studentRepository,
         IPointsRuleRepository ruleRepository,
         IPointsLedgerRepository ledgerRepository,
         IPointsSettingsService settingsService,
-        IPointsSeasonService seasonService
+        IPointsSeasonService seasonService,
+        IPointsRealtimeNotifier realtimeNotifier
     )
     {
         _studentRepository = studentRepository;
@@ -30,6 +32,7 @@ public class ManualPointsAdjustmentService : IManualPointsAdjustmentService
         _ledgerRepository = ledgerRepository;
         _settingsService = settingsService;
         _seasonService = seasonService;
+        _realtimeNotifier = realtimeNotifier;
     }
 
     public async Task<(bool Success, string Message, Guid? TransactionId)> ApplyManualAdjustmentAsync(
@@ -97,6 +100,15 @@ public class ManualPointsAdjustmentService : IManualPointsAdjustmentService
             ),
             ct
         );
+
+        if (result.Success)
+        {
+            await _realtimeNotifier.PublishInstituteUpdateAsync(
+                instituteId,
+                new PointsRealtimeEvent(PointsRealtimeEventType.PointsChanged, dto.StudentId),
+                ct
+            );
+        }
 
         return (result.Success, result.Message, result.PrimaryTransactionId);
     }
@@ -177,6 +189,15 @@ public class ManualPointsAdjustmentService : IManualPointsAdjustmentService
             ),
             ct
         );
+
+        if (result.Success)
+        {
+            await _realtimeNotifier.PublishInstituteUpdateAsync(
+                instituteId,
+                new PointsRealtimeEvent(PointsRealtimeEventType.PointsChanged, dto.StudentId),
+                ct
+            );
+        }
 
         return (result.Success, result.Message, result.PrimaryTransactionId);
     }

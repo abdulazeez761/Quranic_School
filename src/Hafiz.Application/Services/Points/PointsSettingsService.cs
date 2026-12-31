@@ -15,13 +15,19 @@ public class PointsSettingsService : IPointsSettingsService
 {
     private readonly IPointsSettingsRepository _repository;
     private readonly IMemoryCache _cache;
+    private readonly IPointsRealtimeNotifier _realtimeNotifier;
 
     private static string CacheKey(Guid instituteId) => $"points-settings:{instituteId}";
 
-    public PointsSettingsService(IPointsSettingsRepository repository, IMemoryCache cache)
+    public PointsSettingsService(
+        IPointsSettingsRepository repository,
+        IMemoryCache cache,
+        IPointsRealtimeNotifier realtimeNotifier
+    )
     {
         _repository = repository;
         _cache = cache;
+        _realtimeNotifier = realtimeNotifier;
     }
 
     public async Task<PointsSettingsSnapshot> GetAsync(
@@ -90,6 +96,11 @@ public class PointsSettingsService : IPointsSettingsService
 
         await _repository.UpdateAsync(entity, ct);
         InvalidateCache(instituteId);
+        await _realtimeNotifier.PublishInstituteUpdateAsync(
+            instituteId,
+            new PointsRealtimeEvent(PointsRealtimeEventType.SettingsChanged),
+            ct
+        );
     }
 
     public async Task UpdateSeasonOptionsAsync(
@@ -116,6 +127,11 @@ public class PointsSettingsService : IPointsSettingsService
 
         await _repository.UpdateAsync(entity, ct);
         InvalidateCache(instituteId);
+        await _realtimeNotifier.PublishInstituteUpdateAsync(
+            instituteId,
+            new PointsRealtimeEvent(PointsRealtimeEventType.SettingsChanged),
+            ct
+        );
     }
 
     public async Task UpdateLeaderboardOptionsAsync(
@@ -146,6 +162,11 @@ public class PointsSettingsService : IPointsSettingsService
 
         await _repository.UpdateAsync(entity, ct);
         InvalidateCache(instituteId);
+        await _realtimeNotifier.PublishInstituteUpdateAsync(
+            instituteId,
+            new PointsRealtimeEvent(PointsRealtimeEventType.SettingsChanged),
+            ct
+        );
     }
 
     public async Task<string> RegeneratePublicTokenAsync(
@@ -162,6 +183,11 @@ public class PointsSettingsService : IPointsSettingsService
 
         await _repository.UpdateAsync(entity, ct);
         InvalidateCache(instituteId);
+        await _realtimeNotifier.PublishInstituteUpdateAsync(
+            instituteId,
+            new PointsRealtimeEvent(PointsRealtimeEventType.SettingsChanged),
+            ct
+        );
         return token;
     }
 

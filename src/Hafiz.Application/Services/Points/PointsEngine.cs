@@ -17,6 +17,7 @@ public class PointsEngine : IPointsEngine
     private readonly IPointsSeasonService _seasonService;
     private readonly IPointsLedgerRepository _ledgerRepository;
     private readonly IPointsCapEnforcer _capEnforcer;
+    private readonly IPointsRealtimeNotifier _realtimeNotifier;
     private readonly Dictionary<PointsActivityCategory, IPointsActivityEvaluator> _evaluators;
     private readonly ILogger<PointsEngine> _logger;
 
@@ -27,6 +28,7 @@ public class PointsEngine : IPointsEngine
         IPointsLedgerRepository ledgerRepository,
         IPointsCapEnforcer capEnforcer,
         IEnumerable<IPointsActivityEvaluator> evaluators,
+        IPointsRealtimeNotifier realtimeNotifier,
         ILogger<PointsEngine> logger
     )
     {
@@ -35,6 +37,7 @@ public class PointsEngine : IPointsEngine
         _seasonService = seasonService;
         _ledgerRepository = ledgerRepository;
         _capEnforcer = capEnforcer;
+        _realtimeNotifier = realtimeNotifier;
         _evaluators = evaluators.ToDictionary(e => e.Category, e => e);
         _logger = logger;
     }
@@ -82,6 +85,15 @@ public class PointsEngine : IPointsEngine
                 ),
                 ct
             );
+
+            if (delCommit.Success && (delCommit.TransactionsCreated > 0 || delCommit.TransactionsReversed > 0))
+            {
+                await _realtimeNotifier.PublishInstituteUpdateAsync(
+                    activity.InstituteId,
+                    new PointsRealtimeEvent(PointsRealtimeEventType.PointsChanged, activity.StudentId),
+                    ct
+                );
+            }
 
             return new PointsEngineResult(
                 delCommit.Success,
@@ -211,6 +223,15 @@ public class PointsEngine : IPointsEngine
             ),
             ct
         );
+
+        if (commit.Success && (commit.TransactionsCreated > 0 || commit.TransactionsReversed > 0))
+        {
+            await _realtimeNotifier.PublishInstituteUpdateAsync(
+                activity.InstituteId,
+                new PointsRealtimeEvent(PointsRealtimeEventType.PointsChanged, activity.StudentId),
+                ct
+            );
+        }
 
         return new PointsEngineResult(
             commit.Success,

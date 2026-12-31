@@ -39,7 +39,7 @@
                 <div class="pts-form-grid mb-md">
                     <div class="form-group">
                         <label asp-for="Reward.PointsCost" class="form-label">التكلفة بالنقاط <span class="text-danger">*</span></label>
-                        <input asp-for="Reward.PointsCost" type="number" step="0.5" min="0.5" class="form-input" required />
+                        <input asp-for="Reward.PointsCost" type="number" step="any" inputmode="decimal" min="0.01" class="form-input" required />
                     </div>
 
                     <div class="form-group" id="rewardStockQuantityGroup">

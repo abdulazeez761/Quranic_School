@@ -2,6 +2,7 @@
 @{
     Layout = null;
     var isArabic = System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    var publicToken = ViewBag.PublicToken as string ?? "";
 }
 <!DOCTYPE html>
 <html lang="@(isArabic ? "ar" : "en")" dir="@(isArabic ? "rtl" : "ltr")">
@@ -42,7 +43,10 @@
     </style>
 </head>
 <body>
-    <div class="pts-page" style="max-width: 960px;">
+    <div class="pts-page" style="max-width: 960px;"
+         data-pts-live="public-leaderboard"
+         data-pts-stream-url="/Leaderboard/Public/@publicToken/Stream"
+         data-pts-snapshot-url="/Leaderboard/Public/@publicToken/Snapshot">
         <header class="pub-hero">
             <span class="pub-hero-eyebrow">
                 <i class='bx bx-trophy'></i>
@@ -52,11 +56,21 @@
             <p class="pub-hero-sub">
                 @Model.SeasonName · @Model.SeasonStartDateUtc.ToString("yyyy-MM-dd") ← @Model.SeasonEndDateUtc.ToString("yyyy-MM-dd")
             </p>
+            <div style="margin-top: 12px;">
+                <span class="pts-live-pill is-reconnecting" data-pts-live-pill style="background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.24); color: #FFFFFF;">
+                    <span class="pts-live-dot"></span>
+                    <span data-pts-live-label>@(isArabic ? "جارٍ الاتصال..." : "Connecting...")</span>
+                </span>
+            </div>
         </header>
 
-        @if (Model.Entries.Count >= 3)
-        {
-            <div class="pts-podium">
+        <div class="pts-live-banner" data-live-revoked-notice hidden style="background:#FEF2F2; border-color:#FECACA; color:#991B1B;">
+            <span><i class='bx bx-lock-alt'></i> @(isArabic ? "تم إيقاف رابط لوحة الصدارة العامة أو تجديده من قِبل إدارة المركز." : "This public leaderboard link has been disabled or rotated by institute administration.")</span>
+        </div>
+
+        <div class="pts-podium" data-live-body="publicPodium" @(Model.Entries.Count >= 3 ? "" : "hidden")>
+            @if (Model.Entries.Count >= 3)
+            {
                 @for (int i = 0; i < 3; i++)
                 {
                     var top = Model.Entries[i];
@@ -74,62 +88,56 @@
                         </div>
                     </div>
                 }
-            </div>
-        }
+            }
+        </div>
 
         <div class="pts-panel">
             <div class="pts-panel-header">
                 <h2 class="pts-panel-title"><i class='bx bx-medal'></i> @(isArabic ? "قائمة المتصدرين" : "Top Students")</h2>
             </div>
             <div class="pts-panel-body" style="padding:0;">
-                @if (Model.Entries.Any())
-                {
-                    <div class="pts-table-wrap">
-                        <table class="pts-table">
-                            <thead>
+                <div class="pts-table-wrap" data-live-wrap="publicEntries" @(Model.Entries.Any() ? "" : "hidden")>
+                    <table class="pts-table">
+                        <thead>
+                            <tr>
+                                <th>@(isArabic ? "المركز" : "Rank")</th>
+                                <th>@(isArabic ? "الطالب" : "Student")</th>
+                                @if (Model.ShowAchievements)
+                                {
+                                    <th>@(isArabic ? "الإنجازات" : "Achievements")</th>
+                                }
+                                <th>@(isArabic ? "نقاط الموسم" : "Season Points")</th>
+                            </tr>
+                        </thead>
+                        <tbody data-live-body="publicEntries">
+                            @foreach (var row in Model.Entries)
+                            {
                                 <tr>
-                                    <th>@(isArabic ? "المركز" : "Rank")</th>
-                                    <th>@(isArabic ? "الطالب" : "Student")</th>
+                                    <td><span class="pts-badge @(row.Rank <= 3 ? "pts-badge--brass" : "pts-badge--muted")">#@row.Rank</span></td>
+                                    <td><strong>@row.DisplayName</strong></td>
                                     @if (Model.ShowAchievements)
                                     {
-                                        <th>@(isArabic ? "الإنجازات" : "Achievements")</th>
+                                        <td>
+                                            @if (row.AchievementsCount > 0)
+                                            {
+                                                <span class="pts-badge pts-badge--brass"><i class='bx bxs-award'></i> @row.AchievementsCount</span>
+                                            }
+                                            else
+                                            {
+                                                <span style="color:#95A19A;">-</span>
+                                            }
+                                        </td>
                                     }
-                                    <th>@(isArabic ? "نقاط الموسم" : "Season Points")</th>
+                                    <td><span class="pts-delta-pos" style="font-size:1.05rem;">@row.SeasonPoints.ToString("0.##")</span></td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var row in Model.Entries)
-                                {
-                                    <tr>
-                                        <td><span class="pts-badge @(row.Rank <= 3 ? "pts-badge--brass" : "pts-badge--muted")">#@row.Rank</span></td>
-                                        <td><strong>@row.DisplayName</strong></td>
-                                        @if (Model.ShowAchievements)
-                                        {
-                                            <td>
-                                                @if (row.AchievementsCount > 0)
-                                                {
-                                                    <span class="pts-badge pts-badge--brass"><i class='bx bxs-award'></i> @row.AchievementsCount</span>
-                                                }
-                                                else
-                                                {
-                                                    <span style="color:#95A19A;">-</span>
-                                                }
-                                            </td>
-                                        }
-                                        <td><span class="pts-delta-pos" style="font-size:1.05rem;">@row.SeasonPoints.ToString("0.##")</span></td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                }
-                else
-                {
-                    <div class="pts-empty">
-                        <i class='bx bx-trophy'></i>
-                        <p>@(isArabic ? "لا توجد نقاط مسجلة في هذا الموسم بعد." : "No points recorded for this season yet.")</p>
-                    </div>
-                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pts-empty" data-live-empty="publicEntries" @(Model.Entries.Any() ? "hidden" : "")>
+                    <i class='bx bx-trophy'></i>
+                    <p>@(isArabic ? "لا توجد نقاط مسجلة في هذا الموسم بعد." : "No points recorded for this season yet.")</p>
+                </div>
             </div>
         </div>
 
@@ -137,5 +145,6 @@
             @(isArabic ? "منصة حافظ لإدارة مراكز تحفيظ القرآن الكريم — عرض عام للقراءة فقط" : "Hafiz Quranic School Platform — Public Read-Only Leaderboard")
         </footer>
     </div>
+    <script src="~/js/points/points-realtime.js" asp-append-version="true"></script>
 </body>
 </html>

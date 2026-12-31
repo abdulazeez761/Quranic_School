@@ -10,12 +10,19 @@
     <link rel="stylesheet" href="~/css/points/points-system.css" asp-append-version="true" />
 }
 
-<div class="pts-page" dir="@(isArabic ? "rtl" : "ltr")">
+<div class="pts-page" dir="@(isArabic ? "rtl" : "ltr")"
+     data-pts-live="student-portal"
+     data-pts-stream-url="@Url.Action("Stream", "Points", new { area = "Student" })"
+     data-pts-snapshot-url="@Url.Action("Snapshot", "Points", new { area = "Student" })">
     <div class="pts-header">
         <div>
             <h1 class="pts-header-title">
                 <i class='bx bx-trophy'></i>
                 <span>@(isArabic ? "نقاطي ومكافآتي" : "My Points & Rewards")</span>
+                <span class="pts-live-pill is-reconnecting" data-pts-live-pill>
+                    <span class="pts-live-dot"></span>
+                    <span data-pts-live-label>@(isArabic ? "جارٍ الاتصال..." : "Connecting...")</span>
+                </span>
             </h1>
             <p class="pts-header-sub">
                 @(isArabic
@@ -37,7 +44,7 @@
             <div class="pts-kpi-icon pts-kpi-icon--glass"><i class='bx bx-wallet'></i></div>
             <div>
                 <div class="pts-kpi-label">@(isArabic ? "النقاط المتاحة للاستبدال" : "Available Points")</div>
-                <div class="pts-kpi-value">@Model.Balance.AvailablePoints.ToString("0.##")</div>
+                <div class="pts-kpi-value" data-live-field="availablePoints">@Model.Balance.AvailablePoints.ToString("0.##")</div>
                 <div class="pts-kpi-sub">@(isArabic ? "يمكنك استبدالها بالمكافآت" : "Ready for rewards")</div>
             </div>
         </div>
@@ -46,13 +53,9 @@
             <div class="pts-kpi-icon pts-kpi-icon--brass"><i class='bx bx-calendar-star'></i></div>
             <div>
                 <div class="pts-kpi-label">@(isArabic ? "نقاط الموسم الحالي" : "Season Points")</div>
-                <div class="pts-kpi-value">@Model.Balance.SeasonPoints.ToString("0.##")</div>
-                <div class="pts-kpi-sub">
-                    @(Model.Balance.ActiveSeasonName ?? (isArabic ? "الموسم النشط" : "Active Season"))
-                    @if (Model.Balance.CurrentSeasonRank.HasValue)
-                    {
-                        <span> · @(isArabic ? $"المركز #{Model.Balance.CurrentSeasonRank}" : $"Rank #{Model.Balance.CurrentSeasonRank}")</span>
-                    }
+                <div class="pts-kpi-value" data-live-field="seasonPoints">@Model.Balance.SeasonPoints.ToString("0.##")</div>
+                <div class="pts-kpi-sub" data-live-field="seasonMeta">
+                    @(Model.Balance.ActiveSeasonName ?? (isArabic ? "الموسم النشط" : "Active Season"))@(Model.Balance.CurrentSeasonRank.HasValue ? $" · {(isArabic ? $"المركز #{Model.Balance.CurrentSeasonRank}" : $"Rank #{Model.Balance.CurrentSeasonRank}")}" : "")
                 </div>
             </div>
         </div>
@@ -61,7 +64,7 @@
             <div class="pts-kpi-icon"><i class='bx bx-star'></i></div>
             <div>
                 <div class="pts-kpi-label">@(isArabic ? "إجمالي النقاط التراكمية" : "Lifetime Earned Points")</div>
-                <div class="pts-kpi-value">@Model.Balance.LifetimePoints.ToString("0.##")</div>
+                <div class="pts-kpi-value" data-live-field="lifetimePoints">@Model.Balance.LifetimePoints.ToString("0.##")</div>
                 <div class="pts-kpi-sub">@(isArabic ? "لا ينقص عند استبدال المكافآت" : "Never decreases on redemption")</div>
             </div>
         </div>
@@ -70,13 +73,13 @@
     <!-- Navigation Tabs -->
     <div class="pts-tabs">
         <a asp-action="Index" asp-route-tab="overview" class="pts-tab @(Model.ActiveTab == "overview" ? "is-active" : "")">
-            <i class='bx bx-history'></i> @(isArabic ? "سجل النقاط" : "Points History") (@Model.Transactions.TotalCount)
+            <i class='bx bx-history'></i> @(isArabic ? "سجل النقاط" : "Points History") (<span data-live-field="transactionsTotal">@Model.Transactions.TotalCount</span>)
         </a>
         <a asp-action="Index" asp-route-tab="rewards" class="pts-tab @(Model.ActiveTab == "rewards" ? "is-active" : "")">
             <i class='bx bx-gift'></i> @(isArabic ? "متجر المكافآت" : "Available Rewards") (@Model.AvailableRewards.Count)
         </a>
         <a asp-action="Index" asp-route-tab="redemptions" class="pts-tab @(Model.ActiveTab == "redemptions" ? "is-active" : "")">
-            <i class='bx bx-receipt'></i> @(isArabic ? "طلبات الاستبدال" : "My Redemptions") (@Model.Redemptions.TotalCount)
+            <i class='bx bx-receipt'></i> @(isArabic ? "طلبات الاستبدال" : "My Redemptions") (<span data-live-field="redemptionsTotal">@Model.Redemptions.TotalCount</span>)
         </a>
     </div>
 
@@ -251,60 +254,55 @@
                 <h2 class="pts-panel-title"><i class='bx bx-history'></i> @(isArabic ? "سجل حركات النقاط" : "Points Ledger History")</h2>
             </div>
             <div class="pts-panel-body" style="padding:0;">
-                @if (Model.Transactions.Items.Any())
-                {
-                    <div class="pts-table-wrap">
-                        <table class="pts-table">
-                            <thead>
-                                <tr>
-                                    <th>@(isArabic ? "النشاط والوصف" : "Activity")</th>
-                                    <th>@(isArabic ? "الفئة" : "Category")</th>
-                                    <th>@(isArabic ? "النقاط" : "Points")</th>
-                                    <th>@(isArabic ? "التاريخ" : "Date")</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var tx in Model.Transactions.Items)
-                                {
-                                    <tr class="@(tx.IsReversed ? "pts-row-reversed" : "")">
-                                        <td>
-                                            <div><strong>@tx.Description</strong></div>
-                                            @if (!string.IsNullOrWhiteSpace(tx.Reason))
-                                            {
-                                                <small class="text-muted">@tx.Reason</small>
-                                            }
-                                        </td>
-                                        <td><span class="pts-badge pts-badge--muted">@PointsViewHelper.CategoryLabel(tx.Category, isArabic)</span></td>
-                                        <td>
-                                            <span class="@(tx.Points >= 0 ? "pts-delta-pos" : "pts-delta-neg")">
-                                                @(tx.Points > 0 ? "+" : "")@tx.Points.ToString("0.##")
-                                            </span>
-                                        </td>
-                                        <td class="text-muted" style="white-space:nowrap;">@tx.CreatedAtUtc.ToUserTime(Context).ToString("yyyy-MM-dd HH:mm")</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-
-                    @if (Model.Transactions.TotalPages > 1)
-                    {
-                        <div class="p-3 d-flex justify-center gap-sm flex-wrap">
-                            @for (int i = 1; i <= Model.Transactions.TotalPages; i++)
+                <div class="pts-table-wrap" data-live-wrap="studentTransactions" @(Model.Transactions.Items.Any() ? "" : "hidden")>
+                    <table class="pts-table">
+                        <thead>
+                            <tr>
+                                <th>@(isArabic ? "النشاط والوصف" : "Activity")</th>
+                                <th>@(isArabic ? "الفئة" : "Category")</th>
+                                <th>@(isArabic ? "النقاط" : "Points")</th>
+                                <th>@(isArabic ? "التاريخ" : "Date")</th>
+                            </tr>
+                        </thead>
+                        <tbody data-live-body="studentTransactions">
+                            @foreach (var tx in Model.Transactions.Items)
                             {
-                                <a asp-action="Index" asp-route-tab="overview" asp-route-txPage="@i"
-                                   class="btn btn-sm @(i == Model.Transactions.PageNumber ? "btn-primary" : "btn-outline")">@i</a>
+                                <tr class="@(tx.IsReversed ? "pts-row-reversed" : "")">
+                                    <td>
+                                        <div><strong>@tx.Description</strong></div>
+                                        @if (!string.IsNullOrWhiteSpace(tx.Reason))
+                                        {
+                                            <small class="text-muted">@tx.Reason</small>
+                                        }
+                                    </td>
+                                    <td><span class="pts-badge pts-badge--muted">@PointsViewHelper.CategoryLabel(tx.Category, isArabic)</span></td>
+                                    <td>
+                                        <span class="@(tx.Points >= 0 ? "pts-delta-pos" : "pts-delta-neg")">
+                                            @(tx.Points > 0 ? "+" : "")@tx.Points.ToString("0.##")
+                                        </span>
+                                    </td>
+                                    <td class="text-muted" style="white-space:nowrap;">@tx.CreatedAtUtc.ToUserTime(Context).ToString("yyyy-MM-dd HH:mm")</td>
+                                </tr>
                             }
-                        </div>
-                    }
-                }
-                else
+                        </tbody>
+                    </table>
+                </div>
+
+                @if (Model.Transactions.TotalPages > 1)
                 {
-                    <div class="pts-empty">
-                        <i class='bx bx-star'></i>
-                        <p>@(isArabic ? "ابدأ بالحضور والحفظ والمراجعة لتظهر نقاطك هنا!" : "Attend classes and complete your wirds to earn points!")</p>
+                    <div class="p-3 d-flex justify-center gap-sm flex-wrap">
+                        @for (int i = 1; i <= Model.Transactions.TotalPages; i++)
+                        {
+                            <a asp-action="Index" asp-route-tab="overview" asp-route-txPage="@i"
+                               class="btn btn-sm @(i == Model.Transactions.PageNumber ? "btn-primary" : "btn-outline")">@i</a>
+                        }
                     </div>
                 }
+
+                <div class="pts-empty" data-live-empty="studentTransactions" @(Model.Transactions.Items.Any() ? "hidden" : "")>
+                    <i class='bx bx-star'></i>
+                    <p>@(isArabic ? "ابدأ بالحضور والحفظ والمراجعة لتظهر نقاطك هنا!" : "Attend classes and complete your wirds to earn points!")</p>
+                </div>
             </div>
         </div>
     }
@@ -312,4 +310,5 @@
 
 @section Scripts {
     <script src="~/js/points/points-modal.js" asp-append-version="true"></script>
+    <script src="~/js/points/points-realtime.js" asp-append-version="true"></script>
 }

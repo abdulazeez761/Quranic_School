@@ -15,14 +15,17 @@ public class PointsRuleService : IPointsRuleService
 {
     private readonly IPointsRuleRepository _ruleRepository;
     private readonly IPointsRuleValidator _validator;
+    private readonly IPointsRealtimeNotifier _realtimeNotifier;
 
     public PointsRuleService(
         IPointsRuleRepository ruleRepository,
-        IPointsRuleValidator validator
+        IPointsRuleValidator validator,
+        IPointsRealtimeNotifier realtimeNotifier
     )
     {
         _ruleRepository = ruleRepository;
         _validator = validator;
+        _realtimeNotifier = realtimeNotifier;
     }
 
     public async Task<List<PointsRuleDto>> GetRulesAsync(
@@ -87,6 +90,11 @@ public class PointsRuleService : IPointsRuleService
         };
 
         await _ruleRepository.AddAsync(entity, ct);
+        await _realtimeNotifier.PublishInstituteUpdateAsync(
+            instituteId,
+            new PointsRealtimeEvent(PointsRealtimeEventType.RulesChanged),
+            ct
+        );
         return (true, "تم إنشاء قاعدة النقاط بنجاح.", MapToDto(entity));
     }
 
@@ -132,6 +140,11 @@ public class PointsRuleService : IPointsRuleService
         existing.UpdatedByUserId = updatedByUserId;
 
         await _ruleRepository.UpdateAsync(existing, ct);
+        await _realtimeNotifier.PublishInstituteUpdateAsync(
+            instituteId,
+            new PointsRealtimeEvent(PointsRealtimeEventType.RulesChanged),
+            ct
+        );
         return (true, "تم تحديث قاعدة النقاط بنجاح (تُطبَّق على الأنشطة المستقبلية فقط).", MapToDto(existing));
     }
 
@@ -162,6 +175,11 @@ public class PointsRuleService : IPointsRuleService
         rule.UpdatedByUserId = updatedByUserId;
 
         await _ruleRepository.UpdateAsync(rule, ct);
+        await _realtimeNotifier.PublishInstituteUpdateAsync(
+            instituteId,
+            new PointsRealtimeEvent(PointsRealtimeEventType.RulesChanged),
+            ct
+        );
         return (
             true,
             rule.IsActive ? "تم تفعيل القاعدة بنجاح." : "تم إيقاف القاعدة بنجاح.",
@@ -177,6 +195,14 @@ public class PointsRuleService : IPointsRuleService
     )
     {
         var deleted = await _ruleRepository.SoftDeleteAsync(ruleId, instituteId, deletedByUserId, ct);
+        if (deleted)
+        {
+            await _realtimeNotifier.PublishInstituteUpdateAsync(
+                instituteId,
+                new PointsRealtimeEvent(PointsRealtimeEventType.RulesChanged),
+                ct
+            );
+        }
         return deleted
             ? (true, "تم حذف القاعدة بنجاح مع الحفاظ على سجل الحركات التاريخية.")
             : (false, "تعذر العثور على قاعدة النقاط المطلوبة.");
@@ -220,7 +246,14 @@ public class PointsRuleService : IPointsRuleService
             .ToList();
 
         if (toAdd.Count > 0)
+        {
             await _ruleRepository.AddRangeAsync(toAdd, ct);
+            await _realtimeNotifier.PublishInstituteUpdateAsync(
+                instituteId,
+                new PointsRealtimeEvent(PointsRealtimeEventType.RulesChanged),
+                ct
+            );
+        }
 
         return toAdd.Count;
     }

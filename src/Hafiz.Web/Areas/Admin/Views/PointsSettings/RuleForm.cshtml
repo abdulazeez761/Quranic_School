@@ -129,12 +129,12 @@
 
                     <div class="form-group">
                         <label asp-for="PointsValue" class="form-label">قيمة النقاط (+ للمنح، - للخصم، 0 محايد) <span class="text-danger">*</span></label>
-                        <input asp-for="PointsValue" type="number" step="0.25" class="form-input" required />
+                        <input asp-for="PointsValue" type="number" step="any" inputmode="decimal" class="form-input" required />
                     </div>
 
                     <div class="form-group">
                         <label asp-for="MinimumQuantity" class="form-label">الحد الأدنى للكمية / عدد الجلسات المتتالية</label>
-                        <input asp-for="MinimumQuantity" type="number" step="0.25" min="0" class="form-input" placeholder="مثال: 0.5 صفحة أو 5 جلسات" />
+                        <input asp-for="MinimumQuantity" type="number" step="any" inputmode="decimal" min="0" class="form-input" placeholder="مثال: 0.5 صفحة أو 5 جلسات" />
                     </div>
 
                     <div class="form-group">
@@ -156,17 +156,17 @@
 
                     <div class="form-group">
                         <label asp-for="MinimumScore" class="form-label">الحد الأدنى لدرجة الاختبار (%)</label>
-                        <input asp-for="MinimumScore" type="number" step="0.5" min="0" max="100" class="form-input" placeholder="مثال: 85" />
+                        <input asp-for="MinimumScore" type="number" step="any" inputmode="decimal" min="0" max="100" class="form-input" placeholder="مثال: 85" />
                     </div>
 
                     <div class="form-group">
                         <label asp-for="MaxPointsPerSession" class="form-label">الحد الأقصى للنقاط في الجلسة الواحدة</label>
-                        <input asp-for="MaxPointsPerSession" type="number" step="0.5" min="0.01" class="form-input" placeholder="اختياري (مثال: 100)" />
+                        <input asp-for="MaxPointsPerSession" type="number" step="any" inputmode="decimal" min="0.01" class="form-input" placeholder="اختياري (مثال: 100)" />
                     </div>
 
                     <div class="form-group">
                         <label asp-for="MaxPointsPerDay" class="form-label">الحد الأقصى اليومي للنقاط من هذه القاعدة</label>
-                        <input asp-for="MaxPointsPerDay" type="number" step="0.5" min="0.01" class="form-input" placeholder="اختياري (مثال: 150)" />
+                        <input asp-for="MaxPointsPerDay" type="number" step="any" inputmode="decimal" min="0.01" class="form-input" placeholder="اختياري (مثال: 150)" />
                     </div>
 
                     <div class="form-group">

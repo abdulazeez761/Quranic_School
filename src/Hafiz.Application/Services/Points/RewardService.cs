@@ -13,10 +13,15 @@ namespace Hafiz.Application.Services.Points;
 public class RewardService : IRewardService
 {
     private readonly IRewardRepository _rewardRepository;
+    private readonly IPointsRealtimeNotifier _realtimeNotifier;
 
-    public RewardService(IRewardRepository rewardRepository)
+    public RewardService(
+        IRewardRepository rewardRepository,
+        IPointsRealtimeNotifier realtimeNotifier
+    )
     {
         _rewardRepository = rewardRepository;
+        _realtimeNotifier = realtimeNotifier;
     }
 
     public async Task<List<RewardDto>> GetInstituteRewardsAsync(
@@ -68,6 +73,11 @@ public class RewardService : IRewardService
         };
 
         await _rewardRepository.AddAsync(reward, ct);
+        await _realtimeNotifier.PublishInstituteUpdateAsync(
+            instituteId,
+            new PointsRealtimeEvent(PointsRealtimeEventType.RewardChanged),
+            ct
+        );
         return (true, "تمت إضافة المكافأة بنجاح.", MapToDto(reward));
     }
 
@@ -100,6 +110,11 @@ public class RewardService : IRewardService
         existing.UpdatedByUserId = updatedByUserId;
 
         await _rewardRepository.UpdateAsync(existing, ct);
+        await _realtimeNotifier.PublishInstituteUpdateAsync(
+            instituteId,
+            new PointsRealtimeEvent(PointsRealtimeEventType.RewardChanged),
+            ct
+        );
         return (true, "تم تحديث بيانات المكافأة بنجاح.", MapToDto(existing));
     }
 
@@ -118,6 +133,11 @@ public class RewardService : IRewardService
         existing.UpdatedAtUtc = DateTime.UtcNow;
         existing.UpdatedByUserId = updatedByUserId;
         await _rewardRepository.UpdateAsync(existing, ct);
+        await _realtimeNotifier.PublishInstituteUpdateAsync(
+            instituteId,
+            new PointsRealtimeEvent(PointsRealtimeEventType.RewardChanged),
+            ct
+        );
 
         return (
             true,
@@ -139,6 +159,14 @@ public class RewardService : IRewardService
             deletedByUserId,
             ct
         );
+        if (deleted)
+        {
+            await _realtimeNotifier.PublishInstituteUpdateAsync(
+                instituteId,
+                new PointsRealtimeEvent(PointsRealtimeEventType.RewardChanged),
+                ct
+            );
+        }
         return deleted
             ? (true, "تم حذف المكافأة بنجاح مع الحفاظ على سجل طلبات الاستبدال السابقة.")
             : (false, "المكافأة غير موجودة.");

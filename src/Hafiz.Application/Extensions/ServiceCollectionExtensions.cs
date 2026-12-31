@@ -6,6 +6,7 @@ using Hafiz.Application.Services.Points.Evaluators;
 using Hafiz.Services;
 using Hafiz.Services.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Hafiz.Application.Extensions
 {
@@ -46,6 +47,7 @@ namespace Hafiz.Application.Extensions
             services.AddScoped<IStudentSanadService, StudentSanadService>();
 
             // Points, Rewards & Leaderboard Services
+            services.TryAddSingleton<IPointsRealtimeNotifier, NullPointsRealtimeNotifier>();
             services.AddScoped<IPointsSettingsService, PointsSettingsService>();
             services.AddScoped<IPointsRuleValidator, PointsRuleValidator>();
             services.AddScoped<IPointsRuleService, PointsRuleService>();

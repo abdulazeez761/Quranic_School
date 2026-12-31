@@ -9,7 +9,10 @@
     <link rel="stylesheet" href="~/css/points/points-system.css" asp-append-version="true" />
 }
 
-<div class="pts-page">
+<div class="pts-page"
+     data-pts-live="admin-dashboard"
+     data-pts-stream-url="@Url.Action("Stream", "Points", new { area = "Admin" })"
+     data-pts-snapshot-url="@Url.Action("Snapshot", "Points", new { area = "Admin" })">
     @if (TempData["SuccessMessage"] != null)
     {
         <div class="alert alert-success mb-md"><i class='bx bx-check-circle'></i> @TempData["SuccessMessage"]</div>
@@ -24,6 +27,10 @@
             <h1 class="pts-header-title">
                 <i class='bx bx-trophy'></i>
                 <span>نظام النقاط والمكافآت ولوحة الصدارة</span>
+                <span class="pts-live-pill is-reconnecting" data-pts-live-pill title="تحديث فوري عبر Server-Sent Events">
+                    <span class="pts-live-dot"></span>
+                    <span data-pts-live-label>جارٍ الاتصال...</span>
+                </span>
             </h1>
             <p class="pts-header-sub">
                 إدارة شاملة لقواعد احتساب النقاط، المواسم التنافسية، المكافآت، وسجل الحركات المالي الموثّق.
@@ -60,10 +67,10 @@
             <div class="pts-kpi-icon pts-kpi-icon--glass"><i class='bx bx-calendar-star'></i></div>
             <div>
                 <div class="pts-kpi-label">الموسم التنافسي النشط</div>
-                <div class="pts-kpi-value" style="font-size: 1.05rem;">@(Model.Summary.ActiveSeasonName ?? "غير محدد")</div>
+                <div class="pts-kpi-value" style="font-size: 1.05rem;" data-live-field="activeSeasonName">@(Model.Summary.ActiveSeasonName ?? "غير محدد")</div>
                 @if (Model.Summary.ActiveSeasonEndUtc.HasValue)
                 {
-                    <div class="pts-kpi-sub">ينتهي في @Model.Summary.ActiveSeasonEndUtc.Value.ToString("yyyy-MM-dd")</div>
+                    <div class="pts-kpi-sub" data-live-field="activeSeasonEnd">ينتهي في @Model.Summary.ActiveSeasonEndUtc.Value.ToString("yyyy-MM-dd")</div>
                 }
             </div>
         </div>
@@ -72,8 +79,8 @@
             <div class="pts-kpi-icon pts-kpi-icon--brass"><i class='bx bx-star'></i></div>
             <div>
                 <div class="pts-kpi-label">نقاط الموسم الممنوحة</div>
-                <div class="pts-kpi-value">@Model.Summary.TotalSeasonPointsAwarded.ToString("0.##")</div>
-                <div class="pts-kpi-sub">@Model.Summary.ParticipatingStudentsCount طالب مشارك</div>
+                <div class="pts-kpi-value" data-live-field="totalSeasonPoints">@Model.Summary.TotalSeasonPointsAwarded.ToString("0.##")</div>
+                <div class="pts-kpi-sub" data-live-field="participatingStudents">@Model.Summary.ParticipatingStudentsCount طالب مشارك</div>
             </div>
         </div>
 
@@ -81,7 +88,7 @@
             <div class="pts-kpi-icon"><i class='bx bx-wallet'></i></div>
             <div>
                 <div class="pts-kpi-label">الرصيد المتاح للاستبدال</div>
-                <div class="pts-kpi-value">@Model.Summary.TotalAvailablePointsInCirculation.ToString("0.##")</div>
+                <div class="pts-kpi-value" data-live-field="totalAvailablePoints">@Model.Summary.TotalAvailablePointsInCirculation.ToString("0.##")</div>
                 <div class="pts-kpi-sub">إجمالي أرصدة الطلاب الحالية</div>
             </div>
         </div>
@@ -90,8 +97,8 @@
             <div class="pts-kpi-icon"><i class='bx bx-gift'></i></div>
             <div>
                 <div class="pts-kpi-label">طلبات استبدال معلّقة</div>
-                <div class="pts-kpi-value">@Model.Summary.PendingRedemptionsCount</div>
-                <div class="pts-kpi-sub">@Model.Summary.ActiveRewardsCount مكافأة فعّالة · @Model.Summary.ActiveRulesCount قاعدة</div>
+                <div class="pts-kpi-value" data-live-field="pendingRedemptions">@Model.Summary.PendingRedemptionsCount</div>
+                <div class="pts-kpi-sub" data-live-field="rewardsAndRulesSub">@Model.Summary.ActiveRewardsCount مكافأة فعّالة · @Model.Summary.ActiveRulesCount قاعدة</div>
             </div>
         </div>
     </div>
@@ -99,16 +106,16 @@
     <!-- Quick Navigation Shortcuts -->
     <div class="pts-tabs">
         <a asp-area="Admin" asp-controller="PointsSettings" asp-action="Index" class="pts-tab">
-            <i class='bx bx-cog'></i> القواعد والإعدادات (@Model.Summary.ActiveRulesCount)
+            <i class='bx bx-cog'></i> القواعد والإعدادات (<span data-live-field="rulesCount">@Model.Summary.ActiveRulesCount</span>)
         </a>
         <a asp-area="Admin" asp-controller="PointsSeasons" asp-action="Index" class="pts-tab">
             <i class='bx bx-calendar-event'></i> المواسم وإعدادات الصدارة
         </a>
         <a asp-area="Admin" asp-controller="Rewards" asp-action="Index" class="pts-tab">
-            <i class='bx bx-gift'></i> كتالوج المكافآت (@Model.Summary.ActiveRewardsCount)
+            <i class='bx bx-gift'></i> كتالوج المكافآت (<span data-live-field="rewardsCount">@Model.Summary.ActiveRewardsCount</span>)
         </a>
         <a asp-area="Admin" asp-controller="Redemptions" asp-action="Index" class="pts-tab">
-            <i class='bx bx-receipt'></i> طلبات الاستبدال (@Model.Summary.PendingRedemptionsCount معلّق)
+            <i class='bx bx-receipt'></i> طلبات الاستبدال (<span data-live-field="pendingTabCount">@Model.Summary.PendingRedemptionsCount</span> معلّق)
         </a>
         <a asp-area="Admin" asp-controller="Points" asp-action="Transactions" class="pts-tab">
             <i class='bx bx-history'></i> سجل حركات النقاط
@@ -142,39 +149,33 @@
                 <a asp-area="" asp-controller="Leaderboard" asp-action="Index" class="btn btn-outline btn-sm">عرض اللوحة الكاملة</a>
             </div>
             <div class="pts-panel-body" style="padding: 0;">
-                @if (Model.TopStudents.Any())
-                {
-                    <div class="pts-table-wrap">
-                        <table class="pts-table">
-                            <thead>
+                <div class="pts-table-wrap" data-live-wrap="topStudents" @(Model.TopStudents.Any() ? "" : "hidden")>
+                    <table class="pts-table">
+                        <thead>
+                            <tr>
+                                <th>المركز</th>
+                                <th>الطالب</th>
+                                <th>الحلقة</th>
+                                <th>نقاط الموسم</th>
+                            </tr>
+                        </thead>
+                        <tbody data-live-body="topStudents">
+                            @foreach (var s in Model.TopStudents)
+                            {
                                 <tr>
-                                    <th>المركز</th>
-                                    <th>الطالب</th>
-                                    <th>الحلقة</th>
-                                    <th>نقاط الموسم</th>
+                                    <td><span class="pts-badge pts-badge--brass">#@s.Rank</span></td>
+                                    <td><strong>@s.DisplayName</strong></td>
+                                    <td class="text-muted">@(s.ClassName ?? "-")</td>
+                                    <td><span class="pts-delta-pos">@s.SeasonPoints.ToString("0.##")</span></td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var s in Model.TopStudents)
-                                {
-                                    <tr>
-                                        <td><span class="pts-badge pts-badge--brass">#@s.Rank</span></td>
-                                        <td><strong>@s.DisplayName</strong></td>
-                                        <td class="text-muted">@(s.ClassName ?? "-")</td>
-                                        <td><span class="pts-delta-pos">@s.SeasonPoints.ToString("0.##")</span></td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                }
-                else
-                {
-                    <div class="pts-empty">
-                        <i class='bx bx-trophy'></i>
-                        <p>لم تُسجّل نقاط في الموسم الحالي بعد.</p>
-                    </div>
-                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pts-empty" data-live-empty="topStudents" @(Model.TopStudents.Any() ? "hidden" : "")>
+                    <i class='bx bx-trophy'></i>
+                    <p>لم تُسجّل نقاط في الموسم الحالي بعد.</p>
+                </div>
             </div>
         </div>
 
@@ -185,46 +186,40 @@
                 <a asp-area="Admin" asp-controller="Points" asp-action="Transactions" class="btn btn-outline btn-sm">السجل الكامل</a>
             </div>
             <div class="pts-panel-body" style="padding: 0;">
-                @if (Model.Summary.RecentTransactions.Any())
-                {
-                    <div class="pts-table-wrap">
-                        <table class="pts-table">
-                            <thead>
-                                <tr>
-                                    <th>الطالب</th>
-                                    <th>الوصف</th>
-                                    <th>النقاط</th>
-                                    <th>التاريخ</th>
+                <div class="pts-table-wrap" data-live-wrap="recentTransactions" @(Model.Summary.RecentTransactions.Any() ? "" : "hidden")>
+                    <table class="pts-table">
+                        <thead>
+                            <tr>
+                                <th>الطالب</th>
+                                <th>الوصف</th>
+                                <th>النقاط</th>
+                                <th>التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody data-live-body="recentTransactions">
+                            @foreach (var tx in Model.Summary.RecentTransactions)
+                            {
+                                <tr class="@(tx.IsReversed ? "pts-row-reversed" : "")">
+                                    <td><strong>@tx.StudentName</strong></td>
+                                    <td>
+                                        <div>@tx.Description</div>
+                                        <small class="text-muted">@PointsViewHelper.CategoryLabel(tx.Category)</small>
+                                    </td>
+                                    <td>
+                                        <span class="@(tx.Points >= 0 ? "pts-delta-pos" : "pts-delta-neg")">
+                                            @(tx.Points > 0 ? "+" : "")@tx.Points.ToString("0.##")
+                                        </span>
+                                    </td>
+                                    <td class="text-muted" style="white-space:nowrap;">@tx.CreatedAtUtc.ToUserTime(Context).ToString("MM-dd HH:mm")</td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var tx in Model.Summary.RecentTransactions)
-                                {
-                                    <tr class="@(tx.IsReversed ? "pts-row-reversed" : "")">
-                                        <td><strong>@tx.StudentName</strong></td>
-                                        <td>
-                                            <div>@tx.Description</div>
-                                            <small class="text-muted">@PointsViewHelper.CategoryLabel(tx.Category)</small>
-                                        </td>
-                                        <td>
-                                            <span class="@(tx.Points >= 0 ? "pts-delta-pos" : "pts-delta-neg")">
-                                                @(tx.Points > 0 ? "+" : "")@tx.Points.ToString("0.##")
-                                            </span>
-                                        </td>
-                                        <td class="text-muted" style="white-space:nowrap;">@tx.CreatedAtUtc.ToUserTime(Context).ToString("MM-dd HH:mm")</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                }
-                else
-                {
-                    <div class="pts-empty">
-                        <i class='bx bx-receipt'></i>
-                        <p>لا توجد حركات نقاط مسجلة حتى الآن.</p>
-                    </div>
-                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pts-empty" data-live-empty="recentTransactions" @(Model.Summary.RecentTransactions.Any() ? "hidden" : "")>
+                    <i class='bx bx-receipt'></i>
+                    <p>لا توجد حركات نقاط مسجلة حتى الآن.</p>
+                </div>
             </div>
         </div>
     </div>
@@ -232,4 +227,5 @@
 
 @section Scripts {
     <script src="~/js/points/points-modal.js" asp-append-version="true"></script>
+    <script src="~/js/points/points-realtime.js" asp-append-version="true"></script>
 }

@@ -181,4 +181,16 @@ public class LeaderboardService : ILeaderboardService
             Entries = rows,
         };
     }
+
+    public async Task<Guid?> ResolvePublicInstituteIdByTokenAsync(
+        string token,
+        CancellationToken ct = default
+    )
+    {
+        if (string.IsNullOrWhiteSpace(token))
+            return null;
+
+        var settingsEntity = await _settingsRepository.GetByPublicTokenAsync(token.Trim(), ct);
+        return settingsEntity?.InstituteId;
+    }
 }

@@ -14,16 +14,19 @@ public class RewardRedemptionService : IRewardRedemptionService
     private readonly IRewardRedemptionRepository _redemptionRepository;
     private readonly IPointsSettingsService _settingsService;
     private readonly IStudentRepository _studentRepository;
+    private readonly IPointsRealtimeNotifier _realtimeNotifier;
 
     public RewardRedemptionService(
         IRewardRedemptionRepository redemptionRepository,
         IPointsSettingsService settingsService,
-        IStudentRepository studentRepository
+        IStudentRepository studentRepository,
+        IPointsRealtimeNotifier realtimeNotifier
     )
     {
         _redemptionRepository = redemptionRepository;
         _settingsService = settingsService;
         _studentRepository = studentRepository;
+        _realtimeNotifier = realtimeNotifier;
     }
 
     public Task<PagedResult<RewardRedemptionDto>> GetInstituteRedemptionsAsync(
@@ -74,7 +77,7 @@ public class RewardRedemptionService : IRewardRedemptionService
         if (dto.Quantity < 1 || dto.Quantity > 50)
             return (false, "الكمية المطلوبة يجب أن تكون بين 1 و 50.", null);
 
-        return await _redemptionRepository.ReserveAndCreateRedemptionAsync(
+        var result = await _redemptionRepository.ReserveAndCreateRedemptionAsync(
             instituteId,
             studentId,
             dto.RewardId,
@@ -82,9 +85,20 @@ public class RewardRedemptionService : IRewardRedemptionService
             dto.StudentNotes,
             ct
         );
+
+        if (result.Success)
+        {
+            await _realtimeNotifier.PublishInstituteUpdateAsync(
+                instituteId,
+                new PointsRealtimeEvent(PointsRealtimeEventType.RedemptionChanged, studentId),
+                ct
+            );
+        }
+
+        return result;
     }
 
-    public Task<(bool Success, string Message)> ApproveAsync(
+    public async Task<(bool Success, string Message)> ApproveAsync(
         Guid instituteId,
         Guid redemptionId,
         Guid adminUserId,
@@ -92,16 +106,28 @@ public class RewardRedemptionService : IRewardRedemptionService
         CancellationToken ct = default
     )
     {
-        return _redemptionRepository.ApproveRedemptionAsync(
+        var existing = await _redemptionRepository.GetByIdAsync(redemptionId, instituteId, ct);
+        var result = await _redemptionRepository.ApproveRedemptionAsync(
             instituteId,
             redemptionId,
             adminUserId,
             adminNotes?.Trim(),
             ct
         );
+
+        if (result.Success)
+        {
+            await _realtimeNotifier.PublishInstituteUpdateAsync(
+                instituteId,
+                new PointsRealtimeEvent(PointsRealtimeEventType.RedemptionChanged, existing?.StudentId),
+                ct
+            );
+        }
+
+        return result;
     }
 
-    public Task<(bool Success, string Message)> MarkRedeemedAsync(
+    public async Task<(bool Success, string Message)> MarkRedeemedAsync(
         Guid instituteId,
         Guid redemptionId,
         Guid adminUserId,
@@ -109,16 +135,28 @@ public class RewardRedemptionService : IRewardRedemptionService
         CancellationToken ct = default
     )
     {
-        return _redemptionRepository.MarkRedeemedAsync(
+        var existing = await _redemptionRepository.GetByIdAsync(redemptionId, instituteId, ct);
+        var result = await _redemptionRepository.MarkRedeemedAsync(
             instituteId,
             redemptionId,
             adminUserId,
             adminNotes?.Trim(),
             ct
         );
+
+        if (result.Success)
+        {
+            await _realtimeNotifier.PublishInstituteUpdateAsync(
+                instituteId,
+                new PointsRealtimeEvent(PointsRealtimeEventType.RedemptionChanged, existing?.StudentId),
+                ct
+            );
+        }
+
+        return result;
     }
 
-    public Task<(bool Success, string Message)> RejectAsync(
+    public async Task<(bool Success, string Message)> RejectAsync(
         Guid instituteId,
         Guid redemptionId,
         Guid adminUserId,
@@ -127,9 +165,10 @@ public class RewardRedemptionService : IRewardRedemptionService
     )
     {
         if (string.IsNullOrWhiteSpace(reason))
-            return Task.FromResult((false, "يرجى ذكر سبب رفض طلب الاستبدال."));
+            return (false, "يرجى ذكر سبب رفض طلب الاستبدال.");
 
-        return _redemptionRepository.RejectOrCancelWithRefundAsync(
+        var existing = await _redemptionRepository.GetByIdAsync(redemptionId, instituteId, ct);
+        var result = await _redemptionRepository.RejectOrCancelWithRefundAsync(
             instituteId,
             redemptionId,
             adminUserId,
@@ -137,16 +176,27 @@ public class RewardRedemptionService : IRewardRedemptionService
             reason: reason.Trim(),
             ct
         );
+
+        if (result.Success)
+        {
+            await _realtimeNotifier.PublishInstituteUpdateAsync(
+                instituteId,
+                new PointsRealtimeEvent(PointsRealtimeEventType.RedemptionChanged, existing?.StudentId),
+                ct
+            );
+        }
+
+        return result;
     }
 
-    public Task<(bool Success, string Message)> CancelByStudentAsync(
+    public async Task<(bool Success, string Message)> CancelByStudentAsync(
         Guid instituteId,
         Guid studentId,
         Guid redemptionId,
         CancellationToken ct = default
     )
     {
-        return _redemptionRepository.RejectOrCancelWithRefundAsync(
+        var result = await _redemptionRepository.RejectOrCancelWithRefundAsync(
             instituteId,
             redemptionId,
             studentId,
@@ -154,5 +204,16 @@ public class RewardRedemptionService : IRewardRedemptionService
             reason: "إلغاء الطلب بواسطة الطالب",
             ct
         );
+
+        if (result.Success)
+        {
+            await _realtimeNotifier.PublishInstituteUpdateAsync(
+                instituteId,
+                new PointsRealtimeEvent(PointsRealtimeEventType.RedemptionChanged, studentId),
+                ct
+            );
+        }
+
+        return result;
     }
 }

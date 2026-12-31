@@ -59,7 +59,7 @@
 
                     <div class="form-group mb-md">
                         <label class="form-label">قيمة النقاط (+ للإضافة، - للخصم) <span class="text-danger">*</span></label>
-                        <input type="number" step="0.5" name="Amount" class="form-input" placeholder="مثال: 25 أو -10" required />
+                        <input type="number" step="any" inputmode="decimal" name="Amount" class="form-input" placeholder="مثال: 25 أو -10" required />
                         <small class="text-muted">أدخل قيمة موجبة لإضافة نقاط أو سالبة لخصم نقاط من الرصيد المتاح.</small>
                     </div>
 
@@ -126,7 +126,7 @@
 
                         <div class="form-group mb-md">
                             <label class="form-label">الكمية (للأنشطة المعتمدة على الكمية)</label>
-                            <input type="number" step="0.5" min="0.01" name="Quantity" value="1" class="form-input" required />
+                            <input type="number" step="any" inputmode="decimal" min="0.01" name="Quantity" value="1" class="form-input" required />
                         </div>
 
                         <div class="form-group mb-md">

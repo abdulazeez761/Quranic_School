@@ -11,7 +11,9 @@
     <link rel="stylesheet" href="~/css/points/points-system.css" asp-append-version="true" />
 }
 
-<div class="pts-page">
+<div class="pts-page"
+     data-pts-live="admin-redemptions"
+     data-pts-stream-url="@Url.Action("Stream", "Points", new { area = "Admin" })">
     @if (TempData["SuccessMessage"] != null)
     {
         <div class="alert alert-success mb-md"><i class='bx bx-check-circle'></i> @TempData["SuccessMessage"]</div>
@@ -26,6 +28,10 @@
             <h1 class="pts-header-title">
                 <i class='bx bx-receipt'></i>
                 <span>طلبات استبدال المكافآت</span>
+                <span class="pts-live-pill is-reconnecting" data-pts-live-pill>
+                    <span class="pts-live-dot"></span>
+                    <span data-pts-live-label>جارٍ الاتصال...</span>
+                </span>
             </h1>
             <p class="pts-header-sub">
                 تُحجز النقاط والمخزون تلقائياً فور تقديم الطالب للطلب؛ وعند الرفض تُعاد النقاط والمخزون فوراً وبشكل آمن.
@@ -39,6 +45,13 @@
                 <i class='bx bx-arrow-back'></i> لوحة النقاط
             </a>
         </div>
+    </div>
+
+    <div class="pts-live-banner" data-live-banner="redemptions" hidden>
+        <span><i class='bx bx-bell-ring'></i> وصل طلب استبدال جديد أو تحديث فوري على القائمة!</span>
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.location.reload();">
+            <i class='bx bx-refresh'></i> تحديث القائمة الآن
+        </button>
     </div>
 
     <div class="pts-tabs">
@@ -169,4 +182,5 @@
 
 @section Scripts {
     <script src="~/js/points/points-modal.js" asp-append-version="true"></script>
+    <script src="~/js/points/points-realtime.js" asp-append-version="true"></script>
 }

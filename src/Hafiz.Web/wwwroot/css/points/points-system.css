@@ -1163,6 +1163,93 @@
   display: block;
 }
 
+/* ==========================================================================
+   Real-Time Server-Sent Events (SSE) Live Indicator & Update Flash
+   ========================================================================== */
+.pts-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--pts-accent-border);
+  background: var(--pts-accent-soft);
+  color: var(--pts-accent);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pts-live-pill.is-reconnecting {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  color: #92400E;
+}
+
+.pts-live-pill.is-offline {
+  background: #F3F2EC;
+  border-color: #D0CEC4;
+  color: #6C7A72;
+}
+
+.pts-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16A34A;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.pts-live-pill.is-connected .pts-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: rgba(22, 163, 74, 0.35);
+  animation: ptsLivePulse 1.9s ease-out infinite;
+}
+
+.pts-live-pill.is-reconnecting .pts-live-dot {
+  background: #D97706;
+}
+
+.pts-live-pill.is-offline .pts-live-dot {
+  background: #95A19A;
+}
+
+@keyframes ptsLivePulse {
+  0%   { transform: scale(0.8); opacity: 0.9; }
+  70%  { transform: scale(1.9); opacity: 0; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+.pts-live-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 11px;
+  border: 1px solid var(--pts-accent-border);
+  background: var(--pts-accent-soft);
+  color: var(--pts-accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.pts-flash {
+  animation: ptsValueFlash 0.9s ease-out;
+}
+
+@keyframes ptsValueFlash {
+  0%   { background-color: rgba(212, 158, 60, 0.24); border-radius: 6px; }
+  100% { background-color: transparent; }
+}
+
 @media (max-width: 768px) {
   .pts-form-grid--2 {
     grid-template-columns: 1fr;
