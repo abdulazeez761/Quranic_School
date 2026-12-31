@@ -1,0 +1,113 @@
+@model List<Hafiz.Application.DTO.Points.RewardDto>
+@{
+    ViewData["Title"] = "إدارة المكافآت";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/points/points-system.css" asp-append-version="true" />
+}
+
+<div class="pts-page">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success mb-md"><i class='bx bx-check-circle'></i> @TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger mb-md"><i class='bx bx-error-circle'></i> @TempData["ErrorMessage"]</div>
+    }
+
+    <div class="pts-header">
+        <div>
+            <h1 class="pts-header-title">
+                <i class='bx bx-gift'></i>
+                <span>كتالوج المكافآت والمخزون</span>
+            </h1>
+            <p class="pts-header-sub">
+                أضف جوائز ومكافآت مادية أو معنوية يمكن للطلاب استبدال نقاطهم المتاحة بها.
+            </p>
+        </div>
+        <div class="pts-header-actions">
+            <a asp-action="Create" class="btn btn-primary"><i class='bx bx-plus'></i> إضافة مكافأة</a>
+            <a asp-area="Admin" asp-controller="Redemptions" asp-action="Index" class="btn btn-outline">
+                <i class='bx bx-receipt'></i> طلبات الاستبدال
+            </a>
+            <a asp-area="Admin" asp-controller="Points" asp-action="Index" class="btn btn-outline">
+                <i class='bx bx-arrow-back'></i> لوحة النقاط
+            </a>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="pts-rewards-grid">
+            @foreach (var reward in Model)
+            {
+                <div class="pts-reward-card">
+                    <div class="pts-reward-media">
+                        @if (!string.IsNullOrWhiteSpace(reward.ImageUrl))
+                        {
+                            <img src="@reward.ImageUrl" alt="@reward.Name" loading="lazy" />
+                        }
+                        else
+                        {
+                            <i class='bx bx-gift pts-reward-media-placeholder'></i>
+                        }
+                        <span class="pts-reward-cost-pill">
+                            <i class='bx bxs-star'></i>
+                            @reward.PointsCost.ToString("0.##") نقطة
+                        </span>
+                    </div>
+                    <div class="pts-reward-body">
+                        <div class="d-flex justify-between align-center gap-sm">
+                            <h3 class="pts-reward-name">@reward.Name</h3>
+                            <span class="pts-badge @(reward.IsActive ? "pts-badge--success" : "pts-badge--muted")">
+                                @(reward.IsActive ? "مفعّلة" : "متوقفة")
+                            </span>
+                        </div>
+                        <p class="pts-reward-desc">@(reward.Description ?? "مكافأة تحفيزية للطلاب المتميزين.")</p>
+                        <div class="d-flex justify-between text-muted" style="font-size:0.82rem;">
+                            <span>
+                                المخزون:
+                                <strong>@(reward.IsUnlimitedStock ? "غير محدود" : $"{reward.AvailableQuantity} متبقي")</strong>
+                            </span>
+                            <span>تم الاستبدال: <strong>@reward.TotalRedeemedCount</strong></span>
+                        </div>
+                    </div>
+                    <div class="pts-reward-footer">
+                        <a asp-action="Edit" asp-route-id="@reward.Id" class="btn btn-outline btn-sm">
+                            <i class='bx bx-edit'></i> تعديل
+                        </a>
+                        <div class="d-flex gap-xs">
+                            <form asp-action="ToggleActive" method="post" style="display:inline;">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@reward.Id" />
+                                <button type="submit" class="btn btn-outline btn-sm" title="@(reward.IsActive ? "إيقاف" : "تفعيل")">
+                                    <i class='bx @(reward.IsActive ? "bx-pause-circle" : "bx-play-circle")'></i>
+                                </button>
+                            </form>
+                            <form asp-action="Delete" method="post" style="display:inline;" onsubmit="return confirm('حذف المكافأة من الكتالوج؟');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@reward.Id" />
+                                <button type="submit" class="btn btn-outline btn-sm" style="color:var(--danger,#991B1B);" title="حذف">
+                                    <i class='bx bx-trash'></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="pts-panel">
+            <div class="pts-empty">
+                <i class='bx bx-gift'></i>
+                <p>لم تتم إضافة مكافآت لمركزك بعد.</p>
+                <a asp-action="Create" class="btn btn-primary">إضافة أول مكافأة</a>
+            </div>
+        </div>
+    }
+</div>

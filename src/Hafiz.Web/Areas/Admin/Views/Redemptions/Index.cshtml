@@ -1,0 +1,147 @@
+@model Hafiz.Application.Common.PagedResult<Hafiz.Application.DTO.Points.RewardRedemptionDto>
+@using Hafiz.Domain.Enums
+@using Hafiz.Web.Helpers
+@{
+    ViewData["Title"] = "طلبات استبدال المكافآت";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var selectedStatus = ViewBag.SelectedStatus as RewardRedemptionStatus?;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/points/points-system.css" asp-append-version="true" />
+}
+
+<div class="pts-page">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success mb-md"><i class='bx bx-check-circle'></i> @TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger mb-md"><i class='bx bx-error-circle'></i> @TempData["ErrorMessage"]</div>
+    }
+
+    <div class="pts-header">
+        <div>
+            <h1 class="pts-header-title">
+                <i class='bx bx-receipt'></i>
+                <span>طلبات استبدال المكافآت</span>
+            </h1>
+            <p class="pts-header-sub">
+                تُحجز النقاط والمخزون تلقائياً فور تقديم الطالب للطلب؛ وعند الرفض تُعاد النقاط والمخزون فوراً وبشكل آمن.
+            </p>
+        </div>
+        <div class="pts-header-actions">
+            <a asp-area="Admin" asp-controller="Rewards" asp-action="Index" class="btn btn-outline">
+                <i class='bx bx-gift'></i> كتالوج المكافآت
+            </a>
+            <a asp-area="Admin" asp-controller="Points" asp-action="Index" class="btn btn-outline">
+                <i class='bx bx-arrow-back'></i> لوحة النقاط
+            </a>
+        </div>
+    </div>
+
+    <div class="pts-tabs">
+        <a asp-action="Index" class="pts-tab @(selectedStatus == null ? "is-active" : "")">الكل</a>
+        @foreach (RewardRedemptionStatus st in Enum.GetValues(typeof(RewardRedemptionStatus)))
+        {
+            <a asp-action="Index" asp-route-status="@st" class="pts-tab @(selectedStatus == st ? "is-active" : "")">
+                @PointsViewHelper.RedemptionStatusLabel(st)
+            </a>
+        }
+    </div>
+
+    <div class="pts-panel">
+        <div class="pts-panel-header">
+            <h2 class="pts-panel-title">الطلبات (@Model.TotalCount)</h2>
+        </div>
+        <div class="pts-panel-body" style="padding:0;">
+            @if (Model.Items.Any())
+            {
+                <div class="pts-table-wrap">
+                    <table class="pts-table">
+                        <thead>
+                            <tr>
+                                <th>الطالب</th>
+                                <th>المكافأة</th>
+                                <th>النقاط المحجوزة</th>
+                                <th>الحالة</th>
+                                <th>تاريخ الطلب</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Items)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@item.StudentName</strong>
+                                        @if (!string.IsNullOrWhiteSpace(item.StudentNotes))
+                                        {
+                                            <div class="text-muted" style="font-size:0.8rem;">ملاحظة الطالب: @item.StudentNotes</div>
+                                        }
+                                    </td>
+                                    <td>
+                                        <strong>@item.RewardName</strong>
+                                        @if (item.Quantity > 1)
+                                        {
+                                            <span class="pts-badge pts-badge--muted">×@item.Quantity</span>
+                                        }
+                                    </td>
+                                    <td><strong>@item.TotalPointsDeducted.ToString("0.##") نقطة</strong></td>
+                                    <td>
+                                        <span class="pts-badge @PointsViewHelper.RedemptionStatusBadgeClass(item.Status)">
+                                            @PointsViewHelper.RedemptionStatusLabel(item.Status)
+                                        </span>
+                                        @if (!string.IsNullOrWhiteSpace(item.RejectionReason))
+                                        {
+                                            <div class="text-muted" style="font-size:0.78rem; margin-top:3px;">سبب الرفض: @item.RejectionReason</div>
+                                        }
+                                    </td>
+                                    <td class="text-muted" style="white-space:nowrap;">@item.RequestedAtUtc.ToUserTime(Context).ToString("yyyy-MM-dd HH:mm")</td>
+                                    <td style="white-space:nowrap;">
+                                        @if (item.Status == RewardRedemptionStatus.Pending)
+                                        {
+                                            <form asp-action="Approve" method="post" style="display:inline;">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="statusFilter" value="@selectedStatus" />
+                                                <button type="submit" class="btn btn-outline btn-sm"><i class='bx bx-check'></i> موافقة</button>
+                                            </form>
+                                        }
+                                        @if (item.Status == RewardRedemptionStatus.Pending || item.Status == RewardRedemptionStatus.Approved)
+                                        {
+                                            <form asp-action="MarkRedeemed" method="post" style="display:inline;">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="statusFilter" value="@selectedStatus" />
+                                                <button type="submit" class="btn btn-primary btn-sm"><i class='bx bx-package'></i> تم التسليم</button>
+                                            </form>
+                                            <form asp-action="Reject" method="post" style="display:inline;"
+                                                  onsubmit="const r = prompt('يرجى إدخال سبب رفض الطلب (ستُعاد النقاط والمخزون تلقائياً):'); if(!r || !r.trim()) return false; this.querySelector('input[name=reason]').value = r.trim(); return true;">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="reason" value="" />
+                                                <input type="hidden" name="statusFilter" value="@selectedStatus" />
+                                                <button type="submit" class="btn btn-outline btn-sm" style="color:var(--danger,#991B1B);">
+                                                    <i class='bx bx-x'></i> رفض واسترداد
+                                                </button>
+                                            </form>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="pts-empty">
+                    <i class='bx bx-receipt'></i>
+                    <p>لا توجد طلبات استبدال في هذه القائمة.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

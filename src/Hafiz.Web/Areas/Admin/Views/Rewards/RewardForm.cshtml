@@ -1,0 +1,86 @@
+@model Hafiz.Web.Models.Points.SaveRewardFormViewModel
+@{
+    bool isEdit = Model.Reward.Id.HasValue;
+    ViewData["Title"] = isEdit ? "تعديل مكافأة" : "إضافة مكافأة جديدة";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/points/points-system.css" asp-append-version="true" />
+}
+
+<div class="pts-page" style="max-width: 780px;">
+    <div class="pts-header">
+        <div>
+            <h1 class="pts-header-title">
+                <i class='bx @(isEdit ? "bx-edit" : "bx-gift")'></i>
+                <span>@(isEdit ? "تعديل المكافأة" : "إضافة مكافأة جديدة")</span>
+            </h1>
+        </div>
+        <a asp-action="Index" class="btn btn-outline"><i class='bx bx-arrow-back'></i> العودة للمكافآت</a>
+    </div>
+
+    <div class="pts-panel">
+        <div class="pts-panel-body">
+            <form asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@Model.Reward.Id" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="All" class="alert alert-danger mb-md" style="display:@(ViewData.ModelState.IsValid ? "none" : "block");"></div>
+
+                <div class="form-group mb-md">
+                    <label asp-for="Reward.Name" class="form-label">اسم المكافأة <span class="text-danger">*</span></label>
+                    <input asp-for="Reward.Name" class="form-input" required placeholder="مثال: مصحف فاخر، قسيمة مكتبة، رحلة ترفيهية..." />
+                </div>
+
+                <div class="form-group mb-md">
+                    <label asp-for="Reward.Description" class="form-label">الوصف</label>
+                    <textarea asp-for="Reward.Description" rows="3" class="form-input" placeholder="تفاصيل المكافأة وشروط تسليمها"></textarea>
+                </div>
+
+                <div class="pts-form-grid mb-md">
+                    <div class="form-group">
+                        <label asp-for="Reward.PointsCost" class="form-label">التكلفة بالنقاط <span class="text-danger">*</span></label>
+                        <input asp-for="Reward.PointsCost" type="number" step="0.5" min="0.5" class="form-input" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Reward.AvailableQuantity" class="form-label">الكمية المتوفرة في المخزون</label>
+                        <input asp-for="Reward.AvailableQuantity" type="number" min="0" class="form-input" />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Reward.DisplayOrder" class="form-label">ترتيب العرض</label>
+                        <input asp-for="Reward.DisplayOrder" type="number" class="form-input" />
+                    </div>
+                </div>
+
+                <div class="d-flex flex-column gap-sm mb-md">
+                    <label class="d-flex align-center gap-sm" style="cursor:pointer;">
+                        <input asp-for="Reward.IsUnlimitedStock" type="checkbox" />
+                        <span>مخزون غير محدود (مناسب للمكافآت المعنوية أو الشهادات الخاصة)</span>
+                    </label>
+                    <label class="d-flex align-center gap-sm" style="cursor:pointer;">
+                        <input asp-for="Reward.IsActive" type="checkbox" />
+                        <span>المكافأة مفعّلة ومتاحة للطلاب</span>
+                    </label>
+                </div>
+
+                <div class="form-group mb-lg">
+                    <label class="form-label">صورة المكافأة (JPG, PNG, WebP — بحد أقصى 2 ميجابايت)</label>
+                    @if (!string.IsNullOrWhiteSpace(Model.Reward.ImageUrl))
+                    {
+                        <div class="mb-sm">
+                            <img src="@Model.Reward.ImageUrl" alt="صورة المكافأة" style="max-height:110px; border-radius:10px; border:1px solid var(--pts-border);" />
+                            <input type="hidden" asp-for="Reward.ImageUrl" />
+                        </div>
+                    }
+                    <input asp-for="ImageFile" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-input" />
+                </div>
+
+                <div class="d-flex gap-sm">
+                    <button type="submit" class="btn btn-primary"><i class='bx bx-check'></i> @(isEdit ? "حفظ التغييرات" : "إضافة المكافأة")</button>
+                    <a asp-action="Index" class="btn btn-outline">إلغاء</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
