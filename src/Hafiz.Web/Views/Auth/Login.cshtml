@@ -1,97 +1,144 @@
 @using Hafiz.DTOs
+@model LoginDto
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
-
 @{
-    ViewData["Title"] = Localizer["Title"];
+    ViewData["Title"] = Localizer["Title"].Value;
+    var hasModelOnlyErrors =
+        ViewData.ModelState.TryGetValue(string.Empty, out var rootState) && rootState.Errors.Count > 0;
 }
 
-@section Styles {
-
-    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
-}
-
-@model LoginDto;
-
-<section
-    style="display: flex; align-items: center; justify-content: center; background-color: var(--primary-background);">
-    <div class="login-container">
-        <div class="login-left">
-            <div class="logo">
-                <i class="fas fa-quran-open"></i>
-            </div>
-            <h1 class="welcome-title">@Localizer["WelcomeTitle"]</h1>
-            <p class="welcome-subtitle">
-                @Localizer["WelcomeSubtitle"]
-                <br>
-                @Localizer["UnifiedSystem"]
-            </p>
-            <div style="margin-top: 2rem; opacity: 0.8;">
-                <i class="fas fa-star" style="margin: 0 0.2rem; color: var(--primary-green);"></i>
-                <i class="fas fa-star" style="margin: 0 0.2rem; color: var(--primary-green);"></i>
-                <i class="fas fa-star" style="margin: 0 0.2rem; color: var(--primary-green);"></i>
-                <i class="fas fa-star" style="margin: 0 0.2rem; color: var(--primary-green);"></i>
-
-                <p style="margin-top: 0.5rem; font-size: 0.9rem;">@Localizer["TrustedBy"]</p>
-            </div>
-        </div>
-
-        <!-- Right Side - Login Form -->
-        <div class="login-right">
-            <div class="login-header">
-                <h2>@Localizer["LoginHeader"]</h2>
-                <p>@Localizer["LoginSubheader"]</p>
-            </div>
-
-            <!-- Login Form -->
-            <form asp-action="Login" method="post" asp-route-ReturnUrl="@Context.Request.Query["ReturnUrl"]"
-                  class="login-form" id="loginForm">
-                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-
-                <div class="form-group">
-                    <label asp-for="Username">@Localizer["Username"]</label>
-                    <input asp-for="Username" class="form-control" placeholder="@Localizer["UsernamePlaceholder"]"/>
-                    <i class="fas fa-user icon"></i>
-                    <span asp-validation-for="Username" class="text-danger"></span>
-
+<section class="p-auth-section">
+    <div class="p-container">
+        <div class="p-auth-shell">
+            <!-- Form Pane -->
+            <div class="p-auth-form-pane">
+                <div class="p-auth-header">
+                    <div class="p-eyebrow">@Localizer["Eyebrow"]</div>
+                    <h1>@Localizer["LoginHeader"]</h1>
+                    <p>@Localizer["LoginSubheader"]</p>
                 </div>
 
-                <div class="form-group">
-                    <label asp-for="Password">@Localizer["Password"]</label>
-                    <input asp-for="Password" type="password" class="form-control"
-                           placeholder="@Localizer["PasswordPlaceholder"]"/>
-                    <i class="fas fa-lock icon" id="passwordToggle"></i>
-                    <span asp-validation-for="Password" class="text-danger"></span>
-                    <!-- Error Message -->
-                    <div class="error-message" id="errorMessage">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <span id="errorText" asp-validation-for="Password" class="text-danger"></span>
+                @if (hasModelOnlyErrors)
+                {
+                    <div class="p-alert p-alert--error p-validation-summary" role="alert">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" y1="8" x2="12" y2="12" />
+                            <line x1="12" y1="16" x2="12.01" y2="16" />
+                        </svg>
+                        <div asp-validation-summary="ModelOnly"></div>
+                    </div>
+                }
+
+                <form asp-controller="Auth"
+                      asp-action="Login"
+                      method="post"
+                      asp-route-ReturnUrl="@Context.Request.Query["ReturnUrl"]"
+                      id="loginForm"
+                      data-login-form
+                      data-signing-in-label="@Localizer["SigningIn"]">
+
+                    <div class="p-field">
+                        <label class="p-label" asp-for="Username">@Localizer["Username"]</label>
+                        <input asp-for="Username"
+                               class="p-input"
+                               autocomplete="username"
+                               autocapitalize="none"
+                               spellcheck="false"
+                               placeholder="@Localizer["UsernamePlaceholder"]" />
+                        <span asp-validation-for="Username" class="p-field-error"></span>
                     </div>
 
+                    <div class="p-field">
+                        <label class="p-label" asp-for="Password">@Localizer["Password"]</label>
+                        <div class="p-password-wrap">
+                            <input asp-for="Password"
+                                   type="password"
+                                   class="p-input"
+                                   autocomplete="current-password"
+                                   placeholder="@Localizer["PasswordPlaceholder"]"
+                                   data-password-input />
+                            <button type="button"
+                                    class="p-password-toggle"
+                                    id="passwordToggle"
+                                    data-password-toggle
+                                    aria-pressed="false"
+                                    aria-label="@Localizer["ShowPassword"]"
+                                    data-show-label="@Localizer["ShowPassword"]"
+                                    data-hide-label="@Localizer["HidePassword"]">
+                                <svg data-eye-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                <svg data-eye-closed viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                                    <line x1="2" y1="2" x2="22" y2="22" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Password" class="p-field-error"></span>
+                    </div>
+
+                    <button type="submit" class="p-btn p-btn--primary p-btn--lg p-btn--block" id="loginButton" style="margin-top: 0.5rem;">
+                        @Localizer["LoginButton"]
+                    </button>
+                </form>
+
+                <div class="p-auth-footer-note">
+                    <span>@Localizer["NoAccount"]</span>
+                    <a asp-controller="Home" asp-action="Contact">@Localizer["ContactSupport"]</a>
+                </div>
+            </div>
+
+            <!-- Editorial Context Pane -->
+            <aside class="p-auth-aside" aria-label="@Localizer["WelcomeTitle"]">
+                <div>
+                    <h2>@Localizer["WelcomeTitle"]</h2>
+                    <p>@Localizer["WelcomeSubtitle"]</p>
                 </div>
 
-                @* <div class="remember-me">
-                    <input asp-for="RememberMe" type="checkbox" id="remember" />
-                    <label asp-for="RememberMe">تذكرني</label>
-                </div> *@
+                <ul class="p-portal-list">
+                    <li class="p-portal-item">
+                        <span class="p-portal-dot" aria-hidden="true"></span>
+                        <div>
+                            <div class="p-portal-name">@Localizer["PortalAdmin"]</div>
+                            <div class="p-portal-desc">@Localizer["PortalAdminDesc"]</div>
+                        </div>
+                    </li>
+                    <li class="p-portal-item">
+                        <span class="p-portal-dot" aria-hidden="true"></span>
+                        <div>
+                            <div class="p-portal-name">@Localizer["PortalTeacher"]</div>
+                            <div class="p-portal-desc">@Localizer["PortalTeacherDesc"]</div>
+                        </div>
+                    </li>
+                    <li class="p-portal-item">
+                        <span class="p-portal-dot" aria-hidden="true"></span>
+                        <div>
+                            <div class="p-portal-name">@Localizer["PortalStudent"]</div>
+                            <div class="p-portal-desc">@Localizer["PortalStudentDesc"]</div>
+                        </div>
+                    </li>
+                    <li class="p-portal-item">
+                        <span class="p-portal-dot" aria-hidden="true"></span>
+                        <div>
+                            <div class="p-portal-name">@Localizer["PortalParent"]</div>
+                            <div class="p-portal-desc">@Localizer["PortalParentDesc"]</div>
+                        </div>
+                    </li>
+                </ul>
 
-                <button type="submit" class="login-button" id="loginButton">
-                    <i class="fas fa-sign-in-alt"></i>
-                    @Localizer["LoginButton"]
-                </button>
-            </form>
-
-
-            <div class="divider">
-                <span>@Localizer["Or"]</span>
-            </div>
-
-            <div class="register-link">
-                @Localizer["NoAccount"] <a href="#register">@Localizer["RegisterNow"]</a>
-            </div>
+                <div class="p-auth-aside-foot">
+                    @Localizer["SecurityNote"]
+                </div>
+            </aside>
         </div>
     </div>
-
-    @{
-        <script src="~/js/login.js" asp-append-version="true"></script>
-    }
 </section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/login.js" asp-append-version="true"></script>
+}

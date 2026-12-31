@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="PageTitle" xml:space="preserve"><value>غير مصرح بالدخول</value></data>
+  <data name="PageTitle" xml:space="preserve"><value>غير مصرّح بالدخول</value></data>
+  <data name="StatusBadge" xml:space="preserve"><value>403 · صلاحية مقيّدة</value></data>
+  <data name="Heading" xml:space="preserve"><value>ليس لديك صلاحية للوصول إلى هذه الصفحة.</value></data>
+  <data name="Description" xml:space="preserve"><value>دور حسابك الحالي لا يتيح عرض هذا القسم. إذا كنت تعتقد أن ذلك عن طريق الخطأ، يمكنك تسجيل الدخول بحساب آخر أو التواصل مع إدارة المركز.</value></data>
+  <data name="BackToHome" xml:space="preserve"><value>العودة للرئيسية</value></data>
+  <data name="SignInAgain" xml:space="preserve"><value>تسجيل الدخول بحساب آخر</value></data>
+  <data name="ContactSupport" xml:space="preserve"><value>التواصل مع الدعم</value></data>
 </root>

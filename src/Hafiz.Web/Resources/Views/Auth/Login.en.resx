@@ -1,48 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="Title" xml:space="preserve">
-    <value>Login</value>
-  </data>
-  <data name="WelcomeTitle" xml:space="preserve">
-    <value>Welcome</value>
-  </data>
-  <data name="WelcomeSubtitle" xml:space="preserve">
-    <value>Advanced Quran Memorization Platform</value>
-  </data>
-  <data name="UnifiedSystem" xml:space="preserve">
-    <value>Unified system for all users</value>
-  </data>
-  <data name="TrustedBy" xml:space="preserve">
-    <value>Trusted by more than 500 students and parents</value>
-  </data>
-  <data name="LoginHeader" xml:space="preserve">
-    <value>Login</value>
-  </data>
-  <data name="LoginSubheader" xml:space="preserve">
-    <value>Enter your credentials to access your account</value>
-  </data>
-  <data name="Username" xml:space="preserve">
-    <value>Username</value>
-  </data>
-  <data name="UsernamePlaceholder" xml:space="preserve">
-    <value>Enter your username</value>
-  </data>
-  <data name="Password" xml:space="preserve">
-    <value>Password</value>
-  </data>
-  <data name="PasswordPlaceholder" xml:space="preserve">
-    <value>Enter your password</value>
-  </data>
-  <data name="LoginButton" xml:space="preserve">
-    <value>Login</value>
-  </data>
-  <data name="Or" xml:space="preserve">
-    <value>Or</value>
-  </data>
-  <data name="NoAccount" xml:space="preserve">
-    <value>Don't have an account?</value>
-  </data>
-  <data name="RegisterNow" xml:space="preserve">
-    <value>Register Now</value>
-  </data>
+  <data name="Title" xml:space="preserve"><value>Sign In</value></data>
+  <data name="Eyebrow" xml:space="preserve"><value>Account Access</value></data>
+  <data name="LoginHeader" xml:space="preserve"><value>Sign in to Hafiz</value></data>
+  <data name="LoginSubheader" xml:space="preserve"><value>Enter your credentials to open your dedicated portal.</value></data>
+  <data name="Username" xml:space="preserve"><value>Username</value></data>
+  <data name="UsernamePlaceholder" xml:space="preserve"><value>Enter your username</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="PasswordPlaceholder" xml:space="preserve"><value>Enter your password</value></data>
+  <data name="ShowPassword" xml:space="preserve"><value>Show password</value></data>
+  <data name="HidePassword" xml:space="preserve"><value>Hide password</value></data>
+  <data name="LoginButton" xml:space="preserve"><value>Sign In</value></data>
+  <data name="SigningIn" xml:space="preserve"><value>Signing in...</value></data>
+  <data name="NoAccount" xml:space="preserve"><value>Need an account or center onboarding?</value></data>
+  <data name="ContactSupport" xml:space="preserve"><value>Contact our team</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>One unified sign-in for every portal.</value></data>
+  <data name="WelcomeSubtitle" xml:space="preserve"><value>You are routed automatically to the workspace built for your role—no separate links or multiple accounts required.</value></data>
+  <data name="PortalAdmin" xml:space="preserve"><value>Center Administration</value></data>
+  <data name="PortalAdminDesc" xml:space="preserve"><value>Manage circles, staff, reports, and verified certificates</value></data>
+  <data name="PortalTeacher" xml:space="preserve"><value>Teacher Portal</value></data>
+  <data name="PortalTeacherDesc" xml:space="preserve"><value>Assign daily wirds, mark attendance, and run live sessions</value></data>
+  <data name="PortalStudent" xml:space="preserve"><value>Student Workspace</value></data>
+  <data name="PortalStudentDesc" xml:space="preserve"><value>View daily &amp; upcoming wirds, grades, and live classes</value></data>
+  <data name="PortalParent" xml:space="preserve"><value>Parent Portal</value></data>
+  <data name="PortalParentDesc" xml:space="preserve"><value>Follow children's progress and exchange notes with teachers</value></data>
+  <data name="SecurityNote" xml:space="preserve"><value>Protected by rate limiting, encrypted sessions, and strict center isolation.</value></data>
 </root>

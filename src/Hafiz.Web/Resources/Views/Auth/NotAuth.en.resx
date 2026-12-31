@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="PageTitle" xml:space="preserve"><value>Not Authorized</value></data>
+  <data name="PageTitle" xml:space="preserve"><value>Access Restricted</value></data>
+  <data name="StatusBadge" xml:space="preserve"><value>403 · Access Restricted</value></data>
+  <data name="Heading" xml:space="preserve"><value>You don't have permission to open this page.</value></data>
+  <data name="Description" xml:space="preserve"><value>Your current account role does not grant access to this section. If you believe you should have access, switch to an authorized account or contact your center administrator.</value></data>
+  <data name="BackToHome" xml:space="preserve"><value>Back to Home</value></data>
+  <data name="SignInAgain" xml:space="preserve"><value>Sign In With Another Account</value></data>
+  <data name="ContactSupport" xml:space="preserve"><value>Contact Support</value></data>
 </root>

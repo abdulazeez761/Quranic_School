@@ -1,31 +1,35 @@
 ﻿@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 @{
     ViewData["Title"] = Localizer["PageTitle"].Value;
-    Layout = "";
 }
 
-<link rel="stylesheet" href="~/css/shared/error-auth.css" asp-append-version="true" />
+<section class="p-status-section">
+    <div class="p-container">
+        <div class="p-status-card">
+            <span class="p-status-code p-status-code--warning">@Localizer["StatusBadge"]</span>
 
-<div class="error-container">
-    <div class="error-center">
-        <div class="error-card">
-            <div class="error-header">
-                <h4>Access Denied</h4>
+            <div class="p-status-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
             </div>
-            <div class="error-body">
-                <div style="margin-bottom: 1rem;">
-                    <svg style="width: 64px; height: 64px; color: #dc3545; margin: 0 auto;" fill="none"
-                        stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
-                        </path>
-                    </svg>
-                </div>
-                <p>You do not have permission to view this page.</p>
-                <p style="font-size: 0.875rem; color: #6c757d; margin-bottom: 1.5rem;">Please contact the
-                    administrator if you believe this is an error.</p>
-                <a href="@Url.Action("Index", "Home")" class="auth-button">Go to Home</a>
+
+            <h1>@Localizer["Heading"]</h1>
+            <p class="p-status-desc">@Localizer["Description"]</p>
+
+            <div class="p-status-actions">
+                <a class="p-btn p-btn--primary" asp-area="" asp-controller="Home" asp-action="Index">
+                    @Localizer["BackToHome"]
+                </a>
+                <a class="p-btn p-btn--secondary" asp-area="" asp-controller="Auth" asp-action="Login">
+                    @Localizer["SignInAgain"]
+                </a>
+            </div>
+
+            <div style="margin-top: 1.5rem; font-size: 0.875rem;">
+                <a asp-area="" asp-controller="Home" asp-action="Contact">@Localizer["ContactSupport"]</a>
             </div>
         </div>
     </div>
-</div>
+</section>

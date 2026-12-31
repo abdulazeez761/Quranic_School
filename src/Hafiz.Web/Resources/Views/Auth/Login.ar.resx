@@ -1,48 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="Title" xml:space="preserve">
-    <value>تسجيل الدخول</value>
-  </data>
-  <data name="WelcomeTitle" xml:space="preserve">
-    <value>أهلاً وسهلاً بكم</value>
-  </data>
-  <data name="WelcomeSubtitle" xml:space="preserve">
-    <value>منصة تحفيظ القرآن الكريم المتطورة</value>
-  </data>
-  <data name="UnifiedSystem" xml:space="preserve">
-    <value>نظام موحد لجميع المستخدمين</value>
-  </data>
-  <data name="TrustedBy" xml:space="preserve">
-    <value>أكثر من 500 طالب وولي أمر يثق بنا</value>
-  </data>
-  <data name="LoginHeader" xml:space="preserve">
-    <value>تسجيل الدخول</value>
-  </data>
-  <data name="LoginSubheader" xml:space="preserve">
-    <value>أدخل بياناتك للوصول إلى حسابك</value>
-  </data>
-  <data name="Username" xml:space="preserve">
-    <value>اسم المستخدم</value>
-  </data>
-  <data name="UsernamePlaceholder" xml:space="preserve">
-    <value>أدخل اسم المستخدم</value>
-  </data>
-  <data name="Password" xml:space="preserve">
-    <value>كلمة المرور</value>
-  </data>
-  <data name="PasswordPlaceholder" xml:space="preserve">
-    <value>أدخل كلمة المرور</value>
-  </data>
-  <data name="LoginButton" xml:space="preserve">
-    <value>تسجيل الدخول</value>
-  </data>
-  <data name="Or" xml:space="preserve">
-    <value>أو</value>
-  </data>
-  <data name="NoAccount" xml:space="preserve">
-    <value>لا تملك حساباً؟</value>
-  </data>
-  <data name="RegisterNow" xml:space="preserve">
-    <value>سجل الآن</value>
-  </data>
+  <data name="Title" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Eyebrow" xml:space="preserve"><value>الدخول إلى الحساب</value></data>
+  <data name="LoginHeader" xml:space="preserve"><value>تسجيل الدخول إلى حافظ</value></data>
+  <data name="LoginSubheader" xml:space="preserve"><value>أدخل اسم المستخدم وكلمة المرور للوصول إلى بوابتك المخصصة.</value></data>
+  <data name="Username" xml:space="preserve"><value>اسم المستخدم</value></data>
+  <data name="UsernamePlaceholder" xml:space="preserve"><value>أدخل اسم المستخدم</value></data>
+  <data name="Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="PasswordPlaceholder" xml:space="preserve"><value>أدخل كلمة المرور</value></data>
+  <data name="ShowPassword" xml:space="preserve"><value>إظهار كلمة المرور</value></data>
+  <data name="HidePassword" xml:space="preserve"><value>إخفاء كلمة المرور</value></data>
+  <data name="LoginButton" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="SigningIn" xml:space="preserve"><value>جارٍ التحقق...</value></data>
+  <data name="NoAccount" xml:space="preserve"><value>ليس لديك حساب أو ترغب بتسجيل مركزك؟</value></data>
+  <data name="ContactSupport" xml:space="preserve"><value>تواصل مع فريقنا</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>دخول موحّد يوجّهك مباشرة إلى بوابتك.</value></data>
+  <data name="WelcomeSubtitle" xml:space="preserve"><value>بمجرد تسجيل الدخول، ينقلك النظام تلقائياً إلى لوحة العمل المصمّمة لدورك داخل المركز دون روابط منفصلة.</value></data>
+  <data name="PortalAdmin" xml:space="preserve"><value>بوابة إدارة المركز</value></data>
+  <data name="PortalAdminDesc" xml:space="preserve"><value>إدارة الحلقات، المعلمين، التقارير، والشهادات الموثّقة</value></data>
+  <data name="PortalTeacher" xml:space="preserve"><value>بوابة المعلم</value></data>
+  <data name="PortalTeacherDesc" xml:space="preserve"><value>إسناد الأوراد اليومية، تسجيل الحضور، وإدارة الحلقات المرئية</value></data>
+  <data name="PortalStudent" xml:space="preserve"><value>بوابة الطالب</value></data>
+  <data name="PortalStudentDesc" xml:space="preserve"><value>متابعة الأوراد اليومية والقادمة، التقييمات، والجلسات المباشرة</value></data>
+  <data name="PortalParent" xml:space="preserve"><value>بوابة ولي الأمر</value></data>
+  <data name="PortalParentDesc" xml:space="preserve"><value>الاطلاع على تقدم الأبناء والتواصل الموثّق مع المعلمين</value></data>
+  <data name="SecurityNote" xml:space="preserve"><value>محمي بجلسات مشفّرة، وحدود أمان ضد محاولات التخمين، وعزل تام لبيانات كل مركز.</value></data>
 </root>
