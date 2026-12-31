@@ -121,11 +121,11 @@ body.hafiz-public *::after {
   box-sizing: border-box;
 }
 
-body.hafiz-public h1,
-body.hafiz-public h2,
-body.hafiz-public h3,
-body.hafiz-public h4,
-body.hafiz-public h5 {
+:where(body.hafiz-public) h1,
+:where(body.hafiz-public) h2,
+:where(body.hafiz-public) h3,
+:where(body.hafiz-public) h4,
+:where(body.hafiz-public) h5 {
   color: var(--p-ink);
   margin-top: 0;
   font-weight: 700;
@@ -133,16 +133,16 @@ body.hafiz-public h5 {
   line-height: 1.2;
 }
 
-body.hafiz-public[dir='rtl'] h1,
-body.hafiz-public[dir='rtl'] h2,
-body.hafiz-public[dir='rtl'] h3,
-body.hafiz-public[dir='rtl'] h4,
-body.hafiz-public[dir='rtl'] h5 {
+:where(body.hafiz-public[dir='rtl']) h1,
+:where(body.hafiz-public[dir='rtl']) h2,
+:where(body.hafiz-public[dir='rtl']) h3,
+:where(body.hafiz-public[dir='rtl']) h4,
+:where(body.hafiz-public[dir='rtl']) h5 {
   letter-spacing: 0;
   line-height: 1.32;
 }
 
-body.hafiz-public p {
+:where(body.hafiz-public) p {
   color: var(--p-ink-secondary);
   margin-top: 0;
 }
@@ -237,14 +237,15 @@ body.hafiz-public .p-sr-only {
   color: #F4F7F5;
 }
 
-.p-section--dark h2,
-.p-section--dark h3,
-.p-section--dark h4 {
+body.hafiz-public .p-section--dark h1,
+body.hafiz-public .p-section--dark h2,
+body.hafiz-public .p-section--dark h3,
+body.hafiz-public .p-section--dark h4 {
   color: #FFFFFF;
 }
 
-.p-section--dark p {
-  color: rgba(244, 247, 245, 0.78);
+body.hafiz-public .p-section--dark p {
+  color: rgba(244, 247, 245, 0.84);
 }
 
 .p-section-header {

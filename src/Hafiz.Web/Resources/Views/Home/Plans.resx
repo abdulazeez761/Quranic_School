@@ -107,7 +107,7 @@
   <data name="PhoneLabel" xml:space="preserve"><value>Phone / WhatsApp</value></data>
   <data name="Optional" xml:space="preserve"><value>(Optional)</value></data>
   <data name="SubjectLabel" xml:space="preserve"><value>Inquiry Type</value></data>
-  <data name="SubjectTrial" xml:space="preserve"><value>Free Introductory Session / Enrollment</value></data>
+  <data name="SubjectTrial" xml:space="preserve"><value>Free Trial / Enrollment</value></data>
   <data name="SubjectCenter" xml:space="preserve"><value>Onboard a Quranic Center / Institute</value></data>
   <data name="SubjectGeneral" xml:space="preserve"><value>General Plan Question</value></data>
   <data name="NotesLabel" xml:space="preserve"><value>Student Age &amp; Notes</value></data>

@@ -86,10 +86,24 @@
 }
 
 .p-status-ref {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.78rem;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
   color: #6c7a72;
   margin-bottom: 1.4rem;
+}
+
+.p-ref-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: #46544c;
+  background: #faf9f6;
+  border: 1px solid #e5e3db;
+  border-radius: 6px;
+  padding: 0.15rem 0.5rem;
 }
 
 .p-status-actions {

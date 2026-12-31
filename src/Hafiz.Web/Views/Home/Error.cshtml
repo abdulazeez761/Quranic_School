@@ -43,8 +43,9 @@
 
             @if (!string.IsNullOrWhiteSpace(requestId))
             {
-                <div class="p-status-ref p-ltr">
-                    @Localizer["RequestIdLabel"] <span>@requestId</span>
+                <div class="p-status-ref">
+                    <span>@Localizer["RequestIdLabel"]</span>
+                    <code class="p-ref-code p-ltr" dir="ltr">@requestId</code>
                 </div>
             }
 

@@ -1,4 +1,4 @@
-﻿@model ErrorViewModel
+@model ErrorViewModel
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 @{
     ViewData["Title"] = Localizer["PageTitle"].Value;
@@ -22,8 +22,9 @@
 
             @if (Model?.ShowRequestId == true)
             {
-                <div class="p-status-ref p-ltr">
-                    @Localizer["RequestIdLabel"] <span>@Model.RequestId</span>
+                <div class="p-status-ref">
+                    <span>@Localizer["RequestIdLabel"]</span>
+                    <code class="p-ref-code p-ltr" dir="ltr">@Model.RequestId</code>
                 </div>
             }
 
