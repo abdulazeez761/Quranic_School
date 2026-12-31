@@ -95,5 +95,22 @@ namespace Hafiz.Repositories
 
             await _context.SaveChangesAsync();
         }
+
+        public async Task<List<StudentAttendance>> GetRecentAttendanceForStudentAsync(
+            Guid studentId,
+            DateTime fromDateInclusive,
+            DateTime toDateInclusive,
+            System.Threading.CancellationToken ct = default
+        )
+        {
+            var from = fromDateInclusive.Date;
+            var toExclusive = toDateInclusive.Date.AddDays(1);
+
+            return await _context
+                .StudentAttendances.AsNoTracking()
+                .Where(a => a.StudentId == studentId && a.Date >= from && a.Date < toExclusive)
+                .OrderByDescending(a => a.Date)
+                .ToListAsync(ct);
+        }
     }
 }

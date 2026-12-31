@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Hafiz.Application.Interfaces.Services;
+using Hafiz.Application.Interfaces.Services.Points;
 using Hafiz.DTOs.Attendance;
 using Hafiz.Models;
 using Hafiz.Repositories.Interfaces;
@@ -15,16 +16,19 @@ namespace Hafiz.Services
     {
         private readonly IStudentAttendanceRepository _studentAttendanceRepository;
         private readonly IInstituteSettingsService _instituteSettingsService;
+        private readonly IPointsActivityDispatcher _pointsDispatcher;
         private readonly ILogger<StudentAttendanceService> _logger;
 
         public StudentAttendanceService(
             IStudentAttendanceRepository studentAttendanceRepository,
             IInstituteSettingsService instituteSettingsService,
+            IPointsActivityDispatcher pointsDispatcher,
             ILogger<StudentAttendanceService> logger
         )
         {
             _studentAttendanceRepository = studentAttendanceRepository;
             _instituteSettingsService = instituteSettingsService;
+            _pointsDispatcher = pointsDispatcher;
             _logger = logger;
         }
 
@@ -43,6 +47,7 @@ namespace Hafiz.Services
                 );
             StudentAttendance studentAttendance = new StudentAttendance
             {
+                Id = Guid.NewGuid(),
                 StudentId = saveAttendanceDto.StudentID,
                 ClassId = saveAttendanceDto.ClassID,
                 Date = saveAttendanceDto.Date,
@@ -55,6 +60,7 @@ namespace Hafiz.Services
                 {
                     studentAttendance.Id = checkIfAttendanceExist.Id;
                     await _studentAttendanceRepository.UpdateStudentAttendance(studentAttendance);
+                    await _pointsDispatcher.OnAttendanceRecordedAsync(studentAttendance);
                     return (true, " تم التحديث");
                 }
                 catch (Exception ex)
@@ -66,6 +72,7 @@ namespace Hafiz.Services
             try
             {
                 await _studentAttendanceRepository.AddStudentAttendance(studentAttendance);
+                await _pointsDispatcher.OnAttendanceRecordedAsync(studentAttendance);
                 return (true, " تم التسجيل");
             }
             catch (Exception ex)
@@ -111,16 +118,16 @@ namespace Hafiz.Services
 
                 if (existing == null)
                 {
-                    await _studentAttendanceRepository.AddStudentAttendance(
-                        new StudentAttendance
-                        {
-                            Id = Guid.NewGuid(),
-                            StudentId = studentId,
-                            ClassId = classId,
-                            Date = attendanceDate,
-                            Status = AttendanceStatus.Present,
-                        }
-                    );
+                    var autoAttendance = new StudentAttendance
+                    {
+                        Id = Guid.NewGuid(),
+                        StudentId = studentId,
+                        ClassId = classId,
+                        Date = attendanceDate,
+                        Status = AttendanceStatus.Present,
+                    };
+                    await _studentAttendanceRepository.AddStudentAttendance(autoAttendance);
+                    await _pointsDispatcher.OnAttendanceRecordedAsync(autoAttendance, instituteId);
                     return true;
                 }
 
@@ -135,6 +142,7 @@ namespace Hafiz.Services
 
                 existing.Status = AttendanceStatus.Present;
                 await _studentAttendanceRepository.UpdateStudentAttendance(existing);
+                await _pointsDispatcher.OnAttendanceRecordedAsync(existing, instituteId);
                 return true;
             }
             catch (Exception ex)

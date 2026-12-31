@@ -17,5 +17,12 @@ namespace Hafiz.Repositories.Interfaces
             Guid StudentId
         );
         Task<IEnumerable<StudentAttendanceDto>> GetStudentsByClassId(Guid classId, DateTime date);
+
+        Task<List<StudentAttendance>> GetRecentAttendanceForStudentAsync(
+            Guid studentId,
+            DateTime fromDateInclusive,
+            DateTime toDateInclusive,
+            System.Threading.CancellationToken ct = default
+        );
     }
 }
