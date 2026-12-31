@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدليل الشامل لنظام النقاط والمكافآت ولوحة الصدارة — منصة حافظ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --subtle: #F3F2EC;
+      --border: #E5E3DB;
+      --border-strong: #D0CEC4;
+      --ink: #141D18;
+      --ink-sec: #46544C;
+      --ink-muted: #6C7A72;
+      --brand: #1B5E42;
+      --brand-dark: #113828;
+      --brand-soft: #EBF4EF;
+      --brand-border: #C4DDD0;
+      --brass: #9A7026;
+      --brass-soft: #FBF5E8;
+      --brass-border: #E8D5AE;
+      --success: #166534;
+      --success-bg: #F0FDF4;
+      --danger: #991B1B;
+      --danger-bg: #FEF2F2;
+      --warning: #92400E;
+      --warning-bg: #FFFBEB;
+      --info: #0369A1;
+      --info-bg: #F0F9FF;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 2px 10px rgba(20, 29, 24, 0.05);
+      --sidebar-w: 290px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      direction: ltr;
+      unicode-bidi: embed;
+    }
+
+    code {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--brand-dark);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.84em;
+    }
+
+    pre {
+      background: #141D18;
+      color: #E7F3EC;
+      padding: 16px 18px;
+      border-radius: 11px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      text-align: left;
+      margin: 12px 0;
+      border: 1px solid #24342B;
+    }
+
+    pre code {
+      background: transparent;
+      border: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    /* Layout Shell */
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Sticky RTL Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-inline-end: 1px solid var(--border);
+      padding: 22px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sidebar-brand {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .sidebar-brand .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #F5D084;
+      background: rgba(255,255,255,0.12);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .sidebar-brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    .sidebar-brand p {
+      margin: 4px 0 0;
+      font-size: 0.78rem;
+      opacity: 0.82;
+    }
+
+    .toc-search {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .toc-search:focus {
+      outline: none;
+      border-color: var(--brand);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(27, 94, 66, 0.14);
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .toc-list a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--ink-sec);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .toc-list a:hover,
+    .toc-list a.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .toc-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--subtle);
+      color: var(--ink-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .toc-list a.active .toc-num,
+    .toc-list a:hover .toc-num {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .sidebar-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: var(--subtle); }
+    .btn-primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--brand-dark); }
+
+    /* Main Content */
+    .main {
+      padding: 32px 40px 72px;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #1B5E42 0%, #113828 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 32px 34px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(17, 56, 40, 0.18);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset-inline-end: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 208, 132, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.13);
+      color: #F5D084;
+      border: 1px solid rgba(245, 208, 132, 0.25);
+    }
+
+    .hero h2 {
+      margin: 0 0 10px;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: rgba(255,255,255,0.88);
+      max-width: 820px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card.accent {
+      background: linear-gradient(135deg, var(--brass-soft) 0%, #fff 100%);
+      border-color: var(--brass-border);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .stat-val {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--brand);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .stat-card.accent .stat-val { color: var(--brass); }
+
+    .stat-sub {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Sections & Cards */
+    section.doc-section {
+      margin-bottom: 38px;
+      scroll-margin-top: 20px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .sec-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p { margin: 0 0 10px; color: var(--ink-sec); }
+    .card p:last-child { margin-bottom: 0; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 14px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--brand-border);
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+
+    .callout.brass {
+      background: var(--brass-soft);
+      border-color: var(--brass-border);
+      color: #6B4A14;
+    }
+
+    .callout.warning {
+      background: var(--warning-bg);
+      border-color: #FDE68A;
+      color: var(--warning);
+    }
+
+    .callout.info {
+      background: var(--info-bg);
+      border-color: #BAE6FD;
+      color: var(--info);
+    }
+
+    .callout strong { display: block; margin-bottom: 4px; }
+
+    /* Pills & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .b-green { background: var(--success-bg); color: var(--success); border: 1px solid #BBF7D0; }
+    .b-red   { background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; }
+    .b-amber { background: var(--warning-bg); color: var(--warning); border: 1px solid #FDE68A; }
+    .b-blue  { background: var(--info-bg); color: var(--info); border: 1px solid #BAE6FD; }
+    .b-brass { background: var(--brass-soft); color: var(--brass); border: 1px solid var(--brass-border); }
+    .b-muted { background: var(--subtle); color: var(--ink-muted); border: 1px solid var(--border); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    th, td {
+      padding: 10px 13px;
+      border-bottom: 1px solid #EFECE5;
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #FCFBF8; }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-inline-start: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 9px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--brand-border);
+    }
+
+    .tl-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: -24px;
+      top: 19px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--brand);
+      border: 3px solid var(--brand-soft);
+    }
+
+    .tl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .tl-title {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.96rem;
+    }
+
+    .tl-sha {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      background: var(--brand-soft);
+      color: var(--brand);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--brand-border);
+      direction: ltr;
+    }
+
+    .tl-desc {
+      margin: 0;
+      color: var(--ink-sec);
+      font-size: 0.88rem;
+    }
+
+    /* Visual Architecture Diagram */
+    .arch-diagram {
+      display: grid;
+      gap: 10px;
+      padding: 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin: 12px 0;
+    }
+
+    .arch-layer {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .arch-layer.web   { border-color: #BAE6FD; background: #F8FCFF; }
+    .arch-layer.infra { border-color: var(--brass-border); background: #FFFDF8; }
+    .arch-layer.app   { border-color: var(--brand-border); background: #F7FBF9; }
+    .arch-layer.dom   { border-color: var(--brand); background: var(--brand-soft); }
+
+    .arch-arrow {
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Flow Steps */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .flow-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .flow-box.brass { border-top-color: var(--brass); }
+
+    .flow-step-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+
+    .flow-box h4 {
+      margin: 0 0 4px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .flow-box p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Filter Tabs for File Inventory */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .filter-tab {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-sec);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-tab:hover { border-color: var(--brand-border); color: var(--brand); }
+    .filter-tab.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .file-search {
+      flex: 1;
+      min-width: 220px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      background: var(--surface);
+    }
+
+    /* Details / Accordion */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 13px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FCFBF9;
+      color: var(--ink);
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '▾';
+      font-size: 1rem;
+      color: var(--ink-muted);
+      transition: transform 0.2s ease;
+    }
+
+    details[open] summary::after { transform: rotate(180deg); }
+    details .details-body {
+      padding: 16px 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    ul.clean-list {
+      margin: 8px 0;
+      padding-inline-start: 20px;
+    }
+    ul.clean-list li { margin-bottom: 6px; color: var(--ink-sec); }
+
+    .mobile-menu-btn {
+      display: none;
+      position: fixed;
+      bottom: 18px;
+      inset-inline-start: 18px;
+      z-index: 900;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(17, 56, 40, 0.35);
+      cursor: pointer;
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        width: min(310px, 86vw);
+        z-index: 950;
+        transform: translateX(100%);
+        transition: transform 0.24s ease;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.22);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-menu-btn { display: inline-flex; align-items: center; gap: 6px; }
+      .main { padding: 22px 16px 80px; }
+      .hero { padding: 24px 20px; }
+      .hero h2 { font-size: 1.45rem; }
+    }
+
+    @media print {
+      .sidebar, .mobile-menu-btn, .filter-bar { display: none !important; }
+      .layout { display: block; }
+      .main { padding: 0; max-width: 100%; }
+      .card, .tl-item, details { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<button class="mobile-menu-btn" id="mobileTocBtn" type="button">☰ فهرس الدليل</button>
+
+<div class="layout">
+  <!-- Right Sticky Sidebar (RTL) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="eyebrow">مرجع هندسي وتشغيلي كامل</span>
+      <h1>نظام النقاط والمكافآت ولوحة الصدارة</h1>
+      <p>منصة حافظ • فرع <code>feat/points-system</code></p>
+    </div>
+
+    <input type="search" id="tocFilter" class="toc-search" placeholder="ابحث في أقسام الدليل..." />
+
+    <ul class="toc-list" id="tocList">
+      <li><a href="#sec-overview"><span class="toc-num">1</span> نظرة عامة والأرقام النهائية</a></li>
+      <li><a href="#sec-commits"><span class="toc-num">2</span> السجل الزمني للـ 14 Commit</a></li>
+      <li><a href="#sec-arch"><span class="toc-num">3</span> المعمارية النظيفة ومبادئ SOLID</a></li>
+      <li><a href="#sec-domain"><span class="toc-num">4</span> النطاق وقاعدة البيانات والـ Migration</a></li>
+      <li><a href="#sec-ledger"><span class="toc-num">5</span> المحرك المحاسبي والأرصدة الثلاثة</a></li>
+      <li><a href="#sec-rules"><span class="toc-num">6</span> القواعد الـ 30 الافتراضية والتحقق</a></li>
+      <li><a href="#sec-hooks"><span class="toc-num">7</span> نقاط التكامل مع النظام القائم</a></li>
+      <li><a href="#sec-seasons"><span class="toc-num">8</span> المواسم ولوحة الصدارة العامة</a></li>
+      <li><a href="#sec-rewards"><span class="toc-num">9</span> المكافآت والاستبدال الآمن بالتزامن</a></li>
+      <li><a href="#sec-sse"><span class="toc-num">10</span> التحديث اللحظي عبر SSE</a></li>
+      <li><a href="#sec-ui"><span class="toc-num">11</span> الشاشات، المودال، وإصلاحات التصميم</a></li>
+      <li><a href="#sec-security"><span class="toc-num">12</span> الأمان والصلاحيات وعزل المراكز</a></li>
+      <li><a href="#sec-tests"><span class="toc-num">13</span> الاختبارات الآلية الـ 17</a></li>
+      <li><a href="#sec-files"><span class="toc-num">14</span> الجرد الكامل للـ 125 ملفاً</a></li>
+      <li><a href="#sec-ops"><span class="toc-num">15</span> دليل التوسع والتشغيل والنشر</a></li>
+    </ul>
+
+    <div class="sidebar-actions">
+      <button type="button" class="btn btn-primary" style="flex:1;" onclick="window.print()">طباعة / حفظ PDF</button>
+    </div>
+  </aside>
+
+  <!-- Main Document -->
+  <main class="main">
+    <!-- Hero -->
+    <header class="hero" id="sec-overview">
+      <div class="hero-badges">
+        <span class="hero-badge">ASP.NET Core 8 MVC</span>
+        <span class="hero-badge">Clean Architecture &amp; SOLID</span>
+        <span class="hero-badge">EF Core 9 + SQL Server</span>
+        <span class="hero-badge">Real-Time SSE (EventSource)</span>
+        <span class="hero-badge">17 / 17 Tests Passing</span>
+      </div>
+      <h2>الدليل الهندسي والتشغيلي الشامل لنظام النقاط والمكافآت ولوحة الصدارة</h2>
+      <p>
+        وثيقة مرجعية متكاملة باللغة العربية تشرح <strong>كل تفصيل</strong> تم تصميمه وتنفيذه وإصلاحه داخل نظام إدارة مراكز تحفيظ القرآن الكريم (<strong>حافظ — Hifz</strong>) على الفرع <code>feat/points-system</code> — بدءاً من الكيانات وجداول قاعدة البيانات، مروراً بمحرك النقاط والمحاسبة غير القابلة للحذف والتكامل التلقائي مع الحضور والحفظ والمراجعة والمتون والسند، وصولاً إلى المواسم والمكافآت الآمنة بالتزامن، التحديث اللحظي عبر Server-Sent Events، واجهات البوابات الأربع، النوافذ المنبثقة، الإصلاحات البصرية، والاختبارات الآلية.
+      </p>
+    </header>
+
+    <!-- Key Metrics -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">عدد الـ Commits</div>
+        <div class="stat-val">14</div>
+        <div class="stat-sub">تسلسل مرحلي نظيف</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">الملفات المنشأة والمعدّلة</div>
+        <div class="stat-val">125</div>
+        <div class="stat-sub">+23,328 سطر كود ووثائق</div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-label">جداول قاعدة البيانات</div>
+        <div class="stat-val">8</div>
+        <div class="stat-sub">مع Migration وفهارس فريدة</div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-label">القواعد الافتراضية</div>
+        <div class="stat-val">30</div>
+        <div class="stat-sub">قابلة للتعديل بالكامل لكل معهد</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">مقيّمو الأنشطة (Strategy)</div>
+        <div class="stat-val">8</div>
+        <div class="stat-sub">قابل للتوسع بدون كسر الكود</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">الاختبارات الآلية</div>
+        <div class="stat-val">17 / 17</div>
+        <div class="stat-sub">0 أخطاء • 0 تحذيرات جديدة</div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: ALL 13 COMMITS -->
+    <!-- ============================================================ -->
+    <section class="doc-section" id="sec-commits">
+      <div class="sec-head">
+        <span class="sec-num">2</span>
+        <h2>السجل الزمني الكامل لجميع مراحل التنفيذ (14 Commit)</h2>
+      </div>
+      <p style="color:var(--ink-sec); margin-top:0;">تم بناء النظام على مراحل منطقية صغيرة ومفحوصة؛ بعد كل مرحلة تم البناء والتأكد من عدم وجود أخطاء أو انتهاكات معمارية قبل الانتقال للمرحلة التالية:</p>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-title">1. طبقة النطاق، التعدادات، إعدادات EF Core، وهجرة قاعدة البيانات</span>
+            <span class="tl-sha">1d1ed6e</span>
+          </div>
+          <p class="tl-desc"><strong>23 ملفاً (+5,946 سطر):</strong> إنشاء 8 كيانات في <code>Hafiz.Domain/Entities/Points</code> و3 ملفات Enums، إنشاء 8 ملفات <code>IEntityTypeConfiguration</code> مستقلة في <code>Hafiz.Infrastructure/Data/Configurations/Points</code>، تحديث <code>ApplicationDbContext</code> لتطبيقها تلقائياً، وتوليد الهجرة <code>20261231193225_AddPointsAndRewardsSystem</code>.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-title">2. الإعدادات المعزولة، التحقق من القواعد، ودفتر الحركات المحاسبي (Ledger)</span>
+            <span class="tl-sha">9d92aee</span>
+          </div>
+          <p class="tl-desc"><strong>20 ملفاً (+3,199 سطر):</strong> إنشاء جميع DTOs وواجهات المستودعات والخدمات، <code>PointsSettingsService</code> (مع MemoryCache)، <code>DefaultPointsRulesFactory</code> (30 قاعدة افتراضية)، <code>PointsRuleValidator</code> (كشف تعارض الفترات والقواعد)، <code>PointsRuleService</code>، <code>PointsQueryService</code>، <code>ManualPointsAdjustmentService</code>، و<code>PointsLedgerRepository</code> الذري (Atomic).</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-title">3. محرك النقاط القابل للتوسع، مقيّمو Strategy، والتكامل مع الحضور</span>
+            <span class="tl-sha">9791b89</span>
+          </div>
+          <p class="tl-desc"><strong>12 ملفاً (+2,037 سطر):</strong> بناء <code>PointsEngine</code>، <code>PointsCapEnforcer</code> (سقف الجلسة واليوم)، <code>PointsActivityDispatcher</code>، جميع الـ 8 Evaluators، إضافة استعلام الحضور المتتالي (Streak) إلى <code>StudentAttendanceRepository</code>، وربط <code>StudentAttendanceService</code> بالمحرك تلقائياً.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-title">4. التكامل التلقائي مع الحفظ والمراجعة والتجويد والمتون والإسناد</span>
+            <span class="tl-sha">879c7f8</span>
+          </div>
+          <p class="tl-desc"><strong>6 ملفات معدّلة (+122 سطر):</strong> ربط <code>WirdService</code> (إضافة/تعديل/حذف الأوراد مع إعادة استخدام <code>WirdPageCalculator</code>)، <code>MatnAssignmentService</code>، <code>StudentMatnProgressService</code> (بما في ذلك إتمام البرنامج العلمي)، <code>SanadSessionService</code>، <code>SanadEvaluationService</code>، و<code>StudentSanadService</code>.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-title">5. المواسم التنافسية، الانتقال التلقائي، ولوحة الصدارة</span>
+            <span class="tl-sha">f673a56</span>
+          </div>
+          <p class="tl-desc"><strong>4 ملفات (+1,112 سطر):</strong> بناء <code>PointsSeasonRepository</code> (تجميع وترقيم SQL مع ترتيب حتمي وكسر تعادل)، <code>PointsSeasonService</code>، <code>LeaderboardService</code> (لوحة المعهد + اللوحة العامة المحمية برمز)، وخدمة الخلفية اليومية <code>PointsSeasonTransitionService</code>.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-title">6. كتالوج المكافآت، الاستبدال الآمن بالتزامن، تخزين الصور، وربط DI والتأسيس</span>
+            <span class="tl-sha">7e69dec</span>
+          </div>
+          <p class="tl-desc"><strong>13 ملفاً (+1,518 سطر):</strong> <code>RewardDtos</code>، <code>RewardRepository</code>، <code>RewardRedemptionRepository</code>، <code>RewardService</code>، <code>RewardRedemptionService</code>، <code>LocalRewardImageStorage</code> (تحقق Magic Bytes)، تسجيل جميع الخدمات في DI، التأسيس التلقائي للمراكز الجديدة في <code>InstituteService</code>، والبذر التلقائي عند تشغيل <code>Program.cs</code>.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-title">7. واجهة المدير (الجزء أ): لوحة النقاط، التعديلات اليدوية، وسجل الحركات</span>
+            <span class="tl-sha">6354cb6</span>
+          </div>
+          <p class="tl-desc"><strong>7 ملفات (+1,629 سطر):</strong> <code>PointsViewHelper</code>، <code>PointsViewModels</code>، ملف الأنماط <code>points-system.css</code> المتناغم مع تصميم حافظ v2، و<code>Admin/PointsController</code> مع شاشات <code>Index</code> و<code>Adjustments</code> و<code>Transactions</code>.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-title">8. واجهة المدير (الجزء ب): مركز القواعد والإعدادات والمواسم والصدارة</span>
+            <span class="tl-sha">d40d96f</span>
+          </div>
+          <p class="tl-desc"><strong>5 ملفات (+1,212 سطر):</strong> <code>Admin/PointsSettingsController</code> (مع <code>Index</code> و<code>RuleForm</code>) و<code>Admin/PointsSeasonsController</code> (مع <code>Index</code> لإدارة المواسم وإعدادات الرابط العام وتدوير الرمز).</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-title">9. واجهة المدير (الجزء ج): كتالوج المكافآت وقائمة طلبات الاستبدال</span>
+            <span class="tl-sha">cb40908</span>
+          </div>
+          <p class="tl-desc"><strong>5 ملفات (+708 سطر):</strong> <code>Admin/RewardsController</code> (<code>Index</code> و<code>RewardForm</code>) و<code>Admin/RedemptionsController</code> (<code>Index</code> للموافقة والتسليم والرفض مع الاسترداد).</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-title">10. بوابة الطالب (نقاطي ومكافآتي) وعرض نقاط الابن في بوابة ولي الأمر</span>
+            <span class="tl-sha">91f7aee</span>
+          </div>
+          <p class="tl-desc"><strong>6 ملفات (+559 سطر):</strong> <code>Student/PointsController</code> + <code>Student/Views/Points/Index.cshtml</code>، بطاقة ملخص النقاط في <code>Student/Home</code>، وتبويب/قسم نقاط الطالب وسجله في <code>Parent/Children/Details</code>.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-title">11. لوحة الصدارة الداخلية والعامة وروابط القوائم الجانبية لجميع البوابات</span>
+            <span class="tl-sha">f42d05e</span>
+          </div>
+          <p class="tl-desc"><strong>9 ملفات (+525 سطر):</strong> <code>LeaderboardController</code>، <code>PublicLeaderboardController</code>، شاشات المنصة الثلاثية (Podium) والترتيب، تحديث <code>_AdminLayout</code> و<code>_StudentLayout</code> و<code>_TeacherLayout</code> و<code>_ParentLayout</code>، ورفع كاش <code>sw.js</code> إلى <code>4.1.0</code>.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-title">12. مشروع الاختبارات الآلية (17 اختباراً)، إصلاح ExecuteUpdateAsync، والوثيقة المعمارية</span>
+            <span class="tl-sha">aceaf1e</span>
+          </div>
+          <p class="tl-desc"><strong>10 ملفات (+2,048 سطر):</strong> إنشاء <code>tests/Hafiz.Tests</code> وإضافته إلى <code>Hafiz.sln</code>، كتابة 17 اختباراً تكاملياً وتزامنياً، اكتشاف وإصلاح خطأ ترجمة <code>Guid.NewGuid()</code> داخل <code>ExecuteUpdateAsync</code> في <code>RewardRedemptionRepository</code>، وكتابة <code>docs/points-rewards-architecture.md</code>.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-title">13. إصلاح حواف التصميم (RTL Toggles)، منطقة رفع الصور، والمودال المخصص</span>
+            <span class="tl-sha">c6b4ee8</span>
+          </div>
+          <p class="tl-desc"><strong>13 ملفاً (+1,361 سطر):</strong> تحييد قاعدة CSS القديمة التي شوّهت مربعات الاختيار في RTL، تحويل كل الخيارات إلى مفاتيح Toggle أنيقة، إنشاء Dropzone لصور المكافآت، بناء <code>points-modal.js</code> لاستبدال جميع نوافذ <code>confirm()</code> و<code>prompt()</code>، ورفع <code>sw.js</code> إلى <code>4.2.0</code>.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-title">14. التحديث اللحظي الفوري عبر Server-Sent Events (SSE) وإصلاح حقول الأرقام العشرية</span>
+            <span class="tl-sha">518666e</span>
+          </div>
+          <p class="tl-desc"><strong>29 ملفاً (+1,767 سطر):</strong> بناء <code>IPointsRealtimeNotifier</code> و<code>InMemoryPointsRealtimeHub</code> و<code>SseStreamHelper</code>، ربط 7 خدمات للنشر بعد الحفظ، إضافة مسارات <code>/Stream</code> و<code>/Snapshot</code> للأربع لوحات، بناء <code>points-realtime.js</code>، تحديث <code>sw.js</code> (<code>4.3.0</code>) لاستثناء SSE، وإصلاح خطأ <code>step="0.5" min="0.01"</code> إلى <code>step="any"</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: CLEAN ARCHITECTURE & SOLID -->
+    <!-- ============================================================ -->
+    <section class="doc-section" id="sec-arch">
+      <div class="sec-head">
+        <span class="sec-num">3</span>
+        <h2>المعمارية النظيفة ومبادئ SOLID</h2>
+      </div>
+
+      <div class="card">
+        <h3>اتجاه الاعتماديات (Dependency Rule — محفوظ 100%)</h3>
+        <p>تم الحفاظ الصارم على نفس معمارية المشروع الأصلية المكونة من 4 مشاريع دون أي اختراق لاتجاه الاعتمادية أو إضافة مكتبات ثقيلة غير ضرورية:</p>
+        <div class="arch-diagram">
+          <div class="arch-layer web">
+            <div>
+              <strong>Hafiz.Web (طبقة العرض و HTTP و SSE)</strong>
+              <div style="font-size:0.84rem; color:var(--ink-sec);">Controllers نحيفة، Razor Views، ViewModels، <code>SseStreamHelper</code>، <code>LocalRewardImageStorage</code>، <code>PointsSeasonTransitionService</code>، <code>points-modal.js</code>، <code>points-realtime.js</code></div>
+            </div>
+            <span class="badge b-blue">يعتمد على Application + Infrastructure</span>
+          </div>
+          <div class="arch-arrow">▼ يستدعي الواجهات فقط عبر DI</div>
+          <div class="arch-layer infra">
+            <div>
+              <strong>Hafiz.Infrastructure (طبقة البيانات والبنية التحتية)</strong>
+              <div style="font-size:0.84rem; color:var(--ink-sec);">8 ملفات EF Core Configurations، الهجرة، 6 مستودعات ذرية (Repositories)، و<code>InMemoryPointsRealtimeHub</code></div>
+            </div>
+            <span class="badge b-brass">ينفّذ واجهات Application فقط</span>
+          </div>
+          <div class="arch-arrow">▼ ينفّذ العقود (Interfaces)</div>
+          <div class="arch-layer app">
+            <div>
+              <strong>Hafiz.Application (طبقة منطق الأعمال والتنسيق)</strong>
+              <div style="font-size:0.84rem; color:var(--ink-sec);"><code>PointsEngine</code>، 8 Evaluators، <code>PointsCapEnforcer</code>، <code>PointsRuleValidator</code>، <code>PointsActivityDispatcher</code>، خدمات الإعدادات/المواسم/الصدارة/المكافآت، DTOs</div>
+            </div>
+            <span class="badge b-green">يعتمد على Domain فقط (صفر EF / Web)</span>
+          </div>
+          <div class="arch-arrow">▼ يستخدم الكيانات والـ Enums</div>
+          <div class="arch-layer dom">
+            <div>
+              <strong>Hafiz.Domain (طبقة النطاق الخالصة)</strong>
+              <div style="font-size:0.84rem; color:var(--ink-sec);">8 كيانات (Entities) + 3 Value Objects + 10 Enums — <strong>صفر اعتماديات خارجية</strong></div>
+            </div>
+            <span class="badge b-green">القلب المستقل للنظام</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>تطبيق مبادئ SOLID دون تعقيد زائد</h3>
+          <ul class="clean-list">
+            <li><strong>المسؤولية الواحدة (SRP):</strong> تم فصل الإعدادات (<code>PointsSettingsService</code>)، التحقق (<code>PointsRuleValidator</code>)، إدارة القواعد (<code>PointsRuleService</code>)، تطبيق السقوف (<code>PointsCapEnforcer</code>)، التنسيق (<code>PointsEngine</code>)، التوجيه من الوحدات القائمة (<code>PointsActivityDispatcher</code>)، الاستعلامات (<code>PointsQueryService</code>)، التعديلات اليدوية (<code>ManualPointsAdjustmentService</code>)، المواسم، الصدارة، المكافآت، والاستبدال — بلا أي God Class.</li>
+            <li><strong>مفتوح للتوسع مغلق للتعديل (OCP):</strong> إضافة فئة نشاط جديدة لا تتطلب تعديل <code>PointsEngine</code> أو <code>PointsLedgerRepository</code>؛ يكفي تسجيل <code>IPointsActivityEvaluator</code> جديد في DI أو تعريف قاعدة <code>CustomActivity</code> من لوحة المدير.</li>
+            <li><strong>فصل الواجهات (ISP):</strong> واجهات صغيرة متماسكة بدلاً من <code>IPointsService</code> عملاقة؛ وكذلك فصل <code>IPointsRealtimeNotifier</code> (للنشر) عن <code>IPointsRealtimeStream</code> (للاشتراك).</li>
+            <li><strong>عكس الاعتمادية (DIP):</strong> كل خدمات Application تعتمد على واجهات المستودعات و<code>IPointsRealtimeNotifier</code> ولا تعرف شيئاً عن EF Core أو HTTP.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>إعادة الاستخدام دون تكرار (Reuse First)</h3>
+          <ul class="clean-list">
+            <li>إعادة استخدام <code>WirdPageCalculator</code> لحساب الصفحات المكافئة (<code>20</code> صفحة/جزء، <code>604</code> صفحة للمصحف) لوحدات الصفحات والأجزاء والآيات.</li>
+            <li>إعادة استخدام <code>AssignmentStatus</code> (ممتاز، جيد جداً، جيد، مقبول، ضعيف) لمكافآت الجودة بدلاً من اختراع تقييم موازٍ.</li>
+            <li>إعادة استخدام <code>AttendanceStatus</code>، <code>AssignmentType</code>، <code>WirdUnit</code>، <code>MatnPerformanceType</code>، <code>MatnUnit</code>، وواجهة الحذف الناعم <code>ISoftDeletable</code>.</li>
+            <li>إعادة استخدام آلية المصادقة بـ Cookie Claims (<code>InstituteId</code> و<code>NameIdentifier</code>) وهوية تصميم <strong>Hafiz Editorial-Modern v2</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: DOMAIN, DATABASE & MIGRATION -->
+    <!-- ============================================================ -->
+    <section class="doc-section" id="sec-domain">
+      <div class="sec-head">
+        <span class="sec-num">4</span>
+        <h2>طبقة النطاق، تصميم قاعدة البيانات، والـ Migration</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الكيان / الجدول</th>
+              <th>الوظيفة والمسؤولية</th>
+              <th>الحقول الجوهرية والقيود والفهارس</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>InstitutePointsSettings</code></td>
+              <td>إعدادات النقاط والمواسم والصدارة الخاصة بكل مركز، مقسّمة إلى 3 Owned Value Objects منظمة (<code>Engine</code>, <code>Season</code>, <code>Leaderboard</code>) لتجنب تضخم الكيان.</td>
+              <td>المفتاح الأساسي <code>InstituteId</code>. يحتوي: تفعيل النظام، السماح بالرصيد السالب، سياسة انتهاء النقاط (منفصلة عن الموسم)، التقريب العشري (0–2)، مدة الموسم الافتراضية (3 أشهر)، التجديد التلقائي، تفعيل الصدارة العامة، <code>PublicAccessToken</code> (فهرس فريد مصفّى)، نمط عرض الاسم، وعدد المراكز.</td>
+            </tr>
+            <tr>
+              <td><code>PointsRule</code></td>
+              <td>قواعد احتساب النقاط القابلة للتخصيص بالكامل لكل مركز، تدعم الحذف الناعم <code>ISoftDeletable</code>.</td>
+              <td><code>Category</code>، <code>ActivityType</code>، <code>CustomActivityCode</code>، <code>CalculationUnit</code>، <code>PointsValue</code> (<code>decimal(10,2)</code>)، <code>MinimumQuantity</code>، <code>ThresholdPeriodDays</code>، <code>RequiredQuality</code>، <code>MinimumScore</code>، <code>MaxPointsPerSession</code>، <code>MaxPointsPerDay</code>، <code>TriggerTiming</code>، <code>EffectiveFromUtc/ToUtc</code>، <code>Priority</code>.</td>
+            </tr>
+            <tr>
+              <td><code>PointsSeason</code></td>
+              <td>دورات المواسم التنافسية (الافتراضي 3 أشهر) مع حفظ كامل للمواسم المغلقة.</td>
+              <td><code>Name</code>، <code>StartDateUtc</code>، <code>EndDateUtc</code>، <code>Status</code> (Upcoming/Active/Closed)، <code>IsAutoGenerated</code>، <code>ClosedAtUtc</code>.<br /><span class="badge b-green">فهرس فريد مصفّى:</span> <code>IX_PointsSeasons_Institute_SingleActive</code> يضمن وجود موسم نشط واحد فقط لكل مركز على مستوى SQL.</td>
+            </tr>
+            <tr>
+              <td><code>StudentPointsTransaction</code></td>
+              <td><strong>دفتر الأستاذ المحاسبي غير القابل للحذف (Immutable Ledger)</strong> — المرجع الرسمي الوحيد لكل حركة نقاط.</td>
+              <td><code>Points</code>، <code>LifetimeDelta</code>، <code>AvailableDelta</code>، <code>SeasonDelta</code> (كلها <code>decimal(12,2)</code>)، <code>Category</code>، <code>ActivityType</code>، <code>TransactionKind</code>، <code>SourceType</code>، <code>SourceEntityId</code>، <code>SourceStateSignature</code>، <code>AppliedRuleId</code> + <code>AppliedRuleNameSnapshot</code>، <code>QuantitySnapshot</code>، <code>UnitSnapshot</code>، <code>IdempotencyKey</code> (فريد عالمياً)، <code>IsReversed</code>، <code>ReversedTransactionId</code>، <code>PerformedByUserId</code>.<br /><span class="badge b-green">فهرس منع التكرار:</span> <code>IX_StudentPointsTransactions_ActiveSourceRuleUnique</code>.</td>
+            </tr>
+            <tr>
+              <td><code>StudentPointsBalance</code></td>
+              <td>ملخص الرصيد المحفوظ لكل طالب لتسريع الاستعلامات، مع <code>ConcurrencyStamp</code> للتحكم بالتزامن المتفائل.</td>
+              <td>المفتاح <code>StudentId</code> + <code>InstituteId</code>، <code>LifetimePoints</code>، <code>AvailablePoints</code>، <code>UpdatedAtUtc</code>، <code>ConcurrencyStamp</code>. يُحدَّث دائماً داخل نفس المعاملة الذرية مع الـ Ledger.</td>
+            </tr>
+            <tr>
+              <td><code>StudentSeasonPoints</code></td>
+              <td>نقاط الطالب وترتيبه وإنجازاته داخل كل موسم على حدة لتسريع لوحة الصدارة دون تحميل كل الحركات للذاكرة.</td>
+              <td>فهرس فريد <code>(SeasonId, StudentId)</code> + فهرس تغطية <code>IX_StudentSeasonPoints_LeaderboardOrder</code> مطابق لترتيب كسر التعادل الحتمي (<code>SeasonPoints DESC, EarnedTransactionsCount DESC, LastActivityAtUtc ASC, StudentId ASC</code>).</td>
+            </tr>
+            <tr>
+              <td><code>Reward</code></td>
+              <td>كتالوج المكافآت المملوك لكل مركز مع إدارة المخزون والحذف الناعم <code>ISoftDeletable</code>.</td>
+              <td><code>Name</code>، <code>Description</code>، <code>ImageUrl</code>، <code>PointsCost</code> (<code>decimal(10,2)</code>)، <code>AvailableQuantity</code>، <code>TotalRedeemedCount</code>، <code>IsUnlimitedStock</code>، <code>IsActive</code>، <code>DisplayOrder</code>، <code>ConcurrencyStamp</code>.</td>
+            </tr>
+            <tr>
+              <td><code>RewardRedemption</code></td>
+              <td>طلبات استبدال المكافآت مع لقطات ثابتة للاسم والتكلفة وربط مباشر بقيود الحجز والاسترداد.</td>
+              <td><code>RewardNameSnapshot</code>، <code>PointsCostSnapshot</code>، <code>Quantity</code>، <code>TotalPointsDeducted</code>، <code>Status</code>، <code>HoldTransactionId</code>، <code>RefundTransactionId</code>، <code>StudentNotes</code>، <code>AdminNotes</code>، <code>RejectionReason</code>، <code>ReviewedByUserId</code>، <code>FulfilledByUserId</code>، <code>ConcurrencyStamp</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>التعدادات (Enums) وضمانات SQL Server</h3>
+        <p>تم تجنب النصوص السحرية (Magic Strings) تماماً عبر 10 تعدادات قوية التحديد في <code>Hafiz.Domain/Enums/Points/</code>:</p>
+        <p>
+          <code>PointsActivityCategory</code> (10 فئات) •
+          <code>PointsActivityType</code> (29 نوع نشاط) •
+          <code>PointsCalculationUnit</code> (9 وحدات: Fixed, Page, Juz, Ayah, Verse, Line, Chapter, Hadith, Session) •
+          <code>PointsTransactionKind</code> (7 أنواع قيود) •
+          <code>PointsSourceType</code> (10 مصادر) •
+          <code>PointsSeasonStatus</code> •
+          <code>RewardRedemptionStatus</code> •
+          <code>PointsExpirationPolicy</code> •
+          <code>LeaderboardDisplayNameMode</code> •
+          <code>PointsAwardTrigger</code>.
+        </p>
+        <div class="callout info">
+          <strong>ضمان SQL Server بدون Multiple Cascade Paths:</strong>
+          جميع المفاتيح الأجنبية في ملفات الـ 8 EF Configurations مضبوطة على <code>DeleteBehavior.Restrict</code> لمنع أخطاء SQL Server عند تطبيق الهجرة <code>20261231193225_AddPointsAndRewardsSystem.cs</code>. كما أُضيف <code>HasSentinel((LeaderboardDisplayNameMode)0)</code> لتفادي تحذير EF Core 9 رقم <code>[20601]</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 5: POINTS ENGINE & LEDGER -->
+    <!-- ============================================================ -->
+    <section class="doc-section" id="sec-ledger">
+      <div class="sec-head">
+        <span class="sec-num">5</span>
+        <h2>المحرك المحاسبي، منع التكرار، ونظام الأرصدة الثلاثة</h2>
+      </div>
+
+      <div class="card">
+        <h3>تدفق عمل محرك النقاط (<code>PointsEngine.ProcessActivityAsync</code>)</h3>
+        <div class="flow-steps">
+          <div class="flow-box">
+            <div class="flow-step-num">الخطوة 1</div>
+            <h4>التحقق والتوقيع</h4>
+            <p>فحص تفعيل النظام بالمركز وبناء <code>SourceStateSignature</code> لحالة النشاط الحالية.</p>
+          </div>
+          <div class="flow-box">
+            <div class="flow-step-num">الخطوة 2</div>
+            <h4>منع التكرار السريع</h4>
+            <p>إذا تطابقت القيود النشطة السابقة مع نفس التوقيع، يتجاوز المحرك التنفيذ (Idempotent Skip) ويحمي النقاط القديمة من تعديل القواعد.</p>
+          </div>
+          <div class="flow-box">
+            <div class="flow-step-num">الخطوة 3</div>
+            <h4>تقييم Strategy</h4>
+            <p>توجيه الحدث إلى الـ <code>IPointsActivityEvaluator</code> المختص مع القواعد النشطة السارية فقط.</p>
+          </div>
+          <div class="flow-box">
+            <div class="flow-step-num">الخطوة 4</div>
+            <h4>السقوف والتقريب</h4>
+            <p>تطبيق <code>PointsCapEnforcer</code> لسقف الجلسة والسقف اليومي ثم التقريب حسب إعدادات المركز.</p>
+          </div>
+          <div class="flow-box brass">
+            <div class="flow-step-num">الخطوة 5</div>
+            <h4>معاملة SQL ذرية</h4>
+            <p>عكس القيود المستبدلة + فحص سياسة عدم السالب + إدراج القيود الجديدة + تحديث الرصيد والموسم دفعة واحدة.</p>
+          </div>
+          <div class="flow-box brass">
+            <div class="flow-step-num">الخطوة 6</div>
+            <h4>بث SSE لحظي</h4>
+            <p>بعد التزام المعاملة (Commit) فقط، يُبث إشعار <code>PointsChanged</code> لتحديث اللوحات فوراً.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>مصفوفة الأرصدة الثلاثة (Three-Bucket Accounting)</h3>
+        <p>كل صف في <code>StudentPointsTransactions</code> يحفظ ثلاثة فروق صريحة تتيح مطابقة حسابية صارمة عبر <code>ComputeAuthoritativeLedgerTotalsAsync</code> (<code>SUM</code>) دون أي تعدد لمصادر الحقيقة:</p>
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>نوع القيد (<code>TransactionKind</code>)</th>
+                <th>التراكمي (<code>LifetimeDelta</code>)</th>
+                <th>المتاح للاستبدال (<code>AvailableDelta</code>)</th>
+                <th>نقاط الموسم (<code>SeasonDelta</code>)</th>
+                <th>التوضيح</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>ActivityAward</code> (مكافأة نشاط)</td>
+                <td><span class="badge b-green">+Points</span></td>
+                <td><span class="badge b-green">+Points</span></td>
+                <td><span class="badge b-green">+Points</span></td>
+                <td>يزيد جميع الأرصدة الثلاثة ويُحسب ضمن الموسم النشط.</td>
+              </tr>
+              <tr>
+                <td><code>ActivityDeduction</code> (خصم غياب/تأخير)</td>
+                <td><span class="badge b-muted">0</span></td>
+                <td><span class="badge b-red">-Points</span> (مقيّد بـ 0 إن لم يُسمح بالسالب)</td>
+                <td><span class="badge b-red">-Points</span></td>
+                <td>لا يُنقص النقاط المكتسبة تاريخياً، ويحترم خيار عدم نزول الرصيد المتاح تحت الصفر.</td>
+              </tr>
+              <tr>
+                <td><code>ManualCredit</code> (إضافة يدوية)</td>
+                <td><span class="badge b-green">+Amount</span></td>
+                <td><span class="badge b-green">+Amount</span></td>
+                <td><span class="badge b-blue">+Amount أو 0</span></td>
+                <td>يختار المدير هل يدخل التعديل ضمن الموسم النشط أم لا، مع سبب إلزامي واسم المسؤول.</td>
+              </tr>
+              <tr>
+                <td><code>ManualDebit</code> (خصم يدوي)</td>
+                <td><span class="badge b-muted">0</span></td>
+                <td><span class="badge b-red">-Amount</span></td>
+                <td><span class="badge b-blue">-Amount أو 0</span></td>
+                <td>يُرفض إذا تسبب برصيد سالب وكان المركز يمنع الرصيد السالب.</td>
+              </tr>
+              <tr>
+                <td><code>RedemptionHold</code> (حجز لاستبدال مكافأة)</td>
+                <td><span class="badge b-muted">0 (لا يتأثر!)</span></td>
+                <td><span class="badge b-red">-TotalCost</span></td>
+                <td><span class="badge b-muted">0 (لا يتأثر!)</span></td>
+                <td>الاستبدال يخصم من المتاح فقط؛ لا ينقص إنجاز الطالب التراكمي ولا ترتيبه في الصدارة.</td>
+              </tr>
+              <tr>
+                <td><code>RedemptionRefund</code> (استرداد رفض/إلغاء)</td>
+                <td><span class="badge b-muted">0</span></td>
+                <td><span class="badge b-green">+TotalCost</span></td>
+                <td><span class="badge b-muted">0</span></td>
+                <td>يعيد النقاط المحجوزة فوراً بمفتاح فريد <code>REDEEM_REFUND:{id}</code> يمنع تكرار الاسترداد.</td>
+              </tr>
+              <tr>
+                <td><code>Reversal</code> (عكس قيد معدل/محذوف)</td>
+                <td><code>-Original.LifetimeDelta</code></td>
+                <td><code>-Original.AvailableDelta</code></td>
+                <td><code>-Original.SeasonDelta</code></td>
+                <td>لا يُحذف أي سجل تاريخي أبداً؛ يُعلَّم القيد القديم <code>IsReversed=true</code> ويُضاف قيد عكسي معاكس تماماً.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 6: 30 DEFAULT RULES & VALIDATOR -->
+    <!-- ============================================================ -->
+    <section class="doc-section" id="sec-rules">
+      <div class="sec-head">
+        <span class="sec-num">6</span>
+        <h2>القواعد الافتراضية الـ 30 ونظام التحقق من التعارض</h2>
+      </div>
+
+      <div class="card">
+        <h3>قواعد التحقق في <code>PointsRuleValidator</code></h3>
+        <ul class="clean-list">
+          <li>التحقق من صحة الاسم، عدم كون النقاط صفراً لغير الغياب بعذر، صحة الحد الأدنى للكمية، ونطاق درجة الاختبار (0–100%).</li>
+          <li>التحقق من أن <code>MaxPointsPerDay &gt;= MaxPointsPerSession</code>، وأن تاريخ نهاية السريان لا يسبق تاريخ البداية.</li>
+          <li>اشتراط إدخال <code>CustomActivityCode</code> فريد عند إنشاء قاعدة من نوع <code>CustomActivity</code>.</li>
+          <li><strong>منع تعارض القواعد النشطة المتداخلة زمنياً:</strong> يرفض وجود قاعدتين نشطتين بنفس <code>(ActivityType, CalculationUnit, RequiredQuality, CustomActivityCode)</code> مع تداخل في فترة السريان (باستثناء قواعد Milestones/Streaks ذات الحدود الدنيا المختلفة، مثل مكافأة صفحتين ومكافأة 5 صفحات!).</li>
+        </ul>
+      </div>
+
+      <details open>
+        <summary>جدول القواعد الـ 30 الافتراضية المزروعة لكل مركز (<code>DefaultPointsRulesFactory</code>) — كلها قابلة للتعديل أو التعطيل</summary>
+        <div class="details-body" style="padding:0;">
+          <div class="table-wrap" style="border:none; margin:0; border-radius:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>الفئة</th>
+                  <th>القاعدة الافتراضية</th>
+                  <th>الوحدة</th>
+                  <th>النقاط</th>
+                  <th>الشروط والسقوف</th>
+                  <th>الحالة الابتدائية</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>الحضور</td><td>حضور الحلقة</td><td>ثابت</td><td><span class="badge b-green">+10</span></td><td>عند التسجيل مباشرة</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>الحضور</td><td>مكافأة الالتزام بالوقت</td><td>ثابت</td><td><span class="badge b-green">+2</span></td><td>عند الحضور <code>Present</code></td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>الحضور</td><td>خصم التأخير</td><td>ثابت</td><td><span class="badge b-red">-3</span></td><td>عند <code>Late</code> (صافي الحضور المتأخر = +7)</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>الحضور</td><td>خصم الغياب بدون عذر</td><td>ثابت</td><td><span class="badge b-red">-10</span></td><td>عند <code>Absent</code></td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>الحضور</td><td>الغياب بعذر</td><td>ثابت</td><td><span class="badge b-muted">0</span></td><td>عند <code>Excused</code></td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>الحضور</td><td>مكافأة أسبوع حضور كامل</td><td>جلسات متتالية</td><td><span class="badge b-green">+15</span></td><td>5 جلسات متتالية خلال 7 أيام</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>الحفظ الجديد</td><td>حفظ جديد (لكل صفحة)</td><td>صفحة</td><td><span class="badge b-green">+10</span></td><td>أدنى 0.25 • سقف 100/جلسة • 150/يوم</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>الحفظ الجديد</td><td>حفظ جديد (لكل جزء)</td><td>جزء</td><td><span class="badge b-green">+200</span></td><td>أدنى 0.5 جزء (للتحكم المستقل بالجزء)</td><td><span class="badge b-muted">معطلة افتراضياً</span></td></tr>
+                <tr><td>الحفظ الجديد</td><td>حفظ جديد (لكل آية)</td><td>آية</td><td><span class="badge b-green">+1</span></td><td>أدنى 3 آيات (عند تفعيل احتساب الآيات)</td><td><span class="badge b-muted">معطلة افتراضياً</span></td></tr>
+                <tr><td>الحفظ الجديد</td><td>مكافأة إتقان الحفظ — ممتاز</td><td>ثابت</td><td><span class="badge b-green">+5</span></td><td>تقييم <code>excellent</code></td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>الحفظ الجديد</td><td>مكافأة إتقان الحفظ — جيد جداً</td><td>ثابت</td><td><span class="badge b-green">+3</span></td><td>تقييم <code>veryGood</code></td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>الحفظ الجديد</td><td>مكافأة إنجاز حفظ مكثف</td><td>صفحة</td><td><span class="badge b-green">+10</span></td><td>صفحتان فأكثر في جلسة واحدة</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>المراجعة</td><td>مراجعة القرآن (لكل صفحة)</td><td>صفحة</td><td><span class="badge b-green">+5</span></td><td>أدنى 0.5 • سقف 100/جلسة • 150/يوم</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>المراجعة</td><td>مراجعة القرآن (لكل جزء)</td><td>جزء</td><td><span class="badge b-green">+50</span></td><td>أدنى 0.5 • سقف 200/جلسة • 300/يوم</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>المراجعة</td><td>مكافأة جودة المراجعة — ممتاز</td><td>ثابت</td><td><span class="badge b-green">+4</span></td><td>تقييم <code>excellent</code></td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>المراجعة</td><td>مكافأة جودة المراجعة — جيد جداً</td><td>ثابت</td><td><span class="badge b-green">+2</span></td><td>تقييم <code>veryGood</code></td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>المراجعة</td><td>مكافأة إتمام مراجعة جزء كامل</td><td>جزء</td><td><span class="badge b-green">+15</span></td><td>1 جزء فأكثر (20 صفحة)</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>التجويد</td><td>التلاوة والتجويد (لكل صفحة)</td><td>صفحة</td><td><span class="badge b-green">+4</span></td><td>أدنى 0.5 صفحة</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>المتون والبرامج</td><td>حضور درس علمي / مدارسة متن</td><td>ثابت</td><td><span class="badge b-green">+10</span></td><td>عند إتمام المدارسة</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>المتون والبرامج</td><td>إتمام دراسة متن علمي</td><td>ثابت</td><td><span class="badge b-green">+25</span></td><td>عند <code>StudyStatus.Completed</code></td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>المتون والبرامج</td><td>حفظ المتون (لكل بيت/وحدة)</td><td>بيت</td><td><span class="badge b-green">+1</span></td><td>أدنى 1 • سقف 50/جلسة</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>المتون والبرامج</td><td>مراجعة المتون (لكل بيت/وحدة)</td><td>بيت</td><td><span class="badge b-green">+0.5</span></td><td>أدنى 5 • سقف 40/جلسة</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>المتون والبرامج</td><td>إتمام حفظ متن كامل</td><td>ثابت</td><td><span class="badge b-green">+50</span></td><td>عند <code>MemorizationStatus.Memorized</code></td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>المتون والبرامج</td><td>اجتياز اختبار علمي</td><td>ثابت</td><td><span class="badge b-green">+30</span></td><td>عند <code>ExamStatus.Passed</code></td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>المتون والبرامج</td><td>إتمام برنامج علمي كامل</td><td>ثابت</td><td><span class="badge b-green">+100</span></td><td>تلقائياً عند إكمال كل متون البرنامج</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>الإسناد والإجازة</td><td>جلسة عرض سند مقبولة (لكل صفحة)</td><td>صفحة</td><td><span class="badge b-green">+12</span></td><td>أدنى 0.5 • سقف 120/جلسة</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>الإسناد والإجازة</td><td>اجتياز اختبار إسناد</td><td>ثابت</td><td><span class="badge b-green">+40</span></td><td>عند اجتياز التقييم</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>الإسناد والإجازة</td><td>نيل الإجازة أو السند</td><td>ثابت</td><td><span class="badge b-green">+200</span></td><td>عند منح السند للطالب</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>المسابقات</td><td>المشاركة في مسابقة قرآنية</td><td>ثابت</td><td><span class="badge b-green">+20</span></td><td>تُمنح من شاشة الأنشطة والمسابقات</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+                <tr><td>المسابقات</td><td>الفوز في مسابقة</td><td>ثابت</td><td><span class="badge b-green">+100</span></td><td>تُمنح مع شارة إنجاز في الصدارة</td><td><span class="badge b-green">مفعّلة</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 7: INTEGRATION HOOKS -->
+    <!-- ============================================================ -->
+    <section class="doc-section" id="sec-hooks">
+      <div class="sec-head">
+        <span class="sec-num">7</span>
+        <h2>نقاط التكامل مع الخدمات الأكاديمية القائمة (Zero Coupling with Controllers)</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الخدمة القائمة المعدّلة</th>
+              <th>الحدث المُطلق عبر <code>IPointsActivityDispatcher</code></th>
+              <th>السلوك عند التعديل أو الحذف</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>StudentAttendanceService</code> + <code>StudentAttendanceRepository</code></td>
+              <td><code>OnAttendanceRecordedAsync(attendance, instituteId, teacherUserId)</code> — يحسب الحضور/التأخير/الغياب ويفحص سلسلة الحضور المتتالي (Streak) خلال الفترة المحددة بالقاعدة.</td>
+              <td>تغيير حالة الحضور في نفس اليوم يعكس القيد القديم تلقائياً ويصدر القيد الصحيح الجديد دون تكرار.</td>
+            </tr>
+            <tr>
+              <td><code>WirdService</code></td>
+              <td><code>OnWirdSavedAsync</code> (للأوراد الفردية والدفعات Batch)، <code>OnWirdStatusUpdatedAsync</code>، و<code>OnWirdDeletedAsync</code> — يغطي الحفظ والمراجعة والتجويد ويعيد استخدام <code>WirdPageCalculator</code>.</td>
+              <td>الأوراد المستقبلية (<code>IsUpcoming</code>) أو غير المقيّمة (<code>notSet</code>) لا تمنح نقاطاً حتى إتمامها؛ حذف الورد يعكس نقاطه محاسبياً.</td>
+            </tr>
+            <tr>
+              <td><code>MatnAssignmentService</code></td>
+              <td><code>OnMatnAssignmentSavedAsync</code> و<code>OnMatnAssignmentDeletedAsync</code> — يربط حفظ ومراجعة ومدارسة المتون بقواعد <code>ScientificProgram</code>.</td>
+              <td>تعديل/حذف التكليف يعكس القيود السابقة تلقائياً.</td>
+            </tr>
+            <tr>
+              <td><code>StudentMatnProgressService</code></td>
+              <td><code>OnMatnProgressUpdatedAsync</code> — يمنح نقاط إتمام الدراسة، إتمام الحفظ الكامل، اجتياز الاختبار (مع فحص <code>MinimumScore</code>)، ويفحص هل أتم الطالب جميع متون البرنامج العلمي ليمنح مكافأة <code>ScientificProgramCompleted</code>.</td>
+              <td>يضمن عدم منح مكافأة إتمام المتن أو البرنامج مرتين مهما تكرر الحفظ.</td>
+            </tr>
+            <tr>
+              <td><code>SanadSessionService</code></td>
+              <td><code>OnSanadSessionSavedAsync</code> و<code>OnSanadSessionDeletedAsync</code> — يمنح نقاط جلسات العرض المقبولة حسب الصفحات المكافئة.</td>
+              <td>يعكس النقاط تلقائياً عند تغيير النتيجة أو حذف الجلسة.</td>
+            </tr>
+            <tr>
+              <td><code>SanadEvaluationService</code></td>
+              <td><code>OnSanadEvaluationSavedAsync</code> — يمنح نقاط اجتياز اختبارات الإسناد المرحلية والنهائية.</td>
+              <td>يتحقق من درجة النجاح ويعمل بنظام Idempotency.</td>
+            </tr>
+            <tr>
+              <td><code>StudentSanadService</code></td>
+              <td><code>OnSanadGrantedAsync</code> — يمنح مكافأة نيل الإجازة / السند الكبرى.</td>
+              <td>مربوط بمعرّف <code>StudentSanad</code> لضمان عدم التكرار.</td>
+            </tr>
+            <tr>
+              <td><code>InstituteService</code> + <code>Program.cs</code></td>
+              <td>تهيئة تلقائية لـ <code>InstitutePointsSettings</code>، وزرع الـ 30 قاعدة افتراضية، وإنشاء أول موسم نشط لكل مركز جديد ولكل المراكز القائمة عند التشغيل.</td>
+              <td>آمن تماماً للتشغيل المتكرر (Idempotent Seeding).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 8: SEASONS & LEADERBOARD -->
+    <!-- ============================================================ -->
+    <section class="doc-section" id="sec-seasons">
+      <div class="sec-head">
+        <span class="sec-num">8</span>
+        <h2>المواسم التنافسية ولوحة الصدارة (الداخلية والعامة)</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>دورة حياة المواسم التلقائية والآمنة</h3>
+          <ul class="clean-list">
+            <li>المدة الافتراضية للموسم <strong>3 أشهر</strong> (قابلة للتعديل من 1 إلى 24 شهراً لكل مركز).</li>
+            <li>انتقال تلقائي آمن ومتكرر (Idempotent) بطبقتين:
+              <ol>
+                <li>خدمة خلفية يومية <code>PointsSeasonTransitionService</code> تفحص المواسم المنتهية لجميع المراكز.</li>
+                <li>تحقق كسول (Lazy Ensure) في <code>EnsureActiveSeasonAsync</code> عند أي حركة نقاط أو فتح لوحة الصدارة.</li>
+              </ol>
+            </li>
+            <li>إغلاق الموسم يبدأ الموسم الجديد من <code>0</code> نقاط موسمية فقط؛ <strong>ولا يحذف أي حركة تاريخية، ولا يمس النقاط التراكمية ولا الرصيد المتاح للمكافآت</strong>.</li>
+            <li>إمكانية استعراض ترتيب أي موسم سابق من قائمة اختيار المواسم.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>لوحة الصدارة وكسر التعادل والرابط العام الآمن</h3>
+          <ul class="clean-list">
+            <li>تجميع وترقيم (Pagination) بالكامل داخل SQL عبر <code>PointsSeasonRepository</code> بدون تحميل دفتر الحركات للذاكرة.</li>
+            <li><strong>كسر التعادل الحتمي (4 مستويات):</strong>
+              <code>SeasonPoints DESC</code> ← <code>EarnedTransactionsCount DESC</code> ← <code>LastActivityAtUtc ASC</code> ← <code>StudentId ASC</code>.
+            </li>
+            <li>تصفية داخلية حسب الموسم وحسب فئة النشاط (الحضور، الحفظ، المراجعة، التجويد، المتون، السند، المسابقات).</li>
+            <li><strong>الرابط العام (<code>/Leaderboard/Public/{token}</code>):</strong> معطّل افتراضياً؛ محمي برمز عشوائي تشفيري بطول 48 خانة هكس (24 بايت) قابل للتدوير الفوري؛ يدعم إخفاء اسم العائلة (<code>FirstNameWithInitial</code>)؛ يعرض فقط اسم المركز، الموسم، الترتيب، الاسم المعتمد، نقاط الموسم، وعدد الإنجازات — <strong>صفر معرّفات طلاب أو هواتف أو غياب أو خصومات</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 9: REWARDS & CONCURRENCY -->
+    <!-- ============================================================ -->
+    <section class="doc-section" id="sec-rewards">
+      <div class="sec-head">
+        <span class="sec-num">9</span>
+        <h2>نظام المكافآت والاستبدال الآمن ضد التزامن</h2>
+      </div>
+      <div class="card">
+        <h3>آلية الحجز الذري ومنع الصرف المزدوج (Concurrency-Safe Redemption)</h3>
+        <div class="flow-steps">
+          <div class="flow-box">
+            <div class="flow-step-num">1. طلب الطالب (Pending)</div>
+            <h4>حجز فوري في معاملة واحدة</h4>
+            <p>خصم شرطي للمخزون (<code>WHERE AvailableQuantity &gt;= qty</code>) + خصم شرطي للرصيد المتاح (<code>WHERE AvailablePoints &gt;= cost</code>) + إنشاء قيد <code>RedemptionHold</code>.</p>
+          </div>
+          <div class="flow-box">
+            <div class="flow-step-num">2. موافقة المدير (Approved)</div>
+            <h4>تحديث شرطي للحالة</h4>
+            <p>انتقال ذري من <code>Pending</code> إلى <code>Approved</code> مع تسجيل <code>ReviewedByUserId</code> ووقت المراجعة.</p>
+          </div>
+          <div class="flow-box brass">
+            <div class="flow-step-num">3. التسليم (Redeemed)</div>
+            <h4>إغلاق نهائي للطلب</h4>
+            <p>انتقال ذري من <code>Pending/Approved</code> إلى <code>Redeemed</code> مع توثيق <code>FulfilledByUserId</code>. لا يمكن إلغاؤه بعدها.</p>
+          </div>
+          <div class="flow-box">
+            <div class="flow-step-num">4. الرفض أو الإلغاء</div>
+            <h4>استرداد ذري غير قابل للتكرار</h4>
+            <p>تحويل شرطي للحالة (يمنع النقرات المتزامنة المزدوجة) + إعادة المخزون + قيد <code>RedemptionRefund</code> فريد + إعادة الرصيد المتاح.</p>
+          </div>
+        </div>
+        <p style="margin-top:8px;">
+          <strong>تخزين صور المكافآت الآمن (<code>LocalRewardImageStorage</code>):</strong> يحفظ الصور تحت <code>wwwroot/images/rewards/{instituteId}/</code> بعد التحقق من الامتداد، الحد الأقصى (<code>2MB</code>)، وفحص <strong>Magic Bytes</strong> الفعلي للملف (JPEG / PNG / WebP) لمنع رفع ملفات مزيفة.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 10: REAL-TIME SSE -->
+    <!-- ============================================================ -->
+    <section class="doc-section" id="sec-sse">
+      <div class="sec-head">
+        <span class="sec-num">10</span>
+        <h2>التحديث اللحظي الفوري عبر Server-Sent Events (SSE)</h2>
+      </div>
+
+      <div class="card">
+        <h3>لماذا SSE (<code>EventSource</code>) هو الخيار الأمثل هندسياً؟</h3>
+        <ul class="clean-list">
+          <li>التحديثات أحادية الاتجاه (من الخادم للمتصفح) فقط — لا حاجة لتعقيد أو حزم WebSockets / SignalR الإضافية.</li>
+          <li>إعادة اتصال تلقائية مدمجة في المتصفح (<code>retry: 3000</code>)، وتوافق كامل مع ملفات تعريف الارتباط (Cookie Auth) والروابط العامة المجهولة.</li>
+          <li><strong>نمط الإشارة الخفيفة (Thin-Signal Pattern):</strong> لا تُرسل أي بيانات حساسة أو شخصية داخل رسائل SSE؛ يرسل الخادم إشارة صغيرة <code>{"type":"PointsChanged","ts":"..."}</code> فيقوم المتصفح بعد مهلة تجميع <code>250ms</code> (Debounce) بجلب لقطة JSON مصرح بها ومصفّاة حسب صلاحيات المستخدم وفلاتره الحالية.</li>
+          <li><strong>عزل كامل ومنع تسرب الذاكرة:</strong> <code>InMemoryPointsRealtimeHub</code> يقسم القنوات حسب <code>InstituteId</code> باستخدام <code>Channel.CreateBounded(32, DropOldest)</code> ويحذف القناة تلقائياً فور إغلاق التبويب (<code>CancellationToken</code> + <code>pagehide</code>)، مع نبض حياة <code>: keep-alive</code> كل 20 ثانية.</li>
+          <li><strong>الإلغاء الفوري للرابط العام:</strong> عند تعطيل الصدارة العامة أو تدوير الرمز التشفيري، يبث الخادم <code>event: revoked</code> ويغلق بث المتصلين فوراً ويعرض تنبيهاً في الشاشة.</li>
+        </ul>
+
+        <div class="table-wrap" style="margin-top:12px; margin-bottom:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>الشاشة / البوابة</th>
+                <th>مسار بث SSE</th>
+                <th>مسار لقطة JSON</th>
+                <th>ما الذي يتحدث لحظياً؟</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>لوحة نقاط المدير</td>
+                <td><code>GET /Admin/Points/Stream</code></td>
+                <td><code>GET /Admin/Points/Snapshot</code></td>
+                <td>بطاقات الـ 4 KPIs، عدادات التبويبات، جدول أوائل الموسم الـ 5، وجدول أحدث حركات النقاط مع وميض تحديث ناعم.</td>
+              </tr>
+              <tr>
+                <td>طلبات الاستبدال (المدير)</td>
+                <td><code>GET /Admin/Points/Stream</code></td>
+                <td>إشعار فوري + زر تحديث</td>
+                <td>يظهر شريط تنبيه فوري وتوست عند وصول أي طلب استبدال جديد أو تعديل على الطلبات.</td>
+              </tr>
+              <tr>
+                <td>بوابة نقاط الطالب</td>
+                <td><code>GET /Student/Points/Stream</code></td>
+                <td><code>GET /Student/Points/Snapshot</code></td>
+                <td>النقاط المتاحة، نقاط الموسم وترتيب الطالب، النقاط التراكمية، عدادات التبويبات، وجدول سجل حركات الطالب (مصفّى لهذا الطالب فقط).</td>
+              </tr>
+              <tr>
+                <td>لوحة الصدارة الداخلية</td>
+                <td><code>GET /Leaderboard/Stream</code></td>
+                <td><code>GET /Leaderboard/Snapshot</code></td>
+                <td>منصة الأوائل (Podium)، بطاقة موقع الطالب الحالي، وجدول الترتيب الكامل مع الحفاظ على فلاتر الموسم والفئة.</td>
+              </tr>
+              <tr>
+                <td>لوحة الصدارة العامة</td>
+                <td><code>GET /Leaderboard/Public/{token}/Stream</code></td>
+                <td><code>GET /Leaderboard/Public/{token}/Snapshot</code></td>
+                <td>منصة الأوائل وقائمة المتصدرين لحظياً (مثالي للعرض على شاشات التلفاز في المركز) مع إغلاق فوري عند إلغاء الرابط.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 11: UI, MODALS & FIXES -->
+    <!-- ============================================================ -->
+    <section class="doc-section" id="sec-ui">
+      <div class="sec-head">
+        <span class="sec-num">11</span>
+        <h2>واجهات المستخدم، المودال المخصص، وجميع الإصلاحات الدقيقة</h2>
+      </div>
+
+      <div class="card">
+        <h3>خريطة جميع الشاشات والروابط في البوابات</h3>
+        <div class="grid-2">
+          <div>
+            <strong>بوابة المدير (Admin Area):</strong>
+            <ul class="clean-list">
+              <li><code>/Admin/Points</code> — لوحة النقاط اللحظية والملخص التنفيذي.</li>
+              <li><code>/Admin/Points/Adjustments</code> — التعديلات اليدوية (إضافة/خصم بسبب إلزامي) + منح نقاط المسابقات والأنشطة المخصصة.</li>
+              <li><code>/Admin/Points/Transactions</code> — سجل الحركات المحاسبي الكامل مع التصفية والترقيم.</li>
+              <li><code>/Admin/PointsSettings</code> + <code>CreateRule/EditRule</code> — الإعدادات العامة + إدارة القواعد لكل فئة.</li>
+              <li><code>/Admin/PointsSeasons</code> — إدارة المواسم، التجديد التلقائي، الصدارة العامة، وتدوير الرمز الآمن.</li>
+              <li><code>/Admin/Rewards</code> + <code>Create/Edit</code> — كتالوج المكافآت والمخزون ورفع الصور.</li>
+              <li><code>/Admin/Redemptions</code> — قائمة طلبات الاستبدال (موافقة، تسليم، رفض مع سبب واسترداد).</li>
+            </ul>
+          </div>
+          <div>
+            <strong>بوابات الطالب، ولي الأمر، المعلم، والزائر العام:</strong>
+            <ul class="clean-list">
+              <li><code>/Student/Points</code> — نقاطي ومكافآتي (الأرصدة الثلاثة، سجل الحركات، متجر المكافآت، طلباتي مع إمكانية الإلغاء) + بطاقة ملخص في <code>/Student/Home</code>.</li>
+              <li><code>/Parent/Children/Details/{id}</code> — عرض رصيد الابن (المتاح/الموسم/التراكمي) وأحدث 10 حركات للآباء الموثّقين فقط.</li>
+              <li><code>/Leaderboard</code> — لوحة صدارة المركز (متاحة للمدير والمعلم والطالب وولي الأمر من القائمة الجانبية لكل بوابة).</li>
+              <li><code>/Leaderboard/Public/{token}</code> — صفحة عامة مستقلة للقراءة فقط بدون تسجيل دخول عند تفعيلها من المدير.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>كل المشاكل وحواف التصميم التي تم اكتشافها وإصلاحها بالكامل</h3>
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>المشكلة المكتشفة</th>
+                <th>السبب الجذري</th>
+                <th>الحل المنفّذ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>فشل runtime في <code>ExecuteUpdateAsync</code></strong> (اكتشفته الاختبارات التزامنية!)</td>
+                <td>وضع <code>Guid.NewGuid()</code> و<code>string.IsNullOrWhiteSpace</code> مباشرة داخل شجرة تعبير <code>SetProperty</code> ففشل EF Core في ترجمتها إلى SQL.</td>
+                <td>حساب المتغيرات (<code>newStamp</code>، <code>hasAdminNotes</code>، إلخ) خارج شجرة التعبير في جميع مواضع <code>RewardRedemptionRepository.cs</code> الـ 8.</td>
+              </tr>
+              <tr>
+                <td><strong>تشوّه مربعات الاختيار وتكدّس النصوص على اليسار في RTL</strong></td>
+                <td>قاعدة قديمة في <code>admin/responsive-forms.css</code> تفرض <code>width: 100%</code> على كل <code>.form-group input</code> بما في ذلك <code>checkbox</code>.</td>
+                <td>تحييد القاعدة داخل <code>.pts-page</code> في <code>points-system.css</code>، واستبدال جميع الـ Checkboxes ببطاقات Toggle Switches أنيقة (<code>.pts-toggle-card</code> + <code>.pts-switch</code>) متوافقة مع RTL/LTR.</td>
+              </tr>
+              <tr>
+                <td><strong>تداخل إنجليزي داخل العربي ومحاذاة الأسهم والأزرار</strong></td>
+                <td>وجود <code>(Public Leaderboard)</code> داخل جملة عربية سبب التفافاً مشوهاً؛ وأسهم <code>select</code> والأزرار افتقرت للتوحيد.</td>
+                <td>تنظيف النص العربي، تخصيص سهم SVG لقوائم <code>select</code>، توحيد الشبكة الثنائية <code>.pts-form-grid--2</code>، وتذييل الأزرار <code>.pts-form-actions</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>حقل رفع الصورة التقليدي في نموذج المكافآت</strong></td>
+                <td>كان <code>&lt;input type="file"&gt;</code> افتراضياً يبدو فارغاً وباهتاً.</td>
+                <td>بناء منطقة سحب وإفلات تفاعلية <code>.pts-dropzone</code> مع معاينة فورية للصورة وعرض اسمها وحجمها وزر إلغاء، وتعتيم حقل الكمية تلقائياً عند تفعيل "مخزون غير محدود".</td>
+              </tr>
+              <tr>
+                <td><strong>نوافذ المتصفح التقليدية القبيحة (<code>confirm()</code> / <code>prompt()</code>)</strong></td>
+                <td>استخدام <code>onsubmit="return confirm(...)"</code> و<code>prompt(...)</code> أظهر نافذة Chrome الافتراضية (<code>localhost:5153 says</code>).</td>
+                <td>بناء <code>points-modal.js</code>: مودال مخصص بهوية حافظ (خلفية زجاجية، ألوان دلالية، صندوق طمأنة، وضع <code>prompt</code> مع تحقق لحظي لسبب الرفض، وتحويل تلقائي إلى Bottom Sheet على الجوال) واستبدال جميع الـ 8 مواضع في Admin وStudent.</td>
+              </tr>
+              <tr>
+                <td><strong>رسالة <code>The two nearest valid values are 7.51 and 8.01</code></strong></td>
+                <td>الجمع بين <code>min="0.01"</code> و<code>step="0.5"</code> جعل متتالية HTML5 تبدأ من <code>0.01</code> وتقفز بـ <code>0.5</code>!</td>
+                <td>تبديل جميع حقول الأرقام العشرية في <code>Adjustments</code> و<code>RuleForm</code> و<code>RewardForm</code> إلى <code>step="any" inputmode="decimal"</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>احتمال اعتراض Service Worker لبث SSE</strong></td>
+                <td>الاستراتيجية الثانية في <code>sw.js</code> كانت تمرر طلبات GET غير الـ Navigate عبر الكاش.</td>
+                <td>إضافة شرط استثناء صريح في <code>sw.js</code> لتجاهل <code>text/event-stream</code> و<code>/Stream</code> و<code>/Snapshot</code> وترقية الكاش إلى <code>4.3.0</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 12: SECURITY & AUTHORIZATION -->
+    <!-- ============================================================ -->
+    <section class="doc-section" id="sec-security">
+      <div class="sec-head">
+        <span class="sec-num">12</span>
+        <h2>الأمان، الصلاحيات، وعزل المراكز (Multi-Tenancy)</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الدور (Role)</th>
+              <th>نطاق الصلاحيات المسموح</th>
+              <th>القيود والحماية المفروضة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Admin</strong></td>
+              <td>إدارة كاملة لقواعد النقاط، الإعدادات، المواسم، المكافآت، طلبات الاستبدال، التعديلات اليدوية، السجل المحاسبي، وتفعيل/تدوير رابط الصدارة العام لمعهده فقط.</td>
+              <td><code>[Authorize(Roles = "Admin")]</code> + استخراج <code>InstituteId</code> و<code>UserId</code> حصراً من Claims + حماية CSRF (<code>ValidateAntiForgeryToken</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Teacher</strong></td>
+              <td>تسجيل الحضور والأوراد والمتون والسند (ما يطلق احتساب النقاط تلقائياً) + عرض لوحة الصدارة الداخلية لمعهده.</td>
+              <td>ممنوع تماماً من تعديل القواعد أو المكافآت أو الأرصدة يدوياً.</td>
+            </tr>
+            <tr>
+              <td><strong>Student</strong></td>
+              <td>عرض أرصدته الثلاثة، سجل حركاته، تصفح المكافآت النشطة، تقديم طلب استبدال، إلغاء طلباته المعلّقة، وعرض لوحة صدارة معهده.</td>
+              <td><code>[Authorize(Roles = "Student")]</code> — لا يمكنه قراءة أو تعديل بيانات أي طالب آخر، وبث SSE مفلتر لمعرّفه فقط.</td>
+            </tr>
+            <tr>
+              <td><strong>Parent</strong></td>
+              <td>عرض ملخص النقاط وآخر 10 حركات لأبنائه المرتبطين به فقط داخل <code>Parent/Children/Details</code> + عرض لوحة صدارة المركز.</td>
+              <td>يتحقق المتحكم أولاً من ملكية ولي الأمر للطالب داخل المعهد قبل استعلام أي نقاط.</td>
+            </tr>
+            <tr>
+              <td><strong>Public Visitor</strong></td>
+              <td>عرض قراءة فقط لـ <code>/Leaderboard/Public/{token}</code> عند تفعيله صراحةً من المدير.</td>
+              <td>يعيد <code>404</code> عند التعطيل أو خطأ الرمز؛ لا يكشف أي بيانات شخصية أو غياب أو خصومات؛ خالٍ من أي عمليات تعديل (POST).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 13: AUTOMATED TESTS -->
+    <!-- ============================================================ -->
+    <section class="doc-section" id="sec-tests">
+      <div class="sec-head">
+        <span class="sec-num">13</span>
+        <h2>الاختبارات الآلية المنفّذة (17 اختباراً — نسبة النجاح 100%)</h2>
+      </div>
+      <div class="card">
+        <h3>بيئة الاختبار العلائقية (<code>Hafiz.Tests</code>)</h3>
+        <p>
+          تم إنشاء مشروع xUnit حقيقي (<code>tests/Hafiz.Tests/Hafiz.Tests.csproj</code>) يستخدم <strong>SQLite العلائقي الفعلي</strong> (In-Memory للاختبارات السريعة وFile-Backed بوضع <code>WAL</code> لاختبارات التزامن الحقيقي متعدد الاتصالات) عبر <code>PointsTestHost</code> و<code>SqliteTestApplicationDbContext</code> دون تعديل أي كيان إنتاجي، مع تنفيذ جميع إعدادات EF Core والفهارس الفريدة والمعاملات فعلياً.
+        </p>
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>ملف الاختبار</th>
+                <th>اسم الاختبار وما يثبته</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><code>PointsEngineIntegrationTests</code></td><td><code>Attendance_Present_AwardsBaseAndOnTimeBonus_AndPreventsDuplicates</code> — الحضور + مكافأة الالتزام + منع التكرار + مطابقة Ledger SUM.</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>2</td><td><code>PointsEngineIntegrationTests</code></td><td><code>Attendance_StatusChange_CreatesImmutableReversal_AndFloorsNegativeAtZero</code> — العكس غير القابل للحذف عند التصحيح + حماية الرصيد من السالب + التأخير والمعذور.</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>3</td><td><code>PointsEngineIntegrationTests</code></td><td><code>Attendance_FullWeekStreak_AwardsBonusOnFifthConsecutiveDay</code> — مكافأة أسبوع الحضور الكامل (5 أيام متتالية).</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>4</td><td><code>PointsEngineIntegrationTests</code></td><td><code>MemorizationAndRevision_GeneratePointsWithQualityAndMilestoneBonuses_AndRespectRuleEdits</code> — حفظ الصفحات ومراجعة الأجزاء + مكافآت الجودة والإنجاز + عدم تأثر الماضي بتعديل القاعدة + العكس عند الحذف.</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>5</td><td><code>PointsEngineIntegrationTests</code></td><td><code>Memorization_EnforcesMinimumQuantity_SessionAndDailyCaps_AndSupportsAyahUnit</code> — الحد الأدنى للكمية + سقف الجلسة والسقف اليومي + احتساب وحدة الآيات.</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>6</td><td><code>PointsEngineIntegrationTests</code></td><td><code>ScientificProgram_MatnProgressAndCustomActivity_GeneratePoints</code> — إتمام دراسة وحفظ واختبار المتن + إتمام البرنامج العلمي + نشاط مخصص بدون كود.</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>7</td><td><code>ManualAdjustmentAndRulesTests</code></td><td><code>ManualAdjustment_CreatesAuditableTransactions_AndRejectsInvalidOrOverdraft</code> — التدقيق بالسبب والمسؤول + رفض السبب الفارغ أو التجاوز السالب.</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>8</td><td><code>ManualAdjustmentAndRulesTests</code></td><td><code>PointsRuleValidator_PreventsConflictingOverlappingActiveRulesAndInvalidConfigs</code> — رفض القواعد المتداخلة والمتعارضة والسقوف غير المنطقية.</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>9</td><td><code>SeasonsAndLeaderboardTests</code></td><td><code>SeasonTransition_ResetsSeasonRanking_PreservesHistoryAndAvailableBalances</code> — تصفير الموسم الجديد مع حفظ الأرشيف والتراكمي والمتاح.</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>10</td><td><code>SeasonsAndLeaderboardTests</code></td><td><code>PublicLeaderboard_DisabledByDefault_ExposesOnlyApprovedDataAndRotatesToken</code> — تعطيل افتراضي + إخفاء اسم العائلة + خلو DTO من الحقول الحساسة + إبطال الرابط عند التدوير.</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>11</td><td><code>SeasonsAndLeaderboardTests</code></td><td><code>Leaderboard_SupportsCategoryFiltering_AndDeterministicTieBreaking</code> — التصفية حسب فئة النشاط والترتيب الحتمي.</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>12</td><td><code>RewardsAndConcurrencyTests</code></td><td><code>RewardRedemption_DeductsAvailableOnly_AndRejectedOrCancelledRestoresResources</code> — خصم المتاح فقط + استرداد الرصيد والمخزون عند الرفض + منع تكرار الرفض.</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>13</td><td><code>RewardsAndConcurrencyTests</code></td><td><code>RewardRedemption_ApproveAndMarkRedeemed_AndStudentCancelRestoresResources</code> — إلغاء الطالب للمعلّق + منع الإلغاء بعد الموافقة + إتمام التسليم.</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>14</td><td><code>RewardsAndConcurrencyTests</code></td><td><code>ConcurrentRedemptions_CannotOverspendPointsOrOversellStock</code> — 6 طلبات متزامنة على قطعة واحدة ← ينجح 1 فقط بدقة (صفر بيع سالب).</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>15</td><td><code>RewardsAndConcurrencyTests</code></td><td><code>ConcurrentRedemptions_CannotOverspendBalance_WhenStockIsPlentiful</code> — 6 طلبات متزامنة مع مخزون وفير ورصيد محدود ← ينجح 1 فقط بدقة (صفر صرف سالب).</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>16</td><td><code>SecurityAndTenantIsolationTests</code></td><td><code>TenantIsolation_PreventsCrossInstituteModificationsAndRedemptions</code> — منع تعديل قواعد أو نقاط أو استبدال مكافآت معهد آخر.</td><td><span class="badge b-green">Passed</span></td></tr>
+              <tr><td>17</td><td><code>SecurityAndTenantIsolationTests</code></td><td><code>AuthorizationPolicies_StrictlyRestrictAdminStudentAndPublicControllers</code> — التحقق البرمجي من سمات <code>[Authorize]</code> و<code>[AllowAnonymous]</code> على جميع المتحكمات.</td><td><span class="badge b-green">Passed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 14: COMPLETE 125 FILES INVENTORY -->
+    <!-- ============================================================ -->
+    <section class="doc-section" id="sec-files">
+      <div class="sec-head">
+        <span class="sec-num">14</span>
+        <h2>الجرد الكامل لجميع الملفات المنشأة والمعدّلة (125 ملفاً بالكامل)</h2>
+      </div>
+      <p style="color:var(--ink-sec); margin-top:0;">استخدم أزرار التصفية أو مربع البحث للوصول السريع لأي ملف في المشروع:</p>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-tab active" data-layer="all">الكل (<span id="countAll">125</span>)</button>
+        <button type="button" class="filter-tab" data-layer="domain">Domain (11)</button>
+        <button type="button" class="filter-tab" data-layer="app">Application (44)</button>
+        <button type="button" class="filter-tab" data-layer="infra">Infrastructure (21)</button>
+        <button type="button" class="filter-tab" data-layer="web">Web &amp; UI (40)</button>
+        <button type="button" class="filter-tab" data-layer="tests">Tests &amp; Docs (9)</button>
+        <input type="search" id="fileSearchInput" class="file-search" placeholder="ابحث باسم الملف أو الوظيفة..." />
+      </div>
+
+      <div class="table-wrap">
+        <table id="filesTable">
+          <thead>
+            <tr>
+              <th>الطبقة</th>
+              <th>الحالة</th>
+              <th>مسار الملف</th>
+              <th>الوظيفة والمسؤولية</th>
+            </tr>
+          </thead>
+          <tbody id="filesTableBody">
+            <!-- Populated cleanly via inline script so all 125 files are guaranteed present, searchable, and filterable -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 15: OPERATIONS, EXTENSIBILITY & DEPLOYMENT -->
+    <!-- ============================================================ -->
+    <section class="doc-section" id="sec-ops">
+      <div class="sec-head">
+        <span class="sec-num">15</span>
+        <h2>دليل التوسع والتشغيل والنشر العملي</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>أولاً: كيف يضيف المدير نشاطاً جديداً (بدون أي كود)</h3>
+          <ol class="clean-list" style="padding-inline-start:20px;">
+            <li>افتح <strong>قواعد النقاط</strong> (<code>/Admin/PointsSettings</code>) ← اضغط <strong>إضافة قاعدة جديدة</strong>.</li>
+            <li>اختر الفئة <strong>أنشطة مخصصة</strong> أو <strong>المسابقات</strong>، وحدد رمزاً فريداً مثل <code>RAMADAN_QUIZ</code>.</li>
+            <li>اختر وحدة القياس (ثابت أو حسب الكمية)، قيمة النقاط، الحد الأدنى، والسقف الأقصى.</li>
+            <li>انتقل إلى <strong>التعديلات اليدوية والأنشطة الإضافية</strong> (<code>/Admin/Points/Adjustments</code>) وابدأ منح النقاط فوراً للطلاب.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>ثانياً: كيف يضيف المطور فئة آلية جديدة (OCP)</h3>
+          <ol class="clean-list" style="padding-inline-start:20px;">
+            <li>أضف قيمة Enum جديدة إن لزم في <code>PointsActivityCategory</code> / <code>PointsActivityType</code>.</li>
+            <li>أنشئ صنفاً ينفّذ <code>IPointsActivityEvaluator</code> داخل <code>Hafiz.Application/Services/Points/Evaluators/</code>.</li>
+            <li>سجّله في <code>Hafiz.Application/Extensions/ServiceCollectionExtensions.cs</code> عبر <code>services.AddScoped&lt;IPointsActivityEvaluator, ...&gt;()</code>.</li>
+            <li>أطلق الحدث من <code>PointsActivityDispatcher</code> دون تعديل <code>PointsEngine</code> أو <code>PointsLedgerRepository</code>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>ثالثاً: أوامر التشغيل، الهجرة، البناء، والاختبار</h3>
+        <p><strong>1. تطبيق الهجرة على SQL Server</strong> (يتم أيضاً تلقائياً عند تشغيل <code>Hafiz.Web</code> عبر <code>Program.cs</code>):</p>
+        <pre><code>dotnet ef database update --project src/Hafiz.Infrastructure --startup-project src/Hafiz.Web</code></pre>
+
+        <p><strong>2. بناء الحل بالكامل والتحقق منه:</strong></p>
+        <pre><code>dotnet build Hafiz.sln -c Release</code></pre>
+
+        <p><strong>3. تشغيل حزمة الاختبارات الآلية الـ 17:</strong></p>
+        <pre><code>dotnet test tests/Hafiz.Tests/Hafiz.Tests.csproj -c Release --verbosity normal</code></pre>
+
+        <div class="callout warning" style="margin-bottom:0;">
+          <strong>تذكير مهم عند التشغيل المحلي:</strong>
+          إذا كانت نسخة قديمة من <code>Hafiz.Web</code> تعمل بالفعل في الخلفية، أوقفها وأعد تشغيل التطبيق لتُطبّق الهجرة وتُحمَّل جميع الـ Controllers وملفات Razor و<code>points-modal.js</code> و<code>points-realtime.js</code> الجديدة، ثم اضغط <code>Ctrl + Shift + R</code> في المتصفح لتحديث الكاش والـ Service Worker إلى الإصدار <code>4.3.0</code>.
+        </div>
+      </div>
+    </section>
+
+    <footer style="text-align:center; color:var(--ink-muted); font-size:0.84rem; padding-top:16px; border-top:1px solid var(--border);">
+      تم إنشاء هذا الدليل الهندسي الشامل لنظام النقاط والمكافآت ولوحة الصدارة — منصة حافظ لتحفيظ القرآن الكريم • فرع <code>feat/points-system</code> (حتى Commit <code>518666e</code>)
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // Complete inventory of ALL 125 created & modified files across feat/points-system
+  const FILES = [
+    // Domain (11)
+    ['domain', 'جديد', 'src/Hafiz.Domain/Enums/Points/PointsActivityCategory.cs', 'فئات أنشطة النقاط الـ 10 (حضور، حفظ، مراجعة، تجويد، برامج علمية، سند، مسابقات، مخصص، يدوي، مكافآت).'],
+    ['domain', 'جديد', 'src/Hafiz.Domain/Enums/Points/PointsActivityType.cs', 'أنواع الأنشطة الدقيقة الـ 29 داخل الفئات.'],
+    ['domain', 'جديد', 'src/Hafiz.Domain/Enums/Points/PointsEnums.cs', 'تعدادات وحدات القياس، أنواع القيود، مصادر الأحداث، حالات المواسم والاستبدال، سياسة الصلاحية، أنماط الاسم العام، وتوقيت المنح.'],
+    ['domain', 'جديد', 'src/Hafiz.Domain/Entities/Points/InstitutePointsSettings.cs', 'إعدادات المركز مقسّمة لـ 3 Value Objects: PointsEngineOptions، PointsSeasonOptions، LeaderboardOptions.'],
+    ['domain', 'جديد', 'src/Hafiz.Domain/Entities/Points/PointsRule.cs', 'كيان قاعدة النقاط القابلة للتخصيص بالكامل مع ISoftDeletable وفترات السريان والسقوف.'],
+    ['domain', 'جديد', 'src/Hafiz.Domain/Entities/Points/PointsSeason.cs', 'كيان الموسم التنافسي مع تواريخ البداية والنهاية والحالة.'],
+    ['domain', 'جديد', 'src/Hafiz.Domain/Entities/Points/StudentPointsTransaction.cs', 'كيان دفتر الحركات المحاسبي غير القابل للحذف مع الدلتا الثلاثية ومفاتيح منع التكرار واللقطات التاريخية.'],
+    ['domain', 'جديد', 'src/Hafiz.Domain/Entities/Points/StudentPointsBalance.cs', 'كيان ملخص رصيد الطالب (LifetimePoints وAvailablePoints) مع ConcurrencyStamp.'],
+    ['domain', 'جديد', 'src/Hafiz.Domain/Entities/Points/StudentSeasonPoints.cs', 'كيان ترتيب ونقاط وإنجازات الطالب لكل موسم تنافسي.'],
+    ['domain', 'جديد', 'src/Hafiz.Domain/Entities/Points/Reward.cs', 'كيان المكافأة في الكتالوج مع المخزون والتكلفة والحذف الناعم وConcurrencyStamp.'],
+    ['domain', 'جديد', 'src/Hafiz.Domain/Entities/Points/RewardRedemption.cs', 'كيان طلب استبدال المكافأة المرتبط بقيدي الحجز والاسترداد ولقطة التكلفة والاسم.'],
+
+    // Application (45)
+    ['app', 'جديد', 'src/Hafiz.Application/DTO/Points/PointsSettingsDtos.cs', 'DTOs قراءة وتحديث إعدادات المحرك والمواسم ولوحة الصدارة.'],
+    ['app', 'جديد', 'src/Hafiz.Application/DTO/Points/PointsRuleDtos.cs', 'DTOs عرض وإنشاء وتعديل قواعد النقاط.'],
+    ['app', 'جديد', 'src/Hafiz.Application/DTO/Points/PointsLedgerDtos.cs', 'DTOs الأرصدة، الحركات، الفلاتر، ملخص لوحة المدير، التعديلات اليدوية، والأنشطة المخصصة.'],
+    ['app', 'جديد', 'src/Hafiz.Application/DTO/Points/SeasonAndLeaderboardDtos.cs', 'DTOs المواسم، صفوف لوحة الصدارة الداخلية، وصفوف لوحة الصدارة العامة المعقّمة.'],
+    ['app', 'جديد', 'src/Hafiz.Application/DTO/Points/RewardDtos.cs', 'DTOs المكافآت وطلبات الاستبدال والفلاتر.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Interfaces/Repositories/IPointsConfigRepositories.cs', 'واجهات مستودعي إعدادات النقاط وقواعد النقاط.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Interfaces/Repositories/IPointsLedgerRepository.cs', 'واجهة مستودع الدفتر المحاسبي الذري والأوامر واستعلامات المطابقة.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Interfaces/Repositories/IPointsSeasonRepository.cs', 'واجهة مستودع المواسم واستعلامات الترتيب وتجميع الصدارة.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Interfaces/Repositories/IRewardRepositories.cs', 'واجهات مستودعي المكافآت وطلبات الاستبدال الآمن بالتزامن.'],
+    ['app', 'معدّل', 'src/Hafiz.Application/Interfaces/Repositories/IStudentAttendanceRepository.cs', 'إضافة دالة استعلام تواريخ حضور الطالب لحساب سلسلة المواظبة (Streak).'],
+    ['app', 'جديد', 'src/Hafiz.Application/Interfaces/Services/Points/IPointsSettingsService.cs', 'واجهة خدمة إعدادات النقاط مع الكاش وتدوير الرمز العام.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Interfaces/Services/Points/IPointsRuleService.cs', 'واجهتا إدارة قواعد النقاط والتحقق من صحتها وتعارضها.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Interfaces/Services/Points/IPointsEngine.cs', 'واجهات محرك النقاط، IPointsActivityEvaluator، IPointsCapEnforcer، وحدث النشاط.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Interfaces/Services/Points/IPointsActivityDispatcher.cs', 'واجهة نقطة التكامل المركزية المستدعاة من خدمات الحضور والأوراد والمتون والسند.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Interfaces/Services/Points/IPointsQueryAndAdjustmentServices.cs', 'واجهتا استعلامات النقاط والتعديلات اليدوية ومنح الأنشطة المخصصة.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Interfaces/Services/Points/IPointsSeasonAndLeaderboardServices.cs', 'واجهتا إدارة المواسم ولوحة الصدارة (بما فيها التحقق من الرمز العام لـ SSE).'],
+    ['app', 'جديد', 'src/Hafiz.Application/Interfaces/Services/Points/IRewardServices.cs', 'واجهات خدمة المكافآت، خدمة الاستبدال، وخدمة تخزين صور المكافآت.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Interfaces/Services/Points/IPointsRealtimeNotifier.cs', 'واجهات البث اللحظي SSE (IPointsRealtimeNotifier، IPointsRealtimeStream، NullPointsRealtimeNotifier).'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/PointsSettingsService.cs', 'تنفيذ خدمة الإعدادات مع MemoryCache وتوليد الرمز التشفيري ونشر إشعارات SSE.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/DefaultPointsRulesFactory.cs', 'مصنع الـ 30 قاعدة افتراضية القابلة للتعديل عند تأسيس أي مركز.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/PointsRuleValidator.cs', 'التحقق الشامل من إعدادات القواعد ومنع تعارض القواعد النشطة المتداخلة زمنياً.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/PointsRuleService.cs', 'إدارة القواعد (إنشاء/تعديل/تفعيل/حذف ناعم/بذر/استعادة الناقصة) مع نشر SSE.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/PointsCapEnforcer.cs', 'تطبيق سقف الجلسة الواحدة والسقف اليومي لكل قاعدة بدقة عشرية.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/PointsEngine.cs', 'القلب المنسّق لتوقيع الحالة، منع التكرار، التقييم، السقوف، التزام الدفتر، وبث SSE.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/PointsActivityDispatcher.cs', 'مترجم أحداث الحضور والأوراد والمتون وتقدم المتون والسند إلى أحداث PointsEngine.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/Evaluators/AttendancePointsEvaluator.cs', 'مقيّم الحضور، الالتزام بالوقت، التأخير، الغياب، ومكافآت الأسابيع وسلاسل المواظبة.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/Evaluators/QuranWirdEvaluationHelper.cs', 'منطق مشترك نظيف لحساب الكميات بالصفحة/الجزء/الآية ومكافآت الجودة والإنجاز.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/Evaluators/QuranPointsEvaluators.cs', 'مقيّمو الحفظ والمراجعة والتجويد باستخدام QuranWirdEvaluationHelper.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/Evaluators/ScientificAndExtensibleEvaluators.cs', 'مقيّمو البرامج العلمية والمتون، الإسناد، المسابقات، والأنشطة المخصصة.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/PointsQueryService.cs', 'استعلامات الأرصدة الثلاثة، سجل الحركات المرقّم، ومؤشرات لوحة المدير.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/ManualPointsAdjustmentService.cs', 'التعديلات اليدوية المدققة ومنح نقاط المسابقات والأنشطة المخصصة مع بث SSE.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/PointsSeasonService.cs', 'إدارة المواسم، الانتقال التلقائي الآمن، إغلاق المواسم المنتهية، وبث SSE.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/LeaderboardService.cs', 'لوحة صدارة المركز المرقّمة والمصفّاة، ولوحة الصدارة العامة المعقّمة، وحل الرمز لـ SSE.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/RewardService.cs', 'إدارة كتالوج المكافآت والتحقق من التكلفة والمخزون مع بث SSE.'],
+    ['app', 'جديد', 'src/Hafiz.Application/Services/Points/RewardRedemptionService.cs', 'منطق طلب الاستبدال، الموافقة، التسليم، الرفض، وإلغاء الطالب مع التحقق من عزل المعهد وبث SSE.'],
+    ['app', 'معدّل', 'src/Hafiz.Application/Extensions/ServiceCollectionExtensions.cs', 'تسجيل جميع خدمات النقاط والمكافآت ومقيّمي الأنشطة الـ 8 وFallback البث اللحظي في DI.'],
+    ['app', 'معدّل', 'src/Hafiz.Application/Services/InstituteService.cs', 'بذر الإعدادات والقواعد الافتراضية وأول موسم نشط تلقائياً عند إنشاء أي مركز جديد.'],
+    ['app', 'معدّل', 'src/Hafiz.Application/Services/StudentAttendanceService.cs', 'استدعاء IPointsActivityDispatcher فور حفظ تسجيل الحضور.'],
+    ['app', 'معدّل', 'src/Hafiz.Application/Services/WirdService.cs', 'استدعاء IPointsActivityDispatcher عند إضافة أو تعديل أو حذف أوراد القرآن.'],
+    ['app', 'معدّل', 'src/Hafiz.Application/Services/MatnAssignmentService.cs', 'استدعاء IPointsActivityDispatcher عند حفظ أو حذف تكليفات المتون.'],
+    ['app', 'معدّل', 'src/Hafiz.Application/Services/StudentMatnProgressService.cs', 'استدعاء IPointsActivityDispatcher عند تحديث تقدم الطالب بالمتن وكشف إتمام البرنامج العلمي.'],
+    ['app', 'معدّل', 'src/Hafiz.Application/Services/SanadSessionService.cs', 'استدعاء IPointsActivityDispatcher عند حفظ أو حذف جلسات الإسناد.'],
+    ['app', 'معدّل', 'src/Hafiz.Application/Services/SanadEvaluationService.cs', 'استدعاء IPointsActivityDispatcher عند تسجيل تقييمات الإسناد.'],
+    ['app', 'معدّل', 'src/Hafiz.Application/Services/StudentSanadService.cs', 'استدعاء IPointsActivityDispatcher عند منح الطالب الإجازة أو السند.'],
+
+    // Infrastructure (21)
+    ['infra', 'معدّل', 'src/Hafiz.Infrastructure/Data/ApplicationDbContext.cs', 'إضافة 8 DbSets للنظام وتفعيل ApplyConfigurationsFromAssembly.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Data/Configurations/Points/InstitutePointsSettingsConfiguration.cs', 'إعداد Owned Value Objects وفهرس PublicAccessToken الفريد والـ Sentinel.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Data/Configurations/Points/PointsRuleConfiguration.cs', 'إعداد الدقة العشرية ومرشح الحذف الناعم وفهارس البحث النشط للقواعد.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Data/Configurations/Points/PointsSeasonConfiguration.cs', 'إعداد الفهرس الفريد لضمان موسم نشط واحد لكل مركز.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Data/Configurations/Points/StudentPointsTransactionConfiguration.cs', 'إعداد الدقة العشرية وفهارس منع التكرار والـ Idempotency وتجميع السقف اليومي.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Data/Configurations/Points/StudentPointsBalanceConfiguration.cs', 'إعداد مفتاح الرصيد وعلاقة 1:1 مع الطالب ورمز التزامن.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Data/Configurations/Points/StudentSeasonPointsConfiguration.cs', 'إعداد فهرس الترتيب المغطّي للوحة الصدارة وفهرس فرادة الطالب بالموسم.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Data/Configurations/Points/RewardConfiguration.cs', 'إعداد مرشح الحذف الناعم والدقة العشرية ورمز التزامن وفهرس العرض.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Data/Configurations/Points/RewardRedemptionConfiguration.cs', 'إعداد علاقات القيود والمراجعين ورمز التزامن وفهارس قوائم الانتظار.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Migrations/20261231193225_AddPointsAndRewardsSystem.cs', 'هجرة إنشاء الجداول الثمانية وجميع الفهارس والقيود في قاعدة البيانات.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Migrations/20261231193225_AddPointsAndRewardsSystem.Designer.cs', 'بيانات تصميم الهجرة المولّدة بواسطة EF Core.'],
+    ['infra', 'معدّل', 'src/Hafiz.Infrastructure/Migrations/ApplicationDbContextModelSnapshot.cs', 'تحديث لقطة نموذج EF Core الحالية.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Repositories/PointsSettingsRepository.cs', 'مستودع إعدادات النقاط واسترجاع الإعدادات بواسطة رمز الصدارة العام.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Repositories/PointsRuleRepository.cs', 'مستودع قواعد النقاط والاستعلامات الزمنية النشطة والحذف الناعم.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Repositories/PointsLedgerRepository.cs', 'المستودع المحاسبي الذري للدفتر، العكس، الرصيد، السقف اليومي، والمطابقة.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Repositories/PointsSeasonRepository.cs', 'مستودع المواسم واستعلامات لوحة الصدارة المرقّمة والمصفّاة والعامة.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Repositories/RewardRepository.cs', 'مستودع كتالوج المكافآت والحذف الناعم.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Repositories/RewardRedemptionRepository.cs', 'مستودع الحجز الذري الآمن بالتزامن للمخزون والرصيد والاسترداد غير القابل للتكرار.'],
+    ['infra', 'معدّل', 'src/Hafiz.Infrastructure/Repositories/StudentAttendanceRepository.cs', 'إضافة GetRecentAttendanceByStudentAsync لحساب تتابع أيام الحضور.'],
+    ['infra', 'جديد', 'src/Hafiz.Infrastructure/Services/InMemoryPointsRealtimeHub.cs', 'مركز النشر والاشتراك المعزول لكل معهد باستخدام Bounded Channels لبث SSE.'],
+    ['infra', 'معدّل', 'src/Hafiz.Infrastructure/Extensions/ServiceCollectionExtensions.cs', 'تسجيل المستودعات الـ 6 وSingleton مركز البث اللحظي SSE في DI.'],
+
+    // Web & UI (39)
+    ['web', 'جديد', 'src/Hafiz.Web/BackgroundServices/PointsSeasonTransitionService.cs', 'خدمة خلفية يومية (HostedService) للانتقال الآمن بين المواسم المنتهية.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Services/LocalRewardImageStorage.cs', 'تخزين محلي آمن لصور المكافآت مع فحص Magic Bytes والامتداد والحجم.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Helpers/PointsViewHelper.cs', 'مساعدات تعريب وأيقونات وشارات الحالات والفئات والوحدات للعرض.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Helpers/SseStreamHelper.cs', 'مساعد بث Server-Sent Events الموحد مع heartbeats وretry والإلغاء الفوري.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Models/Points/PointsViewModels.cs', 'ViewModels نظيفة لجميع صفحات المدير والطالب.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Admin/Controllers/PointsController.cs', 'متحكم لوحة النقاط، التعديلات اليدوية، السجل المحاسبي، ومسارات SSE /Stream و/Snapshot.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Admin/Controllers/PointsSettingsController.cs', 'متحكم إعدادات المحرك وإدارة قواعد النقاط واستعادة الافتراضية.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Admin/Controllers/PointsSeasonsController.cs', 'متحكم المواسم، إغلاق الموسم، إعدادات الصدارة، وتدوير الرمز العام.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Admin/Controllers/RewardsController.cs', 'متحكم إدارة كتالوج المكافآت ورفع الصور.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Admin/Controllers/RedemptionsController.cs', 'متحكم مراجعة طلبات الاستبدال (موافقة، تسليم، رفض واسترداد).'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Admin/Views/Points/Index.cshtml', 'لوحة النقاط اللحظية للمدير مع مؤشر Live وتحديث KPIs والجداول عبر SSE.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Admin/Views/Points/Adjustments.cshtml', 'شاشة التعديلات اليدوية ومنح نقاط المسابقات والأنشطة المخصصة.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Admin/Views/Points/Transactions.cshtml', 'شاشة السجل المحاسبي الكامل (Ledger) مع التصفية والترقيم.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Admin/Views/PointsSettings/Index.cshtml', 'شاشة مركز إعدادات وقواعد النقاط مع التبويبات ومفاتيح Toggle والمودال.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Admin/Views/PointsSettings/RuleForm.cshtml', 'نموذج إنشاء وتعديل القاعدة بكل حدودها ووحداتها وسقوفها.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Admin/Views/PointsSeasons/Index.cshtml', 'شاشة المواسم التنافسية وإعدادات الصدارة والرابط العام وتدوير الرمز.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Admin/Views/Rewards/Index.cshtml', 'شاشة بطاقات كتالوج المكافآت والمخزون وإجراءاتها.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Admin/Views/Rewards/RewardForm.cshtml', 'نموذج إضافة/تعديل المكافأة مع Dropzone الصور ومعاينتها ومفاتيح التبديل.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Admin/Views/Redemptions/Index.cshtml', 'شاشة طلبات الاستبدال مع مودال سبب الرفض الإلزامي وإشعارات SSE الفورية.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Student/Controllers/PointsController.cs', 'متحكم بوابة نقاط الطالب والاستبدال والإلغاء ومسارات SSE /Stream و/Snapshot.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Areas/Student/Views/Points/Index.cshtml', 'بوابة نقاطي ومكافآتي للطالب (ثنائية اللغة) مع تحديث لحظي ومودال تأكيد.'],
+    ['web', 'معدّل', 'src/Hafiz.Web/Areas/Student/Controllers/HomeController.cs', 'تمرير ملخص نقاط الطالب لبطاقة الصفحة الرئيسية.'],
+    ['web', 'معدّل', 'src/Hafiz.Web/Areas/Student/Views/Home/Index.cshtml', 'إضافة بطاقة KPI لرصيد الطالب المتاح وترتيبه في الصفحة الرئيسية.'],
+    ['web', 'معدّل', 'src/Hafiz.Web/Areas/Parent/Controllers/ChildrenController.cs', 'جلب رصيد وحركات الابن الموثّق في صفحة تفاصيل الابن لولي الأمر.'],
+    ['web', 'معدّل', 'src/Hafiz.Web/Areas/Parent/Views/Children/Details.cshtml', 'عرض ملخص النقاط وآخر الحركات في صفحة تفاصيل الابن لولي الأمر.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Controllers/LeaderboardController.cs', 'متحكم لوحة الصدارة الداخلية ومساري SSE /Stream و/Snapshot.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Controllers/PublicLeaderboardController.cs', 'متحكم لوحة الصدارة العامة المحمية بالرمز مع /Stream و/Snapshot وإلغاء فوري.'],
+    ['web', 'جديد', 'src/Hafiz.Web/Views/Leaderboard/Index.cshtml', 'واجهة لوحة صدارة المركز (Podium + جدول الترتيب + التصفية + تحديث SSE).'],
+    ['web', 'جديد', 'src/Hafiz.Web/Views/PublicLeaderboard/Show.cshtml', 'واجهة لوحة الصدارة العامة المستقلة المثالية لشاشات العرض مع تحديث SSE.'],
+    ['web', 'معدّل', 'src/Hafiz.Web/Extensions/ServiceExtensions.cs', 'تسجيل LocalRewardImageStorage في حاوية DI للويب.'],
+    ['web', 'معدّل', 'src/Hafiz.Web/Program.cs', 'تسجيل PointsSeasonTransitionService وبذر إعدادات وقواعد وموسم المراكز عند التشغيل.'],
+    ['web', 'معدّل', 'src/Hafiz.Web/Views/Shared/_AdminLayout.cshtml', 'إضافة قسم النقاط والمكافآت في القائمة الجانبية لبوابة المدير.'],
+    ['web', 'معدّل', 'src/Hafiz.Web/Views/Shared/_StudentLayout.cshtml', 'إضافة روابط نقاطي ومكافآتي ولوحة الصدارة في القائمة الجانبية للطالب.'],
+    ['web', 'معدّل', 'src/Hafiz.Web/Views/Shared/_TeacherLayout.cshtml', 'إضافة رابط لوحة الصدارة في القائمة الجانبية للمعلم.'],
+    ['web', 'معدّل', 'src/Hafiz.Web/Views/Shared/_ParentLayout.cshtml', 'إضافة رابط لوحة الصدارة في القائمة الجانبية لولي الأمر.'],
+    ['web', 'جديد', 'src/Hafiz.Web/wwwroot/css/points/points-system.css', 'ملف الأنماط الكامل لنظام النقاط، التبديلات، Dropzone، المودال، ومؤشرات Live.'],
+    ['web', 'جديد', 'src/Hafiz.Web/wwwroot/js/points/points-modal.js', 'محرك المودال المخصص (confirm/prompt)، معاينة Dropzone، وتغذية النسخ للحافظة.'],
+    ['web', 'جديد', 'src/Hafiz.Web/wwwroot/js/points/points-realtime.js', 'عميل EventSource للتحديث اللحظي لجميع اللوحات مع حماية XSS وتجميع النبضات.'],
+    ['web', 'معدّل', 'src/Hafiz.Web/wwwroot/js/admin/admin-ui.js', 'إضافة .pts-page > .alert لتفعيل زر إغلاق التنبيهات تلقائياً في صفحات النقاط.'],
+    ['web', 'معدّل', 'src/Hafiz.Web/wwwroot/sw.js', 'استثناء SSE (/Stream) و/Snapshot من الكاش وترقية الإصدار إلى 4.3.0.'],
+
+    // Tests, Solution & Docs (9)
+    ['tests', 'معدّل', 'Hafiz.sln', 'تسجيل مشروع الاختبارات tests/Hafiz.Tests داخل الحل.'],
+    ['tests', 'جديد', 'docs/points-rewards-architecture.md', 'الوثيقة المعمارية الكاملة بصيغة Markdown مع مخططات Mermaid.'],
+    ['tests', 'جديد', 'tests/Hafiz.Tests/Hafiz.Tests.csproj', 'ملف مشروع اختبارات xUnit + EF Core SQLite 9.0.6.'],
+    ['tests', 'جديد', 'tests/Hafiz.Tests/Points/PointsTestFixture.cs', 'تجهيز بيئة الاختبار العلائقية الكاملة (In-Memory وWAL File-Backed + SqliteTestApplicationDbContext).'],
+    ['tests', 'جديد', 'tests/Hafiz.Tests/Points/PointsEngineIntegrationTests.cs', '6 اختبارات تكاملية للحضور والسلسلة والحفظ والمراجعة والسقوف والآيات والمتون والأنشطة المخصصة.'],
+    ['tests', 'جديد', 'tests/Hafiz.Tests/Points/ManualAdjustmentAndRulesTests.cs', 'اختباران للتعديلات اليدوية المدققة وكشف تعارض القواعد.'],
+    ['tests', 'جديد', 'tests/Hafiz.Tests/Points/SeasonsAndLeaderboardTests.cs', '3 اختبارات لانتقال المواسم والصدارة العامة وتدوير الرمز والتصفية بالفئات.'],
+    ['tests', 'جديد', 'tests/Hafiz.Tests/Points/RewardsAndConcurrencyTests.cs', '4 اختبارات لدورة حياة الاستبدال والتزامن المتعدد على المخزون والرصيد.'],
+    ['tests', 'جديد', 'tests/Hafiz.Tests/Points/SecurityAndTenantIsolationTests.cs', 'اختباران لعزل المراكز وسياسات التفويض على جميع المتحكمات.'],
+  ];
+
+  const layerLabels = {
+    domain: ['Domain', 'b-green'],
+    app: ['Application', 'b-blue'],
+    infra: ['Infrastructure', 'b-brass'],
+    web: ['Web & UI', 'b-amber'],
+    tests: ['Tests & Docs', 'b-muted'],
+  };
+
+  const tbody = document.getElementById('filesTableBody');
+  const countAll = document.getElementById('countAll');
+  const searchInput = document.getElementById('fileSearchInput');
+  const tabs = document.querySelectorAll('.filter-tab');
+  let activeLayer = 'all';
+
+  if (countAll) countAll.textContent = String(FILES.length);
+
+  function renderFiles() {
+    const q = (searchInput.value || '').trim().toLowerCase();
+    tbody.textContent = '';
+
+    FILES.forEach(([layer, status, path, desc]) => {
+      if (activeLayer !== 'all' && layer !== activeLayer) return;
+      if (q && !path.toLowerCase().includes(q) && !desc.toLowerCase().includes(q)) return;
+
+      const tr = document.createElement('tr');
+      const [lbl, cls] = layerLabels[layer];
+
+      const tdLayer = document.createElement('td');
+      const bLayer = document.createElement('span');
+      bLayer.className = `badge ${cls}`;
+      bLayer.textContent = lbl;
+      tdLayer.appendChild(bLayer);
+
+      const tdStatus = document.createElement('td');
+      const bStatus = document.createElement('span');
+      bStatus.className = `badge ${status === 'جديد' ? 'b-green' : 'b-amber'}`;
+      bStatus.textContent = status;
+      tdStatus.appendChild(bStatus);
+
+      const tdPath = document.createElement('td');
+      const code = document.createElement('code');
+      code.textContent = path;
+      tdPath.appendChild(code);
+
+      const tdDesc = document.createElement('td');
+      tdDesc.textContent = desc;
+
+      tr.append(tdLayer, tdStatus, tdPath, tdDesc);
+      tbody.appendChild(tr);
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      activeLayer = tab.getAttribute('data-layer');
+      renderFiles();
+    });
+  });
+
+  searchInput.addEventListener('input', renderFiles);
+  renderFiles();
+
+  // Sidebar TOC live search
+  const tocFilter = document.getElementById('tocFilter');
+  const tocItems = document.querySelectorAll('#tocList li');
+  tocFilter.addEventListener('input', () => {
+    const q = tocFilter.value.trim().toLowerCase();
+    tocItems.forEach((li) => {
+      li.style.display = !q || li.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+
+  // Mobile sidebar toggle
+  const sidebar = document.getElementById('sidebar');
+  const mobileBtn = document.getElementById('mobileTocBtn');
+  mobileBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+  document.querySelectorAll('#tocList a').forEach((a) => {
+    a.addEventListener('click', () => sidebar.classList.remove('open'));
+  });
+
+  // Active section highlight on scroll
+  const sections = document.querySelectorAll('section.doc-section, header.hero');
+  const navLinks = document.querySelectorAll('#tocList a');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+        });
+      });
+    },
+    { rootMargin: '-15% 0px -70% 0px' }
+  );
+  sections.forEach((s) => observer.observe(s));
+})();
+</script>
+</body>
+</html>
