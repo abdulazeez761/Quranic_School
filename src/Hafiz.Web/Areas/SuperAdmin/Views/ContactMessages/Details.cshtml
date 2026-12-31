@@ -1,0 +1,244 @@
+@model Hafiz.Domain.Entities.ContactMessage
+@using System.Globalization
+@using Hafiz.Domain.Enums
+@{
+    var isArabic = CultureInfo.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = $"{(isArabic ? "رسالة" : "Inquiry")} {Model.ReferenceId}";
+
+    string SubjectLabel(string key) => (key ?? "").ToLowerInvariant() switch
+    {
+        "general" => isArabic ? "استفسار عام" : "General Inquiry",
+        "registration" => isArabic ? "تسجيل طالب" : "Enrollment",
+        "center-onboarding" => isArabic ? "تهيئة مركز تحفيظ" : "Center Onboarding",
+        "technical-support" => isArabic ? "الدعم الفني" : "Technical Support",
+        "suggestion" => isArabic ? "اقتراح أو ملاحظة" : "Feedback",
+        _ => string.IsNullOrWhiteSpace(key) ? "—" : key,
+    };
+
+    string StatusLabel(ContactMessageStatus s) => s switch
+    {
+        ContactMessageStatus.New => isArabic ? "جديدة" : "New",
+        ContactMessageStatus.Read => isArabic ? "مقروءة" : "Read",
+        ContactMessageStatus.Replied => isArabic ? "تم الرد" : "Replied",
+        ContactMessageStatus.Archived => isArabic ? "مؤرشفة" : "Archived",
+        _ => s.ToString(),
+    };
+
+    string StatusCss(ContactMessageStatus s) => s switch
+    {
+        ContactMessageStatus.New => "sa-badge--new",
+        ContactMessageStatus.Read => "sa-badge--info",
+        ContactMessageStatus.Replied => "sa-badge--success",
+        ContactMessageStatus.Archived => "sa-badge--neutral",
+        _ => "sa-badge--neutral",
+    };
+
+    var replySubject = Uri.EscapeDataString($"Re: [{Model.ReferenceId}] {SubjectLabel(Model.Subject)}");
+}
+
+<!-- Page Header -->
+<div class="sa-page-head">
+    <div>
+        <div class="sa-eyebrow">@(isArabic ? "تفاصيل طلب التواصل" : "Contact Request Details")</div>
+        <h1 class="sa-page-title" style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem;">
+            <span>@SubjectLabel(Model.Subject)</span>
+            <span class="sa-ref-code">@Model.ReferenceId</span>
+            <span class="sa-badge @StatusCss(Model.Status)">@StatusLabel(Model.Status)</span>
+        </h1>
+        <p class="sa-page-sub sa-tabular">
+            @(isArabic ? "وردت من" : "Submitted by") <strong>@Model.Name</strong> · @Model.CreatedAt.ToUserTime(Context).ToString("yyyy/MM/dd HH:mm")
+        </p>
+    </div>
+
+    <div class="sa-page-actions">
+        <a href="mailto:@Model.Email?subject=@replySubject" class="sa-btn sa-btn--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>@(isArabic ? "الرد عبر البريد" : "Reply via Email")</span>
+        </a>
+
+        <a asp-area="SuperAdmin"
+           asp-controller="Institutes"
+           asp-action="Create"
+           asp-route-adminName="@Model.Name"
+           asp-route-adminEmail="@Model.Email"
+           asp-route-adminPhone="@Model.Phone"
+           class="sa-btn sa-btn--subtle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>@(isArabic ? "إنشاء مركز من الطلب" : "Create Institute")</span>
+        </a>
+
+        <a asp-action="Index" class="sa-btn sa-btn--secondary">
+            <span>@(isArabic ? "العودة لصندوق الوارد" : "Back to Inbox")</span>
+        </a>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="sa-alert sa-alert--success" role="status">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="sa-alert sa-alert--danger" role="alert">@TempData["ErrorMessage"]</div>
+}
+
+<div class="sa-grid-2-1">
+    <!-- Left / Main: Message Content + Admin Notes -->
+    <div>
+        <div class="sa-card">
+            <div class="sa-card-header">
+                <h2 class="sa-card-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    <span>@(isArabic ? "نص الرسالة" : "Message Content")</span>
+                </h2>
+            </div>
+            <div class="sa-card-body">
+                <div class="sa-message-body">@Model.Message</div>
+            </div>
+        </div>
+
+        <div class="sa-card">
+            <div class="sa-card-header">
+                <h2 class="sa-card-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                    </svg>
+                    <span>@(isArabic ? "ملاحظات المتابعة الإدارية" : "Internal Follow-up Notes")</span>
+                </h2>
+            </div>
+            <form asp-action="UpdateNotes" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="sa-card-body">
+                    <div class="sa-field">
+                        <label class="sa-label" for="adminNotes">@(isArabic ? "ملاحظات داخلية (لا تظهر للمرسل)" : "Internal notes (SuperAdmin only)")</label>
+                        <textarea id="adminNotes" name="adminNotes" class="sa-textarea" rows="4"
+                                  placeholder="@(isArabic ? "سجّل هنا ملخص التواصل أو خطوات تهيئة المركز..." : "Record follow-up calls, onboarding notes, or next steps...")">@Model.AdminNotes</textarea>
+                    </div>
+                </div>
+                <div class="sa-card-footer">
+                    <button type="submit" class="sa-btn sa-btn--primary">
+                        @(isArabic ? "حفظ الملاحظات" : "Save Notes")
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Right / Side: Sender Info + Status Controls -->
+    <div>
+        <div class="sa-card">
+            <div class="sa-card-header">
+                <h2 class="sa-card-title">@(isArabic ? "بيانات المرسل" : "Sender Information")</h2>
+            </div>
+            <div class="sa-card-body">
+                <dl class="sa-dl">
+                    <div class="sa-dl-row">
+                        <dt class="sa-dl-term">@(isArabic ? "الاسم الكامل" : "Full Name")</dt>
+                        <dd class="sa-dl-val" style="margin: 0; font-weight: 600;">@Model.Name</dd>
+                    </div>
+                    <div class="sa-dl-row">
+                        <dt class="sa-dl-term">@(isArabic ? "البريد الإلكتروني" : "Email")</dt>
+                        <dd class="sa-dl-val" style="margin: 0;">
+                            <a href="mailto:@Model.Email" class="sa-ltr-inline" style="font-weight: 600;">@Model.Email</a>
+                        </dd>
+                    </div>
+                    <div class="sa-dl-row">
+                        <dt class="sa-dl-term">@(isArabic ? "رقم الهاتف" : "Phone")</dt>
+                        <dd class="sa-dl-val" style="margin: 0;">
+                            @if (!string.IsNullOrWhiteSpace(Model.Phone))
+                            {
+                                <a href="tel:@Model.Phone" class="sa-ltr-inline sa-tabular" style="font-weight: 600;">@Model.Phone</a>
+                            }
+                            else
+                            {
+                                <span style="color: var(--sa-ink-muted);">—</span>
+                            }
+                        </dd>
+                    </div>
+                    <div class="sa-dl-row">
+                        <dt class="sa-dl-term">@(isArabic ? "تاريخ الاستلام" : "Submitted")</dt>
+                        <dd class="sa-dl-val sa-tabular" style="margin: 0;">@Model.CreatedAt.ToUserTime(Context).ToString("yyyy/MM/dd HH:mm")</dd>
+                    </div>
+                    @if (Model.ReadAt.HasValue)
+                    {
+                        <div class="sa-dl-row">
+                            <dt class="sa-dl-term">@(isArabic ? "تاريخ القراءة" : "Opened")</dt>
+                            <dd class="sa-dl-val sa-tabular" style="margin: 0;">@Model.ReadAt.Value.ToUserTime(Context).ToString("yyyy/MM/dd HH:mm")</dd>
+                        </div>
+                    }
+                    @if (Model.RepliedAt.HasValue)
+                    {
+                        <div class="sa-dl-row">
+                            <dt class="sa-dl-term">@(isArabic ? "تاريخ الرد" : "Replied")</dt>
+                            <dd class="sa-dl-val sa-tabular" style="margin: 0;">@Model.RepliedAt.Value.ToUserTime(Context).ToString("yyyy/MM/dd HH:mm")</dd>
+                        </div>
+                    }
+                </dl>
+            </div>
+        </div>
+
+        <div class="sa-card">
+            <div class="sa-card-header">
+                <h2 class="sa-card-title">@(isArabic ? "إدارة حالة الطلب" : "Update Status")</h2>
+            </div>
+            <div class="sa-card-body" style="display: flex; flex-direction: column; gap: 0.6rem;">
+                @if (Model.Status != ContactMessageStatus.Replied)
+                {
+                    <form asp-action="UpdateStatus" method="post" style="margin: 0;">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <input type="hidden" name="status" value="@ContactMessageStatus.Replied" />
+                        <button type="submit" class="sa-btn sa-btn--success" style="width: 100%;">
+                            @(isArabic ? "تمييز كـ «تم الرد»" : "Mark as Replied")
+                        </button>
+                    </form>
+                }
+
+                @if (Model.Status != ContactMessageStatus.Archived)
+                {
+                    <form asp-action="UpdateStatus" method="post" style="margin: 0;">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <input type="hidden" name="status" value="@ContactMessageStatus.Archived" />
+                        <button type="submit" class="sa-btn sa-btn--secondary" style="width: 100%;">
+                            @(isArabic ? "نقل إلى الأرشيف" : "Archive Request")
+                        </button>
+                    </form>
+                }
+
+                @if (Model.Status != ContactMessageStatus.New)
+                {
+                    <form asp-action="UpdateStatus" method="post" style="margin: 0;">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <input type="hidden" name="status" value="@ContactMessageStatus.New" />
+                        <button type="submit" class="sa-btn sa-btn--ghost" style="width: 100%;">
+                            @(isArabic ? "إعادة تمييزها كجديدة" : "Mark as Unread")
+                        </button>
+                    </form>
+                }
+
+                <div style="border-top: 1px solid var(--sa-border-subtle); padding-top: 0.75rem; margin-top: 0.35rem;">
+                    <form asp-action="Delete" method="post" style="margin: 0;"
+                          onsubmit="return confirm('@(isArabic ? "هل أنت متأكد من حذف هذه الرسالة نهائياً؟" : "Are you sure you want to permanently delete this inquiry?")');">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <button type="submit" class="sa-btn sa-btn--danger" style="width: 100%;">
+                            @(isArabic ? "حذف الرسالة" : "Delete Inquiry")
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

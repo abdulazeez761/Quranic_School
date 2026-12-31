@@ -1,0 +1,254 @@
+@model Hafiz.Application.Common.PagedResult<Hafiz.Domain.Entities.ContactMessage>
+@using System.Globalization
+@using Hafiz.Domain.Enums
+@{
+    var isArabic = CultureInfo.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = isArabic ? "رسائل التواصل" : "Contact Requests";
+
+    var activeStatus = ViewBag.ActiveStatus as ContactMessageStatus?;
+    var search = ViewBag.Search as string ?? "";
+    var counts = ViewBag.StatusCounts as Dictionary<ContactMessageStatus, int>
+        ?? new Dictionary<ContactMessageStatus, int>();
+    int CountFor(ContactMessageStatus s) => counts.TryGetValue(s, out var c) ? c : 0;
+    int totalCount = ViewBag.TotalCount ?? 0;
+
+    string SubjectLabel(string key) => (key ?? "").ToLowerInvariant() switch
+    {
+        "general" => isArabic ? "استفسار عام" : "General Inquiry",
+        "registration" => isArabic ? "تسجيل طالب" : "Enrollment",
+        "center-onboarding" => isArabic ? "تهيئة مركز تحفيظ" : "Center Onboarding",
+        "technical-support" => isArabic ? "الدعم الفني" : "Technical Support",
+        "suggestion" => isArabic ? "اقتراح أو ملاحظة" : "Feedback",
+        _ => string.IsNullOrWhiteSpace(key) ? "—" : key,
+    };
+
+    string StatusLabel(ContactMessageStatus s) => s switch
+    {
+        ContactMessageStatus.New => isArabic ? "جديدة" : "New",
+        ContactMessageStatus.Read => isArabic ? "مقروءة" : "Read",
+        ContactMessageStatus.Replied => isArabic ? "تم الرد" : "Replied",
+        ContactMessageStatus.Archived => isArabic ? "مؤرشفة" : "Archived",
+        _ => s.ToString(),
+    };
+
+    string StatusCss(ContactMessageStatus s) => s switch
+    {
+        ContactMessageStatus.New => "sa-badge--new",
+        ContactMessageStatus.Read => "sa-badge--info",
+        ContactMessageStatus.Replied => "sa-badge--success",
+        ContactMessageStatus.Archived => "sa-badge--neutral",
+        _ => "sa-badge--neutral",
+    };
+}
+
+<!-- Page Header -->
+<div class="sa-page-head">
+    <div>
+        <div class="sa-eyebrow">@(isArabic ? "صندوق الوارد" : "Inbox")</div>
+        <h1 class="sa-page-title">@(isArabic ? "رسائل وطلبات التواصل" : "Contact Requests")</h1>
+        <p class="sa-page-sub">@(isArabic ? "جميع الاستفسارات وطلبات تهيئة المراكز الواردة من صفحة «تواصل معنا»." : "All incoming inquiries and center onboarding requests submitted from the public Contact page.")</p>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="sa-alert sa-alert--success" role="status">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="sa-alert sa-alert--danger" role="alert">@TempData["ErrorMessage"]</div>
+}
+
+<!-- KPI Summary -->
+<div class="sa-kpi-grid">
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "إجمالي الرسائل" : "Total Inquiries")</div>
+            <div class="sa-kpi-value">@totalCount</div>
+        </div>
+    </div>
+
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon sa-kpi-icon--brass" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "جديدة بانتظار المراجعة" : "Unread / New")</div>
+            <div class="sa-kpi-value">@CountFor(ContactMessageStatus.New)</div>
+        </div>
+    </div>
+
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon sa-kpi-icon--info" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+            </svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "مقروءة قيد المتابعة" : "In Review")</div>
+            <div class="sa-kpi-value">@CountFor(ContactMessageStatus.Read)</div>
+        </div>
+    </div>
+
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+            </svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "تم الرد عليها" : "Replied")</div>
+            <div class="sa-kpi-value">@CountFor(ContactMessageStatus.Replied)</div>
+        </div>
+    </div>
+</div>
+
+<!-- Filter Tabs + Search -->
+<div class="sa-toolbar">
+    <div class="sa-tabs" role="tablist">
+        <a asp-action="Index" asp-route-search="@search" class="sa-tab @(activeStatus == null ? "is-active" : "")">
+            <span>@(isArabic ? "الكل" : "All")</span>
+            <span class="sa-tab-count">@totalCount</span>
+        </a>
+        <a asp-action="Index" asp-route-status="@ContactMessageStatus.New" asp-route-search="@search" class="sa-tab @(activeStatus == ContactMessageStatus.New ? "is-active" : "")">
+            <span>@(isArabic ? "جديدة" : "New")</span>
+            <span class="sa-tab-count">@CountFor(ContactMessageStatus.New)</span>
+        </a>
+        <a asp-action="Index" asp-route-status="@ContactMessageStatus.Read" asp-route-search="@search" class="sa-tab @(activeStatus == ContactMessageStatus.Read ? "is-active" : "")">
+            <span>@(isArabic ? "مقروءة" : "Read")</span>
+            <span class="sa-tab-count">@CountFor(ContactMessageStatus.Read)</span>
+        </a>
+        <a asp-action="Index" asp-route-status="@ContactMessageStatus.Replied" asp-route-search="@search" class="sa-tab @(activeStatus == ContactMessageStatus.Replied ? "is-active" : "")">
+            <span>@(isArabic ? "تم الرد" : "Replied")</span>
+            <span class="sa-tab-count">@CountFor(ContactMessageStatus.Replied)</span>
+        </a>
+        <a asp-action="Index" asp-route-status="@ContactMessageStatus.Archived" asp-route-search="@search" class="sa-tab @(activeStatus == ContactMessageStatus.Archived ? "is-active" : "")">
+            <span>@(isArabic ? "مؤرشفة" : "Archived")</span>
+            <span class="sa-tab-count">@CountFor(ContactMessageStatus.Archived)</span>
+        </a>
+    </div>
+
+    <form method="get" asp-action="Index" class="sa-search-form">
+        @if (activeStatus.HasValue)
+        {
+            <input type="hidden" name="status" value="@activeStatus.Value" />
+        }
+        <div class="sa-search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input id="contact-search" name="search" type="search" value="@search" class="sa-input"
+                   placeholder="@(isArabic ? "بحث بالاسم أو البريد أو الرقم المرجعي..." : "Search name, email, phone, or ref...")"
+                   aria-label="@(isArabic ? "بحث في رسائل التواصل" : "Search contact messages")" />
+        </div>
+        <button type="submit" class="sa-btn sa-btn--secondary">@(isArabic ? "بحث" : "Search")</button>
+    </form>
+</div>
+
+<!-- Messages Table Card -->
+<div class="sa-card">
+    <div class="sa-card-body sa-card-body--flush">
+        @if (Model != null && Model.Items.Any())
+        {
+            <div class="sa-table-wrap">
+                <table class="sa-table">
+                    <thead>
+                        <tr>
+                            <th>@(isArabic ? "الرقم المرجعي" : "Reference")</th>
+                            <th>@(isArabic ? "المرسل والتواصل" : "Sender")</th>
+                            <th>@(isArabic ? "الموضوع والرسالة" : "Subject & Preview")</th>
+                            <th>@(isArabic ? "الحالة" : "Status")</th>
+                            <th>@(isArabic ? "تاريخ الإرسال" : "Received")</th>
+                            <th>@(isArabic ? "إجراءات" : "Actions")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var msg in Model.Items)
+                        {
+                            var preview = msg.Message.Length > 90 ? msg.Message[..90] + "…" : msg.Message;
+                            <tr class="@(msg.Status == ContactMessageStatus.New ? "is-unread" : "")">
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@msg.Id" class="sa-ref-code">@msg.ReferenceId</a>
+                                </td>
+                                <td>
+                                    <div style="font-weight: 700; color: var(--sa-ink); margin-bottom: 2px;">@msg.Name</div>
+                                    <div style="font-size: 0.8rem;">
+                                        <a href="mailto:@msg.Email" class="sa-ltr-inline">@msg.Email</a>
+                                    </div>
+                                    @if (!string.IsNullOrWhiteSpace(msg.Phone))
+                                    {
+                                        <div style="font-size: 0.8rem; color: var(--sa-ink-muted);">
+                                            <a href="tel:@msg.Phone" class="sa-ltr-inline sa-tabular" style="color: var(--sa-ink-secondary);">@msg.Phone</a>
+                                        </div>
+                                    }
+                                </td>
+                                <td style="max-width: 340px;">
+                                    <div style="font-weight: 600; color: var(--sa-ink); margin-bottom: 2px;">@SubjectLabel(msg.Subject)</div>
+                                    <div style="font-size: 0.82rem; color: var(--sa-ink-muted); line-height: 1.5;">@preview</div>
+                                </td>
+                                <td>
+                                    <span class="sa-badge @StatusCss(msg.Status)">@StatusLabel(msg.Status)</span>
+                                </td>
+                                <td class="sa-tabular" style="white-space: nowrap; color: var(--sa-ink-secondary); font-size: 0.84rem;">
+                                    @msg.CreatedAt.ToUserTime(Context).ToString("yyyy/MM/dd HH:mm")
+                                </td>
+                                <td>
+                                    <div class="sa-row-actions">
+                                        <a asp-action="Details" asp-route-id="@msg.Id" class="sa-btn sa-btn--subtle sa-btn--sm">
+                                            @(isArabic ? "عرض" : "Open")
+                                        </a>
+                                        @if (msg.Status != ContactMessageStatus.Replied)
+                                        {
+                                            <form asp-action="UpdateStatus" method="post">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@msg.Id" />
+                                                <input type="hidden" name="status" value="@ContactMessageStatus.Replied" />
+                                                <input type="hidden" name="returnUrl" value="@($"{Context.Request.Path}{Context.Request.QueryString}")" />
+                                                <button type="submit" class="sa-btn sa-btn--secondary sa-btn--sm">
+                                                    @(isArabic ? "تم الرد" : "Mark Replied")
+                                                </button>
+                                            </form>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @await Html.PartialAsync("_Pagination", Model)
+        }
+        else
+        {
+            <div class="sa-empty">
+                <div class="sa-empty-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                </div>
+                <h3>@(isArabic ? "لا توجد رسائل مطابقة حالياً" : "No contact requests found")</h3>
+                <p>@(isArabic ? "عندما يرسل الزوار أو مديرو المراكز رسالة من صفحة «تواصل معنا»، ستظهر هنا فوراً." : "When visitors or center administrators submit an inquiry on the public Contact page, it will appear here immediately.")</p>
+                @if (activeStatus.HasValue || !string.IsNullOrWhiteSpace(search))
+                {
+                    <a asp-action="Index" class="sa-btn sa-btn--secondary sa-btn--sm">
+                        @(isArabic ? "إعادة ضبط التصفية" : "Reset Filters")
+                    </a>
+                }
+            </div>
+        }
+    </div>
+</div>
