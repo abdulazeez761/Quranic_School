@@ -5,9 +5,6 @@
    Highly Optimized for Mobile Screens (iPhone SE, Galaxy Fold 320px - 480px)
    ========================================================================== */
 
-@import url('../shared.css');
-@import url('../drawer.css');
-
 :root {
   /* Soft System Palette for Matn */
   --matn-primary: #6fa15a;

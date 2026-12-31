@@ -1229,21 +1229,25 @@
     gap: 0.35rem;
   }
   .wird-hero-stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 0.4rem;
     width: 100%;
     margin-top: 0.45rem;
   }
   .wird-stat-chip {
-    width: 100%;
+    width: auto;
+    max-width: 100%;
+    flex: 0 1 auto;
     justify-content: flex-start;
-    padding: 0.3rem 0.55rem;
-    font-size: 0.74rem;
+    padding: 0.32rem 0.65rem;
+    font-size: 0.76rem;
+    line-height: 1.3;
     box-sizing: border-box;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow: visible;
+    text-overflow: clip;
   }
   .wird-hero-actions {
     width: 100%;
@@ -1650,12 +1654,16 @@
   color: #059669;
   font-weight: 800;
   font-size: 0.68rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .single-flow-node.to-node .range-sublabel {
   color: #2563eb;
   font-weight: 800;
   font-size: 0.68rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .range-ayah-val {
@@ -1663,7 +1671,9 @@
   font-weight: 700;
   color: #1e293b;
   white-space: normal;
-  word-break: break-word;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-height: 1.35;
 }
 
 /* Card Note Box */
@@ -1842,8 +1852,8 @@
     padding: 0.12rem 0.42rem;
   }
 
-  /* Compact, highly readable side-by-side Quran Journey range on mobile */
-  .saas-range-box.wird-journey-box {
+  /* Compact, highly readable side-by-side Quran Journey range on mobile (multi-surah) */
+  .saas-range-box.wird-journey-box:not(.single-surah-box) {
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
@@ -1852,6 +1862,47 @@
     margin: 0.45rem 0 0.65rem !important;
     gap: 0.45rem !important;
     border-radius: 10px;
+  }
+
+  /* Preserve stacked vertical layout for Single-Surah cards so Ayah pills never crush */
+  .saas-range-box.wird-journey-box.single-surah-box {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    padding: 0.65rem 0.75rem !important;
+    margin: 0.45rem 0 0.65rem !important;
+    gap: 0.5rem !important;
+    border-radius: 10px;
+  }
+
+  .single-surah-box .single-surah-hero-row {
+    width: 100%;
+  }
+
+  .single-surah-box .single-ayahs-flow-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
+    gap: 0.4rem !important;
+    width: 100% !important;
+  }
+
+  .single-surah-box .single-flow-node {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 0.28rem !important;
+    padding: 0.36rem 0.5rem !important;
+  }
+
+  .single-surah-box .range-ayah-val {
+    font-size: 0.78rem !important;
+    word-break: keep-all !important;
+    overflow-wrap: break-word !important;
   }
 
   .saas-range-point {

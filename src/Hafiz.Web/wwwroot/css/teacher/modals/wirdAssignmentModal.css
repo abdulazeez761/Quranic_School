@@ -2,8 +2,6 @@
    Wird Assignment Modal & Drawer Styles (Hafiz Platform)
    Optimized for high-performance mobile drawer opening
    ========================================================================== */
-@import url('../shared.css');
-@import url('../drawer.css');
 
 /* iOS-style switch for Wird activation */
 .switch {

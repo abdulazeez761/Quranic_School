@@ -857,6 +857,29 @@ body.hafiz-teacher .sanad-saas-card .saas-type-pill {
   border-color: var(--ht-brass-border);
 }
 
+@media (max-width: 768px) {
+  body.hafiz-teacher .wird-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    width: 100%;
+  }
+
+  body.hafiz-teacher .wird-stat-chip {
+    width: auto;
+    max-width: 100%;
+    flex: 0 1 auto;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+
+  body.hafiz-teacher .saas-range-box.wird-journey-box.single-surah-box {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+}
+
 /* ── 6. Sanad & Ijazah Portal (Sanad/Index) ─────────────────────────────── */
 body.hafiz-teacher .teacher-container {
   padding: 0;
@@ -1292,6 +1315,8 @@ body.hafiz-teacher .modal-overlay,
 body.hafiz-teacher .routine-modal-backdrop,
 body.hafiz-teacher .matn-modal-overlay {
   background: rgba(13, 25, 19, 0.54) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 body.hafiz-teacher .drawer-panel,

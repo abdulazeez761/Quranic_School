@@ -12,6 +12,7 @@ window.classStudents = window.classStudents || [];
 window.selectedStudentIndex = window.selectedStudentIndex || 0;
 window.currentFilterTab = window.currentFilterTab || 'all';
 window.studentContextCache = window.studentContextCache || {};
+window._studentContextInFlight = window._studentContextInFlight || {};
 
 // Wird Type Definitions matching backend enums
 window.WIRD_TYPE_CONFIG = window.WIRD_TYPE_CONFIG || {
@@ -181,18 +182,33 @@ async function ensureStudentContextLoaded(student, forceRefresh = false) {
         return;
     }
 
-    try {
-        const contextBaseUrl = window.WIRD_DRAWER_ENDPOINTS?.context ?? '/Teacher/Student/GetStudentWirdContext';
-        const res = await fetch(`${contextBaseUrl}?studentId=${encodeURIComponent(student.id)}`);
-        const json = await res.json();
-
-        if (json?.success) {
-            window.studentContextCache[student.id] = json;
-            applyContextToStudentState(student, json);
+    if (!forceRefresh && window._studentContextInFlight[student.id]) {
+        await window._studentContextInFlight[student.id];
+        if (!student.isContextLoaded && window.studentContextCache[student.id]) {
+            applyContextToStudentState(student, window.studentContextCache[student.id]);
         }
-    } catch (e) {
-        console.error('Error fetching student wird context from database:', e);
+        return;
     }
+
+    const fetchPromise = (async () => {
+        try {
+            const contextBaseUrl = window.WIRD_DRAWER_ENDPOINTS?.context ?? '/Teacher/Student/GetStudentWirdContext';
+            const res = await fetch(`${contextBaseUrl}?studentId=${encodeURIComponent(student.id)}`);
+            const json = await res.json();
+
+            if (json?.success) {
+                window.studentContextCache[student.id] = json;
+                applyContextToStudentState(student, json);
+            }
+        } catch (e) {
+            console.error('Error fetching student wird context from database:', e);
+        } finally {
+            delete window._studentContextInFlight[student.id];
+        }
+    })();
+
+    window._studentContextInFlight[student.id] = fetchPromise;
+    await fetchPromise;
 }
 
 /**

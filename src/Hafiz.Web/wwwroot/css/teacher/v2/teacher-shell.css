@@ -379,16 +379,14 @@ body.hafiz-teacher.t-sidebar-collapsed .t-workspace {
   width: calc(100% - var(--ht-sidebar-collapsed-w));
 }
 
-/* ── Sticky Translucent Alabaster Topbar ────────────────────────────────── */
+/* ── Sticky Warm Alabaster Topbar ───────────────────────────────────────── */
 body.hafiz-teacher .t-topbar {
   position: sticky;
   top: 0;
   z-index: 1020;
   height: var(--ht-topbar-h);
   min-height: var(--ht-topbar-h);
-  background: rgba(250, 249, 246, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: #FAF9F6;
   border-bottom: 1px solid var(--ht-border);
   display: flex;
   align-items: center;
@@ -648,9 +646,7 @@ body.hafiz-teacher .mobile-bottom-nav {
   bottom: 0;
   left: 0;
   right: 0;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: #FFFFFF;
   border-top: 1px solid var(--ht-border);
   padding: 6px 6px max(8px, env(safe-area-inset-bottom, 8px));
   z-index: 1030;

@@ -113,7 +113,10 @@ function renderStudentWirdsFields(student) {
       }
     }
 
-    // 4. Quran Surah & Ayah Range (Dirty Check + From->To Surah Filtering)
+    // 4. Quran Surah & Ayah Range (Lazy Populate + Dirty Check + From->To Surah Filtering)
+    if (el.fromSurah && typeof ensureSurahSelectPopulated === 'function') {
+      ensureSurahSelectPopulated(el.fromSurah);
+    }
     const targetFromSurah = wird.fromSurah ? String(wird.fromSurah) : '';
     if (el.fromSurah && el.fromSurah.value !== targetFromSurah) {
       el.fromSurah.value = targetFromSurah;

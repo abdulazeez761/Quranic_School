@@ -1,14 +1,11 @@
 /* ==========================================================================
    Hafiz Platform - Edit Wird Modal Modern Styles
    ========================================================================== */
-@import url('../shared.css');
 
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba(15, 23, 42, 0.58);
   display: flex;
   align-items: center;
   justify-content: center;

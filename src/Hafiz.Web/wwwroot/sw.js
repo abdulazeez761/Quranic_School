@@ -1,5 +1,5 @@
 // Service Worker for Hifz PWA
-const CACHE_VERSION = '4.0.6';
+const CACHE_VERSION = '4.0.7';
 const CACHE_NAME = `hifz-v${CACHE_VERSION}`;
 const LAST_CACHE_VERSION_UPDATED_DATE = '2026-12-31'; //? just for info, not used in code
 // Assets to cache immediately on install

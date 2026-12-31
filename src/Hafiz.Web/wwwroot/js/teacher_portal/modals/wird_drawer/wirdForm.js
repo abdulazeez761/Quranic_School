@@ -8,15 +8,29 @@
  * ============================================================================
  */
 
-// Cached master list of Surah options ({ value, text }) captured once from DOM
+// Cached master list of Surah options ({ value, text }) captured once from template/DOM
 window.__hafizMasterSurahOptions = window.__hafizMasterSurahOptions || null;
+window.__hafizMasterSurahOptionsHtml = window.__hafizMasterSurahOptionsHtml || null;
 
 function getMasterSurahOptions(sourceSelect) {
     if (Array.isArray(window.__hafizMasterSurahOptions) && window.__hafizMasterSurahOptions.length > 0) {
         return window.__hafizMasterSurahOptions;
     }
 
-    const refSelect = sourceSelect || document.querySelector('#drawerPanel select.surah-select');
+    // 1. Prefer the single shared <template id="hafizSurahOptionsTemplate"> (zero duplicate DOM nodes)
+    const tpl = document.getElementById('hafizSurahOptionsTemplate');
+    if (tpl && tpl.content && tpl.content.children && tpl.content.children.length > 0) {
+        window.__hafizMasterSurahOptions = Array.from(tpl.content.children).map(opt => ({
+            value: opt.value ?? opt.getAttribute('value') ?? '',
+            text: opt.textContent
+        }));
+        return window.__hafizMasterSurahOptions;
+    }
+
+    // 2. Fallback to any pre-populated select (e.g. Sanad drawer or test harness)
+    const refSelect = (sourceSelect && sourceSelect.options && sourceSelect.options.length > 0)
+        ? sourceSelect
+        : document.querySelector('#drawerPanel select.surah-select');
     if (refSelect && refSelect.options && refSelect.options.length > 0) {
         window.__hafizMasterSurahOptions = Array.from(refSelect.options).map(opt => ({
             value: opt.value,
@@ -25,7 +39,7 @@ function getMasterSurahOptions(sourceSelect) {
         return window.__hafizMasterSurahOptions;
     }
 
-    // Fallback from QURAN_SURAHS if available
+    // 3. Fallback from QURAN_SURAHS if available
     if (typeof QURAN_SURAHS !== 'undefined' && Array.isArray(QURAN_SURAHS)) {
         const isAr = (document.documentElement.dir || 'rtl').toLowerCase() === 'rtl';
         window.__hafizMasterSurahOptions = [
@@ -39,10 +53,39 @@ function getMasterSurahOptions(sourceSelect) {
 }
 
 /**
+ * Lazily populates an empty Surah <select> once from the shared <template> (native cloneNode).
+ */
+function ensureSurahSelectPopulated(selectEl) {
+    if (!selectEl || (selectEl.options && selectEl.options.length > 0)) return;
+
+    const tpl = document.getElementById('hafizSurahOptionsTemplate');
+    if (tpl && tpl.content && tpl.content.children && tpl.content.children.length > 0) {
+        selectEl.appendChild(tpl.content.cloneNode(true));
+        return;
+    }
+
+    const masterOptions = getMasterSurahOptions();
+    if (!masterOptions.length) return;
+
+    const frag = document.createDocumentFragment();
+    masterOptions.forEach(opt => {
+        const optionEl = document.createElement('option');
+        optionEl.value = opt.value;
+        optionEl.textContent = opt.text;
+        frag.appendChild(optionEl);
+    });
+    selectEl.appendChild(frag);
+}
+window.ensureSurahSelectPopulated = ensureSurahSelectPopulated;
+
+/**
  * Filters `toSelect` options so that when a `fromSurah` is selected,
  * `toSelect` ONLY lists surahs starting from `fromSurah` up to Surah 114.
  * If the currently selected `toSurah` is before `fromSurah`, it automatically
  * moves to `fromSurah`.
+ *
+ * Uses a `data-filtered-from` cache attribute to avoid redundant DOM rebuilds
+ * when opening the drawer or re-rendering unchanged ranges.
  *
  * @param {HTMLSelectElement} fromSelect
  * @param {HTMLSelectElement} toSelect
@@ -52,24 +95,21 @@ function getMasterSurahOptions(sourceSelect) {
 function filterToSurahOptions(fromSelect, toSelect, preferredToValue) {
     if (!fromSelect || !toSelect) return '';
 
+    if (!fromSelect.options || fromSelect.options.length === 0) {
+        ensureSurahSelectPopulated(fromSelect);
+    }
+
     const masterOptions = getMasterSurahOptions(fromSelect);
     if (!masterOptions.length) return toSelect.value || '';
 
     const fromNum = parseInt(fromSelect.value, 10);
     const hasFrom = !isNaN(fromNum) && fromNum > 0;
+    const filterKey = hasFrom ? String(fromNum) : 'all';
 
     const currentToRaw = (preferredToValue !== undefined && preferredToValue !== null)
         ? String(preferredToValue)
         : toSelect.value;
     const currentToNum = parseInt(currentToRaw, 10);
-
-    // Filter options: when fromSurah is selected, show ONLY surahs >= fromNum (starting from fromNum to 114)
-    const allowedOptions = hasFrom
-        ? masterOptions.filter(opt => {
-            const n = parseInt(opt.value, 10);
-            return !isNaN(n) && n >= fromNum;
-        })
-        : masterOptions;
 
     // Determine target selected value
     let nextValue = '';
@@ -83,21 +123,42 @@ function filterToSurahOptions(fromSelect, toSelect, preferredToValue) {
         nextValue = (!isNaN(currentToNum) && currentToNum > 0) ? String(currentToNum) : '';
     }
 
-    // Check if DOM options actually need rebuilding (avoids unnecessary reflows)
-    const needsRebuild =
-        toSelect.options.length !== allowedOptions.length ||
-        (allowedOptions.length > 0 && toSelect.options[0]?.value !== allowedOptions[0].value);
+    // Fast path: if options are already built for this exact `fromNum`, skip DOM rebuild completely
+    const alreadyFiltered =
+        toSelect.options &&
+        toSelect.options.length > 0 &&
+        toSelect.dataset &&
+        toSelect.dataset.filteredFrom === filterKey;
 
-    if (needsRebuild) {
-        const frag = document.createDocumentFragment();
-        allowedOptions.forEach(opt => {
-            const optionEl = document.createElement('option');
-            optionEl.value = opt.value;
-            optionEl.textContent = opt.text;
-            frag.appendChild(optionEl);
-        });
-        toSelect.innerHTML = '';
-        toSelect.appendChild(frag);
+    if (!alreadyFiltered) {
+        // Filter options: when fromSurah is selected, show ONLY surahs >= fromNum (starting from fromNum to 114)
+        const allowedOptions = hasFrom
+            ? masterOptions.filter(opt => {
+                const n = parseInt(opt.value, 10);
+                return !isNaN(n) && n >= fromNum;
+            })
+            : masterOptions;
+
+        const needsRebuild =
+            !toSelect.options ||
+            toSelect.options.length !== allowedOptions.length ||
+            (allowedOptions.length > 0 && toSelect.options[0]?.value !== allowedOptions[0].value);
+
+        if (needsRebuild) {
+            const frag = document.createDocumentFragment();
+            allowedOptions.forEach(opt => {
+                const optionEl = document.createElement('option');
+                optionEl.value = opt.value;
+                optionEl.textContent = opt.text;
+                frag.appendChild(optionEl);
+            });
+            toSelect.textContent = '';
+            toSelect.appendChild(frag);
+        }
+
+        if (toSelect.dataset) {
+            toSelect.dataset.filteredFrom = filterKey;
+        }
     }
 
     if (toSelect.value !== nextValue) {
@@ -460,9 +521,12 @@ function renderExtraWirdRanges(typeKey, wird) {
         { val: 2, label: '2' }
     ];
 
-    const surahOptionsHtml = masterOptions
-        .map(o => `<option value="${o.value}">${o.text}</option>`)
-        .join('');
+    if (!window.__hafizMasterSurahOptionsHtml) {
+        window.__hafizMasterSurahOptionsHtml = masterOptions
+            .map(o => `<option value="${o.value}">${o.text}</option>`)
+            .join('');
+    }
+    const surahOptionsHtml = window.__hafizMasterSurahOptionsHtml;
 
     container.innerHTML = extras.map((range, idx) => {
         const displayNum = idx + 2;

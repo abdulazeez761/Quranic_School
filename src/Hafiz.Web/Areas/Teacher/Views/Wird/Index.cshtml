@@ -574,23 +574,25 @@ StringComparison.OrdinalIgnoreCase);
     </script>
 
     @section scripts {
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <script src="~/js/teacher_portal/wirds.js" asp-append-version="true"></script>
         <script src="~/js/teacher_portal/wirdFIlter.js" asp-append-version="true"></script>
         <script src="~/js/wird/wirdDeletionConfirm.js" asp-append-version="true"></script>
         <script src="~/js/wird/updateStatusCard.js" asp-append-version="true"></script>
     }
 
-    <!-- Include the modals -->
+    <!-- Include only the modals needed for this class workflow -->
     @if (isSanadClass)
     {
         @await Html.PartialAsync("_AssignSanadDrawer")
         @await Html.PartialAsync("_StudentRoutinePlanModal")
     }
+    else if (isMatnClass)
+    {
+        @await Html.PartialAsync("_EditMatnModal")
+        @await Html.PartialAsync("_AssignMatnModal")
+    }
     else
     {
         @await Html.PartialAsync("_EditWirdModal", new WirdAssignment())
-        @await Html.PartialAsync("_EditMatnModal")
-        @await Html.PartialAsync("_AssignMatnModal")
         @await Html.PartialAsync("_AssignWirdModal", new WirdAssignment())
     }

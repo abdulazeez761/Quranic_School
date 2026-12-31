@@ -13,6 +13,11 @@ StringComparison.OrdinalIgnoreCase);
 <link rel="stylesheet" href="~/css/teacher/drawer.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/teacher/modals/wirdAssignmentModal.css" asp-append-version="true" />
 
+<!-- Shared Surah Options Template (rendered once instead of 8x = 920 DOM nodes) -->
+<template id="hafizSurahOptionsTemplate">
+    @await Html.PartialAsync("_SurahOptions")
+</template>
+
 <!-- Backdrop overlay for Drawer & Mobile Bottom Sheet -->
 <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeWirdDrawer()"></div>
 
@@ -154,9 +159,7 @@ StringComparison.OrdinalIgnoreCase);
                                 <label class="compact-label">من سورة وآية:</label>
                                 <div style="display: flex; gap: 6px;">
                                     <select class="form-control surah-select" id="fromSurah-memorization"
-                                            onchange="onFromSurahChanged('memorization', this.value)">
-                                        @await Html.PartialAsync("_SurahOptions")
-                                    </select>
+                                            onchange="onFromSurahChanged('memorization', this.value)"></select>
                                     <input type="text" class="form-control ayah-input" id="fromAyah-memorization"
                                            placeholder="الآية" value="">
                                 </div>
@@ -165,9 +168,7 @@ StringComparison.OrdinalIgnoreCase);
                                 <label class="compact-label">إلى سورة وآية:</label>
                                 <div style="display: flex; gap: 6px;">
                                     <select class="form-control surah-select" id="toSurah-memorization"
-                                            onchange="onToSurahChanged('memorization', this.value)">
-                                        @await Html.PartialAsync("_SurahOptions")
-                                    </select>
+                                            onchange="onToSurahChanged('memorization', this.value)"></select>
                                     <input type="number" class="form-control ayah-input" id="toAyah-memorization"
                                            placeholder="الآية" value="">
                                 </div>
@@ -306,9 +307,7 @@ StringComparison.OrdinalIgnoreCase);
                                     <label class="compact-label">من سورة وآية:</label>
                                     <div style="display: flex; gap: 6px;">
                                         <select class="form-control surah-select" id="fromSurah-recentRevision"
-                                                onchange="onFromSurahChanged('recentRevision', this.value)">
-                                            @await Html.PartialAsync("_SurahOptions")
-                                        </select>
+                                                onchange="onFromSurahChanged('recentRevision', this.value)"></select>
                                         <input type="text" class="form-control ayah-input" id="fromAyah-recentRevision"
                                                placeholder="الآية" value="">
                                     </div>
@@ -317,9 +316,7 @@ StringComparison.OrdinalIgnoreCase);
                                     <label class="compact-label">إلى سورة وآية:</label>
                                     <div style="display: flex; gap: 6px;">
                                         <select class="form-control surah-select" id="toSurah-recentRevision"
-                                                onchange="onToSurahChanged('recentRevision', this.value)">
-                                            @await Html.PartialAsync("_SurahOptions")
-                                        </select>
+                                                onchange="onToSurahChanged('recentRevision', this.value)"></select>
                                         <input type="number" class="form-control ayah-input" id="toAyah-recentRevision"
                                                placeholder="الآية" value="">
                                     </div>
@@ -458,9 +455,7 @@ StringComparison.OrdinalIgnoreCase);
                                         <label class="compact-label">من سورة وآية:</label>
                                         <div style="display: flex; gap: 6px;">
                                             <select class="form-control surah-select" id="fromSurah-oldRevision"
-                                                    onchange="onFromSurahChanged('oldRevision', this.value)">
-                                                @await Html.PartialAsync("_SurahOptions")
-                                            </select>
+                                                    onchange="onFromSurahChanged('oldRevision', this.value)"></select>
                                             <input type="text" class="form-control ayah-input" id="fromAyah-oldRevision"
                                                    placeholder="الآية" value="">
                                         </div>
@@ -469,9 +464,7 @@ StringComparison.OrdinalIgnoreCase);
                                         <label class="compact-label">إلى سورة وآية:</label>
                                         <div style="display: flex; gap: 6px;">
                                             <select class="form-control surah-select" id="toSurah-oldRevision"
-                                                    onchange="onToSurahChanged('oldRevision', this.value)">
-                                                @await Html.PartialAsync("_SurahOptions")
-                                            </select>
+                                                    onchange="onToSurahChanged('oldRevision', this.value)"></select>
                                             <input type="number" class="form-control ayah-input" id="toAyah-oldRevision"
                                                    placeholder="الآية" value="">
                                         </div>
@@ -609,9 +602,7 @@ StringComparison.OrdinalIgnoreCase);
                                             <label class="compact-label">من سورة وآية:</label>
                                             <div style="display: flex; gap: 6px;">
                                                 <select class="form-control surah-select" id="fromSurah-recitation"
-                                                        onchange="onFromSurahChanged('recitation', this.value)">
-                                                    @await Html.PartialAsync("_SurahOptions")
-                                                </select>
+                                                        onchange="onFromSurahChanged('recitation', this.value)"></select>
                                                 <input type="text" class="form-control ayah-input" id="fromAyah-recitation"
                                                        placeholder="الآية" value="">
                                             </div>
@@ -620,9 +611,7 @@ StringComparison.OrdinalIgnoreCase);
                                             <label class="compact-label">إلى سورة وآية:</label>
                                             <div style="display: flex; gap: 6px;">
                                                 <select class="form-control surah-select" id="toSurah-recitation"
-                                                        onchange="onToSurahChanged('recitation', this.value)">
-                                                    @await Html.PartialAsync("_SurahOptions")
-                                                </select>
+                                                        onchange="onToSurahChanged('recitation', this.value)"></select>
                                                 <input type="number" class="form-control ayah-input" id="toAyah-recitation"
                                                        placeholder="الآية" value="">
                                             </div>
@@ -734,8 +723,7 @@ StringComparison.OrdinalIgnoreCase);
                         <!-- Toast Container for instant notifications -->
                         <div class="drawer-toast-container toast-container" id="drawerToastContainer"></div>
 
-                        <!-- SweetAlert & Modular Scripts -->
-                        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                        <!-- Modular Scripts -->
                         <script src="~/js/teacher_portal/quranData.js" asp-append-version="true"></script>
                         <script src="~/js/teacher_portal/modals/wird_drawer/wirdState.js" asp-append-version="true"></script>
                         <script src="~/js/teacher_portal/modals/wird_drawer/wirdForm.js" asp-append-version="true"></script>

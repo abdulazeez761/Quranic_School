@@ -29,6 +29,25 @@ function openWirdDrawer() {
     renderDrawerStudentHeader(student, window.selectedStudentIndex);
   }
 
+  // Kick off database context fetch IMMEDIATELY in parallel with the opening animation
+  // (deduplicated via window._studentContextInFlight so zero duplicate HTTP calls occur)
+  if (
+    student &&
+    !student.isContextLoaded &&
+    typeof ensureStudentContextLoaded === 'function'
+  ) {
+    ensureStudentContextLoaded(student)
+      .then(() => {
+        if (
+          window.classStudents?.[window.selectedStudentIndex]?.id === student.id &&
+          typeof renderStudentWirdsFields === 'function'
+        ) {
+          renderStudentWirdsFields(student);
+        }
+      })
+      .catch((err) => console.warn('Background context load error:', err));
+  }
+
   if (isAlreadyOpen) {
     // If drawer is already open, load student fields directly without animation delay
     loadStudentIntoDrawer(window.selectedStudentIndex);
@@ -39,18 +58,17 @@ function openWirdDrawer() {
   drawer.style.visibility = 'visible';
   backdrop.style.visibility = 'visible';
 
-  // Decouple CSS transform animation from heavy DOM rendering
+  // Trigger GPU-composited slide/scale animation on the first frame,
+  // then populate fields right after so the first frame never drops
   requestAnimationFrame(() => {
     drawer.classList.add('is-open', 'active', 'mobile-open');
     backdrop.classList.add('is-open', 'active');
     document.body.style.overflow = 'hidden';
-  });
 
-  // Defer heavy card fields rendering and network fetch until opening animation finishes (~200ms)
-  // This guarantees 60fps smooth animation with 0 frame drops
-  setTimeout(() => {
-    loadStudentIntoDrawer(window.selectedStudentIndex);
-  }, 200);
+    requestAnimationFrame(() => {
+      loadStudentIntoDrawer(window.selectedStudentIndex);
+    });
+  });
 }
 
 function closeWirdDrawer() {

@@ -39,8 +39,6 @@ SanadSessionDto>();
     <link rel="stylesheet" href="~/css/teacher/sanad.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/teacher/modals/editWirdModal.css" asp-append-version="true" />
 }
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 @Html.AntiForgeryToken()
 
 <div class="students-page">
@@ -963,10 +961,13 @@ SanadSessionDto>();
                 @await Html.PartialAsync("_StartTrackModal")
                 @await Html.PartialAsync("_GrantSanadModal")
             }
+            else if (isMatnClass)
+            {
+                @await Html.PartialAsync("_AssignMatnModal")
+            }
             else
             {
                 @await Html.PartialAsync("_AssignWirdModal", new WirdAssignment())
-                @await Html.PartialAsync("_AssignMatnModal")
             }
             @await Html.PartialAsync("_TrackHistoryModal")
             @await Html.PartialAsync("_StudentRoutinePlanModal")
