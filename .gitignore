@@ -388,6 +388,7 @@ usersecrets.json
 **/Uploads/
 ExcelUploads/
 **/App_Data/DataProtectionKeys/
+**/App_Data/contact-inquiries.jsonl
 
 # ── OS generated files ─────────────────────────────────────────────────────
 .DS_Store
