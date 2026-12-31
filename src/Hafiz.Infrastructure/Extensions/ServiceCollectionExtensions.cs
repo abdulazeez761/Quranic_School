@@ -65,6 +65,7 @@ namespace Hafiz.Infrastructure.Extensions
             services.AddScoped<IPasswordHasher, PasswordHasher>();
             services.AddScoped<IMeetingService, MeetingService>();
             services.AddScoped<IDashboardService, DashboardService>();
+            services.AddScoped<IPlatformStatsService, PlatformStatsService>();
             services.AddScoped<IGoogleDriveUploader, GoogleDriveUploader>();
             services.AddScoped<IBackupService, BackupService>();
             services.AddScoped<IQRCodeService, QRCodeService>();
