@@ -1,0 +1,141 @@
+@model Hafiz.Application.DTO.Points.PublicLeaderboardDto
+@{
+    Layout = null;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+}
+<!DOCTYPE html>
+<html lang="@(isArabic ? "ar" : "en")" dir="@(isArabic ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(isArabic ? "لوحة الصدارة" : "Leaderboard") - @Model.InstituteName</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/points/points-system.css" asp-append-version="true" />
+    <style>
+        body {
+            margin: 0;
+            padding: 28px 16px 48px;
+            background: #FAF9F6;
+            color: #141D18;
+            font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+        .pub-hero {
+            background: linear-gradient(135deg, #1B5E42 0%, #113828 100%);
+            color: #FFFFFF;
+            border-radius: 18px;
+            padding: 28px 24px;
+            margin-bottom: 24px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(17, 56, 40, 0.18);
+        }
+        .pub-hero h1 { margin: 8px 0 6px; font-size: 1.75rem; font-weight: 800; }
+        .pub-hero-eyebrow {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255,255,255,0.14); color: #F5D084;
+            padding: 4px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+        }
+        .pub-hero-sub { opacity: 0.85; font-size: 0.92rem; margin: 0; }
+        .pub-footer { text-align: center; margin-top: 28px; color: #6C7A72; font-size: 0.82rem; }
+    </style>
+</head>
+<body>
+    <div class="pts-page" style="max-width: 960px;">
+        <header class="pub-hero">
+            <span class="pub-hero-eyebrow">
+                <i class='bx bx-trophy'></i>
+                <span>@(isArabic ? "لوحة الصدارة التنافسية" : "Competition Leaderboard")</span>
+            </span>
+            <h1>@Model.InstituteName</h1>
+            <p class="pub-hero-sub">
+                @Model.SeasonName · @Model.SeasonStartDateUtc.ToString("yyyy-MM-dd") ← @Model.SeasonEndDateUtc.ToString("yyyy-MM-dd")
+            </p>
+        </header>
+
+        @if (Model.Entries.Count >= 3)
+        {
+            <div class="pts-podium">
+                @for (int i = 0; i < 3; i++)
+                {
+                    var top = Model.Entries[i];
+                    int r = i + 1;
+                    <div class="pts-podium-card pts-podium-card--@r">
+                        <div class="pts-rank-medal pts-rank-medal--@r">@r</div>
+                        <div class="pts-podium-name">@top.DisplayName</div>
+                        <div class="pts-podium-score">@top.SeasonPoints.ToString("0.##")</div>
+                        <div style="color:#6C7A72; font-size:0.8rem;">
+                            @(isArabic ? "نقطة" : "pts")
+                            @if (Model.ShowAchievements && top.AchievementsCount > 0)
+                            {
+                                <span> · <i class='bx bxs-award' style="color:#9A7026;"></i> @top.AchievementsCount</span>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+        <div class="pts-panel">
+            <div class="pts-panel-header">
+                <h2 class="pts-panel-title"><i class='bx bx-medal'></i> @(isArabic ? "قائمة المتصدرين" : "Top Students")</h2>
+            </div>
+            <div class="pts-panel-body" style="padding:0;">
+                @if (Model.Entries.Any())
+                {
+                    <div class="pts-table-wrap">
+                        <table class="pts-table">
+                            <thead>
+                                <tr>
+                                    <th>@(isArabic ? "المركز" : "Rank")</th>
+                                    <th>@(isArabic ? "الطالب" : "Student")</th>
+                                    @if (Model.ShowAchievements)
+                                    {
+                                        <th>@(isArabic ? "الإنجازات" : "Achievements")</th>
+                                    }
+                                    <th>@(isArabic ? "نقاط الموسم" : "Season Points")</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var row in Model.Entries)
+                                {
+                                    <tr>
+                                        <td><span class="pts-badge @(row.Rank <= 3 ? "pts-badge--brass" : "pts-badge--muted")">#@row.Rank</span></td>
+                                        <td><strong>@row.DisplayName</strong></td>
+                                        @if (Model.ShowAchievements)
+                                        {
+                                            <td>
+                                                @if (row.AchievementsCount > 0)
+                                                {
+                                                    <span class="pts-badge pts-badge--brass"><i class='bx bxs-award'></i> @row.AchievementsCount</span>
+                                                }
+                                                else
+                                                {
+                                                    <span style="color:#95A19A;">-</span>
+                                                }
+                                            </td>
+                                        }
+                                        <td><span class="pts-delta-pos" style="font-size:1.05rem;">@row.SeasonPoints.ToString("0.##")</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="pts-empty">
+                        <i class='bx bx-trophy'></i>
+                        <p>@(isArabic ? "لا توجد نقاط مسجلة في هذا الموسم بعد." : "No points recorded for this season yet.")</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <footer class="pub-footer">
+            @(isArabic ? "منصة حافظ لإدارة مراكز تحفيظ القرآن الكريم — عرض عام للقراءة فقط" : "Hafiz Quranic School Platform — Public Read-Only Leaderboard")
+        </footer>
+    </div>
+</body>
+</html>

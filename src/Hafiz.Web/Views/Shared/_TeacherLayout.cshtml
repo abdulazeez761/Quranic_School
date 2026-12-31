@@ -161,6 +161,13 @@
                             <span class="t-nav-label">@Localizer["Meetings"]</span>
                         </a>
                     </li>
+                    <li class="@(string.Equals(currentController, "Leaderboard", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                        <a asp-area="" asp-controller="Leaderboard" asp-action="Index"
+                           title="@(isArabic ? "لوحة الصدارة" : "Leaderboard")">
+                            <i class='bx bx-trophy' aria-hidden="true"></i>
+                            <span class="t-nav-label">@(isArabic ? "لوحة الصدارة" : "Leaderboard")</span>
+                        </a>
+                    </li>
                 </ul>
             </nav>
 

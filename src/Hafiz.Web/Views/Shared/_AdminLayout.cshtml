@@ -215,6 +215,44 @@
 
                     @if (User.IsInRole("Admin"))
                     {
+                        <!-- Points, Rewards & Leaderboard -->
+                        <li class="sidebar-nav-group-title">@(isArabic ? "النقاط والمكافآت" : "Points & Rewards")</li>
+                        <li class="@IsActive("Points", "Index", "Admin")">
+                            <a asp-area="Admin" asp-controller="Points" asp-action="Index"
+                               title="@(isArabic ? "لوحة النقاط" : "Points Dashboard")">
+                                <i class='bx bx-trophy' aria-hidden="true"></i>
+                                <span class="sidebar-nav-label">@(isArabic ? "لوحة النقاط" : "Points Dashboard")</span>
+                            </a>
+                        </li>
+                        <li class="@IsActive("PointsSettings", "Index", "Admin")">
+                            <a asp-area="Admin" asp-controller="PointsSettings" asp-action="Index"
+                               title="@(isArabic ? "قواعد وإعدادات النقاط" : "Points Rules & Settings")">
+                                <i class='bx bx-slider-alt' aria-hidden="true"></i>
+                                <span class="sidebar-nav-label">@(isArabic ? "قواعد النقاط" : "Points Rules")</span>
+                            </a>
+                        </li>
+                        <li class="@IsActive("PointsSeasons", "Index", "Admin")">
+                            <a asp-area="Admin" asp-controller="PointsSeasons" asp-action="Index"
+                               title="@(isArabic ? "المواسم والصدارة" : "Seasons & Leaderboard")">
+                                <i class='bx bx-calendar-star' aria-hidden="true"></i>
+                                <span class="sidebar-nav-label">@(isArabic ? "المواسم والصدارة" : "Seasons & Board")</span>
+                            </a>
+                        </li>
+                        <li class="@IsActive("Rewards", "Index", "Admin")">
+                            <a asp-area="Admin" asp-controller="Rewards" asp-action="Index"
+                               title="@(isArabic ? "كتالوج المكافآت" : "Rewards Catalog")">
+                                <i class='bx bx-gift' aria-hidden="true"></i>
+                                <span class="sidebar-nav-label">@(isArabic ? "المكافآت" : "Rewards")</span>
+                            </a>
+                        </li>
+                        <li class="@IsActive("Redemptions", "Index", "Admin")">
+                            <a asp-area="Admin" asp-controller="Redemptions" asp-action="Index"
+                               title="@(isArabic ? "طلبات الاستبدال" : "Redemptions")">
+                                <i class='bx bx-receipt' aria-hidden="true"></i>
+                                <span class="sidebar-nav-label">@(isArabic ? "طلبات الاستبدال" : "Redemptions")</span>
+                            </a>
+                        </li>
+
                         <!-- Institute Settings -->
                         <li class="sidebar-nav-group-title">@(isArabic ? "النظام" : "System")</li>
                         <li class="@IsActive("Settings", "Index", "Admin")">

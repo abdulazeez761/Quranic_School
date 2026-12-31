@@ -27,6 +27,8 @@
     var isWirdActive = string.Equals(currentController, "Wird", StringComparison.OrdinalIgnoreCase);
     var isAttendanceActive = string.Equals(currentController, "Attendance", StringComparison.OrdinalIgnoreCase);
     var isMeetingActive = string.Equals(currentController, "Meeting", StringComparison.OrdinalIgnoreCase);
+    var isPointsActive = string.Equals(currentController, "Points", StringComparison.OrdinalIgnoreCase);
+    var isLeaderboardActive = string.Equals(currentController, "Leaderboard", StringComparison.OrdinalIgnoreCase);
     var isProfileActive = string.Equals(currentController, "Profile", StringComparison.OrdinalIgnoreCase);
 }
 <!DOCTYPE html>
@@ -142,6 +144,24 @@
                            aria-current="@(isMeetingActive ? "page" : null)">
                             <i class='bx bx-video' aria-hidden="true"></i>
                             <span class="p-nav-label">@Localizer["Meetings"]</span>
+                        </a>
+                    </li>
+
+                    <li class="p-nav-group-title">@(isArabic ? "التحفيز والمكافآت" : "Points & Rewards")</li>
+                    <li class="@(isPointsActive ? "active" : "")">
+                        <a asp-area="Student" asp-controller="Points" asp-action="Index"
+                           title="@(isArabic ? "نقاطي ومكافآتي" : "My Points & Rewards")"
+                           aria-current="@(isPointsActive ? "page" : null)">
+                            <i class='bx bx-trophy' aria-hidden="true"></i>
+                            <span class="p-nav-label">@(isArabic ? "نقاطي ومكافآتي" : "Points & Rewards")</span>
+                        </a>
+                    </li>
+                    <li class="@(isLeaderboardActive ? "active" : "")">
+                        <a asp-area="" asp-controller="Leaderboard" asp-action="Index"
+                           title="@(isArabic ? "لوحة الصدارة" : "Leaderboard")"
+                           aria-current="@(isLeaderboardActive ? "page" : null)">
+                            <i class='bx bx-medal' aria-hidden="true"></i>
+                            <span class="p-nav-label">@(isArabic ? "لوحة الصدارة" : "Leaderboard")</span>
                         </a>
                     </li>
 
