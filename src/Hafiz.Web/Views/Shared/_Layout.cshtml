@@ -13,7 +13,8 @@
 
     var rawTitle = ViewData["Title"]?.ToString();
     var brandName = Localizer["AppName"].Value;
-    var fullTitle = string.IsNullOrWhiteSpace(rawTitle) || string.Equals(rawTitle, brandName, StringComparison.OrdinalIgnoreCase)
+    var fullTitle = string.IsNullOrWhiteSpace(rawTitle) || string.Equals(rawTitle, brandName,
+StringComparison.OrdinalIgnoreCase)
         ? $"{brandName} — {Localizer["Education"].Value}"
         : $"{rawTitle} | {brandName}";
 
@@ -23,6 +24,7 @@
 }
 <!DOCTYPE html>
 <html lang="@cultureName" dir="@(isArabic ? "rtl" : "ltr")">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -38,14 +40,17 @@
     <link rel="manifest" href="/manifest.json" />
 
     <!-- Icons -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231B5E42'/><path fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M16 9.5C14.2 8.2 11.8 7.8 9 8.2v14.2c2.8-.4 5.2 0 7 1.3m0-14.2c1.8-1.3 4.2-1.7 7-1.3v14.2c-2.8-.4-5.2 0-7 1.3m0-14.2v14.2'/></svg>" />
+    <link rel="icon" type="image/svg+xml"
+          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231B5E42'/><path fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M16 9.5C14.2 8.2 11.8 7.8 9 8.2v14.2c2.8-.4 5.2 0 7 1.3m0-14.2c1.8-1.3 4.2-1.7 7-1.3v14.2c-2.8-.4-5.2 0-7 1.3m0-14.2v14.2'/></svg>" />
     <link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
 
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
 
     <!-- Core Stylesheets -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
@@ -54,6 +59,7 @@
     <link rel="stylesheet" href="~/css/pwa-install.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
+
 <body class="hafiz-public" dir="@(isArabic ? "rtl" : "ltr")">
     <a class="p-skip-link" href="#main-content">@Localizer["SkipToContent"]</a>
 
@@ -62,7 +68,8 @@
             <!-- Brand -->
             <a class="p-brand" asp-area="" asp-controller="Home" asp-action="Index">
                 <span class="p-brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                         stroke-linejoin="round">
                         <path d="M12 6.2C10.4 5 8.2 4.6 5.5 5v12.8c2.7-.4 4.9 0 6.5 1.2" />
                         <path d="M12 6.2c1.6-1.2 3.8-1.6 6.5-1.2v12.8c-2.7-.4-4.9 0-6.5 1.2" />
                         <path d="M12 6.2V19" />
@@ -78,8 +85,8 @@
             <nav aria-label="@(isArabic ? "التنقل الرئيسي" : "Main navigation")">
                 <ul class="p-nav">
                     <li>
-                        <a class="p-nav-link @(IsActive("Home", "Index") ? "is-active" : "")"
-                           asp-area="" asp-controller="Home" asp-action="Index">@Localizer["Home"]</a>
+                        <a class="p-nav-link @(IsActive("Home", "Index") ? "is-active" : "")" asp-area=""
+                           asp-controller="Home" asp-action="Index">@Localizer["Home"]</a>
                     </li>
                     <li>
                         <a class="p-nav-link" href="@Url.Action("Index", "Home")#features">@Localizer["Features"]</a>
@@ -91,8 +98,8 @@
                         <a class="p-nav-link" href="@Url.Action("Index", "Home")#roles">@Localizer["Roles"]</a>
                     </li>
                     <li>
-                        <a class="p-nav-link @(IsActive("Home", "Contact") ? "is-active" : "")"
-                           asp-area="" asp-controller="Home" asp-action="Contact">@Localizer["Contact"]</a>
+                        <a class="p-nav-link @(IsActive("Home", "Contact") ? "is-active" : "")" asp-area=""
+                           asp-controller="Home" asp-action="Contact">@Localizer["Contact"]</a>
                     </li>
                 </ul>
             </nav>
@@ -103,10 +110,12 @@
                     <input type="hidden" name="culture" value="@nextCulture" />
                     <input type="hidden" name="returnUrl" value="@returnUrl" />
                     <button type="submit" class="p-lang-toggle" aria-label="@Localizer["SwitchLanguageLabel"]">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="10" />
                             <path d="M2 12h20" />
-                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                            <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                         </svg>
                         <span>@nextLanguageLabel</span>
                     </button>
@@ -127,13 +136,10 @@
             </div>
 
             <!-- Mobile Drawer Toggle -->
-            <button type="button"
-                    class="p-menu-btn"
-                    data-mobile-menu-toggle
-                    aria-expanded="false"
-                    aria-controls="public-mobile-nav"
-                    aria-label="@Localizer["MenuLabel"]">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button type="button" class="p-menu-btn" data-mobile-menu-toggle aria-expanded="false"
+                    aria-controls="public-mobile-nav" aria-label="@Localizer["MenuLabel"]">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
                     <line x1="4" y1="7" x2="20" y2="7" />
                     <line x1="4" y1="12" x2="20" y2="12" />
                     <line x1="4" y1="17" x2="20" y2="17" />
@@ -146,8 +152,8 @@
     <div id="public-mobile-nav" class="p-mobile-nav" data-mobile-nav aria-hidden="true">
         <ul class="p-mobile-nav-list">
             <li>
-                <a class="p-nav-link @(IsActive("Home", "Index") ? "is-active" : "")"
-                   asp-area="" asp-controller="Home" asp-action="Index">@Localizer["Home"]</a>
+                <a class="p-nav-link @(IsActive("Home", "Index") ? "is-active" : "")" asp-area="" asp-controller="Home"
+                   asp-action="Index">@Localizer["Home"]</a>
             </li>
             <li>
                 <a class="p-nav-link" href="@Url.Action("Index", "Home")#features">@Localizer["Features"]</a>
@@ -159,8 +165,8 @@
                 <a class="p-nav-link" href="@Url.Action("Index", "Home")#roles">@Localizer["Roles"]</a>
             </li>
             <li>
-                <a class="p-nav-link @(IsActive("Home", "Contact") ? "is-active" : "")"
-                   asp-area="" asp-controller="Home" asp-action="Contact">@Localizer["Contact"]</a>
+                <a class="p-nav-link @(IsActive("Home", "Contact") ? "is-active" : "")" asp-area=""
+                   asp-controller="Home" asp-action="Contact">@Localizer["Contact"]</a>
             </li>
         </ul>
         <div class="p-mobile-nav-actions">
@@ -180,10 +186,12 @@
                 <input type="hidden" name="culture" value="@nextCulture" />
                 <input type="hidden" name="returnUrl" value="@returnUrl" />
                 <button type="submit" class="p-lang-toggle" aria-label="@Localizer["SwitchLanguageLabel"]">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="10" />
                         <path d="M2 12h20" />
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                     </svg>
                     <span>@(isArabic ? "Switch to English" : "التبديل إلى العربية")</span>
                 </button>
@@ -202,7 +210,8 @@
                     <div>
                         <a class="p-brand" asp-area="" asp-controller="Home" asp-action="Index">
                             <span class="p-brand-mark" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                                     stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M12 6.2C10.4 5 8.2 4.6 5.5 5v12.8c2.7-.4 4.9 0 6.5 1.2" />
                                     <path d="M12 6.2c1.6-1.2 3.8-1.6 6.5-1.2v12.8c-2.7-.4-4.9 0-6.5 1.2" />
                                     <path d="M12 6.2V19" />
@@ -238,19 +247,22 @@
                         <h3 class="p-footer-heading">@Localizer["FooterContactHeading"]</h3>
                         <ul class="p-footer-contact-list">
                             <li class="p-footer-contact-item">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <rect x="2" y="4" width="20" height="16" rx="2" />
                                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                                 </svg>
                                 <a href="mailto:abdulazizhariri@gmail.com" class="p-ltr">abdulazizhariri@gmail.com</a>
                             </li>
                             <li class="p-footer-contact-item">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
                                 </svg>
                                 <a href="tel:0797974475" class="p-ltr p-tabular">0797974475</a>
                             </li>
-                            <li class="p-footer-contact-item">
+                            @* <li class="p-footer-contact-item">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                                     <circle cx="12" cy="10" r="3" />
@@ -263,7 +275,7 @@
                                     <polyline points="12 6 12 12 16 14" />
                                 </svg>
                                 <span>@Localizer["WorkHoursValue"]</span>
-                            </li>
+                            </li> *@
                         </ul>
                     </div>
                 </div>
@@ -283,4 +295,5 @@
     <script src="~/js/public/public-ui.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
+
 </html>
