@@ -44,6 +44,16 @@ public class ApplicationDbContext : DbContext
     public DbSet<SanadEvaluation> SanadEvaluations { get; set; }
     public DbSet<StudentSanad> StudentSanads { get; set; }
 
+    // Points, Rewards & Leaderboard System
+    public DbSet<InstitutePointsSettings> InstitutePointsSettings { get; set; }
+    public DbSet<PointsRule> PointsRules { get; set; }
+    public DbSet<PointsSeason> PointsSeasons { get; set; }
+    public DbSet<StudentPointsTransaction> StudentPointsTransactions { get; set; }
+    public DbSet<StudentPointsBalance> StudentPointsBalances { get; set; }
+    public DbSet<StudentSeasonPoints> StudentSeasonPoints { get; set; }
+    public DbSet<Reward> Rewards { get; set; }
+    public DbSet<RewardRedemption> RewardRedemptions { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder); // to not ignore the base modelBuilder configurations
@@ -757,6 +767,9 @@ public class ApplicationDbContext : DbContext
                 .HasIndex(c => new { c.Status, c.CreatedAt })
                 .HasDatabaseName("IX_ContactMessages_Status_CreatedAt");
         });
+
+        // Apply modular EF Core IEntityTypeConfiguration classes (e.g., Points & Rewards)
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
     }
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

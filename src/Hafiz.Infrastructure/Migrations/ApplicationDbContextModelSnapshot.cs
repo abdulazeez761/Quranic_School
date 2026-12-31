@@ -393,6 +393,22 @@ namespace Hafiz.Migrations
                     b.ToTable("Institutes");
                 });
 
+            modelBuilder.Entity("Hafiz.Domain.Entities.InstitutePointsSettings", b =>
+                {
+                    b.Property<Guid>("InstituteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("UpdatedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("InstituteId");
+
+                    b.ToTable("InstitutePointsSettings");
+                });
+
             modelBuilder.Entity("Hafiz.Domain.Entities.InstituteSettings", b =>
                 {
                     b.Property<Guid>("InstituteId")
@@ -539,6 +555,167 @@ namespace Hafiz.Migrations
                     b.ToTable("MatnAssignments");
                 });
 
+            modelBuilder.Entity("Hafiz.Domain.Entities.PointsRule", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("ActivityType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CalculationUnit")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Category")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("CreatedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CustomActivityCode")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime?>("EffectiveFromUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("EffectiveToUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("InstituteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal?>("MaxPointsPerDay")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<decimal?>("MaxPointsPerSession")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<decimal?>("MinimumQuantity")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<decimal?>("MinimumScore")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<decimal>("PointsValue")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("RequiredQuality")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ThresholdPeriodDays")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TriggerTiming")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("UpdatedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstituteId", "ActivityType", "IsActive")
+                        .HasDatabaseName("IX_PointsRules_Institute_ActivityType_Active");
+
+                    b.HasIndex("InstituteId", "Category", "IsActive")
+                        .HasDatabaseName("IX_PointsRules_Institute_Category_Active");
+
+                    b.ToTable("PointsRules");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.PointsSeason", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("ClosedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("CreatedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("EndDateUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("InstituteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsAutoGenerated")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<DateTime>("StartDateUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstituteId", "Status")
+                        .IsUnique()
+                        .HasDatabaseName("IX_PointsSeasons_Institute_SingleActive")
+                        .HasFilter("[IsDeleted] = 0 AND [Status] = 1");
+
+                    b.HasIndex("InstituteId", "StartDateUtc", "EndDateUtc")
+                        .HasDatabaseName("IX_PointsSeasons_Institute_DateRange");
+
+                    b.ToTable("PointsSeasons");
+                });
+
             modelBuilder.Entity("Hafiz.Domain.Entities.QuranRiwaya", b =>
                 {
                     b.Property<Guid>("Id")
@@ -593,6 +770,175 @@ namespace Hafiz.Migrations
                         .HasDatabaseName("IX_QuranRiwayas_RiwayaComposite");
 
                     b.ToTable("QuranRiwayas");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.Reward", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AvailableQuantity")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("CreatedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ImageUrl")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<Guid>("InstituteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsUnlimitedStock")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<decimal>("PointsCost")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<int>("TotalRedeemedCount")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("UpdatedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstituteId", "IsActive", "DisplayOrder")
+                        .HasDatabaseName("IX_Rewards_Institute_Active_Order");
+
+                    b.ToTable("Rewards");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.RewardRedemption", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AdminNotes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime?>("CancelledAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("FulfilledByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("HoldTransactionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("InstituteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("PointsCostSnapshot")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("RedeemedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("RefundTransactionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("RejectionReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("RequestedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("ReviewedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("ReviewedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("RewardId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("RewardNameSnapshot")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("StudentNotes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<decimal>("TotalPointsDeducted")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("decimal(12,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FulfilledByUserId");
+
+                    b.HasIndex("HoldTransactionId");
+
+                    b.HasIndex("RefundTransactionId");
+
+                    b.HasIndex("ReviewedByUserId");
+
+                    b.HasIndex("RewardId");
+
+                    b.HasIndex("StudentId", "RequestedAtUtc")
+                        .HasDatabaseName("IX_RewardRedemptions_Student_Date");
+
+                    b.HasIndex("InstituteId", "Status", "RequestedAtUtc")
+                        .HasDatabaseName("IX_RewardRedemptions_Institute_Status_Date");
+
+                    b.ToTable("RewardRedemptions");
                 });
 
             modelBuilder.Entity("Hafiz.Domain.Entities.SanadChain", b =>
@@ -928,6 +1274,169 @@ namespace Hafiz.Migrations
                     b.ToTable("StudentMatnProgresses");
                 });
 
+            modelBuilder.Entity("Hafiz.Domain.Entities.StudentPointsBalance", b =>
+                {
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("AvailablePoints")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("decimal(12,2)");
+
+                    b.Property<Guid>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("InstituteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("LifetimePoints")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("decimal(12,2)");
+
+                    b.Property<int>("TotalEarnedTransactionsCount")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("StudentId");
+
+                    b.HasIndex("InstituteId", "AvailablePoints")
+                        .HasDatabaseName("IX_StudentPointsBalances_Institute_Available");
+
+                    b.ToTable("StudentPointsBalances");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.StudentPointsTransaction", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("ActivityType")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("AppliedRuleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AppliedRuleNameSnapshot")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<decimal>("AvailableDelta")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("decimal(12,2)");
+
+                    b.Property<int>("Category")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("IdempotencyKey")
+                        .IsRequired()
+                        .HasMaxLength(180)
+                        .HasColumnType("nvarchar(180)");
+
+                    b.Property<Guid>("InstituteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsReversed")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("LifetimeDelta")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("decimal(12,2)");
+
+                    b.Property<DateTime>("OccurredAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("PerformedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Points")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("decimal(12,2)");
+
+                    b.Property<decimal?>("QuantitySnapshot")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid?>("ReversedTransactionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("SeasonDelta")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("decimal(12,2)");
+
+                    b.Property<Guid?>("SeasonId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SourceEntityId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("SourceStateSignature")
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
+
+                    b.Property<int>("SourceType")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("TransactionKind")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UnitSnapshot")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppliedRuleId");
+
+                    b.HasIndex("IdempotencyKey")
+                        .IsUnique()
+                        .HasDatabaseName("IX_StudentPointsTransactions_IdempotencyKey");
+
+                    b.HasIndex("PerformedByUserId");
+
+                    b.HasIndex("ReversedTransactionId");
+
+                    b.HasIndex("SeasonId");
+
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("InstituteId", "StudentId", "CreatedAtUtc")
+                        .HasDatabaseName("IX_StudentPointsTransactions_Institute_Student_Created");
+
+                    b.HasIndex("InstituteId", "SeasonId", "Category", "StudentId")
+                        .HasDatabaseName("IX_StudentPointsTransactions_Season_Category_Student");
+
+                    b.HasIndex("InstituteId", "SourceType", "SourceEntityId", "IsReversed")
+                        .HasDatabaseName("IX_StudentPointsTransactions_SourceLookup");
+
+                    b.HasIndex("InstituteId", "StudentId", "AppliedRuleId", "OccurredAtUtc")
+                        .HasDatabaseName("IX_StudentPointsTransactions_DailyCapLookup");
+
+                    b.HasIndex("InstituteId", "StudentId", "SourceType", "SourceEntityId", "ActivityType", "AppliedRuleId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_StudentPointsTransactions_ActiveSourceRuleUnique")
+                        .HasFilter("[IsReversed] = 0 AND [SourceEntityId] IS NOT NULL AND [TransactionKind] IN (1, 2)");
+
+                    b.ToTable("StudentPointsTransactions");
+                });
+
             modelBuilder.Entity("Hafiz.Domain.Entities.StudentSanad", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1151,6 +1660,52 @@ namespace Hafiz.Migrations
                         .HasFilter("[IsDeleted] = 0 AND [Status] IN (1, 2, 3)");
 
                     b.ToTable("StudentSanadTracks");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.StudentSeasonPoints", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AchievementsCount")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("EarnedTransactionsCount")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("InstituteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("LastActivityAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("SeasonId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("SeasonPoints")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("decimal(12,2)");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("SeasonId", "StudentId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_StudentSeasonPoints_Season_Student");
+
+                    b.HasIndex("InstituteId", "SeasonId", "SeasonPoints", "EarnedTransactionsCount", "LastActivityAtUtc", "StudentId")
+                        .HasDatabaseName("IX_StudentSeasonPoints_LeaderboardOrder");
+
+                    b.ToTable("StudentSeasonPoints");
                 });
 
             modelBuilder.Entity("Hafiz.Domain.Entities.StudyProgram", b =>
@@ -1800,6 +2355,139 @@ namespace Hafiz.Migrations
                     b.Navigation("Manager");
                 });
 
+            modelBuilder.Entity("Hafiz.Domain.Entities.InstitutePointsSettings", b =>
+                {
+                    b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
+                        .WithOne()
+                        .HasForeignKey("Hafiz.Domain.Entities.InstitutePointsSettings", "InstituteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.OwnsOne("Hafiz.Domain.Entities.LeaderboardOptions", "Leaderboard", b1 =>
+                        {
+                            b1.Property<Guid>("InstitutePointsSettingsInstituteId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<bool>("IsEnabled")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bit")
+                                .HasDefaultValue(true);
+
+                            b1.Property<bool>("PublicAccessEnabled")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bit")
+                                .HasDefaultValue(false);
+
+                            b1.Property<string>("PublicAccessToken")
+                                .HasMaxLength(64)
+                                .HasColumnType("nvarchar(64)");
+
+                            b1.Property<int>("PublicDisplayNameMode")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int")
+                                .HasDefaultValue(1);
+
+                            b1.Property<int>("PublicTopCount")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int")
+                                .HasDefaultValue(20);
+
+                            b1.Property<bool>("ShowAchievementsOnPublic")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bit")
+                                .HasDefaultValue(true);
+
+                            b1.HasKey("InstitutePointsSettingsInstituteId");
+
+                            b1.HasIndex("PublicAccessToken")
+                                .IsUnique()
+                                .HasDatabaseName("IX_InstitutePointsSettings_PublicAccessToken")
+                                .HasFilter("[Leaderboard_PublicAccessToken] IS NOT NULL");
+
+                            b1.ToTable("InstitutePointsSettings");
+
+                            b1.WithOwner()
+                                .HasForeignKey("InstitutePointsSettingsInstituteId");
+                        });
+
+                    b.OwnsOne("Hafiz.Domain.Entities.PointsEngineOptions", "Engine", b1 =>
+                        {
+                            b1.Property<Guid>("InstitutePointsSettingsInstituteId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<bool>("AllowNegativeBalance")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bit")
+                                .HasDefaultValue(false);
+
+                            b1.Property<int?>("ExpirationMonths")
+                                .HasColumnType("int");
+
+                            b1.Property<int>("ExpirationPolicy")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int")
+                                .HasDefaultValue(0);
+
+                            b1.Property<bool>("IsEnabled")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bit")
+                                .HasDefaultValue(true);
+
+                            b1.Property<int>("RoundingDecimals")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int")
+                                .HasDefaultValue(2);
+
+                            b1.HasKey("InstitutePointsSettingsInstituteId");
+
+                            b1.ToTable("InstitutePointsSettings");
+
+                            b1.WithOwner()
+                                .HasForeignKey("InstitutePointsSettingsInstituteId");
+                        });
+
+                    b.OwnsOne("Hafiz.Domain.Entities.PointsSeasonOptions", "Season", b1 =>
+                        {
+                            b1.Property<Guid>("InstitutePointsSettingsInstituteId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<bool>("AutoCreateNextSeason")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bit")
+                                .HasDefaultValue(true);
+
+                            b1.Property<int>("DefaultDurationMonths")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int")
+                                .HasDefaultValue(3);
+
+                            b1.Property<string>("SeasonNamePrefix")
+                                .IsRequired()
+                                .ValueGeneratedOnAdd()
+                                .HasMaxLength(80)
+                                .HasColumnType("nvarchar(80)")
+                                .HasDefaultValue("الموسم");
+
+                            b1.HasKey("InstitutePointsSettingsInstituteId");
+
+                            b1.ToTable("InstitutePointsSettings");
+
+                            b1.WithOwner()
+                                .HasForeignKey("InstitutePointsSettingsInstituteId");
+                        });
+
+                    b.Navigation("Engine")
+                        .IsRequired();
+
+                    b.Navigation("Institute");
+
+                    b.Navigation("Leaderboard")
+                        .IsRequired();
+
+                    b.Navigation("Season")
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Hafiz.Domain.Entities.InstituteSettings", b =>
                 {
                     b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
@@ -1913,6 +2601,28 @@ namespace Hafiz.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("Hafiz.Domain.Entities.PointsRule", b =>
+                {
+                    b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
+                        .WithMany()
+                        .HasForeignKey("InstituteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Institute");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.PointsSeason", b =>
+                {
+                    b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
+                        .WithMany()
+                        .HasForeignKey("InstituteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Institute");
+                });
+
             modelBuilder.Entity("Hafiz.Domain.Entities.QuranRiwaya", b =>
                 {
                     b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
@@ -1921,6 +2631,72 @@ namespace Hafiz.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Institute");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.Reward", b =>
+                {
+                    b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
+                        .WithMany()
+                        .HasForeignKey("InstituteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Institute");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.RewardRedemption", b =>
+                {
+                    b.HasOne("Hafiz.Models.User", "FulfilledByUser")
+                        .WithMany()
+                        .HasForeignKey("FulfilledByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Hafiz.Domain.Entities.StudentPointsTransaction", "HoldTransaction")
+                        .WithMany()
+                        .HasForeignKey("HoldTransactionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
+                        .WithMany()
+                        .HasForeignKey("InstituteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Domain.Entities.StudentPointsTransaction", "RefundTransaction")
+                        .WithMany()
+                        .HasForeignKey("RefundTransactionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Hafiz.Models.User", "ReviewedByUser")
+                        .WithMany()
+                        .HasForeignKey("ReviewedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Hafiz.Domain.Entities.Reward", "Reward")
+                        .WithMany("Redemptions")
+                        .HasForeignKey("RewardId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Models.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("FulfilledByUser");
+
+                    b.Navigation("HoldTransaction");
+
+                    b.Navigation("Institute");
+
+                    b.Navigation("RefundTransaction");
+
+                    b.Navigation("ReviewedByUser");
+
+                    b.Navigation("Reward");
+
+                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("Hafiz.Domain.Entities.SanadChain", b =>
@@ -2047,6 +2823,72 @@ namespace Hafiz.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("Hafiz.Domain.Entities.StudentPointsBalance", b =>
+                {
+                    b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
+                        .WithMany()
+                        .HasForeignKey("InstituteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Models.Student", "Student")
+                        .WithOne()
+                        .HasForeignKey("Hafiz.Domain.Entities.StudentPointsBalance", "StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Institute");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.StudentPointsTransaction", b =>
+                {
+                    b.HasOne("Hafiz.Domain.Entities.PointsRule", "AppliedRule")
+                        .WithMany()
+                        .HasForeignKey("AppliedRuleId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
+                        .WithMany()
+                        .HasForeignKey("InstituteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Models.User", "PerformedByUser")
+                        .WithMany()
+                        .HasForeignKey("PerformedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Hafiz.Domain.Entities.StudentPointsTransaction", "ReversedTransaction")
+                        .WithMany()
+                        .HasForeignKey("ReversedTransactionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Hafiz.Domain.Entities.PointsSeason", "Season")
+                        .WithMany()
+                        .HasForeignKey("SeasonId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Hafiz.Models.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AppliedRule");
+
+                    b.Navigation("Institute");
+
+                    b.Navigation("PerformedByUser");
+
+                    b.Navigation("ReversedTransaction");
+
+                    b.Navigation("Season");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("Hafiz.Domain.Entities.StudentSanad", b =>
                 {
                     b.HasOne("Hafiz.Domain.Entities.Certificate", "Certificate")
@@ -2155,6 +2997,33 @@ namespace Hafiz.Migrations
                     b.Navigation("MujizTeacher");
 
                     b.Navigation("Riwaya");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.StudentSeasonPoints", b =>
+                {
+                    b.HasOne("Hafiz.Domain.Entities.Institute", "Institute")
+                        .WithMany()
+                        .HasForeignKey("InstituteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Domain.Entities.PointsSeason", "Season")
+                        .WithMany("Standings")
+                        .HasForeignKey("SeasonId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Hafiz.Models.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Institute");
+
+                    b.Navigation("Season");
 
                     b.Navigation("Student");
                 });
@@ -2346,6 +3215,11 @@ namespace Hafiz.Migrations
                     b.Navigation("Users");
                 });
 
+            modelBuilder.Entity("Hafiz.Domain.Entities.PointsSeason", b =>
+                {
+                    b.Navigation("Standings");
+                });
+
             modelBuilder.Entity("Hafiz.Domain.Entities.QuranRiwaya", b =>
                 {
                     b.Navigation("SanadChains");
@@ -2353,6 +3227,11 @@ namespace Hafiz.Migrations
                     b.Navigation("StudentSanads");
 
                     b.Navigation("Tracks");
+                });
+
+            modelBuilder.Entity("Hafiz.Domain.Entities.Reward", b =>
+                {
+                    b.Navigation("Redemptions");
                 });
 
             modelBuilder.Entity("Hafiz.Domain.Entities.SanadChain", b =>
