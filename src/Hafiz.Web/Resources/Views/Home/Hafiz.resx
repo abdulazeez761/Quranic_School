@@ -1,86 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!--
-    Microsoft ResX Schema
-
-    Version 2.0
-
-    The primary goals of this format is to allow a simple XML format
-    that is mostly human readable. The generation and parsing of the
-    various data types are done through the TypeConverter classes
-    associated with the data types.
-
-    Example:
-
-    ... ado.net/XML headers & schema ...
-    <resheader name="resmimetype">text/microsoft-resx</resheader>
-    <resheader name="version">2.0</resheader>
-    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
-    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
-    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
-    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
-    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
-        <value>[base64 mime encoded serialized .NET Framework object]</value>
-    </data>
-    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
-        <comment>This is a comment</comment>
-    </data>
-
-    There are any number of "resheader" rows that contain simple
-    name/value pairs.
-
-    Each data row contains a name, and value. The row also contains a
-    type or mimetype. Type corresponds to a .NET class that support
-    text/value conversion through the TypeConverter architecture.
-    Classes that don't support this are serialized and stored with the
-    mimetype set.
-
-    The mimetype is used for serialized objects, and tells the
-    ResXResourceReader how to depersist the object. This is currently not
-    extensible. For a given mimetype the value must be set accordingly:
-
-    Note - application/x-microsoft.net.object.binary.base64 is the format
-    that the ResXResourceWriter will generate, however the reader can
-    read any of the formats listed below.
-
-    mimetype: application/x-microsoft.net.object.binary.base64
-    value   : The object must be serialized with
-            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
-            : and then encoded with base64 encoding.
-
-    mimetype: application/x-microsoft.net.object.soap.base64
-    value   : The object must be serialized with
-            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
-            : and then encoded with base64 encoding.
-
-    mimetype: application/x-microsoft.net.object.bytearray.base64
-    value   : The object must be serialized into a byte array
-            : using a System.ComponentModel.TypeConverter
-            : and then encoded with base64 encoding.
-    -->
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
         <xsd:choice maxOccurs="unbounded">
-          <xsd:element name="metadata">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
-              </xsd:sequence>
-              <xsd:attribute name="name" use="required" type="xsd:string"/>
-              <xsd:attribute name="type" type="xsd:string"/>
-              <xsd:attribute name="mimetype" type="xsd:string"/>
-              <xsd:attribute ref="xml:space"/>
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="assembly">
-            <xsd:complexType>
-              <xsd:attribute name="alias" type="xsd:string"/>
-              <xsd:attribute name="name" type="xsd:string"/>
-            </xsd:complexType>
-          </xsd:element>
           <xsd:element name="data">
             <xsd:complexType>
               <xsd:sequence>
@@ -105,40 +29,88 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <data name="Stories" xml:space="preserve">
-    <value>Student Success Stories</value>
-    <comment/>
-  </data>
-  <data name="StoriesDescription" xml:space="preserve">
-    <value>Hear from our students and their journey</value>
-    <comment/>
-  </data>
-  <data name="All" xml:space="preserve">
-    <value>All Videos</value>
-    <comment/>
-  </data>
-  <data name="Student" xml:space="preserve">
-    <value>Student</value>
-    <comment/>
-  </data>
-  <data name="Teachers" xml:space="preserve">
-    <value>Teachers</value>
-    <comment/>
-  </data>
-  <data name="Parents" xml:space="preserve">
-    <value>Parents</value>
-    <comment/>
-  </data>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="PageTitle" xml:space="preserve"><value>Hafiz Stories</value></data>
+  <data name="Eyebrow" xml:space="preserve"><value>Our Huffaz &amp; Community</value></data>
+  <data name="Stories" xml:space="preserve"><value>Journeys of steady memorization, told by our community.</value></data>
+  <data name="StoriesDescription" xml:space="preserve"><value>Explore reflections and recorded milestones from students progressing toward completing the 30 Juz, teachers guiding daily circles, and parents following every step from home.</value></data>
+
+  <!-- Milestones -->
+  <data name="Milestone1Num" xml:space="preserve"><value>30 Juz · 600 Pages</value></data>
+  <data name="Milestone1Lbl" xml:space="preserve"><value>Complete Hafiz milestone automatically tracked across cumulative memorized pages</value></data>
+  <data name="Milestone2Num" xml:space="preserve"><value>4 Daily Tracks</value></data>
+  <data name="Milestone2Lbl" xml:space="preserve"><value>Memorization, recent review, old review, and Tajwid evaluated consistently</value></data>
+  <data name="Milestone3Num" xml:space="preserve"><value>Sanad &amp; QR Certificates</value></data>
+  <data name="Milestone3Lbl" xml:space="preserve"><value>Documented recitation chains and authentic verifiable completion certificates</value></data>
+
+  <!-- Tabs & Search -->
+  <data name="All" xml:space="preserve"><value>All Stories</value></data>
+  <data name="Student" xml:space="preserve"><value>Huffaz &amp; Students</value></data>
+  <data name="Teachers" xml:space="preserve"><value>Teachers</value></data>
+  <data name="Parents" xml:space="preserve"><value>Parents</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Search stories, names, or tracks...</value></data>
+  <data name="EmptyTitle" xml:space="preserve"><value>No matching stories found</value></data>
+  <data name="EmptyDesc" xml:space="preserve"><value>Try clearing your search term or switching back to all categories.</value></data>
+  <data name="ResetFilter" xml:space="preserve"><value>Reset Filters</value></data>
+  <data name="PlayVideo" xml:space="preserve"><value>Play video</value></data>
+  <data name="CloseModal" xml:space="preserve"><value>Close video player</value></data>
+
+  <!-- Role Badges -->
+  <data name="RoleStudent" xml:space="preserve"><value>Hafiz Student</value></data>
+  <data name="RoleTeacher" xml:space="preserve"><value>Teacher</value></data>
+  <data name="RoleParent" xml:space="preserve"><value>Parent</value></data>
+  <data name="VideoBadge" xml:space="preserve"><value>Recorded Video</value></data>
+
+  <!-- Curated Stories (Fallback when DB Videos table has no entries) -->
+  <data name="S1Title" xml:space="preserve"><value>Completing 30 Juz Through a Consistent Daily Routine</value></data>
+  <data name="S1Quote" xml:space="preserve"><value>Having my new memorization and both recent and old revision scheduled side by side removed the stress of forgetting earlier Surahs. Seeing my page count climb each week kept me steady all the way to completing the Mushaf.</value></data>
+  <data name="S1Author" xml:space="preserve"><value>Ahmad Al-Mansour</value></data>
+  <data name="S1Meta" xml:space="preserve"><value>Hifz Program Graduate</value></data>
+  <data name="S1Milestone" xml:space="preserve"><value>30 Juz Completed</value></data>
+  <data name="S1Initials" xml:space="preserve"><value>AM</value></data>
+
+  <data name="S2Title" xml:space="preserve"><value>Balancing School Exams With Daily Quran Circles</value></data>
+  <data name="S2Quote" xml:space="preserve"><value>Whenever exam weeks arrived, my teacher adjusted my routine plan right inside Hafiz so I never lost my daily connection with the Quran. Joining live review circles from home saved hours every week.</value></data>
+  <data name="S2Author" xml:space="preserve"><value>Aisha Al-Khatib</value></data>
+  <data name="S2Meta" xml:space="preserve"><value>Student · Memorization &amp; Matn</value></data>
+  <data name="S2Milestone" xml:space="preserve"><value>18 Juz Memorized</value></data>
+  <data name="S2Initials" xml:space="preserve"><value>AK</value></data>
+
+  <data name="S3Title" xml:space="preserve"><value>More Time Listening to Recitation, Less Paperwork</value></data>
+  <data name="S3Quote" xml:space="preserve"><value>Before Hafiz, checking where every student stopped last session took half our circle. Now the context drawer shows each student's routine plan and last graded wird instantly, letting me focus completely on Tajwid and recitation.</value></data>
+  <data name="S3Author" xml:space="preserve"><value>Ustadh Ibrahim Haddad</value></data>
+  <data name="S3Meta" xml:space="preserve"><value>Senior Quran &amp; Sanad Teacher</value></data>
+  <data name="S3Milestone" xml:space="preserve"><value>Sanad &amp; Ijazah Circle</value></data>
+  <data name="S3Initials" xml:space="preserve"><value>IH</value></data>
+
+  <data name="S4Title" xml:space="preserve"><value>Structured Review Prevents Students From Falling Behind</value></data>
+  <data name="S4Quote" xml:space="preserve"><value>Tracking recent and distant revision separately transformed retention in my girls' circle. Every student arrives prepared for her upcoming wird, and monthly progress assessments are clear and measurable.</value></data>
+  <data name="S4Author" xml:space="preserve"><value>Ustadha Fatima Al-Nasser</value></data>
+  <data name="S4Meta" xml:space="preserve"><value>Memorization &amp; Faith Educator</value></data>
+  <data name="S4Milestone" xml:space="preserve"><value>4 Active Circles</value></data>
+  <data name="S4Initials" xml:space="preserve"><value>FN</value></data>
+
+  <data name="S5Title" xml:space="preserve"><value>Staying Connected to Both Children's Daily Progress</value></data>
+  <data name="S5Quote" xml:space="preserve"><value>Through the parent portal, I check my children's upcoming pages before evening review and read teacher notes directly. We no longer have to guess what was assigned or wait for end-of-term reports.</value></data>
+  <data name="S5Author" xml:space="preserve"><value>Umm Tariq</value></data>
+  <data name="S5Meta" xml:space="preserve"><value>Parent of Two Enrolled Students</value></data>
+  <data name="S5Milestone" xml:space="preserve"><value>Parent Portal</value></data>
+  <data name="S5Initials" xml:space="preserve"><value>UT</value></data>
+
+  <data name="S6Title" xml:space="preserve"><value>A Safe, Disciplined Circle Right From Home</value></data>
+  <data name="S6Quote" xml:space="preserve"><value>What impressed our family most is how calm and structured the online sessions feel. Attendance, recitation grades, and live classes are all inside one trusted platform with attentive teachers.</value></data>
+  <data name="S6Author" xml:space="preserve"><value>Khalid Al-Omari</value></data>
+  <data name="S6Meta" xml:space="preserve"><value>Parent · Reinforcement Track</value></data>
+  <data name="S6Milestone" xml:space="preserve"><value>12 Juz Maintained</value></data>
+  <data name="S6Initials" xml:space="preserve"><value>KO</value></data>
+
+  <!-- Bottom CTA -->
+  <data name="CtaTitle" xml:space="preserve"><value>Begin your own memorization milestone.</value></data>
+  <data name="CtaDesc" xml:space="preserve"><value>Explore our structured programs or contact our team to book a complimentary introductory session.</value></data>
+  <data name="CtaPrimary" xml:space="preserve"><value>Explore Plans</value></data>
+  <data name="CtaSecondary" xml:space="preserve"><value>Contact Us</value></data>
 </root>

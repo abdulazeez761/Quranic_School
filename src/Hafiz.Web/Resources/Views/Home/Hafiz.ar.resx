@@ -1,86 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!--
-    Microsoft ResX Schema
-
-    Version 2.0
-
-    The primary goals of this format is to allow a simple XML format
-    that is mostly human readable. The generation and parsing of the
-    various data types are done through the TypeConverter classes
-    associated with the data types.
-
-    Example:
-
-    ... ado.net/XML headers & schema ...
-    <resheader name="resmimetype">text/microsoft-resx</resheader>
-    <resheader name="version">2.0</resheader>
-    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
-    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
-    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
-    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
-    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
-        <value>[base64 mime encoded serialized .NET Framework object]</value>
-    </data>
-    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
-        <comment>This is a comment</comment>
-    </data>
-
-    There are any number of "resheader" rows that contain simple
-    name/value pairs.
-
-    Each data row contains a name, and value. The row also contains a
-    type or mimetype. Type corresponds to a .NET class that support
-    text/value conversion through the TypeConverter architecture.
-    Classes that don't support this are serialized and stored with the
-    mimetype set.
-
-    The mimetype is used for serialized objects, and tells the
-    ResXResourceReader how to depersist the object. This is currently not
-    extensible. For a given mimetype the value must be set accordingly:
-
-    Note - application/x-microsoft.net.object.binary.base64 is the format
-    that the ResXResourceWriter will generate, however the reader can
-    read any of the formats listed below.
-
-    mimetype: application/x-microsoft.net.object.binary.base64
-    value   : The object must be serialized with
-            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
-            : and then encoded with base64 encoding.
-
-    mimetype: application/x-microsoft.net.object.soap.base64
-    value   : The object must be serialized with
-            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
-            : and then encoded with base64 encoding.
-
-    mimetype: application/x-microsoft.net.object.bytearray.base64
-    value   : The object must be serialized into a byte array
-            : using a System.ComponentModel.TypeConverter
-            : and then encoded with base64 encoding.
-    -->
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
         <xsd:choice maxOccurs="unbounded">
-          <xsd:element name="metadata">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
-              </xsd:sequence>
-              <xsd:attribute name="name" use="required" type="xsd:string"/>
-              <xsd:attribute name="type" type="xsd:string"/>
-              <xsd:attribute name="mimetype" type="xsd:string"/>
-              <xsd:attribute ref="xml:space"/>
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="assembly">
-            <xsd:complexType>
-              <xsd:attribute name="alias" type="xsd:string"/>
-              <xsd:attribute name="name" type="xsd:string"/>
-            </xsd:complexType>
-          </xsd:element>
           <xsd:element name="data">
             <xsd:complexType>
               <xsd:sequence>
@@ -105,40 +29,88 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <data name="Stories" xml:space="preserve">
-    <value>قصص نجاح طلابنا</value>
-    <comment/>
-  </data>
-  <data name="StoriesDescription" xml:space="preserve">
-    <value>استمع من طلابنا وابائهم قصص النجاح وراي المدرسين</value>
-    <comment/>
-  </data>
-  <data name="All" xml:space="preserve">
-    <value>جميع المقاطع</value>
-    <comment/>
-  </data>
-  <data name="Student" xml:space="preserve">
-    <value>الطلاب</value>
-    <comment/>
-  </data>
-  <data name="Teachers" xml:space="preserve">
-    <value>المدرسين</value>
-    <comment/>
-  </data>
-  <data name="Parents" xml:space="preserve">
-    <value>الاباء</value>
-    <comment/>
-  </data>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="PageTitle" xml:space="preserve"><value>حفاظ المركز</value></data>
+  <data name="Eyebrow" xml:space="preserve"><value>حفاظنا ومجتمع المنصة</value></data>
+  <data name="Stories" xml:space="preserve"><value>قصص مثابرة وإتقان، يرويها طلابنا ومعلمونا وأسرهم.</value></data>
+  <data name="StoriesDescription" xml:space="preserve"><value>تعرّف على تجارب الطلاب في مسيرتهم نحو إتمام الأجزاء الثلاثين، وشهادات المعلمين في إدارة الحلقات اليومية، وانطباعات أولياء الأمور حول المتابعة من المنزل.</value></data>
+
+  <!-- Milestones -->
+  <data name="Milestone1Num" xml:space="preserve"><value>30 جزءاً · 600 صفحة</value></data>
+  <data name="Milestone1Lbl" xml:space="preserve"><value>معيار إتمام الحفظ الكامل المحسوب تلقائياً من سجل الصفحات التراكمي</value></data>
+  <data name="Milestone2Num" xml:space="preserve"><value>4 مسارات يومية</value></data>
+  <data name="Milestone2Lbl" xml:space="preserve"><value>حفظ جديد، مراجعة قريبة، مراجعة بعيدة، وتجويد بتقييم منتظم لكل جلسة</value></data>
+  <data name="Milestone3Num" xml:space="preserve"><value>أسانيد وشهادات QR</value></data>
+  <data name="Milestone3Lbl" xml:space="preserve"><value>توثيق سلاسل القراءة وإصدار شهادات رقمية قابلة للتحقق الفوري</value></data>
+
+  <!-- Tabs & Search -->
+  <data name="All" xml:space="preserve"><value>جميع القصص</value></data>
+  <data name="Student" xml:space="preserve"><value>الحفاظ والطلاب</value></data>
+  <data name="Teachers" xml:space="preserve"><value>المعلمون</value></data>
+  <data name="Parents" xml:space="preserve"><value>أولياء الأمور</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>ابحث بالاسم أو المسار أو الكلمات...</value></data>
+  <data name="EmptyTitle" xml:space="preserve"><value>لا توجد نتائج مطابقة</value></data>
+  <data name="EmptyDesc" xml:space="preserve"><value>جرّب تعديل عبارة البحث أو العودة إلى عرض جميع التصنيفات.</value></data>
+  <data name="ResetFilter" xml:space="preserve"><value>إعادة ضبط التصفية</value></data>
+  <data name="PlayVideo" xml:space="preserve"><value>تشغيل المقطع</value></data>
+  <data name="CloseModal" xml:space="preserve"><value>إغلاق مشغل الفيديو</value></data>
+
+  <!-- Role Badges -->
+  <data name="RoleStudent" xml:space="preserve"><value>طالب حافظ</value></data>
+  <data name="RoleTeacher" xml:space="preserve"><value>معلم</value></data>
+  <data name="RoleParent" xml:space="preserve"><value>ولي أمر</value></data>
+  <data name="VideoBadge" xml:space="preserve"><value>مقطع مرئي</value></data>
+
+  <!-- Curated Stories -->
+  <data name="S1Title" xml:space="preserve"><value>إتمام حفظ ثلاثين جزءاً عبر خطة يومية ثابتة</value></data>
+  <data name="S1Quote" xml:space="preserve"><value>وجود خطة واضحة تجمع الحفظ الجديد والمراجعة القريبة والبعيدة أزال تماماً قلق نسيان السور السابقة. متابعة عدد الصفحات المحفوظة أسبوعياً منحتني دافعاً مستمراً حتى إتمام المصحف بحمد الله.</value></data>
+  <data name="S1Author" xml:space="preserve"><value>أحمد المنصور</value></data>
+  <data name="S1Meta" xml:space="preserve"><value>خريج برنامج تحفيظ القرآن</value></data>
+  <data name="S1Milestone" xml:space="preserve"><value>أتمّ 30 جزءاً</value></data>
+  <data name="S1Initials" xml:space="preserve"><value>أ م</value></data>
+
+  <data name="S2Title" xml:space="preserve"><value>التوازن بين الدراسة المدرسية وحلقات القرآن اليومية</value></data>
+  <data name="S2Quote" xml:space="preserve"><value>خلال أسابيع الامتحانات كانت معلمتي تضبط الخطة الروتينية داخل المنصة بما يتناسب مع وقتي دون انقطاع. الانضمام للحلقات المباشرة من المنزل وفّر علينا ساعات طويلة كل أسبوع.</value></data>
+  <data name="S2Author" xml:space="preserve"><value>عائشة الخطيب</value></data>
+  <data name="S2Meta" xml:space="preserve"><value>طالبة · مسار الحفظ والمتون</value></data>
+  <data name="S2Milestone" xml:space="preserve"><value>18 جزءاً محفوظاً</value></data>
+  <data name="S2Initials" xml:space="preserve"><value>ع خ</value></data>
+
+  <data name="S3Title" xml:space="preserve"><value>وقت أكبر للتسميع والتجويد، وجهد إداري أقل</value></data>
+  <data name="S3Quote" xml:space="preserve"><value>قبل استخدام حافظ كان تتبع موضع توقف كل طالب يستهلك جزءاً من وقت الحلقة. اليوم يعرض درج السياق خطة الطالب وآخر أوراده المقيمة فوراً، مما يتيح لي التركيز الكامل على ضبط التلاوة والتجويد.</value></data>
+  <data name="S3Author" xml:space="preserve"><value>الأستاذ إبراهيم حداد</value></data>
+  <data name="S3Meta" xml:space="preserve"><value>معلم قرآن وإجازة بالسند</value></data>
+  <data name="S3Milestone" xml:space="preserve"><value>حلقات السند والإجازة</value></data>
+  <data name="S3Initials" xml:space="preserve"><value>إ ح</value></data>
+
+  <data name="S4Title" xml:space="preserve"><value>فصل المراجعة القريبة عن البعيدة يرسّخ الحفظ</value></data>
+  <data name="S4Quote" xml:space="preserve"><value>تنظيم مسارات المراجعة بشكل منفصل أحدث فرقاً كبيراً في ثبات حفظ الطالبات. تحضر كل طالبة وهي تعلم وردها القادم بدقة، وتصبح التقييمات الشهرية واضحة وقابلة للقياس.</value></data>
+  <data name="S4Author" xml:space="preserve"><value>الأستاذة فاطمة الناصر</value></data>
+  <data name="S4Meta" xml:space="preserve"><value>معلمة تحفيظ وتربية إيمانية</value></data>
+  <data name="S4Milestone" xml:space="preserve"><value>4 حلقات نشطة</value></data>
+  <data name="S4Initials" xml:space="preserve"><value>ف ن</value></data>
+
+  <data name="S5Title" xml:space="preserve"><value>متابعة يومية دقيقة لتقدم أبنائي من مكان واحد</value></data>
+  <data name="S5Quote" xml:space="preserve"><value>عبر بوابة ولي الأمر أراجع الأوراد القادمة لأبنائي قبل جلسة المراجعة المسائية وأطّلع على ملاحظات المعلم أولاً بأول، دون الحاجة للسؤال المستمر أو انتظار نهاية الفصل.</value></data>
+  <data name="S5Author" xml:space="preserve"><value>أم طارق</value></data>
+  <data name="S5Meta" xml:space="preserve"><value>ولية أمر طالبين مسجلين</value></data>
+  <data name="S5Milestone" xml:space="preserve"><value>بوابة ولي الأمر</value></data>
+  <data name="S5Initials" xml:space="preserve"><value>أ ط</value></data>
+
+  <data name="S6Title" xml:space="preserve"><value>بيئة تعليمية آمنة ومنضبطة من المنزل</value></data>
+  <data name="S6Quote" xml:space="preserve"><value>أكثر ما يميز التجربة هو الهدوء والانضباط في الجلسات المرئية؛ فالحضور وتقييم التسميع والغرف المباشرة كلها داخل منصة واحدة موثوقة وبإشراف معلمين متقنين.</value></data>
+  <data name="S6Author" xml:space="preserve"><value>خالد العمري</value></data>
+  <data name="S6Meta" xml:space="preserve"><value>ولي أمر · برنامج التثبيت</value></data>
+  <data name="S6Milestone" xml:space="preserve"><value>تثبيت 12 جزءاً</value></data>
+  <data name="S6Initials" xml:space="preserve"><value>خ ع</value></data>
+
+  <!-- Bottom CTA -->
+  <data name="CtaTitle" xml:space="preserve"><value>ابدأ محطتك القادمة في رحلة الحفظ.</value></data>
+  <data name="CtaDesc" xml:space="preserve"><value>اطّلع على برامجنا التعليمية المنظمة أو تواصل معنا لحجز جلسة تعريفية مجانية.</value></data>
+  <data name="CtaPrimary" xml:space="preserve"><value>استعراض الخطط</value></data>
+  <data name="CtaSecondary" xml:space="preserve"><value>تواصل معنا</value></data>
 </root>
