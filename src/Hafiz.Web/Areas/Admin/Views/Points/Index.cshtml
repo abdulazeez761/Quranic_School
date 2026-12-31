@@ -1,0 +1,229 @@
+@model Hafiz.Web.Models.Points.AdminPointsDashboardViewModel
+@using Hafiz.Web.Helpers
+@{
+    ViewData["Title"] = "لوحة النقاط والمكافآت";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/points/points-system.css" asp-append-version="true" />
+}
+
+<div class="pts-page">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success mb-md"><i class='bx bx-check-circle'></i> @TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger mb-md"><i class='bx bx-error-circle'></i> @TempData["ErrorMessage"]</div>
+    }
+
+    <div class="pts-header">
+        <div>
+            <h1 class="pts-header-title">
+                <i class='bx bx-trophy'></i>
+                <span>نظام النقاط والمكافآت ولوحة الصدارة</span>
+            </h1>
+            <p class="pts-header-sub">
+                إدارة شاملة لقواعد احتساب النقاط، المواسم التنافسية، المكافآت، وسجل الحركات المالي الموثّق.
+            </p>
+        </div>
+        <div class="pts-header-actions">
+            <a asp-area="Admin" asp-controller="PointsSettings" asp-action="Index" class="btn btn-primary">
+                <i class='bx bx-slider-alt'></i>
+                <span>قواعد وإعدادات النقاط</span>
+            </a>
+            <a asp-area="Admin" asp-controller="Points" asp-action="Adjustments" class="btn btn-outline">
+                <i class='bx bx-plus-circle'></i>
+                <span>تعديل / مكافأة يدوية</span>
+            </a>
+            <a asp-area="" asp-controller="Leaderboard" asp-action="Index" class="btn btn-outline">
+                <i class='bx bx-medal'></i>
+                <span>لوحة الصدارة</span>
+            </a>
+        </div>
+    </div>
+
+    @if (!Model.Summary.IsPointsSystemEnabled)
+    {
+        <div class="alert alert-warning mb-md">
+            <i class='bx bx-pause-circle'></i>
+            نظام النقاط متوقف حالياً في إعدادات المركز. يمكنك تفعيله من صفحة
+            <a asp-area="Admin" asp-controller="PointsSettings" asp-action="Index"><strong>قواعد وإعدادات النقاط</strong></a>.
+        </div>
+    }
+
+    <!-- KPI Cards -->
+    <div class="pts-kpi-grid">
+        <div class="pts-kpi-card pts-kpi-card--featured">
+            <div class="pts-kpi-icon pts-kpi-icon--glass"><i class='bx bx-calendar-star'></i></div>
+            <div>
+                <div class="pts-kpi-label">الموسم التنافسي النشط</div>
+                <div class="pts-kpi-value" style="font-size: 1.05rem;">@(Model.Summary.ActiveSeasonName ?? "غير محدد")</div>
+                @if (Model.Summary.ActiveSeasonEndUtc.HasValue)
+                {
+                    <div class="pts-kpi-sub">ينتهي في @Model.Summary.ActiveSeasonEndUtc.Value.ToString("yyyy-MM-dd")</div>
+                }
+            </div>
+        </div>
+
+        <div class="pts-kpi-card pts-kpi-card--brass">
+            <div class="pts-kpi-icon pts-kpi-icon--brass"><i class='bx bx-star'></i></div>
+            <div>
+                <div class="pts-kpi-label">نقاط الموسم الممنوحة</div>
+                <div class="pts-kpi-value">@Model.Summary.TotalSeasonPointsAwarded.ToString("0.##")</div>
+                <div class="pts-kpi-sub">@Model.Summary.ParticipatingStudentsCount طالب مشارك</div>
+            </div>
+        </div>
+
+        <div class="pts-kpi-card">
+            <div class="pts-kpi-icon"><i class='bx bx-wallet'></i></div>
+            <div>
+                <div class="pts-kpi-label">الرصيد المتاح للاستبدال</div>
+                <div class="pts-kpi-value">@Model.Summary.TotalAvailablePointsInCirculation.ToString("0.##")</div>
+                <div class="pts-kpi-sub">إجمالي أرصدة الطلاب الحالية</div>
+            </div>
+        </div>
+
+        <div class="pts-kpi-card">
+            <div class="pts-kpi-icon"><i class='bx bx-gift'></i></div>
+            <div>
+                <div class="pts-kpi-label">طلبات استبدال معلّقة</div>
+                <div class="pts-kpi-value">@Model.Summary.PendingRedemptionsCount</div>
+                <div class="pts-kpi-sub">@Model.Summary.ActiveRewardsCount مكافأة فعّالة · @Model.Summary.ActiveRulesCount قاعدة</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Navigation Shortcuts -->
+    <div class="pts-tabs">
+        <a asp-area="Admin" asp-controller="PointsSettings" asp-action="Index" class="pts-tab">
+            <i class='bx bx-cog'></i> القواعد والإعدادات (@Model.Summary.ActiveRulesCount)
+        </a>
+        <a asp-area="Admin" asp-controller="PointsSeasons" asp-action="Index" class="pts-tab">
+            <i class='bx bx-calendar-event'></i> المواسم وإعدادات الصدارة
+        </a>
+        <a asp-area="Admin" asp-controller="Rewards" asp-action="Index" class="pts-tab">
+            <i class='bx bx-gift'></i> كتالوج المكافآت (@Model.Summary.ActiveRewardsCount)
+        </a>
+        <a asp-area="Admin" asp-controller="Redemptions" asp-action="Index" class="pts-tab">
+            <i class='bx bx-receipt'></i> طلبات الاستبدال (@Model.Summary.PendingRedemptionsCount معلّق)
+        </a>
+        <a asp-area="Admin" asp-controller="Points" asp-action="Transactions" class="pts-tab">
+            <i class='bx bx-history'></i> سجل حركات النقاط
+        </a>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.PublicLeaderboardFullUrl))
+    {
+        <div class="pts-panel">
+            <div class="pts-panel-body">
+                <div class="pts-share-box">
+                    <i class='bx bx-link-alt' style="font-size: 1.3rem; color: var(--pts-accent);"></i>
+                    <strong>رابط لوحة الصدارة العامة (للقراءة فقط):</strong>
+                    <input type="text" id="publicLbUrl" class="form-input" value="@Model.PublicLeaderboardFullUrl" readonly />
+                    <button type="button" class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('publicLbUrl').value); this.textContent='تم النسخ!';">
+                        نسخ الرابط
+                    </button>
+                    <a href="@Model.PublicLeaderboardFullUrl" target="_blank" class="btn btn-primary btn-sm">فتح اللوحة</a>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="pts-two-col">
+        <!-- Top 5 Students in Active Season -->
+        <div class="pts-panel">
+            <div class="pts-panel-header">
+                <h2 class="pts-panel-title"><i class='bx bx-trophy'></i> أوائل الموسم الحالي</h2>
+                <a asp-area="" asp-controller="Leaderboard" asp-action="Index" class="btn btn-outline btn-sm">عرض اللوحة الكاملة</a>
+            </div>
+            <div class="pts-panel-body" style="padding: 0;">
+                @if (Model.TopStudents.Any())
+                {
+                    <div class="pts-table-wrap">
+                        <table class="pts-table">
+                            <thead>
+                                <tr>
+                                    <th>المركز</th>
+                                    <th>الطالب</th>
+                                    <th>الحلقة</th>
+                                    <th>نقاط الموسم</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var s in Model.TopStudents)
+                                {
+                                    <tr>
+                                        <td><span class="pts-badge pts-badge--brass">#@s.Rank</span></td>
+                                        <td><strong>@s.DisplayName</strong></td>
+                                        <td class="text-muted">@(s.ClassName ?? "-")</td>
+                                        <td><span class="pts-delta-pos">@s.SeasonPoints.ToString("0.##")</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="pts-empty">
+                        <i class='bx bx-trophy'></i>
+                        <p>لم تُسجّل نقاط في الموسم الحالي بعد.</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Recent Ledger Transactions -->
+        <div class="pts-panel">
+            <div class="pts-panel-header">
+                <h2 class="pts-panel-title"><i class='bx bx-history'></i> أحدث حركات النقاط</h2>
+                <a asp-area="Admin" asp-controller="Points" asp-action="Transactions" class="btn btn-outline btn-sm">السجل الكامل</a>
+            </div>
+            <div class="pts-panel-body" style="padding: 0;">
+                @if (Model.Summary.RecentTransactions.Any())
+                {
+                    <div class="pts-table-wrap">
+                        <table class="pts-table">
+                            <thead>
+                                <tr>
+                                    <th>الطالب</th>
+                                    <th>الوصف</th>
+                                    <th>النقاط</th>
+                                    <th>التاريخ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var tx in Model.Summary.RecentTransactions)
+                                {
+                                    <tr class="@(tx.IsReversed ? "pts-row-reversed" : "")">
+                                        <td><strong>@tx.StudentName</strong></td>
+                                        <td>
+                                            <div>@tx.Description</div>
+                                            <small class="text-muted">@PointsViewHelper.CategoryLabel(tx.Category)</small>
+                                        </td>
+                                        <td>
+                                            <span class="@(tx.Points >= 0 ? "pts-delta-pos" : "pts-delta-neg")">
+                                                @(tx.Points > 0 ? "+" : "")@tx.Points.ToString("0.##")
+                                            </span>
+                                        </td>
+                                        <td class="text-muted" style="white-space:nowrap;">@tx.CreatedAtUtc.ToUserTime(Context).ToString("MM-dd HH:mm")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="pts-empty">
+                        <i class='bx bx-receipt'></i>
+                        <p>لا توجد حركات نقاط مسجلة حتى الآن.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

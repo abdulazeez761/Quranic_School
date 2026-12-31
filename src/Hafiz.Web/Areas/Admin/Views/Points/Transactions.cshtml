@@ -1,0 +1,173 @@
+@model Hafiz.Web.Models.Points.AdminTransactionsViewModel
+@using Hafiz.Domain.Enums
+@using Hafiz.Web.Helpers
+@{
+    ViewData["Title"] = "سجل حركات النقاط";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/points/points-system.css" asp-append-version="true" />
+}
+
+<div class="pts-page">
+    <div class="pts-header">
+        <div>
+            <h1 class="pts-header-title">
+                <i class='bx bx-history'></i>
+                <span>سجل حركات النقاط المحاسبي (Ledger)</span>
+            </h1>
+            <p class="pts-header-sub">سجل تدقيقي غير قابل للحذف لجميع عمليات المنح، الخصم، الاستبدال، والعكس.</p>
+        </div>
+        <div class="pts-header-actions">
+            <a asp-area="Admin" asp-controller="Points" asp-action="Index" class="btn btn-outline">
+                <i class='bx bx-arrow-back'></i> العودة للوحة النقاط
+            </a>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="pts-panel">
+        <div class="pts-panel-body">
+            <form method="get" class="pts-form-grid">
+                <div>
+                    <label class="form-label">الطالب</label>
+                    <select name="studentId" class="form-input">
+                        <option value="">الكل</option>
+                        @foreach (var s in Model.Students)
+                        {
+                            <option value="@s.Value" selected="@s.Selected">@s.Text</option>
+                        }
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">الموسم</label>
+                    <select name="seasonId" class="form-input">
+                        <option value="">كل المواسم</option>
+                        @foreach (var s in Model.Seasons)
+                        {
+                            <option value="@s.Value" selected="@s.Selected">@s.Text</option>
+                        }
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">الفئة</label>
+                    <select name="category" class="form-input">
+                        <option value="">كل الفئات</option>
+                        @foreach (PointsActivityCategory cat in Enum.GetValues(typeof(PointsActivityCategory)))
+                        {
+                            <option value="@((int)cat)" selected="@(Model.Filter.Category == cat)">@PointsViewHelper.CategoryLabel(cat)</option>
+                        }
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">نوع الحركة</label>
+                    <select name="kind" class="form-input">
+                        <option value="">الكل</option>
+                        @foreach (PointsTransactionKind k in Enum.GetValues(typeof(PointsTransactionKind)))
+                        {
+                            <option value="@((int)k)" selected="@(Model.Filter.Kind == k)">@PointsViewHelper.TransactionKindLabel(k)</option>
+                        }
+                    </select>
+                </div>
+                <div style="display:flex; align-items:end; gap:8px;">
+                    <button type="submit" class="btn btn-primary"><i class='bx bx-filter-alt'></i> تصفية</button>
+                    <a asp-action="Transactions" class="btn btn-outline">إعادة ضبط</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="pts-panel">
+        <div class="pts-panel-header">
+            <h2 class="pts-panel-title">الحركات (@Model.Page.TotalCount)</h2>
+        </div>
+        <div class="pts-panel-body" style="padding:0;">
+            @if (Model.Page.Items.Any())
+            {
+                <div class="pts-table-wrap">
+                    <table class="pts-table">
+                        <thead>
+                            <tr>
+                                <th>الطالب</th>
+                                <th>الفئة والنوع</th>
+                                <th>الوصف والقاعدة</th>
+                                <th>النقاط</th>
+                                <th>الأثر (متاح / موسم / تراكمي)</th>
+                                <th>الموسم</th>
+                                <th>التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var tx in Model.Page.Items)
+                            {
+                                <tr class="@(tx.IsReversed ? "pts-row-reversed" : "")">
+                                    <td><strong>@tx.StudentName</strong></td>
+                                    <td>
+                                        <span class="pts-badge pts-badge--muted">@PointsViewHelper.CategoryLabel(tx.Category)</span>
+                                        <div><small class="text-muted">@PointsViewHelper.TransactionKindLabel(tx.TransactionKind)</small></div>
+                                    </td>
+                                    <td>
+                                        <div>@tx.Description</div>
+                                        @if (!string.IsNullOrWhiteSpace(tx.Reason))
+                                        {
+                                            <small class="text-muted">السبب: @tx.Reason</small>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(tx.AppliedRuleName))
+                                        {
+                                            <div><small class="text-muted">القاعدة: @tx.AppliedRuleName</small></div>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="@(tx.Points >= 0 ? "pts-delta-pos" : "pts-delta-neg")">
+                                            @(tx.Points > 0 ? "+" : "")@tx.Points.ToString("0.##")
+                                        </span>
+                                        @if (tx.IsReversed)
+                                        {
+                                            <div><span class="pts-badge pts-badge--warning">معكوس</span></div>
+                                        }
+                                    </td>
+                                    <td style="font-variant-numeric: tabular-nums; font-size:0.82rem;">
+                                        متاح: <strong>@tx.AvailableDelta.ToString("0.##")</strong><br />
+                                        موسم: @tx.SeasonDelta.ToString("0.##") · تراكمي: @tx.LifetimeDelta.ToString("0.##")
+                                    </td>
+                                    <td class="text-muted">@(tx.SeasonName ?? "-")</td>
+                                    <td class="text-muted" style="white-space:nowrap;">
+                                        @tx.CreatedAtUtc.ToUserTime(Context).ToString("yyyy-MM-dd HH:mm")
+                                        @if (!string.IsNullOrWhiteSpace(tx.PerformedByName))
+                                        {
+                                            <div><small>@tx.PerformedByName</small></div>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @if (Model.Page.TotalPages > 1)
+                {
+                    <div class="p-3 d-flex justify-center gap-sm flex-wrap">
+                        @for (int i = 1; i <= Model.Page.TotalPages; i++)
+                        {
+                            <a asp-action="Transactions"
+                               asp-route-studentId="@Model.Filter.StudentId"
+                               asp-route-seasonId="@Model.Filter.SeasonId"
+                               asp-route-category="@Model.Filter.Category"
+                               asp-route-kind="@Model.Filter.Kind"
+                               asp-route-page="@i"
+                               class="btn btn-sm @(i == Model.Page.PageNumber ? "btn-primary" : "btn-outline")">@i</a>
+                        }
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="pts-empty">
+                    <i class='bx bx-receipt'></i>
+                    <p>لا توجد حركات مطابقة لمعايير التصفية.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
