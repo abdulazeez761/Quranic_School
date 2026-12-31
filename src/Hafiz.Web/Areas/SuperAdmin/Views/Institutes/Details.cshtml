@@ -1,15 +1,46 @@
 @model Hafiz.Domain.Entities.Institute
 @using System.Globalization
+@using Hafiz.Application.Common
+@using Hafiz.Application.DTO.SuperAdmin
+@using Hafiz.Models
 @{
     var isArabic = CultureInfo.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
     ViewData["Title"] = isArabic ? $"تفاصيل المركز: {Model.Name}" : $"Institute: {Model.Name}";
-    var admins = ViewBag.Admins as List<Hafiz.Models.User> ?? new List<Hafiz.Models.User>();
+    var admins = ViewBag.Admins as List<User> ?? new List<User>();
+    var stats = ViewBag.DetailedStats as InstituteDetailedStatsDto ?? new InstituteDetailedStatsDto { InstituteId = Model.Id };
+    var instituteUsers = ViewBag.InstituteUsers as PagedResult<SuperAdminUserListItemDto>;
+    var currentUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+
+    string FormatDec(decimal v) =>
+        v == Math.Truncate(v)
+            ? v.ToString("N0", CultureInfo.InvariantCulture)
+            : v.ToString("N1", CultureInfo.InvariantCulture);
+
+    string RoleLabel(UserRole r) => r switch
+    {
+        UserRole.SuperAdmin => isArabic ? "مشرف عام" : "SuperAdmin",
+        UserRole.Admin => isArabic ? "مدير مركز" : "Admin",
+        UserRole.Teacher => isArabic ? "معلم" : "Teacher",
+        UserRole.Student => isArabic ? "طالب" : "Student",
+        UserRole.Parent => isArabic ? "ولي أمر" : "Parent",
+        _ => r.ToString(),
+    };
+
+    string RoleBadgeCss(UserRole r) => r switch
+    {
+        UserRole.SuperAdmin => "sa-badge--new",
+        UserRole.Admin => "sa-badge--success",
+        UserRole.Teacher => "sa-badge--info",
+        UserRole.Student => "sa-badge--neutral",
+        UserRole.Parent => "sa-badge--warning",
+        _ => "sa-badge--neutral",
+    };
 }
 
 <!-- Page Header -->
 <div class="sa-page-head">
     <div>
-        <div class="sa-eyebrow">@(isArabic ? "ملف المركز" : "Institute Profile")</div>
+        <div class="sa-eyebrow">@(isArabic ? "ملف وإحصائيات المركز" : "Institute Profile & Analytics")</div>
         <h1 class="sa-page-title" style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
             <span>@Model.Name</span>
             @if (Model.IsDeleted)
@@ -22,22 +53,47 @@
             }
             else
             {
-                <span class="sa-badge sa-badge--danger">@(isArabic ? "غير نشط" : "Inactive")</span>
+                <span class="sa-badge sa-badge--danger">@(isArabic ? "موقوف مؤقتاً" : "Suspended")</span>
             }
         </h1>
         <p class="sa-page-sub sa-tabular">
             @(isArabic ? "تاريخ الإنشاء:" : "Created:") @Model.CreatedAt.ToUserTime(Context).ToString("yyyy/MM/dd")
+            @if (stats.LastActivityAt.HasValue)
+            {
+                <span> · @(isArabic ? "آخر نشاط:" : "Last activity:") @stats.LastActivityAt.Value.ToUserTime(Context).ToString("yyyy/MM/dd")</span>
+            }
         </p>
     </div>
 
     <div class="sa-page-actions">
+        @if (!Model.IsDeleted)
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="sa-btn sa-btn--primary">
+                @(isArabic ? "تعديل البيانات" : "Edit Institute")
+            </a>
+            <form asp-action="ToggleActive" asp-route-id="@Model.Id" method="post" style="margin: 0;">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="returnUrl" value="@currentUrl" />
+                <button type="submit" class="sa-btn @(Model.IsActive ? "sa-btn--secondary" : "sa-btn--success")">
+                    @(Model.IsActive
+                        ? (isArabic ? "إيقاف مؤقت" : "Suspend")
+                        : (isArabic ? "تفعيل المركز" : "Activate"))
+                </button>
+            </form>
+        }
+        <a asp-area="SuperAdmin" asp-controller="Reports" asp-action="Wirds" asp-route-InstituteId="@Model.Id" class="sa-btn sa-btn--subtle">
+            @(isArabic ? "تقرير الأوراد" : "Wird Report")
+        </a>
+        <a asp-area="SuperAdmin" asp-controller="Users" asp-action="Index" asp-route-InstituteId="@Model.Id" class="sa-btn sa-btn--secondary">
+            @(isArabic ? "كل الحسابات" : "All Accounts")
+        </a>
         @if (Model.IsDeleted)
         {
             <form asp-action="Restore" asp-route-id="@Model.Id" method="post" style="margin: 0;">
                 @Html.AntiForgeryToken()
                 <button type="submit" class="sa-btn sa-btn--success"
                         data-confirm-restore="هل أنت متأكد من استعادة المركز '@Model.Name' وإعادة تفعيله؟">
-                    @(isArabic ? "استعادة المركز" : "Restore Institute")
+                    @(isArabic ? "استعادة المركز" : "Restore")
                 </button>
             </form>
         }
@@ -47,12 +103,12 @@
                 @Html.AntiForgeryToken()
                 <button type="submit" class="sa-btn sa-btn--danger"
                         data-confirm-delete="هل أنت متأكد من أرشفة المركز '@Model.Name'؟ سيتم إيقاف الحسابات التابعة له مع الحفاظ على البيانات التاريخية.">
-                    @(isArabic ? "أرشفة المركز" : "Archive Institute")
+                    @(isArabic ? "أرشفة" : "Archive")
                 </button>
             </form>
         }
-        <a asp-action="Index" class="sa-btn sa-btn--secondary">
-            @(isArabic ? "العودة للقائمة" : "Back to List")
+        <a asp-action="Index" class="sa-btn sa-btn--ghost">
+            @(isArabic ? "العودة" : "Back")
         </a>
     </div>
 </div>
@@ -61,9 +117,13 @@
 {
     <div class="sa-alert sa-alert--success" role="status">@TempData["SuccessMessage"]</div>
 }
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="sa-alert sa-alert--danger" role="alert">@TempData["ErrorMessage"]</div>
+}
 
-<!-- Stats Strip -->
-<div class="sa-kpi-grid sa-kpi-grid--3">
+<!-- 1. Primary 6-Card Institute KPI Grid -->
+<div class="sa-kpi-grid sa-kpi-grid--6">
     <div class="sa-kpi-card">
         <span class="sa-kpi-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -74,8 +134,13 @@
             </svg>
         </span>
         <div>
-            <div class="sa-kpi-label">@(isArabic ? "عدد الطلاب" : "Students")</div>
-            <div class="sa-kpi-value">@ViewBag.StudentCount</div>
+            <div class="sa-kpi-label">@(isArabic ? "الطلاب النشطون" : "Active Students")</div>
+            <div class="sa-kpi-value">@stats.ActiveStudentsCount.ToString("N0", CultureInfo.InvariantCulture)</div>
+            <div class="sa-kpi-sub">
+                @(isArabic
+                    ? $"{stats.MaleStudentsCount} ذكور · {stats.FemaleStudentsCount} إناث · {stats.ArchivedStudentsCount} مؤرشف"
+                    : $"{stats.MaleStudentsCount} M · {stats.FemaleStudentsCount} F · {stats.ArchivedStudentsCount} archived")
+            </div>
         </div>
     </div>
 
@@ -87,8 +152,13 @@
             </svg>
         </span>
         <div>
-            <div class="sa-kpi-label">@(isArabic ? "عدد المعلمين" : "Teachers")</div>
-            <div class="sa-kpi-value">@ViewBag.TeacherCount</div>
+            <div class="sa-kpi-label">@(isArabic ? "المعلمون والكادر" : "Teachers & Admins")</div>
+            <div class="sa-kpi-value">@stats.TeachersCount.ToString("N0", CultureInfo.InvariantCulture)</div>
+            <div class="sa-kpi-sub">
+                @(isArabic
+                    ? $"{stats.AdminsCount} مدير · {stats.ParentsCount} ولي أمر"
+                    : $"{stats.AdminsCount} admins · {stats.ParentsCount} parents")
+            </div>
         </div>
     </div>
 
@@ -99,17 +169,253 @@
             </svg>
         </span>
         <div>
-            <div class="sa-kpi-label">@(isArabic ? "عدد الحلقات" : "Circles / Classes")</div>
-            <div class="sa-kpi-value">@ViewBag.ClassCount</div>
+            <div class="sa-kpi-label">@(isArabic ? "الحلقات والبرامج" : "Circles & Programs")</div>
+            <div class="sa-kpi-value">@stats.ClassesCount.ToString("N0", CultureInfo.InvariantCulture)</div>
+            <div class="sa-kpi-sub">
+                @(isArabic
+                    ? $"{stats.StudyProgramsCount} برنامج · {stats.MatnsCatalogCount} متن"
+                    : $"{stats.StudyProgramsCount} programs · {stats.MatnsCatalogCount} Matns")
+            </div>
+        </div>
+    </div>
+
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+            </svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "إجمالي الأوراد" : "Total Quran Wirds")</div>
+            <div class="sa-kpi-value">@stats.TotalWirdsCount.ToString("N0", CultureInfo.InvariantCulture)</div>
+            <div class="sa-kpi-sub">
+                @(isArabic
+                    ? $"مكتمل {stats.CompletedWirdsCount:N0} ({stats.CompletionRate:0.#}%) · آخر 30 يوم: {stats.Last30DaysWirdsCount:N0}"
+                    : $"{stats.CompletedWirdsCount:N0} done ({stats.CompletionRate:0.#}%) · 30d: {stats.Last30DaysWirdsCount:N0}")
+            </div>
+        </div>
+    </div>
+
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon sa-kpi-icon--brass" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "الصفحات والأجزاء المسندة" : "Pages & Juz Assigned")</div>
+            <div class="sa-kpi-value">@FormatDec(stats.TotalPagesAssigned)</div>
+            <div class="sa-kpi-sub">
+                @(isArabic
+                    ? $"صفحة ({FormatDec(stats.TotalJuzAssigned)} جزء) · منجز {FormatDec(stats.CompletedPages)} ص"
+                    : $"Pages ({FormatDec(stats.TotalJuzAssigned)} Juz) · {FormatDec(stats.CompletedPages)}p done")
+            </div>
+        </div>
+    </div>
+
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon sa-kpi-icon--neutral" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+            </svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "الشهادات والإجازات" : "Certificates & Sanads")</div>
+            <div class="sa-kpi-value">@stats.IssuedCertificatesCount.ToString("N0", CultureInfo.InvariantCulture)</div>
+            <div class="sa-kpi-sub">
+                @(isArabic
+                    ? $"شهادة · {stats.GrantedSanadsCount} إجازة · {stats.ActiveSanadTracksCount} مسار سند نشط"
+                    : $"Certs · {stats.GrantedSanadsCount} Ijazat · {stats.ActiveSanadTracksCount} active tracks")
+            </div>
         </div>
     </div>
 </div>
 
-<!-- Details & Administrators -->
+<!-- 2. Deep Analytics Row: Wirds by Track + Operations & Engagement -->
+<div class="sa-grid-equal">
+    <!-- Quran Wirds Breakdown by Type -->
+    <div class="sa-card">
+        <div class="sa-card-header">
+            <h2 class="sa-card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="20" x2="18" y2="10" />
+                    <line x1="12" y1="20" x2="12" y2="4" />
+                    <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+                <span>@(isArabic ? "تفصيل أوراد القرآن حسب المسار" : "Quran Wirds Breakdown by Type")</span>
+            </h2>
+            <span class="sa-badge sa-badge--neutral sa-tabular">
+                @(isArabic ? $"آخر 30 يوم: {FormatDec(stats.Last30DaysPagesAssigned)} صفحة" : $"Last 30d: {FormatDec(stats.Last30DaysPagesAssigned)} pages")
+            </span>
+        </div>
+        <div class="sa-card-body">
+            <div class="sa-track-breakdown">
+                <div class="sa-track-row">
+                    <div class="sa-track-row-head">
+                        <span class="sa-track-row-title">@(isArabic ? "الحفظ الجديد" : "New Memorization")</span>
+                        <span class="sa-track-row-meta">
+                            @stats.Memorization.TotalCount.ToString("N0", CultureInfo.InvariantCulture) @(isArabic ? "ورد" : "wirds")
+                            · <strong>@FormatDec(stats.Memorization.TotalPages) @(isArabic ? "صفحة" : "pg")</strong>
+                            (@FormatDec(stats.Memorization.TotalJuz) @(isArabic ? "جزء" : "Juz"))
+                        </span>
+                    </div>
+                    <div class="sa-progress-track">
+                        <div class="sa-progress-fill" style="width: @stats.Memorization.CompletionRate.ToString("0", CultureInfo.InvariantCulture)%;"></div>
+                    </div>
+                    <div class="sa-track-row-meta">
+                        @(isArabic
+                            ? $"مكتمل {stats.Memorization.CompletedCount:N0} ({stats.Memorization.CompletionRate:0.#}%) — {FormatDec(stats.Memorization.CompletedPages)} صفحة"
+                            : $"{stats.Memorization.CompletedCount:N0} completed ({stats.Memorization.CompletionRate:0.#}%) — {FormatDec(stats.Memorization.CompletedPages)} pages")
+                    </div>
+                </div>
+
+                <div class="sa-track-row">
+                    <div class="sa-track-row-head">
+                        <span class="sa-track-row-title">@(isArabic ? "المراجعة القريبة والبعيدة" : "Revision (Recent & Old)")</span>
+                        <span class="sa-track-row-meta">
+                            @stats.Revision.TotalCount.ToString("N0", CultureInfo.InvariantCulture) @(isArabic ? "ورد" : "wirds")
+                            · <strong>@FormatDec(stats.Revision.TotalPages) @(isArabic ? "صفحة" : "pg")</strong>
+                            (@FormatDec(stats.Revision.TotalJuz) @(isArabic ? "جزء" : "Juz"))
+                        </span>
+                    </div>
+                    <div class="sa-progress-track">
+                        <div class="sa-progress-fill sa-progress-fill--brass" style="width: @stats.Revision.CompletionRate.ToString("0", CultureInfo.InvariantCulture)%;"></div>
+                    </div>
+                    <div class="sa-track-row-meta">
+                        @(isArabic
+                            ? $"مكتمل {stats.Revision.CompletedCount:N0} ({stats.Revision.CompletionRate:0.#}%) — {FormatDec(stats.Revision.CompletedPages)} صفحة"
+                            : $"{stats.Revision.CompletedCount:N0} completed ({stats.Revision.CompletionRate:0.#}%) — {FormatDec(stats.Revision.CompletedPages)} pages")
+                    </div>
+                </div>
+
+                <div class="sa-track-row">
+                    <div class="sa-track-row-head">
+                        <span class="sa-track-row-title">@(isArabic ? "التلاوة والتجويد" : "Tajwid & Recitation")</span>
+                        <span class="sa-track-row-meta">
+                            @stats.Tajwid.TotalCount.ToString("N0", CultureInfo.InvariantCulture) @(isArabic ? "ورد" : "wirds")
+                            · <strong>@FormatDec(stats.Tajwid.TotalPages) @(isArabic ? "صفحة" : "pg")</strong>
+                            (@FormatDec(stats.Tajwid.TotalJuz) @(isArabic ? "جزء" : "Juz"))
+                        </span>
+                    </div>
+                    <div class="sa-progress-track">
+                        <div class="sa-progress-fill sa-progress-fill--info" style="width: @stats.Tajwid.CompletionRate.ToString("0", CultureInfo.InvariantCulture)%;"></div>
+                    </div>
+                    <div class="sa-track-row-meta">
+                        @(isArabic
+                            ? $"مكتمل {stats.Tajwid.CompletedCount:N0} ({stats.Tajwid.CompletionRate:0.#}%) — {FormatDec(stats.Tajwid.CompletedPages)} صفحة"
+                            : $"{stats.Tajwid.CompletedCount:N0} completed ({stats.Tajwid.CompletionRate:0.#}%) — {FormatDec(stats.Tajwid.CompletedPages)} pages")
+                    </div>
+                </div>
+
+                @if (stats.Other.TotalCount > 0)
+                {
+                    <div class="sa-track-row">
+                        <div class="sa-track-row-head">
+                            <span class="sa-track-row-title">@(isArabic ? "أوراد أخرى" : "Other Wirds")</span>
+                            <span class="sa-track-row-meta">
+                                @stats.Other.TotalCount.ToString("N0", CultureInfo.InvariantCulture) @(isArabic ? "ورد" : "wirds")
+                                · <strong>@FormatDec(stats.Other.TotalPages) @(isArabic ? "صفحة" : "pg")</strong>
+                            </span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Academic Programs, Sanad, Attendance & Engagement -->
+    <div class="sa-card">
+        <div class="sa-card-header">
+            <h2 class="sa-card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>@(isArabic ? "الحضور والمتون والأسانيد والتفاعل" : "Attendance, Matns, Sanad & Engagement")</span>
+            </h2>
+        </div>
+        <div class="sa-card-body">
+            <div class="sa-metric-grid" style="margin-bottom: 1.1rem;">
+                <div class="sa-metric-box">
+                    <div class="sa-metric-box-label">@(isArabic ? "نسبة حضور الطلاب" : "Student Attendance Rate")</div>
+                    <div class="sa-metric-box-val">@stats.StudentAttendanceRate.ToString("0.#", CultureInfo.InvariantCulture)%</div>
+                    <div class="sa-metric-box-sub">
+                        @(isArabic
+                            ? $"{stats.StudentAttendancePresentOrLate:N0} من {stats.StudentAttendanceTotal:N0} سجل"
+                            : $"{stats.StudentAttendancePresentOrLate:N0} / {stats.StudentAttendanceTotal:N0} records")
+                    </div>
+                </div>
+
+                <div class="sa-metric-box">
+                    <div class="sa-metric-box-label">@(isArabic ? "ساعات عمل المعلمين" : "Teacher Working Hours")</div>
+                    <div class="sa-metric-box-val">@stats.TeacherTotalWorkingHours.ToString("0.#", CultureInfo.InvariantCulture) @(isArabic ? "ساعة" : "hrs")</div>
+                    <div class="sa-metric-box-sub">
+                        @(isArabic
+                            ? $"{stats.TeacherAttendanceTotal:N0} سجل حضور معلم"
+                            : $"{stats.TeacherAttendanceTotal:N0} teacher sessions")
+                    </div>
+                </div>
+
+                <div class="sa-metric-box">
+                    <div class="sa-metric-box-label">@(isArabic ? "أوراد المتون العلمية" : "Matn Assignments")</div>
+                    <div class="sa-metric-box-val">@stats.MatnAssignmentsCount.ToString("N0", CultureInfo.InvariantCulture)</div>
+                    <div class="sa-metric-box-sub">
+                        @(isArabic
+                            ? $"مكتمل {stats.MatnCompletedCount:N0} · {stats.MatnsCatalogCount} متن"
+                            : $"{stats.MatnCompletedCount:N0} done · {stats.MatnsCatalogCount} texts")
+                    </div>
+                </div>
+
+                <div class="sa-metric-box">
+                    <div class="sa-metric-box-label">@(isArabic ? "جلسات السند والإجازة" : "Sanad Sessions & Tracks")</div>
+                    <div class="sa-metric-box-val">@stats.SanadSessionsCount.ToString("N0", CultureInfo.InvariantCulture)</div>
+                    <div class="sa-metric-box-sub">
+                        @(isArabic
+                            ? $"{stats.ActiveSanadTracksCount} نشط · {stats.CompletedSanadTracksCount} مكتمل · {stats.GrantedSanadsCount} إجازة"
+                            : $"{stats.ActiveSanadTracksCount} active · {stats.CompletedSanadTracksCount} done · {stats.GrantedSanadsCount} granted")
+                    </div>
+                </div>
+            </div>
+
+            <div class="sa-dl">
+                <div class="sa-dl-row">
+                    <dt class="sa-dl-term">@(isArabic ? "ملاحظات أولياء الأمور" : "Parent Notes")</dt>
+                    <dd class="sa-dl-val sa-tabular" style="margin: 0; font-weight: 600;">@stats.ParentNotesCount.ToString("N0", CultureInfo.InvariantCulture)</dd>
+                </div>
+                <div class="sa-dl-row">
+                    <dt class="sa-dl-term">@(isArabic ? "إجمالي الحسابات" : "Total Accounts")</dt>
+                    <dd class="sa-dl-val sa-tabular" style="margin: 0;">
+                        <strong>@stats.TotalActiveUsersCount.ToString("N0", CultureInfo.InvariantCulture)</strong> @(isArabic ? "حساب نشط" : "active")
+                        @if (stats.ArchivedUsersCount > 0)
+                        {
+                            <span style="color: var(--sa-ink-muted);"> · @stats.ArchivedUsersCount @(isArabic ? "مؤرشف" : "archived")</span>
+                        }
+                    </dd>
+                </div>
+                <div class="sa-dl-row">
+                    <dt class="sa-dl-term">@(isArabic ? "الأوراد المجدولة القادمة" : "Upcoming Wirds")</dt>
+                    <dd class="sa-dl-val sa-tabular" style="margin: 0;">@stats.UpcomingWirdsCount.ToString("N0", CultureInfo.InvariantCulture)</dd>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 3. Institute Info + Center Administrators -->
 <div class="sa-grid-2-1">
     <div class="sa-card">
         <div class="sa-card-header">
             <h2 class="sa-card-title">@(isArabic ? "معلومات المركز الأساسية" : "Institute Information")</h2>
+            @if (!Model.IsDeleted)
+            {
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="sa-btn sa-btn--ghost sa-btn--sm">
+                    @(isArabic ? "تعديل" : "Edit")
+                </a>
+            }
         </div>
         <div class="sa-card-body">
             <dl class="sa-dl">
@@ -144,7 +450,10 @@
 
     <div class="sa-card">
         <div class="sa-card-header">
-            <h2 class="sa-card-title">@(isArabic ? "إدارة المركز" : "Center Administrators")</h2>
+            <h2 class="sa-card-title">@(isArabic ? "مديرو المركز" : "Center Administrators")</h2>
+            <a asp-area="SuperAdmin" asp-controller="Users" asp-action="CreateAdmin" asp-route-instituteId="@Model.Id" asp-route-returnUrl="@currentUrl" class="sa-btn sa-btn--subtle sa-btn--sm">
+                + @(isArabic ? "إضافة مدير" : "Add Admin")
+            </a>
         </div>
         <div class="sa-card-body sa-card-body--flush">
             @if (admins.Any())
@@ -152,19 +461,40 @@
                 <div class="sa-list-stack">
                     @foreach (var admin in admins)
                     {
-                        <div class="sa-list-item">
-                            <div>
-                                <div style="font-weight: 700; color: var(--sa-ink);">@admin.FirstName @admin.SecondName</div>
-                                <div class="sa-ltr-inline" style="font-size: 0.82rem; color: var(--sa-ink-muted);">@@@admin.Username</div>
-                                @if (!string.IsNullOrWhiteSpace(admin.Email))
+                        <div class="sa-list-item" style="flex-direction: column; gap: 0.6rem;">
+                            <div style="display: flex; align-items: flex-start; justify-content: space-between; width: 100%; gap: 0.5rem;">
+                                <div>
+                                    <div style="font-weight: 700; color: var(--sa-ink);">@admin.FirstName @admin.SecondName</div>
+                                    <div class="sa-ltr-inline" style="font-size: 0.82rem; color: var(--sa-ink-muted);">@@@admin.Username</div>
+                                    @if (!string.IsNullOrWhiteSpace(admin.Email))
+                                    {
+                                        <div style="font-size: 0.8rem;"><a href="mailto:@admin.Email" class="sa-ltr-inline">@admin.Email</a></div>
+                                    }
+                                </div>
+                                @if (Model.ManagerId == admin.Id)
                                 {
-                                    <div style="font-size: 0.8rem;"><a href="mailto:@admin.Email" class="sa-ltr-inline">@admin.Email</a></div>
+                                    <span class="sa-badge sa-badge--success">@(isArabic ? "المدير الأساسي" : "Primary")</span>
                                 }
                             </div>
-                            @if (Model.ManagerId == admin.Id)
-                            {
-                                <span class="sa-badge sa-badge--success">@(isArabic ? "المدير الأساسي" : "Primary")</span>
-                            }
+                            <div class="sa-row-actions" style="flex-wrap: wrap;">
+                                <a asp-area="SuperAdmin" asp-controller="Users" asp-action="ResetPassword" asp-route-id="@admin.Id" asp-route-returnUrl="@currentUrl" class="sa-btn sa-btn--subtle sa-btn--sm">
+                                    @(isArabic ? "تغيير كلمة المرور" : "Reset Password")
+                                </a>
+                                <a asp-area="SuperAdmin" asp-controller="Users" asp-action="Edit" asp-route-id="@admin.Id" asp-route-returnUrl="@currentUrl" class="sa-btn sa-btn--secondary sa-btn--sm">
+                                    @(isArabic ? "تعديل" : "Edit")
+                                </a>
+                                @if (Model.ManagerId != admin.Id)
+                                {
+                                    <form asp-action="SetPrimaryManager" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="instituteId" value="@Model.Id" />
+                                        <input type="hidden" name="adminId" value="@admin.Id" />
+                                        <button type="submit" class="sa-btn sa-btn--ghost sa-btn--sm">
+                                            @(isArabic ? "تعيين كأساسي" : "Set Primary")
+                                        </button>
+                                    </form>
+                                }
+                            </div>
                         </div>
                     }
                 </div>
@@ -172,10 +502,91 @@
             else
             {
                 <div class="sa-empty" style="padding: 2rem 1.25rem;">
-                    <p style="margin: 0;">@(isArabic ? "لا يوجد مدراء معينون لهذا المركز." : "No administrators assigned.")</p>
+                    <p style="margin-bottom: 0.85rem;">@(isArabic ? "لا يوجد مدراء معينون لهذا المركز." : "No administrators assigned.")</p>
+                    <a asp-area="SuperAdmin" asp-controller="Users" asp-action="CreateAdmin" asp-route-instituteId="@Model.Id" asp-route-returnUrl="@currentUrl" class="sa-btn sa-btn--primary sa-btn--sm">
+                        @(isArabic ? "إضافة مدير للمركز" : "Add Center Admin")
+                    </a>
                 </div>
             }
         </div>
+    </div>
+</div>
+
+<!-- 4. Institute User Accounts Preview (Direct Password & Account Control) -->
+<div class="sa-card">
+    <div class="sa-card-header">
+        <h2 class="sa-card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>@(isArabic ? $"حسابات المركز ({stats.TotalActiveUsersCount})" : $"Institute Accounts ({stats.TotalActiveUsersCount})")</span>
+        </h2>
+        <a asp-area="SuperAdmin" asp-controller="Users" asp-action="Index" asp-route-InstituteId="@Model.Id" class="sa-btn sa-btn--secondary sa-btn--sm">
+            @(isArabic ? "إدارة جميع الحسابات" : "Manage All Accounts")
+        </a>
+    </div>
+    <div class="sa-card-body sa-card-body--flush">
+        @if (instituteUsers != null && instituteUsers.Items.Any())
+        {
+            <div class="sa-table-wrap">
+                <table class="sa-table">
+                    <thead>
+                        <tr>
+                            <th>@(isArabic ? "الاسم الكامل" : "Full Name")</th>
+                            <th>@(isArabic ? "اسم المستخدم" : "Username")</th>
+                            <th>@(isArabic ? "الدور" : "Role")</th>
+                            <th>@(isArabic ? "التواصل" : "Contact")</th>
+                            <th>@(isArabic ? "إجراءات الحساب" : "Account Actions")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var u in instituteUsers.Items)
+                        {
+                            <tr>
+                                <td style="font-weight: 700; color: var(--sa-ink);">
+                                    @u.FullName
+                                    @if (u.IsInstituteManager)
+                                    {
+                                        <span class="sa-badge sa-badge--success" style="margin-inline-start: 0.35rem;">@(isArabic ? "مدير أساسي" : "Primary")</span>
+                                    }
+                                </td>
+                                <td><span class="sa-ref-code">@@@u.Username</span></td>
+                                <td><span class="sa-badge @RoleBadgeCss(u.Role)">@RoleLabel(u.Role)</span></td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(u.PhoneNumber))
+                                    {
+                                        <div><a href="tel:@u.PhoneNumber" class="sa-ltr-inline sa-tabular" style="font-size: 0.84rem;">@u.PhoneNumber</a></div>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(u.Email))
+                                    {
+                                        <div><a href="mailto:@u.Email" class="sa-ltr-inline" style="font-size: 0.8rem; color: var(--sa-ink-muted);">@u.Email</a></div>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="sa-row-actions">
+                                        <a asp-area="SuperAdmin" asp-controller="Users" asp-action="ResetPassword" asp-route-id="@u.Id" asp-route-returnUrl="@currentUrl" class="sa-btn sa-btn--subtle sa-btn--sm">
+                                            @(isArabic ? "كلمة المرور" : "Password")
+                                        </a>
+                                        <a asp-area="SuperAdmin" asp-controller="Users" asp-action="Edit" asp-route-id="@u.Id" asp-route-returnUrl="@currentUrl" class="sa-btn sa-btn--secondary sa-btn--sm">
+                                            @(isArabic ? "تعديل" : "Edit")
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="sa-empty" style="padding: 2rem 1.25rem;">
+                <p style="margin: 0;">@(isArabic ? "لا توجد حسابات نشطة مرتبطة بهذا المركز بعد." : "No active accounts linked to this institute yet.")</p>
+            </div>
+        }
     </div>
 </div>
 

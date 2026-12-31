@@ -1,0 +1,94 @@
+@model Hafiz.DTOs.UpdateInstituteDto
+@using System.Globalization
+@{
+    var isArabic = CultureInfo.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = isArabic ? $"تعديل المركز: {Model.Name}" : $"Edit Institute: {Model.Name}";
+}
+
+<div class="sa-page-head">
+    <div>
+        <div class="sa-eyebrow">@(isArabic ? "تحديث بيانات المركز" : "Institute Settings")</div>
+        <h1 class="sa-page-title">@(isArabic ? "تعديل بيانات المركز" : "Edit Institute Details")</h1>
+        <p class="sa-page-sub">@(isArabic ? "تعديل الاسم، معلومات التواصل، الوصف، وحالة تفعيل المركز." : "Update institute name, contact information, description, and active status.")</p>
+    </div>
+    <div class="sa-page-actions">
+        <a asp-action="Details" asp-route-id="@Model.Id" class="sa-btn sa-btn--secondary">
+            @(isArabic ? "العودة لتفاصيل المركز" : "Back to Details")
+        </a>
+    </div>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="sa-alert sa-alert--danger" role="alert">
+        <div>
+            <strong>@(isArabic ? "يرجى تصحيح الأخطاء التالية:" : "Please fix the following issues:")</strong>
+            <div asp-validation-summary="All" style="margin-top: 0.35rem;"></div>
+        </div>
+    </div>
+}
+
+<form asp-action="Edit" method="post" style="max-width: 780px;">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div class="sa-card">
+        <div class="sa-card-header">
+            <h2 class="sa-card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 21h18" />
+                    <path d="M5 21V7l8-4v18" />
+                    <path d="M19 21V11l-6-4" />
+                </svg>
+                <span>@(isArabic ? "بيانات المركز" : "Institute Information")</span>
+            </h2>
+        </div>
+        <div class="sa-card-body">
+            <div class="sa-form-grid">
+                <div class="sa-field">
+                    <label asp-for="Name" class="sa-label">
+                        @(isArabic ? "اسم المركز" : "Institute Name")<span class="sa-label-req">*</span>
+                    </label>
+                    <input asp-for="Name" class="sa-input" />
+                    <span asp-validation-for="Name" class="sa-field-error"></span>
+                </div>
+
+                <div class="sa-field">
+                    <label asp-for="PhoneNumber" class="sa-label">@(isArabic ? "هاتف المركز" : "Phone Number")</label>
+                    <input asp-for="PhoneNumber" class="sa-input sa-ltr sa-tabular" placeholder="079XXXXXXXX" />
+                    <span asp-validation-for="PhoneNumber" class="sa-field-error"></span>
+                </div>
+            </div>
+
+            <div class="sa-field">
+                <label asp-for="Address" class="sa-label">@(isArabic ? "العنوان" : "Address")</label>
+                <input asp-for="Address" class="sa-input" />
+                <span asp-validation-for="Address" class="sa-field-error"></span>
+            </div>
+
+            <div class="sa-field">
+                <label asp-for="Description" class="sa-label">@(isArabic ? "الوصف" : "Description")</label>
+                <textarea asp-for="Description" class="sa-textarea" rows="4"></textarea>
+                <span asp-validation-for="Description" class="sa-field-error"></span>
+            </div>
+
+            <div class="sa-field">
+                <label class="sa-switch-row">
+                    <input asp-for="IsActive" type="checkbox" />
+                    <span>
+                        <span class="sa-switch-title">@(isArabic ? "المركز نشط ومُفعَّل" : "Institute is Active")</span>
+                        <span class="sa-switch-hint">@(isArabic ? "عند إيقاف التفعيل، لن يتمكن مستخدمو هذا المركز من تسجيل الدخول حتى إعادة تفعيله." : "When deactivated, users belonging to this institute cannot sign in until re-activated.")</span>
+                    </span>
+                </label>
+            </div>
+        </div>
+        <div class="sa-card-footer">
+            <a asp-action="Details" asp-route-id="@Model.Id" class="sa-btn sa-btn--secondary">@(isArabic ? "إلغاء" : "Cancel")</a>
+            <button type="submit" class="sa-btn sa-btn--primary">@(isArabic ? "حفظ التعديلات" : "Save Changes")</button>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

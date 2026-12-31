@@ -1,0 +1,250 @@
+@model Hafiz.Application.DTO.SuperAdmin.SuperAdminEditUserDto
+@using System.Globalization
+@using Hafiz.Domain.Entities
+@using Hafiz.Models
+@{
+    var isArabic = CultureInfo.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = isArabic ? $"تعديل الحساب: {Model.Username}" : $"Edit Account: {Model.Username}";
+    var institutes = ViewBag.Institutes as List<Institute> ?? new List<Institute>();
+    var returnUrl = ViewBag.ReturnUrl as string;
+    bool isSelf = ViewBag.IsSelf == true;
+
+    string RoleLabel(UserRole r) => r switch
+    {
+        UserRole.SuperAdmin => isArabic ? "مشرف عام" : "SuperAdmin",
+        UserRole.Admin => isArabic ? "مدير مركز" : "Center Admin",
+        UserRole.Teacher => isArabic ? "معلم" : "Teacher",
+        UserRole.Student => isArabic ? "طالب" : "Student",
+        UserRole.Parent => isArabic ? "ولي أمر" : "Parent",
+        _ => r.ToString(),
+    };
+}
+
+<div class="sa-page-head">
+    <div>
+        <div class="sa-eyebrow">@(isArabic ? "إدارة الحسابات" : "Account Management")</div>
+        <h1 class="sa-page-title" style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+            <span>@Model.FirstName @Model.SecondName</span>
+            <span class="sa-ref-code">@@@Model.Username</span>
+            @if (Model.IsDeleted)
+            {
+                <span class="sa-badge sa-badge--warning">@(isArabic ? "موقوف / مؤرشف" : "Suspended")</span>
+            }
+            else
+            {
+                <span class="sa-badge sa-badge--success">@(isArabic ? "نشط" : "Active")</span>
+            }
+        </h1>
+        <p class="sa-page-sub">
+            @RoleLabel(Model.Role)
+            @if (!string.IsNullOrWhiteSpace(Model.InstituteName))
+            {
+                <span> · @Model.InstituteName</span>
+            }
+        </p>
+    </div>
+
+    <div class="sa-page-actions">
+        <a asp-action="ResetPassword" asp-route-id="@Model.Id" asp-route-returnUrl="@returnUrl" class="sa-btn sa-btn--subtle">
+            @(isArabic ? "تغيير كلمة المرور" : "Reset Password")
+        </a>
+        <a href="@(string.IsNullOrWhiteSpace(returnUrl) ? Url.Action("Index") : returnUrl)" class="sa-btn sa-btn--secondary">
+            @(isArabic ? "العودة" : "Back")
+        </a>
+    </div>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="sa-alert sa-alert--danger" role="alert">
+        <div>
+            <strong>@(isArabic ? "يرجى تصحيح الأخطاء التالية:" : "Please fix the following issues:")</strong>
+            <div asp-validation-summary="All" style="margin-top: 0.35rem;"></div>
+        </div>
+    </div>
+}
+
+<div class="sa-grid-2-1">
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="Role" />
+        <input type="hidden" asp-for="IsDeleted" />
+        <input type="hidden" asp-for="CreatedAt" />
+        <input type="hidden" asp-for="InstituteName" />
+        @if (!string.IsNullOrWhiteSpace(returnUrl))
+        {
+            <input type="hidden" name="returnUrl" value="@returnUrl" />
+        }
+
+        <div class="sa-card">
+            <div class="sa-card-header">
+                <h2 class="sa-card-title">@(isArabic ? "البيانات الشخصية وبيانات الدخول" : "Profile & Login Information")</h2>
+            </div>
+            <div class="sa-card-body">
+                <div class="sa-form-grid">
+                    <div class="sa-field">
+                        <label asp-for="FirstName" class="sa-label">
+                            @(isArabic ? "الاسم الأول" : "First Name")<span class="sa-label-req">*</span>
+                        </label>
+                        <input asp-for="FirstName" class="sa-input" />
+                        <span asp-validation-for="FirstName" class="sa-field-error"></span>
+                    </div>
+
+                    <div class="sa-field">
+                        <label asp-for="SecondName" class="sa-label">
+                            @(isArabic ? "اسم العائلة" : "Last Name")<span class="sa-label-req">*</span>
+                        </label>
+                        <input asp-for="SecondName" class="sa-input" />
+                        <span asp-validation-for="SecondName" class="sa-field-error"></span>
+                    </div>
+                </div>
+
+                <div class="sa-form-grid">
+                    <div class="sa-field">
+                        <label asp-for="Username" class="sa-label">
+                            @(isArabic ? "اسم المستخدم" : "Username")<span class="sa-label-req">*</span>
+                        </label>
+                        <input asp-for="Username" class="sa-input sa-ltr" autocomplete="off" />
+                        <span asp-validation-for="Username" class="sa-field-error"></span>
+                    </div>
+
+                    <div class="sa-field">
+                        <label asp-for="PhoneNumber" class="sa-label">
+                            @(isArabic ? "رقم الهاتف" : "Phone Number")<span class="sa-label-req">*</span>
+                        </label>
+                        <input asp-for="PhoneNumber" class="sa-input sa-ltr sa-tabular" />
+                        <span asp-validation-for="PhoneNumber" class="sa-field-error"></span>
+                    </div>
+                </div>
+
+                <div class="sa-field">
+                    <label asp-for="Email" class="sa-label">@(isArabic ? "البريد الإلكتروني" : "Email Address")</label>
+                    <input asp-for="Email" type="email" class="sa-input sa-ltr" />
+                    <span asp-validation-for="Email" class="sa-field-error"></span>
+                </div>
+
+                @if (Model.Role == UserRole.Admin)
+                {
+                    <div class="sa-field">
+                        <label asp-for="InstituteId" class="sa-label">@(isArabic ? "المركز التابع له" : "Assigned Institute")</label>
+                        <select asp-for="InstituteId" class="sa-select">
+                            @foreach (var inst in institutes)
+                            {
+                                <option value="@inst.Id">@inst.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="InstituteId" class="sa-field-error"></span>
+                    </div>
+                }
+                else
+                {
+                    <input type="hidden" asp-for="InstituteId" />
+                }
+            </div>
+        </div>
+
+        <!-- Optional Inline Password Reset -->
+        <div class="sa-card">
+            <div class="sa-card-header">
+                <h2 class="sa-card-title">@(isArabic ? "تغيير كلمة المرور (اختياري)" : "Change Password (Optional)")</h2>
+                <button type="button" class="sa-btn sa-btn--ghost sa-btn--sm" data-sa-generate-password="editNewPassword" data-sa-confirm-target="editConfirmPassword">
+                    @(isArabic ? "توليد كلمة مرور قوية" : "Generate Strong Password")
+                </button>
+            </div>
+            <div class="sa-card-body">
+                <p style="font-size: 0.84rem; color: var(--sa-ink-muted); margin-bottom: 1rem;">
+                    @(isArabic ? "اترك حقلي كلمة المرور فارغين إذا لم ترغب في تغييرها." : "Leave both fields blank to keep the current password unchanged.")
+                </p>
+                <div class="sa-form-grid">
+                    <div class="sa-field">
+                        <label asp-for="NewPassword" class="sa-label">@(isArabic ? "كلمة المرور الجديدة" : "New Password")</label>
+                        <div class="sa-password-wrap">
+                            <input asp-for="NewPassword" type="password" id="editNewPassword" class="sa-input" autocomplete="new-password" placeholder="@(isArabic ? "6 أحرف على الأقل" : "At least 6 characters")" />
+                            <button type="button" class="sa-password-btn" data-sa-password-toggle="editNewPassword" aria-pressed="false" aria-label="@(isArabic ? "إظهار كلمة المرور" : "Toggle password")">
+                                <svg data-eye-open width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>
+                                <svg data-eye-closed width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" /><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" /><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" /><line x1="2" y1="2" x2="22" y2="22" /></svg>
+                            </button>
+                        </div>
+                        <span asp-validation-for="NewPassword" class="sa-field-error"></span>
+                    </div>
+
+                    <div class="sa-field">
+                        <label asp-for="ConfirmNewPassword" class="sa-label">@(isArabic ? "تأكيد كلمة المرور" : "Confirm Password")</label>
+                        <div class="sa-password-wrap">
+                            <input asp-for="ConfirmNewPassword" type="password" id="editConfirmPassword" class="sa-input" autocomplete="new-password" placeholder="@(isArabic ? "أعد كتابة كلمة المرور" : "Re-enter new password")" />
+                            <button type="button" class="sa-password-btn" data-sa-password-toggle="editConfirmPassword" aria-pressed="false" aria-label="@(isArabic ? "إظهار التأكيد" : "Toggle confirm")">
+                                <svg data-eye-open width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>
+                                <svg data-eye-closed width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" /><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" /><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" /><line x1="2" y1="2" x2="22" y2="22" /></svg>
+                            </button>
+                        </div>
+                        <span asp-validation-for="ConfirmNewPassword" class="sa-field-error"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="sa-card-footer">
+                <a href="@(string.IsNullOrWhiteSpace(returnUrl) ? Url.Action("Index") : returnUrl)" class="sa-btn sa-btn--secondary">@(isArabic ? "إلغاء" : "Cancel")</a>
+                <button type="submit" class="sa-btn sa-btn--primary">@(isArabic ? "حفظ التغييرات" : "Save Changes")</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Right Rail: Account Metadata & Status Actions -->
+    <div>
+        <div class="sa-card">
+            <div class="sa-card-header">
+                <h2 class="sa-card-title">@(isArabic ? "حالة الحساب" : "Account Metadata")</h2>
+            </div>
+            <div class="sa-card-body">
+                <dl class="sa-dl">
+                    <div class="sa-dl-row">
+                        <dt class="sa-dl-term">@(isArabic ? "الدور" : "Role")</dt>
+                        <dd class="sa-dl-val" style="margin: 0; font-weight: 600;">@RoleLabel(Model.Role)</dd>
+                    </div>
+                    <div class="sa-dl-row">
+                        <dt class="sa-dl-term">@(isArabic ? "المركز" : "Institute")</dt>
+                        <dd class="sa-dl-val" style="margin: 0;">@(Model.InstituteName ?? (isArabic ? "النظام العام" : "System"))</dd>
+                    </div>
+                    <div class="sa-dl-row">
+                        <dt class="sa-dl-term">@(isArabic ? "تاريخ الإنشاء" : "Created")</dt>
+                        <dd class="sa-dl-val sa-tabular" style="margin: 0;">@Model.CreatedAt.ToUserTime(Context).ToString("yyyy/MM/dd HH:mm")</dd>
+                    </div>
+                </dl>
+
+                @if (!isSelf)
+                {
+                    <div style="margin-top: 1.25rem; padding-top: 1.1rem; border-top: 1px solid var(--sa-border-subtle);">
+                        @if (Model.IsDeleted)
+                        {
+                            <form asp-action="Restore" asp-route-id="@Model.Id" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                <button type="submit" class="sa-btn sa-btn--success" style="width: 100%;"
+                                        data-confirm-restore="هل أنت متأكد من استعادة وتفعيل الحساب '@@@Model.Username'؟">
+                                    @(isArabic ? "استعادة وتفعيل الحساب" : "Restore & Activate Account")
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-action="Archive" asp-route-id="@Model.Id" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                <button type="submit" class="sa-btn sa-btn--danger" style="width: 100%;"
+                                        data-confirm-delete="هل أنت متأكد من إيقاف وأرشفة الحساب '@@@Model.Username'؟ لن يتمكن المستخدم من تسجيل الدخول حتى تتم استعادته.">
+                                    @(isArabic ? "إيقاف وأرشفة الحساب" : "Suspend & Archive Account")
+                                </button>
+                            </form>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/confirmModal.js" asp-append-version="true"></script>
+}

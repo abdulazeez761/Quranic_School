@@ -1,5 +1,6 @@
 @model Hafiz.Application.Common.PagedResult<Hafiz.Domain.Entities.Institute>
 @using System.Globalization
+@using Hafiz.Application.DTO.SuperAdmin
 @{
     var isArabic = CultureInfo.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
     ViewData["Title"] = isArabic ? "إدارة المراكز" : "Institutes";
@@ -7,6 +8,13 @@
     int activeCount = ViewBag.ActiveCount ?? 0;
     int archivedCount = ViewBag.ArchivedCount ?? 0;
     string search = ViewBag.Search as string ?? "";
+    var instituteStats = ViewBag.InstituteStats as Dictionary<Guid, InstituteSummaryStatsDto>
+        ?? new Dictionary<Guid, InstituteSummaryStatsDto>();
+
+    string FormatDec(decimal v) =>
+        v == Math.Truncate(v)
+            ? v.ToString("N0", CultureInfo.InvariantCulture)
+            : v.ToString("N1", CultureInfo.InvariantCulture);
 }
 
 <!-- Page Header -->
@@ -14,7 +22,7 @@
     <div>
         <div class="sa-eyebrow">@(isArabic ? "تعدد المراكز" : "Multi-Center Management")</div>
         <h1 class="sa-page-title">@(isArabic ? "إدارة المراكز القرآنية" : "Institutes")</h1>
-        <p class="sa-page-sub">@(isArabic ? "استعراض وإدارة المراكز القرآنية والتحكم في حالتها وأرشيفها." : "Manage registered Quranic centers, their administrators, and archive state.")</p>
+        <p class="sa-page-sub">@(isArabic ? "استعراض المراكز القرآنية ومؤشرات أدائها، والتحكم في بياناتها وحالتها وحساباتها." : "Inspect each Quranic institute's live metrics, edit details, control status, and manage accounts.")</p>
     </div>
     <div class="sa-page-actions">
         <a asp-action="Create" class="sa-btn sa-btn--primary">
@@ -70,43 +78,73 @@
         @if (Model != null && Model.Items.Any())
         {
             <div class="sa-table-wrap">
-                <table class="sa-table">
+                <table class="sa-table" style="min-width: 920px;">
                     <thead>
                         <tr>
-                            <th>@(isArabic ? "اسم المركز" : "Institute Name")</th>
-                            <th>@(isArabic ? "المدير" : "Manager")</th>
-                            <th>@(isArabic ? "الهاتف" : "Phone")</th>
-                            <th>@(isArabic ? "العنوان" : "Address")</th>
+                            <th>@(isArabic ? "المركز والمدير" : "Institute & Manager")</th>
+                            <th>@(isArabic ? "الطلاب / المعلمون" : "Students / Teachers")</th>
+                            <th>@(isArabic ? "الحلقات" : "Circles")</th>
+                            <th>@(isArabic ? "الأوراد والإنجاز" : "Wirds & Rate")</th>
+                            <th>@(isArabic ? "الصفحات / الأجزاء" : "Pages / Juz")</th>
+                            <th>@(isArabic ? "آخر نشاط" : "Last Activity")</th>
                             <th>@(isArabic ? "الحالة" : "Status")</th>
-                            <th>@(isArchived ? (isArabic ? "تاريخ الأرشفة" : "Archived Date") : (isArabic ? "تاريخ الإنشاء" : "Created Date"))</th>
                             <th>@(isArabic ? "إجراءات" : "Actions")</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach (var institute in Model.Items)
                         {
+                            instituteStats.TryGetValue(institute.Id, out var s);
+                            s ??= new InstituteSummaryStatsDto { InstituteId = institute.Id };
                             <tr>
                                 <td>
-                                    <div style="font-weight: 700; color: var(--sa-ink);">@institute.Name</div>
-                                    @if (!string.IsNullOrWhiteSpace(institute.Description))
+                                    <a asp-action="Details" asp-route-id="@institute.Id" style="font-weight: 700; color: var(--sa-ink);">
+                                        @institute.Name
+                                    </a>
+                                    <div style="font-size: 0.79rem; color: var(--sa-ink-muted); margin-top: 2px;">
+                                        @(institute.Manager != null ? $"{institute.Manager.FirstName} {institute.Manager.SecondName}" : "—")
+                                        @if (!string.IsNullOrWhiteSpace(institute.PhoneNumber))
+                                        {
+                                            <span> · </span>
+                                            <a href="tel:@institute.PhoneNumber" class="sa-ltr-inline sa-tabular" style="color: var(--sa-ink-muted);">@institute.PhoneNumber</a>
+                                        }
+                                    </div>
+                                </td>
+                                <td class="sa-tabular">
+                                    <div style="font-weight: 700; color: var(--sa-ink);">
+                                        @s.StudentsCount <span style="font-weight: 500; color: var(--sa-ink-muted); font-size: 0.79rem;">@(isArabic ? "طالب" : "st")</span>
+                                    </div>
+                                    <div style="font-size: 0.78rem; color: var(--sa-ink-muted);">
+                                        @s.TeachersCount @(isArabic ? "معلم" : "teachers") · @s.ParentsCount @(isArabic ? "ولي أمر" : "parents")
+                                    </div>
+                                </td>
+                                <td class="sa-tabular">
+                                    <div style="font-weight: 600;">@s.ClassesCount</div>
+                                    @if (s.CertificatesCount > 0)
                                     {
-                                        <div style="font-size: 0.8rem; color: var(--sa-ink-muted); max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                            @institute.Description
-                                        </div>
+                                        <div style="font-size: 0.75rem; color: var(--sa-ink-muted);">@s.CertificatesCount @(isArabic ? "شهادة" : "certs")</div>
                                     }
                                 </td>
-                                <td>@(institute.Manager != null ? $"{institute.Manager.FirstName} {institute.Manager.SecondName}" : "—")</td>
-                                <td>
-                                    @if (!string.IsNullOrWhiteSpace(institute.PhoneNumber))
+                                <td class="sa-tabular">
+                                    <div style="font-weight: 700; color: var(--sa-ink);">@s.TotalWirds.ToString("N0", CultureInfo.InvariantCulture)</div>
+                                    <div style="font-size: 0.75rem; color: var(--sa-ink-muted);">
+                                        @s.CompletionRate.ToString("0.#", CultureInfo.InvariantCulture)% @(isArabic ? "مكتمل" : "done")
+                                    </div>
+                                </td>
+                                <td class="sa-tabular">
+                                    <div style="font-weight: 700; color: var(--sa-ink);">@FormatDec(s.TotalPagesAssigned) @(isArabic ? "صفحة" : "pg")</div>
+                                    <div style="font-size: 0.75rem; color: var(--sa-ink-muted);">@FormatDec(s.TotalJuzAssigned) @(isArabic ? "جزء" : "Juz")</div>
+                                </td>
+                                <td class="sa-tabular" style="color: var(--sa-ink-muted); white-space: nowrap; font-size: 0.82rem;">
+                                    @if (s.LastActivityAt.HasValue)
                                     {
-                                        <a href="tel:@institute.PhoneNumber" class="sa-ltr-inline sa-tabular">@institute.PhoneNumber</a>
+                                        @s.LastActivityAt.Value.ToUserTime(Context).ToString("yyyy/MM/dd")
                                     }
                                     else
                                     {
                                         <span>—</span>
                                     }
                                 </td>
-                                <td>@(institute.Address ?? "—")</td>
                                 <td>
                                     @if (isArchived)
                                     {
@@ -118,24 +156,20 @@
                                     }
                                     else
                                     {
-                                        <span class="sa-badge sa-badge--danger">@(isArabic ? "غير نشط" : "Inactive")</span>
-                                    }
-                                </td>
-                                <td class="sa-tabular" style="color: var(--sa-ink-muted); white-space: nowrap;">
-                                    @if (isArchived && institute.DeletedAt.HasValue)
-                                    {
-                                        @institute.DeletedAt.Value.ToUserTime(Context).ToString("yyyy/MM/dd")
-                                    }
-                                    else
-                                    {
-                                        @institute.CreatedAt.ToUserTime(Context).ToString("yyyy/MM/dd")
+                                        <span class="sa-badge sa-badge--danger">@(isArabic ? "موقوف" : "Inactive")</span>
                                     }
                                 </td>
                                 <td>
                                     <div class="sa-row-actions">
                                         <a asp-action="Details" asp-route-id="@institute.Id" class="sa-btn sa-btn--subtle sa-btn--sm">
-                                            @(isArabic ? "تفاصيل" : "Details")
+                                            @(isArabic ? "التفاصيل" : "Details")
                                         </a>
+                                        @if (!isArchived)
+                                        {
+                                            <a asp-action="Edit" asp-route-id="@institute.Id" class="sa-btn sa-btn--secondary sa-btn--sm">
+                                                @(isArabic ? "تعديل" : "Edit")
+                                            </a>
+                                        }
                                         @if (isArchived)
                                         {
                                             <form asp-action="Restore" asp-route-id="@institute.Id" method="post">

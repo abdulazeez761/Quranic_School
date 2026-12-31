@@ -610,6 +610,182 @@ body.hafiz-superadmin[dir='rtl'] .sa-user-chip {
   font-variant-numeric: tabular-nums;
 }
 
+.sa-kpi-sub {
+  font-size: 0.77rem;
+  color: var(--sa-ink-muted);
+  margin-top: 0.25rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.sa-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--sa-radius-full);
+  background-color: var(--sa-surface-subtle);
+  overflow: hidden;
+}
+
+.sa-progress-fill {
+  height: 100%;
+  border-radius: var(--sa-radius-full);
+  background-color: var(--sa-brand);
+  transition: width 320ms var(--sa-ease);
+}
+
+.sa-progress-fill--brass {
+  background-color: var(--sa-brass);
+}
+
+.sa-progress-fill--info {
+  background-color: var(--sa-info);
+}
+
+.sa-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.sa-metric-box {
+  padding: 0.9rem 1rem;
+  border-radius: var(--sa-radius-md);
+  border: 1px solid var(--sa-border-subtle);
+  background-color: var(--sa-bg);
+}
+
+.sa-metric-box-label {
+  font-size: 0.78rem;
+  color: var(--sa-ink-muted);
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.sa-metric-box-val {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--sa-ink);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.sa-metric-box-sub {
+  font-size: 0.76rem;
+  color: var(--sa-ink-secondary);
+  margin-top: 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sa-track-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sa-track-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid var(--sa-border-subtle);
+}
+
+.sa-track-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sa-track-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.sa-track-row-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--sa-ink);
+}
+
+.sa-track-row-meta {
+  font-size: 0.8rem;
+  color: var(--sa-ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sa-switch-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--sa-radius-md);
+  border: 1px solid var(--sa-border);
+  background-color: var(--sa-bg);
+  cursor: pointer;
+}
+
+.sa-switch-row input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--sa-brand);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sa-switch-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--sa-ink);
+  display: block;
+}
+
+.sa-switch-hint {
+  font-size: 0.8rem;
+  color: var(--sa-ink-muted);
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.sa-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sa-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--sa-radius-full);
+  border: 1px solid var(--sa-border);
+  background-color: var(--sa-surface);
+  color: var(--sa-ink-secondary) !important;
+  font-size: 0.81rem;
+  font-weight: 600;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.sa-filter-pill:hover {
+  background-color: var(--sa-surface-subtle);
+  color: var(--sa-ink) !important;
+}
+
+.sa-filter-pill.is-active {
+  background-color: var(--sa-brand-soft);
+  border-color: var(--sa-brand-border);
+  color: var(--sa-brand) !important;
+}
+
+.sa-filter-pill-count {
+  font-size: 0.73rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
 /* Standard Architectural Card */
 .sa-card {
   background-color: var(--sa-surface);
@@ -1291,6 +1467,87 @@ body.hafiz-superadmin .page-item.active .page-link {
   background-color: var(--sa-brand);
   border-color: var(--sa-brand);
   color: #FFFFFF;
+}
+
+/* Shared _Pagination.cshtml partial styling */
+body.hafiz-superadmin .table-footer.pagination-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding: 0.95rem 1.25rem;
+  border-top: 1px solid var(--sa-border-subtle);
+  background-color: #FCFBF9;
+}
+
+body.hafiz-superadmin .table-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.83rem;
+  color: var(--sa-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+body.hafiz-superadmin .pagination-size-select {
+  min-height: 32px;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--sa-radius-sm);
+  border: 1px solid var(--sa-border-strong);
+  background-color: var(--sa-surface);
+  color: var(--sa-ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+body.hafiz-superadmin .table-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+body.hafiz-superadmin .pagination-num-btn,
+body.hafiz-superadmin .pagination-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 0.7rem;
+  border-radius: var(--sa-radius-sm);
+  border: 1px solid var(--sa-border);
+  background-color: var(--sa-surface);
+  color: var(--sa-ink-secondary) !important;
+  font-size: 0.83rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+body.hafiz-superadmin .pagination-num-btn:hover,
+body.hafiz-superadmin .pagination-nav-btn:hover:not(:disabled) {
+  background-color: var(--sa-surface-subtle);
+  color: var(--sa-ink) !important;
+  border-color: var(--sa-border-strong);
+}
+
+body.hafiz-superadmin .pagination-num-btn.active {
+  background-color: var(--sa-brand);
+  border-color: var(--sa-brand);
+  color: #FFFFFF !important;
+}
+
+body.hafiz-superadmin .pagination-nav-btn.disabled,
+body.hafiz-superadmin .pagination-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 /* Spinner */

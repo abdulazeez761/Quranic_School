@@ -1,0 +1,271 @@
+@model Hafiz.Application.Common.PagedResult<Hafiz.Application.DTO.SuperAdmin.SuperAdminUserListItemDto>
+@using System.Globalization
+@using Hafiz.Application.DTO.SuperAdmin
+@using Hafiz.Domain.Entities
+@using Hafiz.Models
+@{
+    var isArabic = CultureInfo.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = isArabic ? "إدارة الحسابات" : "User Accounts";
+
+    var filter = ViewBag.Filter as SuperAdminUserFilterDto ?? new SuperAdminUserFilterDto();
+    var roleCounts = ViewBag.RoleCounts as Dictionary<UserRole, int> ?? new Dictionary<UserRole, int>();
+    int activeCount = ViewBag.ActiveCount ?? 0;
+    int archivedCount = ViewBag.ArchivedCount ?? 0;
+    var institutes = ViewBag.Institutes as List<Institute> ?? new List<Institute>();
+    Guid currentUserId = ViewBag.CurrentUserId is Guid cid ? cid : Guid.Empty;
+    var currentUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+
+    int CountRole(UserRole r) => roleCounts.TryGetValue(r, out var c) ? c : 0;
+    int totalInCurrentStatus = roleCounts.Values.Sum();
+
+    string RoleLabel(UserRole r) => r switch
+    {
+        UserRole.SuperAdmin => isArabic ? "مشرف عام" : "SuperAdmin",
+        UserRole.Admin => isArabic ? "مدير مركز" : "Center Admin",
+        UserRole.Teacher => isArabic ? "معلم" : "Teacher",
+        UserRole.Student => isArabic ? "طالب" : "Student",
+        UserRole.Parent => isArabic ? "ولي أمر" : "Parent",
+        _ => r.ToString(),
+    };
+
+    string RoleBadgeCss(UserRole r) => r switch
+    {
+        UserRole.SuperAdmin => "sa-badge--new",
+        UserRole.Admin => "sa-badge--success",
+        UserRole.Teacher => "sa-badge--info",
+        UserRole.Student => "sa-badge--neutral",
+        UserRole.Parent => "sa-badge--warning",
+        _ => "sa-badge--neutral",
+    };
+}
+
+<!-- Page Header -->
+<div class="sa-page-head">
+    <div>
+        <div class="sa-eyebrow">@(isArabic ? "الصلاحيات والوصول" : "Identity & Access")</div>
+        <h1 class="sa-page-title">@(isArabic ? "إدارة حسابات المنصة" : "Platform User Accounts")</h1>
+        <p class="sa-page-sub">@(isArabic ? "تعديل بيانات أي حساب، تغيير كلمات المرور، إضافة مدراء مراكز، وإيقاف أو استعادة الحسابات." : "Edit user details, reset passwords for any account, create center administrators, and suspend or restore accounts.")</p>
+    </div>
+    <div class="sa-page-actions">
+        <a asp-action="CreateAdmin" asp-route-instituteId="@filter.InstituteId" asp-route-returnUrl="@currentUrl" class="sa-btn sa-btn--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>@(isArabic ? "إضافة حساب مدير" : "New Admin Account")</span>
+        </a>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="sa-alert sa-alert--success" role="status">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="sa-alert sa-alert--danger" role="alert">@TempData["ErrorMessage"]</div>
+}
+
+<!-- Status Tabs + Search & Institute Filter -->
+<div class="sa-toolbar">
+    <div class="sa-tabs" role="tablist">
+        <a asp-action="Index"
+           asp-route-archived="false"
+           asp-route-instituteId="@filter.InstituteId"
+           asp-route-role="@filter.Role"
+           asp-route-search="@filter.Search"
+           class="sa-tab @(!filter.Archived ? "is-active" : "")">
+            <span>@(isArabic ? "الحسابات النشطة" : "Active Accounts")</span>
+            <span class="sa-tab-count">@activeCount</span>
+        </a>
+        <a asp-action="Index"
+           asp-route-archived="true"
+           asp-route-instituteId="@filter.InstituteId"
+           asp-route-role="@filter.Role"
+           asp-route-search="@filter.Search"
+           class="sa-tab @(filter.Archived ? "is-active" : "")">
+            <span>@(isArabic ? "الحسابات الموقوفة" : "Suspended / Archived")</span>
+            <span class="sa-tab-count">@archivedCount</span>
+        </a>
+    </div>
+
+    <form method="get" asp-action="Index" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; flex: 1 1 420px; justify-content: flex-end;">
+        <input type="hidden" name="Archived" value="@filter.Archived.ToString().ToLowerInvariant()" />
+        @if (filter.Role.HasValue)
+        {
+            <input type="hidden" name="Role" value="@filter.Role.Value" />
+        }
+        <select name="InstituteId" class="sa-select" style="width: auto; min-width: 190px; min-height: 40px;" onchange="this.form.submit()" aria-label="@(isArabic ? "تصفية حسب المركز" : "Filter by institute")">
+            <option value="">@(isArabic ? "جميع المراكز" : "All Institutes")</option>
+            @foreach (var inst in institutes)
+            {
+                <option value="@inst.Id" selected="@(filter.InstituteId == inst.Id)">@inst.Name</option>
+            }
+        </select>
+
+        <div class="sa-search-input-wrap" style="min-width: 220px; max-width: 300px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input name="Search" type="search" value="@filter.Search" class="sa-input"
+                   placeholder="@(isArabic ? "الاسم، اسم المستخدم، الهاتف..." : "Name, username, phone...")"
+                   aria-label="@(isArabic ? "بحث في الحسابات" : "Search accounts")" />
+        </div>
+        <button type="submit" class="sa-btn sa-btn--secondary">@(isArabic ? "بحث" : "Search")</button>
+    </form>
+</div>
+
+<!-- Role Filter Pills -->
+<div class="sa-pill-row" style="margin-bottom: 1.15rem;">
+    <a asp-action="Index"
+       asp-route-archived="@filter.Archived"
+       asp-route-instituteId="@filter.InstituteId"
+       asp-route-search="@filter.Search"
+       class="sa-filter-pill @(filter.Role == null ? "is-active" : "")">
+        <span>@(isArabic ? "كل الأدوار" : "All Roles")</span>
+        <span class="sa-filter-pill-count">@totalInCurrentStatus</span>
+    </a>
+    @foreach (var roleOpt in new[] { UserRole.SuperAdmin, UserRole.Admin, UserRole.Teacher, UserRole.Student, UserRole.Parent })
+    {
+        <a asp-action="Index"
+           asp-route-archived="@filter.Archived"
+           asp-route-instituteId="@filter.InstituteId"
+           asp-route-role="@roleOpt"
+           asp-route-search="@filter.Search"
+           class="sa-filter-pill @(filter.Role == roleOpt ? "is-active" : "")">
+            <span>@RoleLabel(roleOpt)</span>
+            <span class="sa-filter-pill-count">@CountRole(roleOpt)</span>
+        </a>
+    }
+</div>
+
+<!-- Accounts Table Card -->
+<div class="sa-card">
+    <div class="sa-card-body sa-card-body--flush">
+        @if (Model != null && Model.Items.Any())
+        {
+            <div class="sa-table-wrap">
+                <table class="sa-table" style="min-width: 900px;">
+                    <thead>
+                        <tr>
+                            <th>@(isArabic ? "المستخدم" : "User")</th>
+                            <th>@(isArabic ? "اسم المستخدم" : "Username")</th>
+                            <th>@(isArabic ? "الدور" : "Role")</th>
+                            <th>@(isArabic ? "المركز" : "Institute")</th>
+                            <th>@(isArabic ? "بيانات التواصل" : "Contact")</th>
+                            <th>@(isArabic ? "تاريخ التسجيل" : "Joined")</th>
+                            <th>@(isArabic ? "إجراءات" : "Actions")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var u in Model.Items)
+                        {
+                            var isSelf = u.Id == currentUserId;
+                            <tr>
+                                <td>
+                                    <div style="font-weight: 700; color: var(--sa-ink); display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+                                        <span>@u.FullName</span>
+                                        @if (isSelf)
+                                        {
+                                            <span class="sa-badge sa-badge--info">@(isArabic ? "أنت" : "You")</span>
+                                        }
+                                        @if (u.IsInstituteManager)
+                                        {
+                                            <span class="sa-badge sa-badge--success">@(isArabic ? "مدير أساسي" : "Primary")</span>
+                                        }
+                                    </div>
+                                </td>
+                                <td><span class="sa-ref-code">@@@u.Username</span></td>
+                                <td><span class="sa-badge @RoleBadgeCss(u.Role)">@RoleLabel(u.Role)</span></td>
+                                <td>
+                                    @if (u.InstituteId.HasValue && !string.IsNullOrWhiteSpace(u.InstituteName))
+                                    {
+                                        <a asp-area="SuperAdmin" asp-controller="Institutes" asp-action="Details" asp-route-id="@u.InstituteId.Value" style="font-weight: 600;">
+                                            @u.InstituteName
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span style="color: var(--sa-ink-muted);">@(isArabic ? "النظام العام" : "System")</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(u.PhoneNumber))
+                                    {
+                                        <div><a href="tel:@u.PhoneNumber" class="sa-ltr-inline sa-tabular" style="font-size: 0.84rem;">@u.PhoneNumber</a></div>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(u.Email))
+                                    {
+                                        <div><a href="mailto:@u.Email" class="sa-ltr-inline" style="font-size: 0.8rem; color: var(--sa-ink-muted);">@u.Email</a></div>
+                                    }
+                                </td>
+                                <td class="sa-tabular" style="color: var(--sa-ink-muted); white-space: nowrap; font-size: 0.82rem;">
+                                    @u.CreatedAt.ToUserTime(Context).ToString("yyyy/MM/dd")
+                                </td>
+                                <td>
+                                    <div class="sa-row-actions">
+                                        <a asp-action="ResetPassword" asp-route-id="@u.Id" asp-route-returnUrl="@currentUrl" class="sa-btn sa-btn--subtle sa-btn--sm">
+                                            @(isArabic ? "كلمة المرور" : "Password")
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@u.Id" asp-route-returnUrl="@currentUrl" class="sa-btn sa-btn--secondary sa-btn--sm">
+                                            @(isArabic ? "تعديل" : "Edit")
+                                        </a>
+                                        @if (!isSelf)
+                                        {
+                                            if (u.IsDeleted)
+                                            {
+                                                <form asp-action="Restore" asp-route-id="@u.Id" method="post">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="returnUrl" value="@currentUrl" />
+                                                    <button type="submit" class="sa-btn sa-btn--success sa-btn--sm"
+                                                            data-confirm-restore="هل أنت متأكد من استعادة وتفعيل الحساب '@u.FullName' (@@@u.Username)؟">
+                                                        @(isArabic ? "استعادة" : "Restore")
+                                                    </button>
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                <form asp-action="Archive" asp-route-id="@u.Id" method="post">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="returnUrl" value="@currentUrl" />
+                                                    <button type="submit" class="sa-btn sa-btn--danger sa-btn--sm"
+                                                            data-confirm-delete="هل أنت متأكد من إيقاف وأرشفة الحساب '@u.FullName' (@@@u.Username)؟ لن يتمكن المستخدم من الدخول حتى استعادة الحساب.">
+                                                        @(isArabic ? "إيقاف" : "Suspend")
+                                                    </button>
+                                                </form>
+                                            }
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @await Html.PartialAsync("_Pagination", Model)
+        }
+        else
+        {
+            <div class="sa-empty">
+                <div class="sa-empty-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                    </svg>
+                </div>
+                <h3>@(isArabic ? "لا توجد حسابات مطابقة للبحث" : "No matching accounts found")</h3>
+                <p>@(isArabic ? "جرّب تعديل خيارات التصفية أو البحث باسم مستخدم آخر." : "Try adjusting your institute, role, or search query.")</p>
+                <a asp-action="Index" class="sa-btn sa-btn--secondary sa-btn--sm">
+                    @(isArabic ? "إعادة ضبط الفلاتر" : "Reset Filters")
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/confirmModal.js" asp-append-version="true"></script>
+}
