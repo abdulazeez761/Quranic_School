@@ -38,6 +38,10 @@
                 decimal reviewedPagesStat = stats?.ReviewedPages ?? 0m;
                 int reviewedJuzStat = stats?.ReviewedJuz ?? 0;
                 bool childIsHafiz = stats?.IsHafiz ?? false;
+                var chFirst = child.StudentInfo?.FirstName ?? "";
+                var chSecond = child.StudentInfo?.SecondName ?? "";
+                var chInit = (((chFirst.Length > 0 ? chFirst[0].ToString() : "") + (chSecond.Length > 0 ? chSecond[0].ToString() : "")).ToUpperInvariant());
+                if (string.IsNullOrEmpty(chInit)) chInit = "S";
 
                 <div class="child-item @(hasMeeting ? "has-meeting" : "")">
                     @if (hasMeeting)
@@ -46,9 +50,7 @@
                             <span class="pulse-dot-sm"></span> @Localizer["LiveNow"]
                         </div>
                     }
-                    <div class="child-item-avatar">
-                        <i class='bx bx-user'></i>
-                    </div>
+                    <div class="child-item-avatar">@chInit</div>
                     <div class="child-item-info">
                         <h3 class="child-item-name">
                             @child.StudentInfo.FirstName @child.StudentInfo.SecondName

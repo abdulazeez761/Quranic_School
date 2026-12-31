@@ -22,14 +22,17 @@
     var (reviewedJuzDisplay, reviewedPagesRemainder) = WirdPageCalculator.SplitJuzAndPages(reviewedPages);
     var totalTajwidPages = WirdPageCalculator.TotalTajwidPages(Model);
     var isHafiz = WirdPageCalculator.IsHafiz(Model);
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("ar");
+    var dFirst = Model.StudentInfo?.FirstName ?? "";
+    var dSecond = Model.StudentInfo?.SecondName ?? "";
+    var dInit = (((dFirst.Length > 0 ? dFirst[0].ToString() : "") + (dSecond.Length > 0 ? dSecond[0].ToString() : "")).ToUpperInvariant());
+    if (string.IsNullOrEmpty(dInit)) dInit = "S";
 }
 
 <div class="child-details-container">
     <!-- Header Section -->
     <div class="child-header">
-        <div class="child-header-avatar">
-            <i class='bx bx-user'></i>
-        </div>
+        <div class="child-header-avatar">@dInit</div>
         <div class="child-header-info">
             <h1 class="child-name">
                 @Model.StudentInfo.FirstName @Model.StudentInfo.SecondName
@@ -40,7 +43,7 @@
                     </span>
                 }
             </h1>
-            <p class="child-username">@@Model.StudentInfo.Username</p>
+            <p class="child-username">@($"@{Model.StudentInfo.Username}")</p>
             <p class="child-class">
                 <i class='bx bx-book'></i>
                 @(Model.Classes?.FirstOrDefault()?.Name ?? Localizer["NoClass"].ToString())
@@ -48,7 +51,7 @@
         </div>
         <div class="header-actions">
             <a asp-area="Parent" asp-controller="Children" asp-action="Index" class="back-btn">
-                <i class='bx bx-arrow-back'></i>
+                <i class='bx @(isArabic ? "bx-right-arrow-alt" : "bx-left-arrow-alt")'></i>
                 @Localizer["BackToList"]
             </a>
         </div>
@@ -141,7 +144,7 @@
             <!-- Memorization & Review Progress -->
             <div class="overview-cards">
                 <div class="overview-card">
-                    <div class="card-icon" style="background: rgba(46,139,87,0.15); color: #2e8b57;">
+                    <div class="card-icon mem-pages-icon">
                         <i class='bx bx-bookmark-heart'></i>
                     </div>
                     <div class="card-content">
@@ -159,7 +162,7 @@
                     </div>
                 </div>
                 <div class="overview-card">
-                    <div class="card-icon" style="background: rgba(59,130,246,0.15); color: #3b82f6;">
+                    <div class="card-icon rev-pages-icon">
                         <i class='bx bx-revision'></i>
                     </div>
                     <div class="card-content">
@@ -177,7 +180,7 @@
                     </div>
                 </div>
                 <div class="overview-card">
-                    <div class="card-icon" style="background: rgba(139,92,246,0.15); color: #8b5cf6;">
+                    <div class="card-icon rev-juz-icon">
                         <i class='bx bx-collection'></i>
                     </div>
                     <div class="card-content">
@@ -186,7 +189,7 @@
                     </div>
                 </div>
                 <div class="overview-card">
-                    <div class="card-icon" style="background: rgba(124,58,237,0.15); color: #7c3aed;">
+                    <div class="card-icon tajwid-pages-icon">
                         <i class='bx bx-microphone'></i>
                     </div>
                     <div class="card-content">
@@ -612,20 +615,19 @@
                     <div class="section-header">
                         <h2><i class='bx bx-award'></i> الإجازات والأسانيد القرآنية</h2>
                     </div>
-                    <div class="section-content" style="padding: 24px;">
+                    <div class="section-content">
                         @if (parentSanadProfile.ActiveTrack != null)
                         {
                             var track = parentSanadProfile.ActiveTrack;
-                            <div style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%); color: white; border-radius: 12px; padding: 20px; margin-bottom: 22px; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);">
-                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
-                                    <div style="font-size: 1.15rem; font-weight: 700;">
-                                        <i class='bx bx-book-reader me-1'></i> المسار القرآني الحالي: @track.RiwayaName (@track.TrackTypeName)
+                            <div class="p-sanad-track-banner">
+                                <div class="p-sanad-track-head">
+                                    <div class="p-sanad-track-title">
+                                        <i class='bx bx-book-reader'></i>
+                                        <span>المسار القرآني الحالي: @track.RiwayaName (@track.TrackTypeName)</span>
                                     </div>
-                                    <span class="badge" style="background: rgba(255,255,255,0.2); font-size: 0.85rem; padding: 6px 12px; border-radius: 20px;">
-                                        @track.StatusName
-                                    </span>
+                                    <span class="p-sanad-status-pill">@track.StatusName</span>
                                 </div>
-                                <div style="display: flex; gap: 24px; font-size: 0.9rem; margin-bottom: 14px; flex-wrap: wrap; color: #bfdbfe;">
+                                <div class="p-sanad-track-meta">
                                     <div><strong>الشيخ المجيز:</strong> @track.MujizTeacherName</div>
                                     <div><strong>الكيفية:</strong> @track.RecitationModeName</div>
                                     <div><strong>النطاق:</strong> @track.ScopeName</div>
@@ -635,12 +637,12 @@
                                     }
                                 </div>
                                 <div>
-                                    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px;">
+                                    <div class="p-sanad-progress-label">
                                         <span>نسبة الإنجاز</span>
                                         <span>@track.ProgressPercentage% (@track.CompletedPages.ToString("0.#") من @track.TotalPages صفحة)</span>
                                     </div>
-                                    <div style="height: 10px; background: rgba(255,255,255,0.2); border-radius: 5px; overflow: hidden;">
-                                        <div style="height: 100%; width: @(track.ProgressPercentage)%; background: #34d399; border-radius: 5px;"></div>
+                                    <div class="p-sanad-progress-track">
+                                        <div class="p-sanad-progress-fill" style="width: @(track.ProgressPercentage)%;"></div>
                                     </div>
                                 </div>
                             </div>
@@ -648,29 +650,27 @@
 
                         @if (parentSanadProfile.GrantedSanads.Any())
                         {
-                            <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; color: #1e293b;">
-                                <i class='bx bx-certification text-warning me-1'></i> الإجازات والأسانيد الممنوحة
+                            <h3 class="p-sanad-subhead">
+                                <i class='bx bx-certification'></i> الإجازات والأسانيد الممنوحة
                             </h3>
-                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-bottom: 22px;">
+                            <div class="p-sanad-grid">
                                 @foreach (var s in parentSanadProfile.GrantedSanads)
                                 {
-                                    <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
-                                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
-                                            <h4 style="font-size: 1.05rem; font-weight: 700; margin: 0; color: #1e3a8a;">
-                                                @s.RiwayaName
-                                            </h4>
-                                            <span class="badge" style="background: #eff6ff; color: #1d4ed8; font-size: 0.75rem; border: 1px solid #bfdbfe;">
+                                    <div class="p-sanad-card">
+                                        <div class="p-sanad-card-head">
+                                            <h4>@s.RiwayaName</h4>
+                                            <span class="p-sanad-kind-pill">
                                                 @s.TrackTypeName @(s.IjazaKind != null ? $"({s.IjazaKindName})" : "")
                                             </span>
                                         </div>
-                                        <div style="font-size: 0.88rem; color: #475569; line-height: 1.7; margin-bottom: 12px;">
-                                            <div><i class='bx bx-user-voice text-muted me-1'></i> <strong>المجيز:</strong> @s.DisplayMujizName</div>
-                                            <div><i class='bx bx-check-shield text-muted me-1'></i> <strong>الكيفية:</strong> @s.RecitationModeName (@s.ScopeName)</div>
-                                            <div><i class='bx bx-calendar text-muted me-1'></i> <strong>تاريخ المنح:</strong> @s.GrantedAt.ToString("yyyy/MM/dd") @(string.IsNullOrEmpty(s.GrantedAtHijri) ? "" : $"({s.GrantedAtHijri})")</div>
+                                        <div class="p-sanad-card-meta">
+                                            <div><i class='bx bx-user-voice'></i> <strong>المجيز:</strong> @s.DisplayMujizName</div>
+                                            <div><i class='bx bx-check-shield'></i> <strong>الكيفية:</strong> @s.RecitationModeName (@s.ScopeName)</div>
+                                            <div><i class='bx bx-calendar'></i> <strong>تاريخ المنح:</strong> @s.GrantedAt.ToString("yyyy/MM/dd") @(string.IsNullOrEmpty(s.GrantedAtHijri) ? "" : $"({s.GrantedAtHijri})")</div>
                                         </div>
                                         @if (s.CertificateId.HasValue)
                                         {
-                                            <a href="/Certificates/View/@s.CertificateId" target="_blank" class="btn btn-sm" style="background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600;">
+                                            <a href="/Certificates/View/@s.CertificateId" target="_blank" class="p-sanad-cert-btn">
                                                 <i class='bx bx-award'></i> عرض الشهادة المعتمدة
                                             </a>
                                         }
@@ -681,8 +681,8 @@
 
                         @if (parentSanadProfile.RecentSessions.Any())
                         {
-                            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 10px; color: #1e293b;">
-                                <i class='bx bx-history text-muted me-1'></i> أحدث جلسات التسميع والعرض
+                            <h3 class="p-sanad-subhead">
+                                <i class='bx bx-history'></i> أحدث جلسات التسميع والعرض
                             </h3>
                             <div class="table-responsive">
                                 <table class="table table-sm table-hover" style="font-size: 0.88rem;">
@@ -707,7 +707,7 @@
                                                 </td>
                                                 <td>@sess.Status</td>
                                                 <td>
-                                                    <span class="badge @(sess.Result == Hafiz.Domain.Enums.SanadSessionResult.Accepted ? "bg-success" : sess.Result == Hafiz.Domain.Enums.SanadSessionResult.AcceptedWithNotes ? "bg-warning text-dark" : "bg-danger")">
+                                                    <span class="status-badge @(sess.Result == Hafiz.Domain.Enums.SanadSessionResult.Accepted ? "status-present" : sess.Result == Hafiz.Domain.Enums.SanadSessionResult.AcceptedWithNotes ? "status-late" : "status-absent")">
                                                         @sess.ResultName
                                                     </span>
                                                 </td>

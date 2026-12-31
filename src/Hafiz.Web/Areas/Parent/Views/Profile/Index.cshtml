@@ -3,6 +3,10 @@
 
 @{
     ViewData["Title"] = Localizer["Profile"];
+    var pf = Model.ParentInfo?.FirstName ?? "";
+    var ps = Model.ParentInfo?.SecondName ?? "";
+    var pInit = (((pf.Length > 0 ? pf[0].ToString() : "") + (ps.Length > 0 ? ps[0].ToString() : "")).ToUpperInvariant());
+    if (string.IsNullOrEmpty(pInit)) pInit = "P";
 }
 
 <link rel="stylesheet" href="~/css/parent/profile.css" asp-append-version="true" />
@@ -18,9 +22,7 @@
 
     <div class="profile-card">
         <div class="profile-avatar-section">
-            <div class="profile-avatar">
-                <i class='bx bx-user'></i>
-            </div>
+            <div class="profile-avatar">@pInit</div>
             <h2 class="profile-name">@Model.ParentInfo.FirstName @Model.ParentInfo.SecondName</h2>
             <p class="profile-role">
                 <i class='bx bx-shield-quarter'></i>

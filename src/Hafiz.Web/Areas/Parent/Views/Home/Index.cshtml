@@ -12,6 +12,7 @@ List<Hafiz.Models.Student>();
     var completedWirds = (int)(ViewBag.CompletedWirds ?? 0);
     var totalMemorizedJuz = (int)(ViewBag.TotalMemorizedJuz ?? 0);
     var recentActivities = ViewBag.RecentActivities as List<dynamic> ?? new List<dynamic>();
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("ar");
     double wirdCompletionRate = totalWirds > 0 ? Math.Round((double)completedWirds / totalWirds * 100, 1) : 0;
 }
 
@@ -141,7 +142,7 @@ List<Hafiz.Models.Student>();
                 @Localizer["MyChildren"]
             </h2>
             <a asp-area="Parent" asp-controller="Children" asp-action="Index" class="view-all-link">
-                @Localizer["ViewAll"] <i class='bx bx-chevron-right'></i>
+                @Localizer["ViewAll"] <i class='bx @(isArabic ? "bx-chevron-left" : "bx-chevron-right")'></i>
             </a>
         </div>
 
@@ -152,6 +153,10 @@ List<Hafiz.Models.Student>();
                 {
                     var childClass = child.Classes?.FirstOrDefault();
                     bool hasMeeting = childClass?.IsMeetingActive ?? false;
+                    var cFirst = child.StudentInfo?.FirstName ?? "";
+                    var cSecond = child.StudentInfo?.SecondName ?? "";
+                    var cInit = (((cFirst.Length > 0 ? cFirst[0].ToString() : "") + (cSecond.Length > 0 ? cSecond[0].ToString() : "")).ToUpperInvariant());
+                    if (string.IsNullOrEmpty(cInit)) cInit = "S";
 
                     <div class="child-card @(hasMeeting ? "has-meeting" : "")">
                         @if (hasMeeting)
@@ -160,9 +165,7 @@ List<Hafiz.Models.Student>();
                                 <span class="pulse-dot-sm"></span> @Localizer["LiveNow"]
                             </div>
                         }
-                        <div class="child-avatar">
-                            <i class='bx bx-user'></i>
-                        </div>
+                        <div class="child-avatar">@cInit</div>
                         <div class="child-info">
                             <h3 class="child-name">@child.StudentInfo.FirstName @child.StudentInfo.SecondName</h3>
                             <p class="child-class">
@@ -242,7 +245,7 @@ List<Hafiz.Models.Student>();
                                 </p>
                                 <span class="activity-date">
                                     <i class='bx bx-time-five'></i>
-                                    @((DateTime)activity.Date)
+                                    @(((DateTime)activity.Date).ToString("dd MMM yyyy · hh:mm tt"))
                                 </span>
                             </div>
                         </div>

@@ -1,0 +1,1512 @@
+/* ==========================================================================
+   Hafiz Parent Portal — Editorial-Modern SaaS Page & Component Styles v2
+   Covers: Dashboard, Children List, Child Details (7 Tabs incl. Sanad),
+   Parent Profile & Edit Profile, Online Meetings & Live Classroom.
+   Scoped strictly to `body.hafiz-parent` so other portals remain untouched.
+   ========================================================================== */
+
+/* ── 0. Base Container Spacing ──────────────────────────────────────────── */
+body.hafiz-parent .dashboard-container,
+body.hafiz-parent .children-container,
+body.hafiz-parent .child-details-container,
+body.hafiz-parent .meetings-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+}
+
+body.hafiz-parent .profile-container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Hafiz Brass Award Badge */
+body.hafiz-parent .hafiz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--hp-radius-full);
+  background: var(--hp-brass-soft);
+  color: var(--hp-brass);
+  border: 1px solid var(--hp-brass-border);
+  font-size: 12px;
+  font-weight: 700;
+  margin-inline-start: 6px;
+}
+
+/* ── 1. Parent Dashboard (Home/Index) ───────────────────────────────────── */
+body.hafiz-parent .welcome-section {
+  background: var(--hp-brand-ink);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--hp-radius-xl);
+  padding: 24px 26px;
+  margin-bottom: 22px;
+  box-shadow: var(--hp-shadow-sm);
+}
+
+body.hafiz-parent .welcome-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+body.hafiz-parent .welcome-section .page-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 4px;
+}
+
+body.hafiz-parent .welcome-section .page-subtitle {
+  font-size: 13.75px;
+  color: rgba(244, 247, 245, 0.78);
+  margin: 0;
+}
+
+body.hafiz-parent .welcome-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--hp-radius-full);
+  color: #F4F7F5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+body.hafiz-parent .welcome-date i {
+  color: var(--hp-brass-bright);
+}
+
+/* Active Meetings Banner */
+body.hafiz-parent .active-meetings-section {
+  background: var(--hp-brand-soft);
+  border: 1px solid var(--hp-brand-border);
+  border-inline-start: 4px solid var(--hp-brand);
+  border-radius: var(--hp-radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 22px;
+  animation: none;
+}
+
+body.hafiz-parent .section-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--hp-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.hafiz-parent .section-title i {
+  color: var(--hp-brand);
+}
+
+body.hafiz-parent .live-count-badge {
+  background: var(--hp-danger-bg);
+  color: var(--hp-danger);
+  border: 1px solid var(--hp-danger-border);
+  font-size: 12px;
+  font-weight: 700;
+  animation: none;
+}
+
+body.hafiz-parent .active-meetings-section .meeting-card {
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-lg);
+  box-shadow: var(--hp-shadow-xs);
+  padding: 16px 18px;
+}
+
+body.hafiz-parent .active-meetings-section .meeting-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--hp-radius-md);
+  background: var(--hp-brand-soft);
+  border: 1px solid var(--hp-brand-border);
+  color: var(--hp-brand);
+  font-size: 1.4rem;
+  animation: none;
+}
+
+body.hafiz-parent .join-meeting-btn-small {
+  background: var(--hp-brand);
+  color: #FFFFFF;
+  border-radius: var(--hp-radius-md);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+body.hafiz-parent .join-meeting-btn-small:hover {
+  background: var(--hp-brand-hover);
+  color: #FFFFFF;
+  transform: none;
+  box-shadow: var(--hp-shadow-xs);
+}
+
+/* Dashboard Stats Grid */
+body.hafiz-parent .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+body.hafiz-parent .stat-card {
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--hp-shadow-xs);
+}
+
+body.hafiz-parent .stat-card:hover {
+  border-color: var(--hp-border-strong);
+  box-shadow: var(--hp-shadow-sm);
+}
+
+body.hafiz-parent .stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--hp-radius-md);
+  font-size: 1.35rem;
+}
+
+body.hafiz-parent .stat-icon-children {
+  background: var(--hp-brand-soft);
+  color: var(--hp-brand);
+  border: 1px solid var(--hp-brand-border);
+}
+
+body.hafiz-parent .stat-icon-attendance {
+  background: var(--hp-success-bg);
+  color: var(--hp-success);
+  border: 1px solid var(--hp-success-border);
+}
+
+body.hafiz-parent .stat-icon-wirds {
+  background: var(--hp-matn-soft);
+  color: var(--hp-matn);
+  border: 1px solid var(--hp-matn-border);
+}
+
+body.hafiz-parent .stat-icon-juz {
+  background: var(--hp-brass-soft);
+  color: var(--hp-brass);
+  border: 1px solid var(--hp-brass-border);
+}
+
+body.hafiz-parent .stat-value {
+  font-size: 1.45rem;
+  color: var(--hp-ink);
+}
+
+body.hafiz-parent .stat-progress {
+  height: 6px;
+  background: var(--hp-surface-subtle);
+}
+
+body.hafiz-parent .progress-bar {
+  background: var(--hp-brand);
+}
+
+body.hafiz-parent .progress-bar.progress-blue {
+  background: var(--hp-matn);
+}
+
+body.hafiz-parent .progress-bar.progress-amber {
+  background: var(--hp-brass);
+}
+
+/* Dashboard Children Summary Cards */
+body.hafiz-parent .view-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--hp-brand);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--hp-radius-sm);
+  text-decoration: none;
+}
+
+body.hafiz-parent .view-all-link:hover {
+  background: var(--hp-brand-soft);
+  color: var(--hp-brand-hover);
+}
+
+body.hafiz-parent .children-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+body.hafiz-parent .child-card {
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-lg);
+  padding: 20px;
+  box-shadow: var(--hp-shadow-xs);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+body.hafiz-parent .child-card:hover {
+  border-color: var(--hp-border-strong);
+  box-shadow: var(--hp-shadow-sm);
+  transform: translateY(-2px);
+}
+
+body.hafiz-parent .child-card.has-meeting {
+  border-color: var(--hp-brand);
+}
+
+body.hafiz-parent .card-meeting-badge {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--hp-radius-full);
+  background: var(--hp-danger-bg);
+  color: var(--hp-danger);
+  border: 1px solid var(--hp-danger-border);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+body.hafiz-parent .child-card .child-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--hp-radius-md);
+  background: var(--hp-brand-soft);
+  border: 1px solid var(--hp-brand-border);
+  color: var(--hp-brand);
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.hafiz-parent .child-card .child-info {
+  width: 100%;
+  text-align: start;
+}
+
+body.hafiz-parent .child-card .child-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--hp-ink);
+  margin: 0 0 4px;
+}
+
+body.hafiz-parent .child-card .child-class {
+  font-size: 13px;
+  color: var(--hp-ink-muted);
+  margin: 0 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+body.hafiz-parent .child-mini-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+body.hafiz-parent .mini-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--hp-radius-full);
+  background: var(--hp-bg);
+  border: 1px solid var(--hp-border);
+  color: var(--hp-ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+body.hafiz-parent .mini-stat i {
+  color: var(--hp-brand);
+}
+
+body.hafiz-parent .child-card .child-actions {
+  width: 100%;
+  margin-top: auto;
+}
+
+body.hafiz-parent .view-details-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: var(--hp-radius-md);
+  background: var(--hp-brand);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 13.25px;
+  font-weight: 600;
+  transition: background 150ms ease;
+}
+
+body.hafiz-parent .view-details-btn:hover {
+  background: var(--hp-brand-hover);
+  color: #FFFFFF;
+}
+
+/* Dashboard Recent Activity Timeline */
+body.hafiz-parent .activity-section {
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--hp-shadow-xs);
+}
+
+body.hafiz-parent .activity-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+body.hafiz-parent .activity-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--hp-bg);
+  border: 1px solid var(--hp-border-subtle);
+  border-radius: var(--hp-radius-md);
+}
+
+body.hafiz-parent .activity-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: var(--hp-radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+body.hafiz-parent .activity-success .activity-icon {
+  background: var(--hp-success-bg);
+  color: var(--hp-success);
+  border: 1px solid var(--hp-success-border);
+}
+
+body.hafiz-parent .activity-warning .activity-icon {
+  background: var(--hp-warning-bg);
+  color: var(--hp-warning);
+  border: 1px solid var(--hp-warning-border);
+}
+
+body.hafiz-parent .activity-danger .activity-icon {
+  background: var(--hp-danger-bg);
+  color: var(--hp-danger);
+  border: 1px solid var(--hp-danger-border);
+}
+
+body.hafiz-parent .activity-text {
+  margin: 0 0 2px;
+  font-size: 13.5px;
+  color: var(--hp-ink);
+}
+
+body.hafiz-parent .activity-date {
+  font-size: 12px;
+  color: var(--hp-ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── 2. Children List Page (Children/Index — fixes legacy class mismatches) */
+body.hafiz-parent .children-header {
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-lg);
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--hp-shadow-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+body.hafiz-parent .children-header .page-title {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--hp-ink);
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body.hafiz-parent .children-header .page-title i {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--hp-radius-md);
+  background: var(--hp-brand-soft);
+  border: 1px solid var(--hp-brand-border);
+  color: var(--hp-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+body.hafiz-parent .children-header .page-subtitle {
+  margin: 0;
+  font-size: 13.25px;
+  color: var(--hp-ink-muted);
+}
+
+body.hafiz-parent .children-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  height: auto;
+  background: var(--hp-brand-soft);
+  color: var(--hp-brand);
+  border: 1px solid var(--hp-brand-border);
+  border-radius: var(--hp-radius-full);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+body.hafiz-parent .child-item {
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-lg);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: var(--hp-shadow-xs);
+  position: relative;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+body.hafiz-parent .child-item:hover {
+  border-color: var(--hp-border-strong);
+  box-shadow: var(--hp-shadow-sm);
+  transform: translateY(-2px);
+}
+
+body.hafiz-parent .child-item.has-meeting {
+  border-color: var(--hp-brand);
+  border-width: 1.5px;
+}
+
+body.hafiz-parent .child-item .live-indicator-badge {
+  background: var(--hp-danger-bg);
+  color: var(--hp-danger);
+  border: 1px solid var(--hp-danger-border);
+  animation: none;
+  padding: 3px 9px;
+  font-size: 11.5px;
+}
+
+body.hafiz-parent .child-item-avatar {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 14px;
+  background: var(--hp-brand);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+body.hafiz-parent .child-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+body.hafiz-parent .child-item-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--hp-ink);
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+body.hafiz-parent .child-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+body.hafiz-parent .child-item-meta .meta-item {
+  margin: 0;
+  color: var(--hp-ink-muted);
+  font-size: 12.75px;
+  font-weight: 500;
+}
+
+body.hafiz-parent .child-item-meta .meta-item i {
+  color: var(--hp-brand);
+}
+
+body.hafiz-parent .child-progress-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+body.hafiz-parent .progress-stat {
+  min-width: 0;
+  background: var(--hp-bg);
+  border: 1px solid var(--hp-border-subtle);
+  border-radius: var(--hp-radius-md);
+  padding: 9px 11px;
+}
+
+body.hafiz-parent .progress-stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+body.hafiz-parent .progress-stat-label {
+  font-size: 11.5px;
+  color: var(--hp-ink-muted);
+  font-weight: 600;
+}
+
+body.hafiz-parent .progress-stat-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--hp-ink);
+}
+
+body.hafiz-parent .mini-progress-bar {
+  height: 6px;
+  background: var(--hp-border);
+}
+
+body.hafiz-parent .mini-progress-fill.fill-green {
+  background: var(--hp-brand);
+}
+
+body.hafiz-parent .mini-progress-fill.fill-amber {
+  background: var(--hp-brass);
+}
+
+body.hafiz-parent .mini-progress-fill.fill-blue {
+  background: var(--hp-matn);
+}
+
+body.hafiz-parent .mini-progress-fill.fill-purple {
+  background: #2B7355;
+}
+
+body.hafiz-parent .child-item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  min-width: 148px;
+}
+
+body.hafiz-parent .details-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  background: var(--hp-brand);
+  color: #FFFFFF;
+  border-radius: var(--hp-radius-md);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13.25px;
+  transition: background 150ms ease;
+}
+
+body.hafiz-parent .details-btn:hover {
+  background: var(--hp-brand-hover);
+  color: #FFFFFF;
+}
+
+body.hafiz-parent .meeting-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--hp-brass);
+  color: #FFFFFF;
+  border-radius: var(--hp-radius-md);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 12.75px;
+  animation: none;
+}
+
+body.hafiz-parent .meeting-btn:hover {
+  background: var(--hp-brass-hover);
+  color: #FFFFFF;
+  transform: none;
+}
+
+body.hafiz-parent .no-children,
+body.hafiz-parent .no-children-message {
+  background: var(--hp-surface);
+  border: 1px dashed var(--hp-border-strong);
+  border-radius: var(--hp-radius-lg);
+  padding: 44px 20px;
+  text-align: center;
+}
+
+/* ── 3. Child Details Page (Children/Details) ───────────────────────────── */
+body.hafiz-parent .child-header {
+  background: var(--hp-brand-ink);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--hp-radius-xl);
+  padding: 22px 26px;
+  box-shadow: var(--hp-shadow-sm);
+  margin-bottom: 20px;
+}
+
+body.hafiz-parent .child-header-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--hp-brand);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+body.hafiz-parent .child-header-info .child-name {
+  color: #FFFFFF;
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.hafiz-parent .child-header-info .child-username {
+  color: rgba(244, 247, 245, 0.72);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+body.hafiz-parent .child-header-info .child-class {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--hp-radius-full);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #F4F7F5;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+body.hafiz-parent .back-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  border-radius: var(--hp-radius-md);
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+body.hafiz-parent .back-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+/* Child Details Tabs */
+body.hafiz-parent .tabs-header {
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-lg);
+  padding: 6px;
+  gap: 4px;
+  box-shadow: var(--hp-shadow-xs);
+}
+
+body.hafiz-parent .tab-btn {
+  border-radius: var(--hp-radius-md);
+  padding: 9px 14px;
+  color: var(--hp-ink-secondary);
+  font-weight: 600;
+  font-size: 13.25px;
+}
+
+body.hafiz-parent .tab-btn:hover {
+  background: var(--hp-surface-subtle);
+  color: var(--hp-ink);
+}
+
+body.hafiz-parent .tab-btn.active {
+  background: var(--hp-brand);
+  color: #FFFFFF;
+}
+
+body.hafiz-parent .tab-badge {
+  background: var(--hp-brass-soft);
+  color: var(--hp-brass);
+  border: 1px solid var(--hp-brass-border);
+}
+
+body.hafiz-parent .tab-btn.active .tab-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+/* Child Details Overview Cards & Section Cards */
+body.hafiz-parent .section-card {
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-lg);
+  box-shadow: var(--hp-shadow-xs);
+}
+
+body.hafiz-parent .section-header {
+  border-bottom-color: var(--hp-border-subtle);
+  padding: 15px 20px;
+}
+
+body.hafiz-parent .section-header h2 {
+  font-size: 1.02rem;
+  color: var(--hp-ink);
+}
+
+body.hafiz-parent .section-header h2 i {
+  color: var(--hp-brand);
+}
+
+body.hafiz-parent .overview-card {
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-lg);
+  box-shadow: var(--hp-shadow-xs);
+  padding: 16px 18px;
+}
+
+body.hafiz-parent .overview-card .card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--hp-radius-md);
+  font-size: 1.3rem;
+}
+
+body.hafiz-parent .attendance-icon,
+body.hafiz-parent .mem-pages-icon {
+  background: var(--hp-brand-soft);
+  color: var(--hp-brand);
+  border: 1px solid var(--hp-brand-border);
+}
+
+body.hafiz-parent .completion-icon,
+body.hafiz-parent .rev-pages-icon {
+  background: var(--hp-matn-soft);
+  color: var(--hp-matn);
+  border: 1px solid var(--hp-matn-border);
+}
+
+body.hafiz-parent .juz-icon,
+body.hafiz-parent .rev-juz-icon {
+  background: var(--hp-brass-soft);
+  color: var(--hp-brass);
+  border: 1px solid var(--hp-brass-border);
+}
+
+body.hafiz-parent .tajwid-icon,
+body.hafiz-parent .tajwid-pages-icon {
+  background: var(--hp-success-bg);
+  color: var(--hp-success);
+  border: 1px solid var(--hp-success-border);
+}
+
+body.hafiz-parent .att-bar-track {
+  height: 10px;
+  background: var(--hp-surface-subtle);
+}
+
+body.hafiz-parent .att-present { background: var(--hp-brand); }
+body.hafiz-parent .att-late { background: var(--hp-brass); }
+body.hafiz-parent .att-absent { background: var(--hp-danger); }
+body.hafiz-parent .att-excused { background: var(--hp-matn); }
+
+body.hafiz-parent .progress-circle {
+  background: conic-gradient(
+    var(--hp-brand) calc(var(--progress) * 1%),
+    var(--hp-surface-subtle) calc(var(--progress) * 1%)
+  );
+}
+
+body.hafiz-parent .progress-detail-item i {
+  color: var(--hp-brand);
+}
+
+/* Child Details Tables, Wirds & Notes */
+body.hafiz-parent .attendance-table th {
+  background: var(--hp-bg);
+  color: var(--hp-ink-secondary);
+  border-bottom: 1px solid var(--hp-border);
+}
+
+body.hafiz-parent .attendance-table td {
+  border-bottom-color: var(--hp-border-subtle);
+}
+
+body.hafiz-parent .status-badge {
+  border: 1px solid transparent;
+}
+
+body.hafiz-parent .status-badge.status-present,
+body.hafiz-parent .status-badge.status-excellent {
+  background: var(--hp-success-bg);
+  color: var(--hp-success);
+  border-color: var(--hp-success-border);
+}
+
+body.hafiz-parent .status-badge.status-late,
+body.hafiz-parent .status-badge.status-fair,
+body.hafiz-parent .status-badge.status-notset {
+  background: var(--hp-warning-bg);
+  color: var(--hp-warning);
+  border-color: var(--hp-warning-border);
+}
+
+body.hafiz-parent .status-badge.status-absent,
+body.hafiz-parent .status-badge.status-poor {
+  background: var(--hp-danger-bg);
+  color: var(--hp-danger);
+  border-color: var(--hp-danger-border);
+}
+
+body.hafiz-parent .status-badge.status-excused,
+body.hafiz-parent .status-badge.status-verygood,
+body.hafiz-parent .status-badge.status-good {
+  background: var(--hp-matn-soft);
+  color: var(--hp-matn);
+  border-color: var(--hp-matn-border);
+}
+
+body.hafiz-parent .wird-item,
+body.hafiz-parent .note-item {
+  background: var(--hp-bg);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-md);
+}
+
+body.hafiz-parent .join-meeting-btn {
+  background: var(--hp-brand);
+  color: #FFFFFF;
+  border-radius: var(--hp-radius-md);
+}
+
+body.hafiz-parent .join-meeting-btn:hover {
+  background: var(--hp-brand-hover);
+  color: #FFFFFF;
+}
+
+body.hafiz-parent .page-num.active {
+  background: var(--hp-brand);
+  border-color: var(--hp-brand);
+  color: #FFFFFF;
+}
+
+/* Child Details Sanad & Ijazah Showcase (Deep Forest + Burnished Brass) */
+body.hafiz-parent .p-sanad-track-banner {
+  background: var(--hp-brand-ink);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--hp-radius-lg);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+
+body.hafiz-parent .p-sanad-track-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+body.hafiz-parent .p-sanad-track-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.hafiz-parent .p-sanad-track-title i {
+  color: var(--hp-brass-bright);
+}
+
+body.hafiz-parent .p-sanad-status-pill {
+  padding: 4px 12px;
+  border-radius: var(--hp-radius-full);
+  background: rgba(212, 158, 60, 0.18);
+  border: 1px solid rgba(212, 158, 60, 0.4);
+  color: #F2C97D;
+  font-size: 12.25px;
+  font-weight: 700;
+}
+
+body.hafiz-parent .p-sanad-track-meta {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 13.25px;
+  color: rgba(244, 247, 245, 0.8);
+  margin-bottom: 14px;
+}
+
+body.hafiz-parent .p-sanad-track-meta strong {
+  color: #FFFFFF;
+}
+
+body.hafiz-parent .p-sanad-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: rgba(244, 247, 245, 0.82);
+  margin-bottom: 6px;
+}
+
+body.hafiz-parent .p-sanad-progress-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: var(--hp-radius-full);
+  overflow: hidden;
+}
+
+body.hafiz-parent .p-sanad-progress-fill {
+  height: 100%;
+  background: var(--hp-brass-bright);
+  border-radius: var(--hp-radius-full);
+}
+
+body.hafiz-parent .p-sanad-subhead {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--hp-ink);
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+body.hafiz-parent .p-sanad-subhead i {
+  color: var(--hp-brass);
+}
+
+body.hafiz-parent .p-sanad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+body.hafiz-parent .p-sanad-card {
+  border: 1px solid var(--hp-border);
+  border-top: 3px solid var(--hp-brass);
+  border-radius: var(--hp-radius-lg);
+  padding: 18px;
+  background: var(--hp-bg);
+}
+
+body.hafiz-parent .p-sanad-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+body.hafiz-parent .p-sanad-card-head h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--hp-ink);
+  margin: 0;
+}
+
+body.hafiz-parent .p-sanad-kind-pill {
+  padding: 2px 9px;
+  border-radius: var(--hp-radius-full);
+  background: var(--hp-brass-soft);
+  color: var(--hp-brass);
+  border: 1px solid var(--hp-brass-border);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+body.hafiz-parent .p-sanad-card-meta {
+  font-size: 13.25px;
+  color: var(--hp-ink-secondary);
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+
+body.hafiz-parent .p-sanad-cert-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--hp-radius-md);
+  background: var(--hp-brand);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 150ms ease;
+}
+
+body.hafiz-parent .p-sanad-cert-btn:hover {
+  background: var(--hp-brand-hover);
+  color: #FFFFFF;
+}
+
+/* ── 4. Parent Profile & Edit Profile (fixes broken header/card classes) ── */
+body.hafiz-parent .profile-container .profile-header {
+  background: var(--hp-surface);
+  color: var(--hp-ink);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-lg);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--hp-shadow-xs);
+  align-items: flex-start;
+  text-align: start;
+  gap: 4px;
+}
+
+body.hafiz-parent .profile-container .profile-header .page-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--hp-ink);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body.hafiz-parent .profile-container .profile-header .page-title i {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--hp-radius-md);
+  background: var(--hp-brand-soft);
+  border: 1px solid var(--hp-brand-border);
+  color: var(--hp-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+body.hafiz-parent .profile-container .profile-header .page-subtitle {
+  margin: 2px 0 0;
+  font-size: 13.25px;
+  color: var(--hp-ink-muted);
+}
+
+body.hafiz-parent .profile-card {
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-xl);
+  box-shadow: var(--hp-shadow-xs);
+  overflow: hidden;
+}
+
+body.hafiz-parent .profile-avatar-section {
+  background: var(--hp-brand-ink);
+  color: #FFFFFF;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+body.hafiz-parent .profile-avatar-section .profile-avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 18px;
+  background: var(--hp-brand);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+body.hafiz-parent .profile-avatar-section .profile-name {
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 4px 0 0;
+}
+
+body.hafiz-parent .profile-avatar-section .profile-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 3px 12px;
+  border-radius: var(--hp-radius-full);
+  background: rgba(212, 158, 60, 0.18);
+  border: 1px solid rgba(212, 158, 60, 0.36);
+  color: #F2C97D;
+  font-size: 12.25px;
+  font-weight: 600;
+}
+
+body.hafiz-parent .profile-info-section {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body.hafiz-parent .info-row {
+  background: var(--hp-bg);
+  border: 1px solid var(--hp-border-subtle);
+  border-radius: var(--hp-radius-md);
+  padding: 13px 15px;
+}
+
+body.hafiz-parent .info-row:hover {
+  background: var(--hp-surface-row-hover);
+  border-color: var(--hp-border);
+}
+
+body.hafiz-parent .info-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--hp-radius-md);
+  background: var(--hp-brand-soft);
+  border: 1px solid var(--hp-brand-border);
+  color: var(--hp-brand);
+  font-size: 1.2rem;
+}
+
+body.hafiz-parent .info-value-badge {
+  background: var(--hp-brand-soft);
+  color: var(--hp-brand);
+  border: 1px solid var(--hp-brand-border);
+  border-radius: var(--hp-radius-full);
+  padding: 2px 10px;
+}
+
+body.hafiz-parent .profile-actions {
+  padding: 0 22px 22px;
+}
+
+body.hafiz-parent .edit-profile-btn {
+  background: var(--hp-brand);
+  color: #FFFFFF;
+  border-radius: var(--hp-radius-md);
+  padding: 11px 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+body.hafiz-parent .edit-profile-btn:hover {
+  background: var(--hp-brand-hover);
+  transform: none;
+  box-shadow: var(--hp-shadow-xs);
+}
+
+/* Edit Form Card */
+body.hafiz-parent .edit-form-card {
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-xl);
+  padding: 24px;
+  box-shadow: var(--hp-shadow-xs);
+}
+
+body.hafiz-parent .form-input {
+  height: 42px;
+  border: 1px solid var(--hp-border-strong);
+  background: var(--hp-bg);
+  border-radius: var(--hp-radius-md);
+  color: var(--hp-ink);
+}
+
+body.hafiz-parent .form-input:focus {
+  background: var(--hp-surface);
+  border-color: var(--hp-brand);
+  box-shadow: 0 0 0 3px var(--hp-brand-ring);
+}
+
+body.hafiz-parent .form-divider {
+  height: auto;
+  background: transparent;
+  border-top: 1px solid var(--hp-border);
+  margin: 22px 0 16px;
+  padding-top: 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--hp-ink);
+}
+
+body.hafiz-parent .cancel-btn {
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border-strong);
+  color: var(--hp-ink);
+  border-radius: var(--hp-radius-md);
+}
+
+body.hafiz-parent .cancel-btn:hover {
+  background: var(--hp-surface-subtle);
+}
+
+body.hafiz-parent .save-btn {
+  background: var(--hp-brand);
+  color: #FFFFFF;
+  border-radius: var(--hp-radius-md);
+}
+
+body.hafiz-parent .save-btn:hover {
+  background: var(--hp-brand-hover);
+  transform: none;
+}
+
+/* ── 5. Parent Meetings & Live Classroom (Meeting/Index & Meeting/Room) ─── */
+body.hafiz-parent .meetings-header {
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-lg);
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--hp-shadow-xs);
+}
+
+body.hafiz-parent .meetings-title {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--hp-ink);
+  margin: 0 0 4px;
+}
+
+body.hafiz-parent .meetings-title i {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--hp-radius-md);
+  background: var(--hp-brand-soft);
+  border: 1px solid var(--hp-brand-border);
+  color: var(--hp-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+body.hafiz-parent .meetings-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--hp-ink-muted);
+}
+
+body.hafiz-parent .meetings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+body.hafiz-parent .meetings-grid .meeting-card {
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-lg);
+  box-shadow: var(--hp-shadow-xs);
+  overflow: hidden;
+  padding: 0;
+  display: block;
+}
+
+body.hafiz-parent .meetings-grid .meeting-card:hover {
+  border-color: var(--hp-brand);
+  box-shadow: var(--hp-shadow-sm);
+  transform: translateY(-2px);
+}
+
+body.hafiz-parent .meeting-card-header {
+  background: var(--hp-brand-ink);
+  color: #FFFFFF;
+  padding: 20px 22px;
+}
+
+body.hafiz-parent .meeting-card-header::after {
+  display: none;
+}
+
+body.hafiz-parent .child-badge {
+  background: rgba(212, 158, 60, 0.18);
+  border: 1px solid rgba(212, 158, 60, 0.36);
+  color: #F2C97D;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-size: 12px;
+  padding: 3px 10px;
+}
+
+body.hafiz-parent .meeting-card-header .class-name {
+  color: #FFFFFF;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+body.hafiz-parent .live-badge {
+  background: rgba(239, 68, 68, 0.22);
+  border: 1px solid rgba(252, 165, 165, 0.45);
+  color: #FEE2E2;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-size: 12px;
+  padding: 3px 10px;
+}
+
+body.hafiz-parent .live-indicator {
+  background: #F87171;
+}
+
+body.hafiz-parent .join-btn {
+  background: var(--hp-brand);
+  color: #FFFFFF;
+  border-radius: var(--hp-radius-md);
+  font-weight: 600;
+}
+
+body.hafiz-parent .join-btn:hover {
+  background: var(--hp-brand-hover);
+  color: #FFFFFF;
+  transform: none;
+  box-shadow: var(--hp-shadow-xs);
+}
+
+body.hafiz-parent .empty-state {
+  background: var(--hp-surface);
+  border: 1px dashed var(--hp-border-strong);
+  border-radius: var(--hp-radius-lg);
+  box-shadow: none;
+  padding: 48px 24px;
+}
+
+body.hafiz-parent .empty-state i {
+  font-size: 3rem;
+  color: var(--hp-ink-faint);
+}
+
+/* Harmonized Live Classroom Room (overrides teacher/meeting.css inside Parent) */
+body.hafiz-parent .meeting-header-bar {
+  background: var(--hp-brand-ink);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--hp-shadow-xs);
+}
+
+body.hafiz-parent .meeting-title i {
+  color: var(--hp-brass-bright);
+}
+
+body.hafiz-parent .status-footer {
+  background: var(--hp-surface);
+  border-color: var(--hp-border);
+  box-shadow: var(--hp-shadow-xs);
+}
+
+/* ── 6. Responsive Adjustments ──────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  body.hafiz-parent .child-progress-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  body.hafiz-parent .welcome-section {
+    padding: 18px 16px;
+  }
+
+  body.hafiz-parent .welcome-section .page-title {
+    font-size: 1.2rem;
+  }
+
+  body.hafiz-parent .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body.hafiz-parent .child-item {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: start;
+    padding: 16px;
+  }
+
+  body.hafiz-parent .child-item-actions {
+    flex-direction: row;
+    width: 100%;
+    min-width: 0;
+  }
+
+  body.hafiz-parent .child-item-actions > a {
+    flex: 1;
+  }
+
+  body.hafiz-parent .meetings-grid,
+  body.hafiz-parent .children-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body.hafiz-parent .child-header {
+    padding: 18px 16px;
+  }
+}

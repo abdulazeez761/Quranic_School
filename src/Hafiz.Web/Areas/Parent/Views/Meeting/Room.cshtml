@@ -1,16 +1,16 @@
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 @{
     ViewData["Title"] = Localizer["PageTitle"].Value;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("ar");
     var roomName = (string)ViewBag.RoomName;
     var displayName = (string)ViewBag.DisplayName;
-    var className = (string)ViewBag.ClassName ?? "Class";
+    var className = (string)ViewBag.ClassName ?? (isArabic ? "الحلقة" : "Class");
     var classId = (Guid)ViewBag.ClassId;
     var studentId = (Guid)ViewBag.StudentId;
 }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/teacher/meeting.css" asp-append-version="true" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
 }
 
 <div class="meeting-wrapper">
@@ -30,13 +30,13 @@
                     <span class="meta-dot">•</span>
                     <span class="meeting-meta-item" title="@roomName">
                         <i class="bx bx-door-open"></i>
-                        <span class="room-code-text">Room: @roomName</span>
+                        <span class="room-code-text">@(isArabic ? "الغرفة" : "Room"): @roomName</span>
                     </span>
                 </div>
             </div>
             <div class="meeting-status-badge">
                 <span class="status-indicator"></span>
-                <span>Live Meeting</span>
+                <span>@(isArabic ? "اجتماع مباشر" : "Live Meeting")</span>
             </div>
         </div>
     </div>
@@ -49,11 +49,11 @@
         <div class="status-footer-content">
             <div class="status-item">
                 <i class="bx bx-shield-quarter"></i>
-                <span>Secure Connection</span>
+                <span>@(isArabic ? "اتصال آمن ومشفّر" : "Secure Connection")</span>
             </div>
             <div class="status-item" id="participant-info">
                 <i class="bx bx-group"></i>
-                <span class="participant-count" id="count">Connecting...</span>
+                <span class="participant-count" id="count">@(isArabic ? "جاري الاتصال..." : "Connecting...")</span>
             </div>
         </div>
     </div>
