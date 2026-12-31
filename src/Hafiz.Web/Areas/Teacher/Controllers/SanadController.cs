@@ -216,6 +216,8 @@ public class SanadController : Controller
                 dto.ClassId = parsed;
         }
 
+        dto.AssignedDate = Hafiz.Web.Helpers.TimeZoneHelper.GetUserNow(HttpContext);
+
         var (success, message, warning, session) = await _sessionService.RecordSessionAsync(dto, teacherId, instituteId.Value);
         if (!success)
             return BadRequest(new { success = false, message, warning });

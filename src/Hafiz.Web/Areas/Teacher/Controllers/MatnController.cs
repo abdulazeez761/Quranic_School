@@ -202,6 +202,11 @@ public class MatnController : Controller
             return RedirectToAction(nameof(Index), new { classId = dto.ClassId, date = dto.AssignedDate?.ToString("yyyy-MM-dd") });
         }
 
+        if (!dto.AssignedDate.HasValue)
+        {
+            dto.AssignedDate = Hafiz.Web.Helpers.TimeZoneHelper.GetUserNow(HttpContext);
+        }
+
         var (success, message, _) = await _assignmentService.AssignAsync(dto, teacherId);
         if (success)
             TempData["SuccessMessage"] = message;

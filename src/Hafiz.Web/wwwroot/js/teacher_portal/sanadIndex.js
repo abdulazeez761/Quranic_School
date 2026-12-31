@@ -565,14 +565,14 @@ function getVerdictInfo(item) {
     return { badgeClass: 'verdict-danger', icon: 'bx-refresh', text: `إعادة (${item.score || 0}%)` };
   } else {
     const statusMap = {
-      1: { badgeClass: 'verdict-pass', icon: 'bx-check-circle', text: 'ممتاز' },
-      2: { badgeClass: 'verdict-pass', icon: 'bx-check-circle', text: 'جيد جداً' },
+      5: { badgeClass: 'verdict-pass', icon: 'bx-check-circle', text: 'ممتاز' },
+      4: { badgeClass: 'verdict-pass', icon: 'bx-check-circle', text: 'جيد جداً' },
       3: { badgeClass: 'verdict-pass', icon: 'bx-check', text: 'جيد' },
-      4: { badgeClass: 'verdict-warning', icon: 'bx-info-circle', text: 'مقبول' },
-      5: { badgeClass: 'verdict-danger', icon: 'bx-refresh', text: 'ضعيف' },
+      2: { badgeClass: 'verdict-warning', icon: 'bx-info-circle', text: 'مقبول' },
+      1: { badgeClass: 'verdict-danger', icon: 'bx-refresh', text: 'ضعيف' },
       0: { badgeClass: 'verdict-warning', icon: 'bx-time-five', text: 'لم يحدد' },
     };
-    return statusMap[item.status] || { badgeClass: 'verdict-pass', icon: 'bx-check-circle', text: item.statusName || 'ممتاز' };
+    return statusMap[item.status] || { badgeClass: 'verdict-warning', icon: 'bx-time-five', text: item.statusName || 'لم يحدد' };
   }
 }
 
@@ -1051,14 +1051,14 @@ function applyHistoryFilters() {
       return false;
     }
 
-    // 2. Filter by Status
+    // 2. Filter by Status (matches C# AssignmentStatus: 0=notSet, 1=poor, 2=fair, 3=good, 4=veryGood, 5=excellent)
     if (historyState.statusFilter !== 'all') {
       const sf = historyState.statusFilter;
-      if (sf === 'excellent' && r.status !== 1) return false;
-      if (sf === 'verygood' && r.status !== 2) return false;
+      if (sf === 'excellent' && r.status !== 5) return false;
+      if (sf === 'verygood' && r.status !== 4) return false;
       if (sf === 'good' && r.status !== 3) return false;
-      if (sf === 'fair' && r.status !== 4) return false;
-      if (sf === 'poor' && r.status !== 5) return false;
+      if (sf === 'fair' && r.status !== 2) return false;
+      if (sf === 'poor' && r.status !== 1) return false;
       if (sf === 'unrated' && r.status !== 0 && r.status != null) return false;
     }
 
@@ -1194,10 +1194,10 @@ function renderHistoryCurrentPage() {
     const { dateFormatted, timeFormatted } = formatHistoryDate(s.assignedDate);
     const verdict = getVerdictInfo(s);
 
-    const statusKeyMap = { 1: 'excellent', 2: 'verygood', 3: 'good', 4: 'fair', 5: 'poor', 0: 'notset' };
+    const statusKeyMap = { 5: 'excellent', 4: 'verygood', 3: 'good', 2: 'fair', 1: 'poor', 0: 'notset' };
     const statusKey = statusKeyMap[s.status] || 'notset';
-    const statusNames = { 1: 'ممتاز', 2: 'جيد جداً', 3: 'جيد', 4: 'مقبول', 5: 'ضعيف', 0: 'لم يحدد' };
-    const currentStatusName = statusNames[s.status] || s.statusName || 'ممتاز';
+    const statusNames = { 5: 'ممتاز', 4: 'جيد جداً', 3: 'جيد', 2: 'مقبول', 1: 'ضعيف', 0: 'لم يحدد' };
+    const currentStatusName = statusNames[s.status] || s.statusName || 'لم يحدد';
 
     const fromSurahText = getArabicSurahText(s.fromSurah, s.fromSurahName);
     const toSurahText = getArabicSurahText(s.toSurah, s.toSurahName);
@@ -1572,24 +1572,24 @@ function renderHistoryCurrentPage() {
               </span>
             </div>
             <div class="rating-segmented-slider" id="segmented-${s.id}">
-              <button type="button" class="seg-chip seg-excellent ${s.status === 1 ? 'active' : ''}"
-                      onclick="updateHistoryRecordStatus('${s.id}', 1, 'ممتاز', '${s.kind}')" title="ممتاز">
+              <button type="button" class="seg-chip seg-excellent ${s.status === 5 ? 'active' : ''}"
+                      onclick="updateHistoryRecordStatus('${s.id}', 5, 'ممتاز', '${s.kind}')" title="ممتاز">
                 ممتاز
               </button>
-              <button type="button" class="seg-chip seg-verygood ${s.status === 2 ? 'active' : ''}"
-                      onclick="updateHistoryRecordStatus('${s.id}', 2, 'جيد جداً', '${s.kind}')" title="جيد جداً">
+              <button type="button" class="seg-chip seg-verygood ${s.status === 4 ? 'active' : ''}"
+                      onclick="updateHistoryRecordStatus('${s.id}', 4, 'جيد جداً', '${s.kind}')" title="جيد جداً">
                 جيد جداً
               </button>
               <button type="button" class="seg-chip seg-good ${s.status === 3 ? 'active' : ''}"
                       onclick="updateHistoryRecordStatus('${s.id}', 3, 'جيد', '${s.kind}')" title="جيد">
                 جيد
               </button>
-              <button type="button" class="seg-chip seg-fair ${s.status === 4 ? 'active' : ''}"
-                      onclick="updateHistoryRecordStatus('${s.id}', 4, 'مقبول', '${s.kind}')" title="مقبول">
+              <button type="button" class="seg-chip seg-fair ${s.status === 2 ? 'active' : ''}"
+                      onclick="updateHistoryRecordStatus('${s.id}', 2, 'مقبول', '${s.kind}')" title="مقبول">
                 مقبول
               </button>
-              <button type="button" class="seg-chip seg-poor ${s.status === 5 ? 'active' : ''}"
-                      onclick="updateHistoryRecordStatus('${s.id}', 5, 'ضعيف', '${s.kind}')" title="ضعيف">
+              <button type="button" class="seg-chip seg-poor ${s.status === 1 ? 'active' : ''}"
+                      onclick="updateHistoryRecordStatus('${s.id}', 1, 'ضعيف', '${s.kind}')" title="ضعيف">
                 ضعيف
               </button>
             </div>
@@ -1624,11 +1624,11 @@ async function updateHistoryRecordStatus(id, statusCode, statusName, kind) {
   if (seg) {
     seg.querySelectorAll('.seg-chip, .seg-btn').forEach((b) => b.classList.remove('active'));
     const btnMap = {
-      1: '.seg-excellent',
-      2: '.seg-verygood',
+      5: '.seg-excellent',
+      4: '.seg-verygood',
       3: '.seg-good',
-      4: '.seg-fair',
-      5: '.seg-poor',
+      2: '.seg-fair',
+      1: '.seg-poor',
     };
     const activeBtn = seg.querySelector(btnMap[statusCode]);
     if (activeBtn) activeBtn.classList.add('active');
@@ -1636,11 +1636,11 @@ async function updateHistoryRecordStatus(id, statusCode, statusName, kind) {
 
   if (badge) {
     const keyMap = {
-      1: 'excellent',
-      2: 'verygood',
+      5: 'excellent',
+      4: 'verygood',
       3: 'good',
-      4: 'fair',
-      5: 'poor',
+      2: 'fair',
+      1: 'poor',
     };
     badge.className = `rating-current-status status-${keyMap[statusCode] || 'notset'}`;
     badge.textContent = statusName;
@@ -1650,6 +1650,16 @@ async function updateHistoryRecordStatus(id, statusCode, statusName, kind) {
   if (item) {
     item.status = statusCode;
     item.statusName = statusName;
+
+    // Also update top verdict badge immediately for Quran & Matn records
+    if (card && kind !== 'sanad' && kind !== 'exam') {
+      const verdictBadge = card.querySelector('.record-verdict-badge');
+      if (verdictBadge) {
+        const verdict = getVerdictInfo(item);
+        verdictBadge.className = `record-verdict-badge ${verdict.badgeClass}`;
+        verdictBadge.innerHTML = `<i class='bx ${verdict.icon}'></i><span>${verdict.text}</span>`;
+      }
+    }
   }
 
   const csrfToken = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
@@ -1663,7 +1673,7 @@ async function updateHistoryRecordStatus(id, statusCode, statusName, kind) {
         body: JSON.stringify({ SessionId: id, Status: statusCode }),
       });
     } else {
-      const statusStrMap = { 1: 'excellent', 2: 'veryGood', 3: 'good', 4: 'fair', 5: 'poor' };
+      const statusStrMap = { 5: 'excellent', 4: 'veryGood', 3: 'good', 2: 'fair', 1: 'poor' };
       res = await fetch('/Teacher/Wird/UpdateStatus', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', RequestVerificationToken: csrfToken },

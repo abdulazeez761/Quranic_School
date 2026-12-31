@@ -70,9 +70,9 @@ StringComparison.OrdinalIgnoreCase);
                         <i class='bx bx-calendar'></i>
                         @Model.AssignedDate.ToString(isAr ? "dd MMM" : "MMM dd")
                     </span>
-                    <span class="saas-time-pill" title="@Model.AssignedDate.ToLocalTime().ToString("hh:mm tt")">
+                    <span class="saas-time-pill" title="@Model.AssignedDate.ToString("hh:mm tt")">
                         <i class='bx bx-time-five'></i>
-                        @Model.AssignedDate.ToLocalTime().ToString("hh:mm tt")
+                        @Model.AssignedDate.ToString("hh:mm tt")
                     </span>
                 </div>
             </div>

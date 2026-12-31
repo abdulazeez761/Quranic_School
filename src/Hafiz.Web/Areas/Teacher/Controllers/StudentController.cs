@@ -714,6 +714,8 @@ namespace Hafiz.Areas.Teacher.Controllers
                 );
             }
 
+            dto.AssignedDate = TimeZoneHelper.GetUserNow(HttpContext);
+
             var (success, message, id) = await _matnAssignmentService.AssignAsync(dto, teacherId);
             return Json(
                 new
