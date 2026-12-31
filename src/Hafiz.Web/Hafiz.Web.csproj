@@ -216,8 +216,6 @@
     <AdditionalFiles Include="Resources\Views\Home\Hafiz.resx" />
     <AdditionalFiles Include="Resources\Views\Home\Index.ar.resx" />
     <AdditionalFiles Include="Resources\Views\Home\Index.resx" />
-    <AdditionalFiles Include="Resources\Views\Home\Plans.ar.resx" />
-    <AdditionalFiles Include="Resources\Views\Home\Plans.resx" />
     <AdditionalFiles Include="Resources\Views\Shared\Error.ar.resx" />
     <AdditionalFiles Include="Resources\Views\Shared\Error.en.resx" />
     <AdditionalFiles Include="Resources\Views\Shared\_AdminLayout.ar.resx" />
@@ -236,7 +234,6 @@
     <AdditionalFiles Include="Views\Home\Error.cshtml" />
     <AdditionalFiles Include="Views\Home\Hafiz.cshtml" />
     <AdditionalFiles Include="Views\Home\Index.cshtml" />
-    <AdditionalFiles Include="Views\Home\Plans.cshtml" />
     <AdditionalFiles Include="Views\Shared\Error.cshtml" />
     <AdditionalFiles Include="Views\Shared\_AdminLayout.cshtml" />
     <AdditionalFiles Include="Views\Shared\_Layout.cshtml" />

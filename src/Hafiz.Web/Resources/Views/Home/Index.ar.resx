@@ -40,28 +40,28 @@
   <data name="HeroEyebrow" xml:space="preserve"><value>منصة إدارة دور ومراكز التحفيظ</value></data>
   <data name="HeroTitlePart1" xml:space="preserve"><value>إدارة منظمة لحلقات القرآن،</value></data>
   <data name="HeroTitleAccent" xml:space="preserve"><value>تجمع المركز والمعلم والأسرة.</value></data>
-  <data name="HeroLead" xml:space="preserve"><value>تُوحّد منصة حافظ إدارة المراكز القرآنية والمعلمين والطلاب وأولياء الأمور في بيئة واضحة وهادئة — لمتابعة الأوراد اليومية، والفصول الافتراضية المباشرة، ومسارات المتون والأسانيد، والشهادات الموثّقة.</value></data>
-  <data name="HeroPrimaryCta" xml:space="preserve"><value>استعراض الخطط</value></data>
+  <data name="HeroLead" xml:space="preserve"><value>تُوحّد منصة حافظ إدارة المراكز القرآنية والمعلمين والطلاب وأولياء الأمور في بيئة واضحة وهادئة — لدعم أوراد القرآن اليومية، والتلاوة والتجويد، وبرامج المتون العلمية، ومسارات الأسانيد والإجازات، والفصول الافتراضية، والشهادات الموثّقة.</value></data>
+  <data name="HeroPrimaryCta" xml:space="preserve"><value>تواصل معنا</value></data>
   <data name="HeroSecondaryCta" xml:space="preserve"><value>تسجيل الدخول للبوابة</value></data>
-  <data name="HeroMeta1" xml:space="preserve"><value>دعم كامل للعربية والإنجليزية</value></data>
+  <data name="HeroMeta1" xml:space="preserve"><value>أوراد القرآن، التجويد، المتون والأسانيد</value></data>
   <data name="HeroMeta2" xml:space="preserve"><value>فصول مرئية مدمجة داخل المنصة</value></data>
-  <data name="HeroMeta3" xml:space="preserve"><value>تطبيق ويب قابل للتثبيت (PWA)</value></data>
+  <data name="HeroMeta3" xml:space="preserve"><value>عربي وإنجليزي · تطبيق ويب (PWA)</value></data>
 
   <!-- Workspace Preview Mock -->
   <data name="MockTopbarTitle" xml:space="preserve"><value>متابعة الورد اليومي · حلقة الفجر</value></data>
   <data name="MockActiveBadge" xml:space="preserve"><value>متابعة لحظية</value></data>
   <data name="MockStudentInitials" xml:space="preserve"><value>ي أ</value></data>
   <data name="MockStudentName" xml:space="preserve"><value>يوسف الأحمد</value></data>
-  <data name="MockStudentTrack" xml:space="preserve"><value>خطة الحفظ والمراجعة · سورة البقرة</value></data>
+  <data name="MockStudentTrack" xml:space="preserve"><value>خطة القرآن والتجويد والمتون · سورة البقرة</value></data>
   <data name="MockStudentJuz" xml:space="preserve"><value>14 / 30 جزءاً</value></data>
-  <data name="MockWird1Type" xml:space="preserve"><value>حفظ جديد</value></data>
+  <data name="MockWird1Type" xml:space="preserve"><value>حفظ جديد وتجويد</value></data>
   <data name="MockWird1Range" xml:space="preserve"><value>سورة البقرة · الصفحات 34 – 35 (صفحتان)</value></data>
   <data name="MockWird1Status" xml:space="preserve"><value>ممتاز</value></data>
-  <data name="MockWird2Type" xml:space="preserve"><value>مراجعة قريبة</value></data>
-  <data name="MockWird2Range" xml:space="preserve"><value>سورة البقرة · الصفحات 24 – 33 (10 صفحات)</value></data>
+  <data name="MockWird2Type" xml:space="preserve"><value>مراجعة قريبة وبعيدة</value></data>
+  <data name="MockWird2Range" xml:space="preserve"><value>سورة البقرة · 10 صفحات + الجزء الثاني عشر</value></data>
   <data name="MockWird2Status" xml:space="preserve"><value>مكتمل</value></data>
-  <data name="MockWird3Type" xml:space="preserve"><value>مراجعة بعيدة</value></data>
-  <data name="MockWird3Range" xml:space="preserve"><value>الجزء الثاني عشر · مراجعة كاملة</value></data>
+  <data name="MockWird3Type" xml:space="preserve"><value>متن علمي · تحفة الأطفال</value></data>
+  <data name="MockWird3Range" xml:space="preserve"><value>الأبيات 25 – 35 · أحكام النون الساكنة</value></data>
   <data name="MockWird3Status" xml:space="preserve"><value>مجدول لليوم</value></data>
   <data name="MockStat1Val" xml:space="preserve"><value>286</value></data>
   <data name="MockStat1Lbl" xml:space="preserve"><value>صفحة محفوظة</value></data>
@@ -71,24 +71,24 @@
   <data name="MockStat3Lbl" xml:space="preserve"><value>الحلقة المباشرة القادمة</value></data>
 
   <!-- Scope Strip -->
-  <data name="Scope1Val" xml:space="preserve"><value>114 سورة</value></data>
-  <data name="Scope1Lbl" xml:space="preserve"><value>قاعدة قرآنية كاملة تحسب المكافئ بالصفحات والأجزاء والآيات تلقائياً</value></data>
+  <data name="Scope1Val" xml:space="preserve"><value>4 مسارات</value></data>
+  <data name="Scope1Lbl" xml:space="preserve"><value>أوراد القرآن الاعتيادية، التلاوة والتجويد، المتون العلمية، والأسانيد والإجازات</value></data>
   <data name="Scope2Val" xml:space="preserve"><value>5 بوابات</value></data>
   <data name="Scope2Lbl" xml:space="preserve"><value>واجهات مخصصة للمشرف العام، إدارة المركز، المعلم، الطالب، وولي الأمر</value></data>
-  <data name="Scope3Val" xml:space="preserve"><value>4 مسارات</value></data>
-  <data name="Scope3Lbl" xml:space="preserve"><value>حفظ جديد، مراجعة قريبة، مراجعة بعيدة، وتلاوة وتجويد لكل طالب</value></data>
+  <data name="Scope3Val" xml:space="preserve"><value>تعدد المراكز</value></data>
+  <data name="Scope3Lbl" xml:space="preserve"><value>تشغيل مراكز ومعاهد متعددة على نفس المنصة بعزل كامل لبيانات كل مركز</value></data>
   <data name="Scope4Val" xml:space="preserve"><value>توثيق QR</value></data>
-  <data name="Scope4Lbl" xml:space="preserve"><value>شهادات رقمية قابلة للتحقق الفوري للقرآن والمتون والإجازات</value></data>
+  <data name="Scope4Lbl" xml:space="preserve"><value>شهادات رقمية مخصّصة وقابلة للتحقق الفوري للقرآن والمتون والإجازات</value></data>
 
   <!-- Core Capabilities -->
   <data name="CapEyebrow" xml:space="preserve"><value>قدرات المنصة</value></data>
   <data name="CapTitle" xml:space="preserve"><value>كل ما يحتاجه المركز القرآني في منظومة واحدة متماسكة.</value></data>
-  <data name="CapLead" xml:space="preserve"><value>صُمّمت الأدوات بناءً على واقع الحلقات اليومي؛ لتُغني عن الجداول المبعثرة والدفاتر الورقية وتمنح الجميع صورة دقيقة وواضحة.</value></data>
+  <data name="CapLead" xml:space="preserve"><value>صُمّمت الأدوات بناءً على واقع الحلقات اليومي؛ لتدعم كل المسارات من الحفظ والمراجعة اليومية وحتى المتون العلمية وسلاسل الأسانيد.</value></data>
 
-  <data name="Cap1Title" xml:space="preserve"><value>محرك الأوراد والخطط الروتينية</value></data>
-  <data name="Cap1Desc" xml:space="preserve"><value>حدّد خطة يومية مخصصة لكل طالب في الحفظ والمراجعة القريبة والبعيدة والتجويد. أسند الأوراد دفعة واحدة، وقيّم جودة التسميع، مع حساب آلي لمكافئ الصفحات وصولاً إلى إتمام الأجزاء الثلاثين.</value></data>
-  <data name="Cap1Tag1" xml:space="preserve"><value>114 سورة</value></data>
-  <data name="Cap1Tag2" xml:space="preserve"><value>إسناد جماعي</value></data>
+  <data name="Cap1Title" xml:space="preserve"><value>أوراد القرآن والتجويد والخطط الروتينية</value></data>
+  <data name="Cap1Desc" xml:space="preserve"><value>حدّد خطة يومية مخصصة لكل طالب في الحفظ الجديد، والمراجعة القريبة والبعيدة، والتلاوة وأحكام التجويد. أسند الأوراد دفعة واحدة بالصفحات أو الأجزاء أو الآيات مع حساب آلي لمكافئ الصفحات وتقييم التسميع.</value></data>
+  <data name="Cap1Tag1" xml:space="preserve"><value>حفظ ومراجعة</value></data>
+  <data name="Cap1Tag2" xml:space="preserve"><value>متابعة التجويد</value></data>
   <data name="Cap1Tag3" xml:space="preserve"><value>خطط روتينية</value></data>
 
   <data name="Cap2Title" xml:space="preserve"><value>فصول افتراضية مباشرة مدمجة</value></data>
@@ -97,17 +97,50 @@
   <data name="Cap2Tag2" xml:space="preserve"><value>تحكم كامل للمعلم</value></data>
   <data name="Cap2Tag3" xml:space="preserve"><value>انضمام فوري</value></data>
 
-  <data name="Cap3Title" xml:space="preserve"><value>المتون والأسانيد والشهادات الموثّقة</value></data>
-  <data name="Cap3Desc" xml:space="preserve"><value>أدِر برامج المتون العلمية، وسجّل الروايات وسلاسل الأسانيد المتصلة وجلسات الإجازة، وأصدِر شهادات مخصّصة تحمل رمز QR للتحقق العام من صحتها في أي وقت.</value></data>
-  <data name="Cap3Tag1" xml:space="preserve"><value>الأسانيد والروايات</value></data>
-  <data name="Cap3Tag2" xml:space="preserve"><value>تقدم المتون</value></data>
+  <data name="Cap3Title" xml:space="preserve"><value>برامج المتون والأسانيد والشهادات الموثّقة</value></data>
+  <data name="Cap3Desc" xml:space="preserve"><value>أدِر حلقات المتون العلمية بتتبع الأبيات والأبواب والاختبارات، وسجّل الروايات وسلاسل الأسانيد المتصلة بالمشايخ المجيزين وجلسات الختمات، وأصدِر شهادات مخصّصة تحمل رمز QR للتحقق العام.</value></data>
+  <data name="Cap3Tag1" xml:space="preserve"><value>الأسانيد والإجازات</value></data>
+  <data name="Cap3Tag2" xml:space="preserve"><value>المتون العلمية</value></data>
   <data name="Cap3Tag3" xml:space="preserve"><value>تحقق عبر QR</value></data>
 
-  <data name="Cap4Title" xml:space="preserve"><value>الحضور والتقارير وتعدد المراكز</value></data>
-  <data name="Cap4Desc" xml:space="preserve"><value>وثّق حضور الطلاب وساعات عمل المعلمين، واستعرض التقارير اليومية للحلقات وإحصائيات الإنجاز المتقدمة مع تصدير فوري لملفات Excel، ضمن بنية متعددة المراكز بعزل تام للبيانات.</value></data>
+  <data name="Cap4Title" xml:space="preserve"><value>الحضور والتقارير والإدارة متعددة المراكز</value></data>
+  <data name="Cap4Desc" xml:space="preserve"><value>وثّق حضور الطلاب وساعات عمل المعلمين، وفعّل تسجيل الحضور التلقائي عند إسناد الورد وقواعد أرشفة الطلاب المنقطعين، وصدّر تقارير Excel فورية ضمن بنية متعددة المراكز بعزل تام.</value></data>
   <data name="Cap4Tag1" xml:space="preserve"><value>تصدير Excel</value></data>
   <data name="Cap4Tag2" xml:space="preserve"><value>تقارير يومية</value></data>
   <data name="Cap4Tag3" xml:space="preserve"><value>تعدد المراكز</value></data>
+
+  <!-- Supported Educational Tracks (Real Platform Tracks) -->
+  <data name="TracksEyebrow" xml:space="preserve"><value>المسارات التعليمية المدعومة</value></data>
+  <data name="TracksTitle" xml:space="preserve"><value>نظام واحد يدعم جميع مسارات التعليم القرآني والشرعي.</value></data>
+  <data name="TracksLead" xml:space="preserve"><value>هيّئ كل حلقة وفق منهجيتها الفعلية — بدءاً من أوراد القرآن اليومية والتجويد، مروراً بالمتون العلمية، وصولاً إلى مسارات السند والإجازة.</value></data>
+
+  <data name="Track1Badge" xml:space="preserve"><value>مسار القرآن الأساسي</value></data>
+  <data name="Track1Title" xml:space="preserve"><value>أوراد القرآن الكريم (الحفظ والمراجعة)</value></data>
+  <data name="Track1Desc" xml:space="preserve"><value>متابعة يومية دقيقة للحفظ الجديد والمراجعة القريبة والمراجعة البعيدة عبر خطط روتينية فردية وحساب تراكمي نحو إتمام الثلاثين جزءاً.</value></data>
+  <data name="Track1F1" xml:space="preserve"><value>إسناد الأوراد بالصفحات أو أنصاف الصفحات أو الأجزاء أو الآيات</value></data>
+  <data name="Track1F2" xml:space="preserve"><value>إسناد جماعي واقتراح تلقائي لنطاق الورد القادم لكل طالب</value></data>
+  <data name="Track1F3" xml:space="preserve"><value>تقييم جودة التسميع وتمييز الأوراد القادمة وملاحظات المعلم</value></data>
+
+  <data name="Track2Badge" xml:space="preserve"><value>إتقان التلاوة</value></data>
+  <data name="Track2Title" xml:space="preserve"><value>حلقات التلاوة والتجويد</value></data>
+  <data name="Track2Desc" xml:space="preserve"><value>توثيق مستويات التجويد وتخصيص أوراد التلاوة والتصحيح العملي للقراءة في الحلقات الحضورية والمرئية لجميع المستويات.</value></data>
+  <data name="Track2F1" xml:space="preserve"><value>تسجيل مستوى التجويد لكل طالب ومتابعة تطوره داخل ملفه</value></data>
+  <data name="Track2F2" xml:space="preserve"><value>مسار مستقل لأوراد التلاوة والتجويد إلى جانب الحفظ والمراجعة</value></data>
+  <data name="Track2F3" xml:space="preserve"><value>غرف فيديو مدمجة لتصحيح التلاوة والمشافهة المباشرة</value></data>
+
+  <data name="Track3Badge" xml:space="preserve"><value>العلوم الشرعية</value></data>
+  <data name="Track3Title" xml:space="preserve"><value>برامج المتون العلمية</value></data>
+  <data name="Track3Desc" xml:space="preserve"><value>إدارة برامج المتون العلمية (مثل تحفة الأطفال والجزرية وأي متون يضيفها المركز) مع تتبع منظّم للأبيات والأبواب ودرجات النجاح.</value></data>
+  <data name="Track3F1" xml:space="preserve"><value>إسناد أوراد المتون بالأبيات أو الأبواب مع تقييم الأداء والاختبارات</value></data>
+  <data name="Track3F2" xml:space="preserve"><value>متابعة نسبة الإنجاز التراكمي لكل متن وتصدير تقارير المتون</value></data>
+  <data name="Track3F3" xml:space="preserve"><value>إصدار شهادات إتمام المتون القابلة للتحقق الفوري عبر QR</value></data>
+
+  <data name="Track4Badge" xml:space="preserve"><value>الإقراء والإجازة</value></data>
+  <data name="Track4Title" xml:space="preserve"><value>مسارات الأسانيد والإجازات</value></data>
+  <data name="Track4Desc" xml:space="preserve"><value>منظومة متكاملة لإدارة الروايات والقراءات وسلاسل الأسانيد المتصلة وجلسات الختمات والاختبارات حتى منح الإجازة الرسمية.</value></data>
+  <data name="Track4F1" xml:space="preserve"><value>توثيق الروايات والقراءات والمشايخ المجيزين وسلاسل الأسانيد المعتمدة</value></data>
+  <data name="Track4F2" xml:space="preserve"><value>تسجيل جلسات العرض والتقييمات المرحلية والدرجة النهائية والأسانيد الخارجية</value></data>
+  <data name="Track4F3" xml:space="preserve"><value>إصدار شهادات إجازة موثّقة تعرض السند المتصل عند مسح رمز QR</value></data>
 
   <!-- Role Portals -->
   <data name="RolesEyebrow" xml:space="preserve"><value>بوابات مخصصة لكل دور</value></data>
@@ -119,23 +152,28 @@
   <data name="RoleStudentTab" xml:space="preserve"><value>الطالب</value></data>
   <data name="RoleParentTab" xml:space="preserve"><value>ولي الأمر</value></data>
 
-  <data name="RoleAdminTitle" xml:space="preserve"><value>رؤية شاملة للحلقات والكادر التعليمي ومعدلات الإنجاز.</value></data>
-  <data name="RoleAdminDesc" xml:space="preserve"><value>أدِر جميع عمليات المركز من لوحة واضحة — بدءاً من تسجيل الطلاب وبناء البرامج الدراسية وحتى تصدير التقارير وإصدار الشهادات.</value></data>
-  <data name="RoleAdminP1" xml:space="preserve"><value>لوحة إحصائيات حية تقارن الحضور المتوقع بالفعلي وتعرض شريط الأنشطة المباشر</value></data>
-  <data name="RoleAdminP2" xml:space="preserve"><value>تقارير يومية للحلقات وتقارير أوراد متقدمة قابلة للتصفية والتصدير إلى Excel</value></data>
-  <data name="RoleAdminP3" xml:space="preserve"><value>تسجيل حضور المعلمين وساعات العمل مع أرشفة آلية للطلاب المنقطعين</value></data>
-  <data name="RoleAdminP4" xml:space="preserve"><value>منشئ قوالب الشهادات وإدارة الأسانيد مع أرشيف آمن للاستعادة (Soft Delete)</value></data>
-  <data name="RoleAdminK1" xml:space="preserve"><value>شريط الأنشطة الحي</value></data>
-  <data name="RoleAdminV1" xml:space="preserve"><value>متابعة لحظية للحلقات والأوراد</value></data>
-  <data name="RoleAdminN1" xml:space="preserve"><value>اطّلع على التسميع والحضور والتقييمات فور تسجيلها في جميع الشعب.</value></data>
-  <data name="RoleAdminK2" xml:space="preserve"><value>التقارير والتصدير</value></data>
-  <data name="RoleAdminV2" xml:space="preserve"><value>ملخصات يومية وملفات Excel منسّقة</value></data>
-  <data name="RoleAdminN2" xml:space="preserve"><value>صفِّ البيانات حسب الحلقة أو الطالب أو التاريخ وصدّرها بضغطة زر.</value></data>
+  <data name="RoleAdminTitle" xml:space="preserve"><value>تحكم متكامل بالحلقات والبرامج والكادر والتقارير والشهادات.</value></data>
+  <data name="RoleAdminDesc" xml:space="preserve"><value>أدِر جميع عمليات المركز القرآني من لوحة حديثة وواضحة تمنح الإدارة رؤية فورية على الإنجاز اليومي وتؤتمت المتابعة الإدارية بدقة.</value></data>
+  <data name="RoleAdminP1" xml:space="preserve"><value>لوحة إحصائيات حية تقارن الحضور المتوقع بالفعلي وتعرض توزيع الجنسين وشريط الأنشطة المباشر</value></data>
+  <data name="RoleAdminP2" xml:space="preserve"><value>إدارة شاملة للحلقات، والطلاب (بما في ذلك تعدد الحلقات)، والمعلمين، وأولياء الأمور، وبرامج المتون</value></data>
+  <data name="RoleAdminP3" xml:space="preserve"><value>تقارير يومية للحلقات وتقارير متقدمة لأوراد القرآن والمتون والشهادات مع تصدير فوري لملفات Excel</value></data>
+  <data name="RoleAdminP4" xml:space="preserve"><value>متابعة حضور المعلمين وساعات العمل إلى جانب سجل حضور الطلاب وترتيب الأكثر إنجازاً</value></data>
+  <data name="RoleAdminP5" xml:space="preserve"><value>إعدادات ذكية للمركز: تسجيل الحضور تلقائياً عند إسناد الورد، وأرشفة آلية للطلاب المنقطعين وفق مدة قابلة للتخصيص</value></data>
+  <data name="RoleAdminP6" xml:space="preserve"><value>منشئ مرئي لقوالب الشهادات وإصدارها برمز QR، وإدارة الأسانيد والروايات، مع أرشفة آمنة وإمكانية الاستعادة الفورية</value></data>
+  <data name="RoleAdminK1" xml:space="preserve"><value>المتابعة الحية والتقارير</value></data>
+  <data name="RoleAdminV1" xml:space="preserve"><value>ملخصات يومية وتصدير فوري لإكسل</value></data>
+  <data name="RoleAdminN1" xml:space="preserve"><value>قارن الحضور المتوقع بالفعلي، وصفِّ تقارير الأوراد والمتون والشهادات وصدّرها بضغطة زر.</value></data>
+  <data name="RoleAdminK2" xml:space="preserve"><value>إعدادات وأتمتة ذكية</value></data>
+  <data name="RoleAdminV2" xml:space="preserve"><value>ضبط الحضور التلقائي والانقطاع لكل مركز</value></data>
+  <data name="RoleAdminN2" xml:space="preserve"><value>حدّد مهلة الانقطاع للأرشفة التلقائية مع استعادة فورية للسجلات دون فقدان البيانات التاريخية.</value></data>
+  <data name="RoleAdminK3" xml:space="preserve"><value>الشهادات وسجل الأسانيد</value></data>
+  <data name="RoleAdminV3" xml:space="preserve"><value>قوالب مخصّصة وتوثيق الأسانيد بـ QR</value></data>
+  <data name="RoleAdminN3" xml:space="preserve"><value>صمّم قوالب شهادات القرآن والمتون والإجازات، وأدِر الروايات وسلاسل الأسانيد وسجل التدقيق.</value></data>
 
   <data name="RoleTeacherTitle" xml:space="preserve"><value>وقت أقل في التوثيق الإداري، وتركيز أكبر على التسميع والمتابعة.</value></data>
   <data name="RoleTeacherDesc" xml:space="preserve"><value>جميع أدوات المعلم أثناء الحلقة الحضورية أو المرئية متوفرة في واجهة سريعة ومهيأة للهواتف الذكية.</value></data>
   <data name="RoleTeacherP1" xml:space="preserve"><value>درج سياق سريع يعرض خطة الطالب الروتينية وآخر أوراده المنجزة فوراً</value></data>
-  <data name="RoleTeacherP2" xml:space="preserve"><value>إسناد جماعي لأوراد الحفظ والمراجعة والمتون وجلسات السند في خطوة واحدة</value></data>
+  <data name="RoleTeacherP2" xml:space="preserve"><value>إسناد جماعي لأوراد القرآن والمراجعة والتجويد والمتون وجلسات السند في خطوة واحدة</value></data>
   <data name="RoleTeacherP3" xml:space="preserve"><value>تسجيل سريع لحضور الطلاب وبدء الفصول الافتراضية المباشرة من نفس الصفحة</value></data>
   <data name="RoleTeacherP4" xml:space="preserve"><value>إرسال ملاحظات مباشرة لولي الأمر مع توثيق حالة القراءة</value></data>
   <data name="RoleTeacherK1" xml:space="preserve"><value>درج الأوراد السريع</value></data>
@@ -147,7 +185,7 @@
 
   <data name="RoleStudentTitle" xml:space="preserve"><value>وضوح كامل للورد اليومي، وتحفيز مستمر برؤية التقدم الحقيقي.</value></data>
   <data name="RoleStudentDesc" xml:space="preserve"><value>يعرف الطالب دائماً ما هو مطلوب منه قبل الحلقة القادمة، ويراجع تقييمات معلمه، وينضم للجلسات المباشرة بسهولة.</value></data>
-  <data name="RoleStudentP1" xml:space="preserve"><value>عرض منظم للأوراد اليومية والقادمة مرتبة حسب المسار والسورة</value></data>
+  <data name="RoleStudentP1" xml:space="preserve"><value>عرض منظم للأوراد اليومية والقادمة مرتبة حسب المسار والسورة أو المتن</value></data>
   <data name="RoleStudentP2" xml:space="preserve"><value>متابعة تراكمية لعدد الصفحات المحفوظة والأجزاء وسجل المراجعة</value></data>
   <data name="RoleStudentP3" xml:space="preserve"><value>سجل حضور شخصي ودخول مباشر إلى الجلسات المرئية النشطة</value></data>
   <data name="RoleStudentP4" xml:space="preserve"><value>تجربة سلسة على الجوال والكمبيوتر مع دعم العمل كتطبيق ويب (PWA)</value></data>
@@ -173,45 +211,18 @@
 
   <!-- How It Works -->
   <data name="HowEyebrow" xml:space="preserve"><value>كيف تبدأ معنا</value></data>
-  <data name="HowTitle" xml:space="preserve"><value>من أول تواصل إلى حلقات يومية منتظمة.</value></data>
-  <data name="Step1Title" xml:space="preserve"><value>اختر البرنامج المناسب أو سجّل مركزك</value></data>
-  <data name="Step1Desc" xml:space="preserve"><value>استعرض الخطط التعليمية المناسبة لعمر الطالب، أو تواصل معنا لتجهيز بيئة مستقلة ومتكاملة لمركز التحفيظ الخاص بك.</value></data>
-  <data name="Step2Title" xml:space="preserve"><value>إعداد الحلقات والخطط الروتينية</value></data>
-  <data name="Step2Desc" xml:space="preserve"><value>يُسلَّم كل معلم وطالب وولي أمر حساباً موحداً مع تحديد وتيرة الحفظ والمراجعة بما يلائم مستوى كل طالب.</value></data>
+  <data name="HowTitle" xml:space="preserve"><value>من تهيئة المركز إلى حلقات يومية منتظمة.</value></data>
+  <data name="Step1Title" xml:space="preserve"><value>تواصل معنا لتهيئة مركزك</value></data>
+  <data name="Step1Desc" xml:space="preserve"><value>نُجهّز لك مساحة مستقلة لمركز التحفيظ مع حسابات الإدارة وقوالب الشهادات وبرامج الدراسة الخاصة بك.</value></data>
+  <data name="Step2Title" xml:space="preserve"><value>إعداد الحلقات والمسارات والخطط الروتينية</value></data>
+  <data name="Step2Desc" xml:space="preserve"><value>أنشئ حلقات القرآن والتجويد والمتون والأسانيد، وسلّم كل معلم وطالب وولي أمر بيانات دخوله الموحّدة.</value></data>
   <data name="Step3Title" xml:space="preserve"><value>متابعة يومية وتقارير وشهادات موثّقة</value></data>
-  <data name="Step3Desc" xml:space="preserve"><value>تُعقد الحلقات حضورياً أو عبر الفيديو، وتُوثّق الأوراد والحضور لحظياً، وتُصدر الشهادات القابلة للتحقق عند كل إنجاز.</value></data>
-
-  <!-- Educational Tracks -->
-  <data name="TracksEyebrow" xml:space="preserve"><value>البرامج التعليمية</value></data>
-  <data name="TracksTitle" xml:space="preserve"><value>مسارات واضحة تناسب كل عمر ومستوى.</value></data>
-  <data name="TracksLead" xml:space="preserve"><value>سواء كان الطالب في بداية رحلته مع الحفظ، أو في مسار التربية الإيمانية، أو يسعى لتثبيت محفوظاته السابقة — لكل مسار خطة ومتابعة دقيقة.</value></data>
-  <data name="TracksViewAll" xml:space="preserve"><value>مقارنة جميع الخطط والأسعار</value></data>
-
-  <data name="Track1Audience" xml:space="preserve"><value>الأطفال 5 – 12 سنة</value></data>
-  <data name="Track1Title" xml:space="preserve"><value>تحفيظ القرآن الكريم</value></data>
-  <data name="Track1Desc" xml:space="preserve"><value>حفظ متدرج ومحبب يجمع بين الإتقان والمراجعة الدورية والفهم المبسط لمعاني الآيات.</value></data>
-  <data name="Track1F1" xml:space="preserve"><value>جلسات تحفيظ وتسميع تفاعلية منتظمة</value></data>
-  <data name="Track1F2" xml:space="preserve"><value>مراجعة دورية متواصلة للمحفوظات</value></data>
-  <data name="Track1F3" xml:space="preserve"><value>تقييم أسبوعي وتقارير شهرية لولي الأمر</value></data>
-
-  <data name="Track2Audience" xml:space="preserve"><value>الفتيات 10 – 17 سنة</value></data>
-  <data name="Track2Title" xml:space="preserve"><value>التربية الإيمانية الشاملة</value></data>
-  <data name="Track2Desc" xml:space="preserve"><value>منهج تربوي متكامل يجمع السيرة النبوية والعقيدة الصحيحة والأخلاق والفقه الميسّر.</value></data>
-  <data name="Track2F1" xml:space="preserve"><value>دروس منظمة في السيرة والعقيدة والفقه</value></data>
-  <data name="Track2F2" xml:space="preserve"><value>أنشطة تربوية تفاعلية وإشراف مباشر</value></data>
-  <data name="Track2F3" xml:space="preserve"><value>متابعة فردية دقيقة عبر بوابة الطالبة</value></data>
-
-  <data name="Track3Audience" xml:space="preserve"><value>جميع الأعمار</value></data>
-  <data name="Track3Title" xml:space="preserve"><value>التثبيت والمتابعة</value></data>
-  <data name="Track3Desc" xml:space="preserve"><value>برنامج مخصص لمراجعة المحفوظات السابقة وتقوية الإتقان عبر جداول منظمة وتقييم مستمر.</value></data>
-  <data name="Track3F1" xml:space="preserve"><value>خطط شاملة للمراجعة القريبة والبعيدة</value></data>
-  <data name="Track3F2" xml:space="preserve"><value>تقييم شهري وإرشاد تربوي مستمر</value></data>
-  <data name="Track3F3" xml:space="preserve"><value>محطات تحفيزية حتى إتمام الختمة</value></data>
+  <data name="Step3Desc" xml:space="preserve"><value>أقِم الحلقات حضورياً أو مرئياً، ووثّق الأوراد والحضور لحظياً، وصدّر تقارير Excel، وأصدِر شهادات برمز QR.</value></data>
 
   <!-- Closing CTA -->
   <data name="CtaEyebrow" xml:space="preserve"><value>ابدأ بخطوة واضحة</value></data>
-  <data name="CtaTitle" xml:space="preserve"><value>هل أنت مستعد لتجربة منظمة في تعليم القرآن الكريم؟</value></data>
-  <data name="CtaDesc" xml:space="preserve"><value>احجز جلسة تعريفية مجانية، أو قارن خططنا التعليمية، أو تواصل مع فريقنا مباشرة لتهيئة منصة حافظ لمركزك.</value></data>
+  <data name="CtaTitle" xml:space="preserve"><value>هل أنت مستعد للارتقاء بإدارة مركزك القرآني؟</value></data>
+  <data name="CtaDesc" xml:space="preserve"><value>تواصل مع فريقنا مباشرة لتهيئة مساحة مستقلة لمركزك أو حجز جولة تعريفية شاملة في المنصة.</value></data>
   <data name="CtaPrimary" xml:space="preserve"><value>تواصل مع فريقنا</value></data>
-  <data name="CtaSecondary" xml:space="preserve"><value>عرض الخطط</value></data>
+  <data name="CtaSecondary" xml:space="preserve"><value>تسجيل الدخول للبوابة</value></data>
 </root>

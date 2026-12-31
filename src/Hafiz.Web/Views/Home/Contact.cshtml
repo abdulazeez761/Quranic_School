@@ -138,14 +138,6 @@
                       data-contact-form
                       hidden="@hasServerSuccess">
                     @Html.AntiForgeryToken()
-                    <input asp-for="Plan" type="hidden" />
-
-                    @if (!string.IsNullOrWhiteSpace(Model?.Plan))
-                    {
-                        <div class="p-selected-plan-banner is-visible" data-selected-plan-banner>
-                            <span>@Localizer["SelectedPlanPrefix"] <strong data-selected-plan-name>@Model.Plan</strong></span>
-                        </div>
-                    }
 
                     @if (!ViewData.ModelState.IsValid)
                     {

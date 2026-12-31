@@ -37,31 +37,31 @@
   <data name="PageTitle" xml:space="preserve"><value>Hafiz</value></data>
 
   <!-- Hero -->
-  <data name="HeroEyebrow" xml:space="preserve"><value>Quranic Education &amp; Institute Platform</value></data>
-  <data name="HeroTitlePart1" xml:space="preserve"><value>Structured Quran memorization,</value></data>
+  <data name="HeroEyebrow" xml:space="preserve"><value>Multi-Center Quranic Education Platform</value></data>
+  <data name="HeroTitlePart1" xml:space="preserve"><value>Structured Quran education,</value></data>
   <data name="HeroTitleAccent" xml:space="preserve"><value>built for modern institutes.</value></data>
-  <data name="HeroLead" xml:space="preserve"><value>Hafiz brings Quran centers, teachers, students, and parents into one calm workspace—combining daily wird tracking, live virtual classrooms, Sanad &amp; Matn programs, and verifiable certificates.</value></data>
-  <data name="HeroPrimaryCta" xml:space="preserve"><value>Explore Plans</value></data>
+  <data name="HeroLead" xml:space="preserve"><value>Hafiz unifies Quranic centers, teachers, students, and parents in one calm workspace—supporting daily Quran wirds, Tajwid &amp; recitation, classical Matn programs, Sanad &amp; Ijazah tracks, live classrooms, and QR-verified certificates.</value></data>
+  <data name="HeroPrimaryCta" xml:space="preserve"><value>Contact Us</value></data>
   <data name="HeroSecondaryCta" xml:space="preserve"><value>Sign In to Portal</value></data>
-  <data name="HeroMeta1" xml:space="preserve"><value>Arabic &amp; English (RTL / LTR)</value></data>
+  <data name="HeroMeta1" xml:space="preserve"><value>Quran Wirds, Tajwid, Matn &amp; Sanad</value></data>
   <data name="HeroMeta2" xml:space="preserve"><value>Built-in Live Classrooms</value></data>
-  <data name="HeroMeta3" xml:space="preserve"><value>Installable Web App (PWA)</value></data>
+  <data name="HeroMeta3" xml:space="preserve"><value>Arabic &amp; English · Installable PWA</value></data>
 
   <!-- Workspace Preview Mock -->
   <data name="MockTopbarTitle" xml:space="preserve"><value>Daily Wird Workspace · Al-Fajr Circle</value></data>
   <data name="MockActiveBadge" xml:space="preserve"><value>Live Tracking</value></data>
   <data name="MockStudentInitials" xml:space="preserve"><value>YA</value></data>
   <data name="MockStudentName" xml:space="preserve"><value>Yusuf Al-Ahmad</value></data>
-  <data name="MockStudentTrack" xml:space="preserve"><value>Hifz &amp; Revision Routine · Surah Al-Baqarah</value></data>
+  <data name="MockStudentTrack" xml:space="preserve"><value>Quran, Tajwid &amp; Matn Routine · Al-Baqarah</value></data>
   <data name="MockStudentJuz" xml:space="preserve"><value>14 / 30 Juz</value></data>
-  <data name="MockWird1Type" xml:space="preserve"><value>New Memorization</value></data>
+  <data name="MockWird1Type" xml:space="preserve"><value>New Memorization &amp; Tajwid</value></data>
   <data name="MockWird1Range" xml:space="preserve"><value>Al-Baqarah · Pages 34 – 35 (2 pages)</value></data>
   <data name="MockWird1Status" xml:space="preserve"><value>Excellent</value></data>
-  <data name="MockWird2Type" xml:space="preserve"><value>Recent Revision</value></data>
-  <data name="MockWird2Range" xml:space="preserve"><value>Al-Baqarah · Pages 24 – 33 (10 pages)</value></data>
+  <data name="MockWird2Type" xml:space="preserve"><value>Recent &amp; Old Revision</value></data>
+  <data name="MockWird2Range" xml:space="preserve"><value>Al-Baqarah · Pages 24 – 33 + Juz 12</value></data>
   <data name="MockWird2Status" xml:space="preserve"><value>Completed</value></data>
-  <data name="MockWird3Type" xml:space="preserve"><value>Old Revision</value></data>
-  <data name="MockWird3Range" xml:space="preserve"><value>Juz 12 · Full Section Review</value></data>
+  <data name="MockWird3Type" xml:space="preserve"><value>Classical Matn · Tuhfat al-Atfal</value></data>
+  <data name="MockWird3Range" xml:space="preserve"><value>Lines 25 – 35 · Noon Sakinah Rules</value></data>
   <data name="MockWird3Status" xml:space="preserve"><value>Scheduled Today</value></data>
   <data name="MockStat1Val" xml:space="preserve"><value>286</value></data>
   <data name="MockStat1Lbl" xml:space="preserve"><value>Pages Memorized</value></data>
@@ -71,24 +71,24 @@
   <data name="MockStat3Lbl" xml:space="preserve"><value>Next Live Class</value></data>
 
   <!-- Scope Strip -->
-  <data name="Scope1Val" xml:space="preserve"><value>114</value></data>
-  <data name="Scope1Lbl" xml:space="preserve"><value>Surahs indexed with automatic page, Juz, and verse equivalents</value></data>
+  <data name="Scope1Val" xml:space="preserve"><value>4 Tracks</value></data>
+  <data name="Scope1Lbl" xml:space="preserve"><value>Normal Quran wirds, Tajwid &amp; recitation, classical Matns, and Sanad &amp; Ijazah</value></data>
   <data name="Scope2Val" xml:space="preserve"><value>5 Portals</value></data>
-  <data name="Scope2Lbl" xml:space="preserve"><value>Dedicated views for SuperAdmin, Admin, Teacher, Student &amp; Parent</value></data>
-  <data name="Scope3Val" xml:space="preserve"><value>4 Tracks</value></data>
-  <data name="Scope3Lbl" xml:space="preserve"><value>Memorization, Recent Review, Old Review, and Tajwid per student</value></data>
+  <data name="Scope2Lbl" xml:space="preserve"><value>Dedicated workspaces for SuperAdmin, Admin, Teacher, Student &amp; Parent</value></data>
+  <data name="Scope3Val" xml:space="preserve"><value>Multi-Center</value></data>
+  <data name="Scope3Lbl" xml:space="preserve"><value>Operate multiple institutes on one platform with full tenant isolation</value></data>
   <data name="Scope4Val" xml:space="preserve"><value>QR Verified</value></data>
-  <data name="Scope4Lbl" xml:space="preserve"><value>Authentic digital certificates for Quran, Matn, and Sanad tracks</value></data>
+  <data name="Scope4Lbl" xml:space="preserve"><value>Customizable digital certificates for Quran, Matn, and Sanad completion</value></data>
 
   <!-- Core Capabilities -->
   <data name="CapEyebrow" xml:space="preserve"><value>Core Capabilities</value></data>
   <data name="CapTitle" xml:space="preserve"><value>Every workflow a Quranic center relies on, thoughtfully unified.</value></data>
-  <data name="CapLead" xml:space="preserve"><value>Built directly around the day-to-day realities of teaching circles—removing spreadsheets, scattered chat groups, and manual progress logs.</value></data>
+  <data name="CapLead" xml:space="preserve"><value>Built directly around the day-to-day realities of teaching circles—supporting every track from daily memorization to connected Sanad chains.</value></data>
 
-  <data name="Cap1Title" xml:space="preserve"><value>Daily Wird &amp; Routine Plan Engine</value></data>
-  <data name="Cap1Desc" xml:space="preserve"><value>Define personalized daily goals per student across memorization, recent revision, old revision, and tajwid. Assign multiple wirds in one batch, grade recitation quality, and automatically calculate equivalent pages toward completing the full 30 Juz.</value></data>
-  <data name="Cap1Tag1" xml:space="preserve"><value>114 Surahs</value></data>
-  <data name="Cap1Tag2" xml:space="preserve"><value>Batch Assignment</value></data>
+  <data name="Cap1Title" xml:space="preserve"><value>Daily Quran Wirds, Tajwid &amp; Routine Plans</value></data>
+  <data name="Cap1Desc" xml:space="preserve"><value>Define personalized daily routine plans per student across new memorization, recent revision, old revision, and Tajwid recitation. Assign multiple wirds in one batch by pages, Juz, or verses with automatic page-equivalent calculation and recitation grading.</value></data>
+  <data name="Cap1Tag1" xml:space="preserve"><value>Hifz &amp; Revision</value></data>
+  <data name="Cap1Tag2" xml:space="preserve"><value>Tajwid Tracking</value></data>
   <data name="Cap1Tag3" xml:space="preserve"><value>Routine Plans</value></data>
 
   <data name="Cap2Title" xml:space="preserve"><value>Integrated Live Virtual Classrooms</value></data>
@@ -97,60 +97,98 @@
   <data name="Cap2Tag2" xml:space="preserve"><value>Teacher Moderation</value></data>
   <data name="Cap2Tag3" xml:space="preserve"><value>One-Click Join</value></data>
 
-  <data name="Cap3Title" xml:space="preserve"><value>Sanad, Ijazah, Matn &amp; Verified Certificates</value></data>
-  <data name="Cap3Desc" xml:space="preserve"><value>Manage structured study programs for classical Islamic texts (Matun), record Riwayat and connected Sanad chains, track evaluations, and issue customizable certificates with public QR verification.</value></data>
-  <data name="Cap3Tag1" xml:space="preserve"><value>Sanad &amp; Riwayat</value></data>
-  <data name="Cap3Tag2" xml:space="preserve"><value>Matn Progress</value></data>
+  <data name="Cap3Title" xml:space="preserve"><value>Matn Programs, Sanad &amp; QR Certificates</value></data>
+  <data name="Cap3Desc" xml:space="preserve"><value>Run dedicated classical text (Matn) circles with line and chapter progress, manage Qira'at/Riwayat and verified Sanad chains with Mujiz teachers and evaluations, and issue customizable QR-verified certificates.</value></data>
+  <data name="Cap3Tag1" xml:space="preserve"><value>Sanad &amp; Ijazah</value></data>
+  <data name="Cap3Tag2" xml:space="preserve"><value>Classical Matns</value></data>
   <data name="Cap3Tag3" xml:space="preserve"><value>QR Verification</value></data>
 
-  <data name="Cap4Title" xml:space="preserve"><value>Attendance, Reports &amp; Multi-Center Architecture</value></data>
-  <data name="Cap4Desc" xml:space="preserve"><value>Monitor student and teacher attendance with working hours, inspect daily circle summaries and advanced wird analytics, export formatted Excel reports, and operate multiple centers with complete tenant isolation.</value></data>
+  <data name="Cap4Title" xml:space="preserve"><value>Attendance, Reports &amp; Multi-Center Control</value></data>
+  <data name="Cap4Desc" xml:space="preserve"><value>Track student attendance and teacher working hours, automate attendance on wird entry, monitor inactive students with smart archiving rules, export Excel reports, and manage multiple institutes with strict data isolation.</value></data>
   <data name="Cap4Tag1" xml:space="preserve"><value>Excel Export</value></data>
   <data name="Cap4Tag2" xml:space="preserve"><value>Daily Analytics</value></data>
   <data name="Cap4Tag3" xml:space="preserve"><value>Multi-Institute</value></data>
 
+  <!-- Supported Educational Tracks (Real Platform Tracks) -->
+  <data name="TracksEyebrow" xml:space="preserve"><value>Supported Educational Tracks</value></data>
+  <data name="TracksTitle" xml:space="preserve"><value>One unified system for every Quranic &amp; Islamic study workflow.</value></data>
+  <data name="TracksLead" xml:space="preserve"><value>Configure circles to match each program's exact methodology—from everyday memorization and Tajwid to classical texts and connected Sanad tracks.</value></data>
+
+  <data name="Track1Badge" xml:space="preserve"><value>Core Quran Track</value></data>
+  <data name="Track1Title" xml:space="preserve"><value>Normal Quran Wirds (Memorization &amp; Review)</value></data>
+  <data name="Track1Desc" xml:space="preserve"><value>Complete daily management of new memorization, recent revision, and old revision with personalized student routine plans and cumulative progress toward 30 Juz.</value></data>
+  <data name="Track1F1" xml:space="preserve"><value>Track assignments by pages, fractional pages, Juz, or verses</value></data>
+  <data name="Track1F2" xml:space="preserve"><value>Batch assignment and automatic next-wird range suggestion</value></data>
+  <data name="Track1F3" xml:space="preserve"><value>Structured recitation grades, upcoming schedule, and teacher notes</value></data>
+
+  <data name="Track2Badge" xml:space="preserve"><value>Recitation Mastery</value></data>
+  <data name="Track2Title" xml:space="preserve"><value>Tajwid &amp; Recitation Circles</value></data>
+  <data name="Track2Desc" xml:space="preserve"><value>Dedicated tracking for Tajwid levels, guided recitation (Tilawah), and live corrective reading sessions for learners at every proficiency stage.</value></data>
+  <data name="Track2F1" xml:space="preserve"><value>Per-student Tajwid proficiency level tracking inside student profiles</value></data>
+  <data name="Track2F2" xml:space="preserve"><value>Dedicated recitation &amp; Tajwid wird track alongside memorization</value></data>
+  <data name="Track2F3" xml:space="preserve"><value>Live in-browser video circles for real-time listening and correction</value></data>
+
+  <data name="Track3Badge" xml:space="preserve"><value>Islamic Texts</value></data>
+  <data name="Track3Title" xml:space="preserve"><value>Classical Matn Programs</value></data>
+  <data name="Track3Desc" xml:space="preserve"><value>Organize structured study programs for classical Islamic texts (such as Tuhfat al-Atfal, Al-Jazariyyah, and custom institute texts) with detailed progress tracking.</value></data>
+  <data name="Track3F1" xml:space="preserve"><value>Assign Matn wirds by lines (abyat) or chapters with passing grades</value></data>
+  <data name="Track3F2" xml:space="preserve"><value>Track cumulative student mastery per text and export Matn reports</value></data>
+  <data name="Track3F3" xml:space="preserve"><value>Issue dedicated QR-verifiable Matn completion certificates</value></data>
+
+  <data name="Track4Badge" xml:space="preserve"><value>Chain of Transmission</value></data>
+  <data name="Track4Title" xml:space="preserve"><value>Sanad &amp; Ijazah Tracks</value></data>
+  <data name="Track4Desc" xml:space="preserve"><value>A specialized end-to-end workflow for Riwayat, verified Sanad chains, recitation sessions, examiner evaluations, and officially granted Ijazat.</value></data>
+  <data name="Track4F1" xml:space="preserve"><value>Manage Qira'at, Riwayat, Mujiz teachers, and connected Sanad chains</value></data>
+  <data name="Track4F2" xml:space="preserve"><value>Log Khatmah sessions, interim exams, final scores, and external Sanads</value></data>
+  <data name="Track4F3" xml:space="preserve"><value>Generate verifiable Sanad certificates displaying the full chain via QR</value></data>
+
   <!-- Role Portals -->
   <data name="RolesEyebrow" xml:space="preserve"><value>Role-Specific Portals</value></data>
-  <data name="RolesTitle" xml:space="preserve"><value>One platform, tailored to each person in the circle.</value></data>
-  <data name="RolesLead" xml:space="preserve"><value>A single sign-in routes every member directly to a focused workspace designed around their exact responsibilities.</value></data>
+  <data name="RolesTitle" xml:space="preserve"><value>One platform, tailored to every role in your center.</value></data>
+  <data name="RolesLead" xml:space="preserve"><value>A single sign-in routes every user directly to a focused workspace built around their exact responsibilities.</value></data>
 
   <data name="RoleAdminTab" xml:space="preserve"><value>Center Admin</value></data>
   <data name="RoleTeacherTab" xml:space="preserve"><value>Teacher</value></data>
   <data name="RoleStudentTab" xml:space="preserve"><value>Student</value></data>
   <data name="RoleParentTab" xml:space="preserve"><value>Parent</value></data>
 
-  <data name="RoleAdminTitle" xml:space="preserve"><value>Full visibility over circles, staff, and measurable progress.</value></data>
-  <data name="RoleAdminDesc" xml:space="preserve"><value>Run an entire institute from one clear console—from enrolling students and configuring study programs to exporting reports and issuing certificates.</value></data>
-  <data name="RoleAdminP1" xml:space="preserve"><value>Live dashboard with attendance comparisons, gender distribution, and activity feed</value></data>
-  <data name="RoleAdminP2" xml:space="preserve"><value>Daily circle reports, advanced wird filters, and one-click Excel (.xlsx) exports</value></data>
-  <data name="RoleAdminP3" xml:space="preserve"><value>Teacher attendance and working-hours logging plus configurable student inactivity archiving</value></data>
-  <data name="RoleAdminP4" xml:space="preserve"><value>Certificate template builder, Sanad registry, and safe soft-delete recovery</value></data>
-  <data name="RoleAdminK1" xml:space="preserve"><value>Daily Activity Feed</value></data>
-  <data name="RoleAdminV1" xml:space="preserve"><value>Real-time circle &amp; wird updates</value></data>
-  <data name="RoleAdminN1" xml:space="preserve"><value>Track assignments, attendance, and evaluations across every class as they happen.</value></data>
-  <data name="RoleAdminK2" xml:space="preserve"><value>Structured Reporting</value></data>
-  <data name="RoleAdminV2" xml:space="preserve"><value>Instant Excel &amp; Daily Summaries</value></data>
-  <data name="RoleAdminN2" xml:space="preserve"><value>Filter by class, student, wird type, or date range and export clean workbooks.</value></data>
+  <data name="RoleAdminTitle" xml:space="preserve"><value>Complete command over circles, programs, staff, analytics, and certifications.</value></data>
+  <data name="RoleAdminDesc" xml:space="preserve"><value>Run your entire Quranic institute from a clear, modern administration console designed to automate routine supervision and surface accurate insights instantly.</value></data>
+  <data name="RoleAdminP1" xml:space="preserve"><value>Live dashboard comparing expected vs. actual attendance, gender breakdown, and real-time activity feed</value></data>
+  <data name="RoleAdminP2" xml:space="preserve"><value>Full management of circles, multi-class students, teachers, parents, study programs, and Matn catalogs</value></data>
+  <data name="RoleAdminP3" xml:space="preserve"><value>Daily circle reports plus advanced Quran, Matn, and Certificate reports with one-click Excel (.xlsx) export</value></data>
+  <data name="RoleAdminP4" xml:space="preserve"><value>Teacher attendance and working-hours logs alongside student attendance history and performance rankings</value></data>
+  <data name="RoleAdminP5" xml:space="preserve"><value>Smart institute settings: auto-mark attendance on wird entry and configurable inactive-student archiving</value></data>
+  <data name="RoleAdminP6" xml:space="preserve"><value>Visual certificate template builder, QR certificate issuance, Sanad &amp; Riwayat management, and safe archiving with instant restoration</value></data>
+  <data name="RoleAdminK1" xml:space="preserve"><value>Live Operations &amp; Reports</value></data>
+  <data name="RoleAdminV1" xml:space="preserve"><value>Daily Summaries &amp; Instant Excel Exports</value></data>
+  <data name="RoleAdminN1" xml:space="preserve"><value>Monitor expected vs. actual attendance, filter wirds across every class, and export clean workbooks in one click.</value></data>
+  <data name="RoleAdminK2" xml:space="preserve"><value>Smart Automation &amp; Settings</value></data>
+  <data name="RoleAdminV2" xml:space="preserve"><value>Attendance &amp; Inactivity Rules per Center</value></data>
+  <data name="RoleAdminN2" xml:space="preserve"><value>Configure inactivity thresholds, automatic archiving with instant restoration, and auto-attendance triggers.</value></data>
+  <data name="RoleAdminK3" xml:space="preserve"><value>Certificates &amp; Sanad Registry</value></data>
+  <data name="RoleAdminV3" xml:space="preserve"><value>Custom Templates &amp; Verified QR Chains</value></data>
+  <data name="RoleAdminN3" xml:space="preserve"><value>Design custom Quran, Matn, and Sanad certificate templates, manage Riwayat, and audit every issued certificate.</value></data>
 
   <data name="RoleTeacherTitle" xml:space="preserve"><value>Spend less time on paperwork and more time listening to recitation.</value></data>
   <data name="RoleTeacherDesc" xml:space="preserve"><value>Every tool teachers need during a live or in-person session sits inside a fast, mobile-ready portal built for quick daily recording.</value></data>
   <data name="RoleTeacherP1" xml:space="preserve"><value>Quick context drawer showing each student's routine plan and latest completed wird</value></data>
-  <data name="RoleTeacherP2" xml:space="preserve"><value>Batch assignment across memorization, revision, Matn, and Sanad sessions in one action</value></data>
-  <data name="RoleTeacherP3" xml:space="preserve"><value>Fast student attendance marking and instant live Jitsi classroom launch</value></data>
-  <data name="RoleTeacherP4" xml:space="preserve"><value>Direct notes to parents with read-status confirmation</value></data>
+  <data name="RoleTeacherP2" xml:space="preserve"><value>Batch assignment across Quran memorization, revision, Tajwid, Matn, and Sanad sessions</value></data>
+  <data name="RoleTeacherP3" xml:space="preserve"><value>Fast student attendance marking and instant live virtual classroom launch</value></data>
+  <data name="RoleTeacherP4" xml:space="preserve"><value>Direct notes to parents with verified read-status confirmation</value></data>
   <data name="RoleTeacherK1" xml:space="preserve"><value>Quick Wird Drawer</value></data>
   <data name="RoleTeacherV1" xml:space="preserve"><value>Auto-computed next page range</value></data>
   <data name="RoleTeacherN1" xml:space="preserve"><value>Automatically suggests the student's next assignment from their routine plan.</value></data>
   <data name="RoleTeacherK2" xml:space="preserve"><value>Live Circle Controls</value></data>
   <data name="RoleTeacherV2" xml:space="preserve"><value>Start, moderate &amp; close sessions</value></data>
-  <data name="RoleTeacherN2" xml:space="preserve"><value>Launch a private room per circle directly from the teacher workspace.</value></data>
+  <data name="RoleTeacherN2" xml:space="preserve"><value>Launch a private video room per circle directly from the teacher workspace.</value></data>
 
   <data name="RoleStudentTitle" xml:space="preserve"><value>Clarity on today's wird and motivation from seeing steady progress.</value></data>
   <data name="RoleStudentDesc" xml:space="preserve"><value>Students always know what to prepare for their next session, can review past teacher evaluations, and join live classes with zero friction.</value></data>
-  <data name="RoleStudentP1" xml:space="preserve"><value>Clear daily and upcoming wird schedule organized by track and Surah</value></data>
+  <data name="RoleStudentP1" xml:space="preserve"><value>Clear daily and upcoming wird schedule organized by track, Surah, or Matn</value></data>
   <data name="RoleStudentP2" xml:space="preserve"><value>Cumulative progress view across memorized pages, Juz count, and revision history</value></data>
   <data name="RoleStudentP3" xml:space="preserve"><value>Personal attendance log and one-click access to active live classes</value></data>
-  <data name="RoleStudentP4" xml:space="preserve"><value>Responsive on phones, tablets, and desktops with offline fallback support</value></data>
+  <data name="RoleStudentP4" xml:space="preserve"><value>Responsive on phones, tablets, and desktops with installable PWA support</value></data>
   <data name="RoleStudentK1" xml:space="preserve"><value>Personal Milestone</value></data>
   <data name="RoleStudentV1" xml:space="preserve"><value>Clear path to 600 pages (30 Juz)</value></data>
   <data name="RoleStudentN1" xml:space="preserve"><value>Every completed page and revision session updates the student's cumulative record.</value></data>
@@ -160,7 +198,7 @@
 
   <data name="RoleParentTitle" xml:space="preserve"><value>Peace of mind for families, without chasing updates.</value></data>
   <data name="RoleParentDesc" xml:space="preserve"><value>Parents stay closely connected to each child's Quranic journey through a dedicated family portal with transparent daily records.</value></data>
-  <data name="RoleParentP1" xml:space="preserve"><value>Unified view of all linked children, their classes, and cumulative memorization</value></data>
+  <data name="RoleParentP1" xml:space="preserve"><value>Unified view of all linked children, their circles, and cumulative memorization</value></data>
   <data name="RoleParentP2" xml:space="preserve"><value>Review daily wird grades, upcoming tasks, and attendance records anytime</value></data>
   <data name="RoleParentP3" xml:space="preserve"><value>Two-way teacher communication notes with verified read receipts</value></data>
   <data name="RoleParentP4" xml:space="preserve"><value>Monitor active live sessions from home in a safe, supervised environment</value></data>
@@ -173,45 +211,18 @@
 
   <!-- How It Works -->
   <data name="HowEyebrow" xml:space="preserve"><value>Getting Started</value></data>
-  <data name="HowTitle" xml:space="preserve"><value>From first inquiry to structured daily circles.</value></data>
-  <data name="Step1Title" xml:space="preserve"><value>Choose a track or onboard your center</value></data>
-  <data name="Step1Desc" xml:space="preserve"><value>Select the educational plan that fits your child or contact us to configure a dedicated multi-class workspace for your institute.</value></data>
-  <data name="Step2Title" xml:space="preserve"><value>Set routine plans and assign circles</value></data>
-  <data name="Step2Desc" xml:space="preserve"><value>Teachers, students, and parents receive secure accounts with personalized memorization and revision pacing.</value></data>
-  <data name="Step3Title" xml:space="preserve"><value>Track daily progress and celebrate milestones</value></data>
-  <data name="Step3Desc" xml:space="preserve"><value>Run live or in-person sessions, record every wird and attendance mark, share transparent reports, and issue QR-verified certificates.</value></data>
-
-  <!-- Educational Tracks -->
-  <data name="TracksEyebrow" xml:space="preserve"><value>Educational Programs</value></data>
-  <data name="TracksTitle" xml:space="preserve"><value>Structured programs for every age and stage.</value></data>
-  <data name="TracksLead" xml:space="preserve"><value>Whether starting a child's first Surah, building a strong faith foundation, or reinforcing previously memorized Juz, each track has a clear cadence.</value></data>
-  <data name="TracksViewAll" xml:space="preserve"><value>Compare all plans &amp; pricing</value></data>
-
-  <data name="Track1Audience" xml:space="preserve"><value>Ages 5 – 12</value></data>
-  <data name="Track1Title" xml:space="preserve"><value>Quran Memorization</value></data>
-  <data name="Track1Desc" xml:space="preserve"><value>Gradual, joyful memorization paired with consistent revision and age-appropriate understanding of meanings.</value></data>
-  <data name="Track1F1" xml:space="preserve"><value>Interactive recitation &amp; memorization circles</value></data>
-  <data name="Track1F2" xml:space="preserve"><value>Structured periodic review of past Surahs</value></data>
-  <data name="Track1F3" xml:space="preserve"><value>Weekly assessments and monthly parent reports</value></data>
-
-  <data name="Track2Audience" xml:space="preserve"><value>Girls · Ages 10 – 17</value></data>
-  <data name="Track2Title" xml:space="preserve"><value>Faith &amp; Character Track</value></data>
-  <data name="Track2Desc" xml:space="preserve"><value>A holistic Islamic curriculum covering Prophetic biography, creed, Islamic manners, and simplified jurisprudence.</value></data>
-  <data name="Track2F1" xml:space="preserve"><value>Guided lessons in Seerah, Aqeedah &amp; Fiqh</value></data>
-  <data name="Track2F2" xml:space="preserve"><value>Interactive educational activities and mentoring</value></data>
-  <data name="Track2F3" xml:space="preserve"><value>Individual follow-up through the student portal</value></data>
-
-  <data name="Track3Audience" xml:space="preserve"><value>All Ages</value></data>
-  <data name="Track3Title" xml:space="preserve"><value>Reinforcement &amp; Mastery</value></data>
-  <data name="Track3Desc" xml:space="preserve"><value>Focused revision schedules and continuous assessment designed to protect and strengthen memorized portions.</value></data>
-  <data name="Track3F1" xml:space="preserve"><value>Comprehensive recent &amp; old revision plans</value></data>
-  <data name="Track3F2" xml:space="preserve"><value>Monthly mastery evaluations and guidance</value></data>
-  <data name="Track3F3" xml:space="preserve"><value>Motivating milestones toward full completion</value></data>
+  <data name="HowTitle" xml:space="preserve"><value>From center onboarding to structured daily circles.</value></data>
+  <data name="Step1Title" xml:space="preserve"><value>Onboard your Quranic center</value></data>
+  <data name="Step1Desc" xml:space="preserve"><value>Contact our team to provision an isolated institute workspace with your center administrators, study programs, and custom certificate templates.</value></data>
+  <data name="Step2Title" xml:space="preserve"><value>Configure circles, tracks &amp; routine plans</value></data>
+  <data name="Step2Desc" xml:space="preserve"><value>Create Quran, Tajwid, Matn, or Sanad circles and deliver unified login credentials to teachers, students, and parents.</value></data>
+  <data name="Step3Title" xml:space="preserve"><value>Track daily progress and issue certificates</value></data>
+  <data name="Step3Desc" xml:space="preserve"><value>Run in-person or live video sessions, log wirds and attendance instantly, export Excel reports, and verify achievements via QR.</value></data>
 
   <!-- Closing CTA -->
   <data name="CtaEyebrow" xml:space="preserve"><value>Begin With Clarity</value></data>
-  <data name="CtaTitle" xml:space="preserve"><value>Ready to bring structure to your Quranic journey?</value></data>
-  <data name="CtaDesc" xml:space="preserve"><value>Book a free introductory session, compare our educational plans, or speak directly with our team about setting up your center on Hafiz.</value></data>
+  <data name="CtaTitle" xml:space="preserve"><value>Ready to modernize your Quranic center on Hafiz?</value></data>
+  <data name="CtaDesc" xml:space="preserve"><value>Reach out to our team directly to set up your institute workspace, schedule a walkthrough, or ask any question.</value></data>
   <data name="CtaPrimary" xml:space="preserve"><value>Contact Our Team</value></data>
-  <data name="CtaSecondary" xml:space="preserve"><value>View Plans</value></data>
+  <data name="CtaSecondary" xml:space="preserve"><value>Sign In to Portal</value></data>
 </root>

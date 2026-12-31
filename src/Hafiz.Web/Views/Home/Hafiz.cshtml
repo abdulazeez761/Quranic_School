@@ -255,11 +255,11 @@
                 <p>@Localizer["CtaDesc"]</p>
             </div>
             <div class="p-cta-actions">
-                <a class="p-btn p-btn--on-dark p-btn--lg" asp-controller="Home" asp-action="Plans">
-                    @Localizer["CtaPrimary"]
-                </a>
-                <a class="p-btn p-btn--ghost-dark p-btn--lg" asp-controller="Home" asp-action="Contact">
+                <a class="p-btn p-btn--on-dark p-btn--lg" asp-controller="Home" asp-action="Contact">
                     @Localizer["CtaSecondary"]
+                </a>
+                <a class="p-btn p-btn--ghost-dark p-btn--lg" asp-controller="Auth" asp-action="Login">
+                    @Localizer["CtaPrimary"]
                 </a>
             </div>
         </div>

@@ -85,12 +85,10 @@
                         <a class="p-nav-link" href="@Url.Action("Index", "Home")#features">@Localizer["Features"]</a>
                     </li>
                     <li>
-                        <a class="p-nav-link @(IsActive("Home", "Plans") ? "is-active" : "")"
-                           asp-area="" asp-controller="Home" asp-action="Plans">@Localizer["Plan"]</a>
+                        <a class="p-nav-link" href="@Url.Action("Index", "Home")#programs">@Localizer["Tracks"]</a>
                     </li>
                     <li>
-                        <a class="p-nav-link @(IsActive("Home", "Hafiz") ? "is-active" : "")"
-                           asp-area="" asp-controller="Home" asp-action="Hafiz">@Localizer["OurHafiz"]</a>
+                        <a class="p-nav-link" href="@Url.Action("Index", "Home")#roles">@Localizer["Roles"]</a>
                     </li>
                     <li>
                         <a class="p-nav-link @(IsActive("Home", "Contact") ? "is-active" : "")"
@@ -155,12 +153,10 @@
                 <a class="p-nav-link" href="@Url.Action("Index", "Home")#features">@Localizer["Features"]</a>
             </li>
             <li>
-                <a class="p-nav-link @(IsActive("Home", "Plans") ? "is-active" : "")"
-                   asp-area="" asp-controller="Home" asp-action="Plans">@Localizer["Plan"]</a>
+                <a class="p-nav-link" href="@Url.Action("Index", "Home")#programs">@Localizer["Tracks"]</a>
             </li>
             <li>
-                <a class="p-nav-link @(IsActive("Home", "Hafiz") ? "is-active" : "")"
-                   asp-area="" asp-controller="Home" asp-action="Hafiz">@Localizer["OurHafiz"]</a>
+                <a class="p-nav-link" href="@Url.Action("Index", "Home")#roles">@Localizer["Roles"]</a>
             </li>
             <li>
                 <a class="p-nav-link @(IsActive("Home", "Contact") ? "is-active" : "")"
@@ -225,9 +221,8 @@
                         <ul class="p-footer-links">
                             <li><a asp-area="" asp-controller="Home" asp-action="Index">@Localizer["Home"]</a></li>
                             <li><a href="@Url.Action("Index", "Home")#features">@Localizer["Features"]</a></li>
+                            <li><a href="@Url.Action("Index", "Home")#programs">@Localizer["Tracks"]</a></li>
                             <li><a href="@Url.Action("Index", "Home")#roles">@Localizer["Roles"]</a></li>
-                            <li><a asp-area="" asp-controller="Home" asp-action="Plans">@Localizer["Plan"]</a></li>
-                            <li><a asp-area="" asp-controller="Home" asp-action="Hafiz">@Localizer["OurHafiz"]</a></li>
                         </ul>
                     </div>
 
@@ -236,7 +231,6 @@
                         <ul class="p-footer-links">
                             <li><a asp-area="" asp-controller="Auth" asp-action="Login">@Localizer["Login"]</a></li>
                             <li><a asp-area="" asp-controller="Home" asp-action="Contact">@Localizer["Contact"]</a></li>
-                            <li><a href="@Url.Action("Plans", "Home")#trial-request">@Localizer["RequestTrial"]</a></li>
                         </ul>
                     </div>
 

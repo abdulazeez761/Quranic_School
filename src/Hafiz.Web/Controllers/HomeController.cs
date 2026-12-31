@@ -60,26 +60,12 @@ public class HomeController : Controller
     }
 
     [HttpGet]
-    public IActionResult Contact(string? plan = null, string? subject = null)
+    public IActionResult Contact(string? subject = null)
     {
         var model = new ContactFormViewModel
         {
-            Plan = string.IsNullOrWhiteSpace(plan) ? null : plan.Trim(),
-            Subject = !string.IsNullOrWhiteSpace(subject)
-                ? subject.Trim()
-                : (!string.IsNullOrWhiteSpace(plan) ? "registration" : string.Empty),
+            Subject = string.IsNullOrWhiteSpace(subject) ? string.Empty : subject.Trim(),
         };
-
-        if (!string.IsNullOrWhiteSpace(model.Plan))
-        {
-            var isArabic = CultureInfo.CurrentCulture.Name.StartsWith(
-                "ar",
-                StringComparison.OrdinalIgnoreCase
-            );
-            model.Message = isArabic
-                ? $"مرحباً، أرغب بالاستفسار عن {model.Plan} وحجز جلسة تعريفية."
-                : $"Hello, I would like to inquire about the {model.Plan} and schedule an introductory session.";
-        }
 
         return View(model);
     }
@@ -108,7 +94,6 @@ public class HomeController : Controller
         model.Email = model.Email?.Trim() ?? string.Empty;
         model.Phone = string.IsNullOrWhiteSpace(model.Phone) ? null : model.Phone.Trim();
         model.Subject = model.Subject?.Trim() ?? string.Empty;
-        model.Plan = string.IsNullOrWhiteSpace(model.Plan) ? null : model.Plan.Trim();
         model.Message = model.Message?.Trim() ?? string.Empty;
 
         ModelState.Clear();
@@ -137,13 +122,12 @@ public class HomeController : Controller
         var referenceId = $"HFZ-{DateTime.UtcNow:yyyyMMdd}-{Guid.NewGuid().ToString("N")[..6].ToUpperInvariant()}";
 
         _logger.LogInformation(
-            "Contact inquiry received {ReferenceId} from {Name} <{Email}> | Phone: {Phone} | Subject: {Subject} | Plan: {Plan}",
+            "Contact inquiry received {ReferenceId} from {Name} <{Email}> | Phone: {Phone} | Subject: {Subject}",
             referenceId,
             model.Name,
             model.Email,
             model.Phone ?? "-",
-            model.Subject,
-            model.Plan ?? "-"
+            model.Subject
         );
 
         await PersistInquiryAsync(referenceId, model);
@@ -159,7 +143,6 @@ public class HomeController : Controller
                     name = model.Name,
                     email = model.Email,
                     subject = model.Subject,
-                    plan = model.Plan,
                     message = model.Message,
                     recipientEmail = SupportEmail,
                     confirmationText = isArabic
@@ -173,12 +156,6 @@ public class HomeController : Controller
         TempData["ContactSuccessName"] = model.Name;
         TempData["ContactSuccessSubject"] = model.Subject;
         return RedirectToAction(nameof(Contact));
-    }
-
-    [HttpGet]
-    public IActionResult Plans()
-    {
-        return View();
     }
 
     [HttpPost]
@@ -326,7 +303,6 @@ public class HomeController : Controller
                 model.Email,
                 model.Phone,
                 model.Subject,
-                model.Plan,
                 model.Message,
                 Culture = CultureInfo.CurrentCulture.Name,
             };
@@ -374,7 +350,7 @@ public class HomeController : Controller
             {
                 Subject = $"[Hafiz Inquiry {referenceId}] {model.Subject}",
                 Body =
-                    $"Reference: {referenceId}\nName: {model.Name}\nEmail: {model.Email}\nPhone: {model.Phone ?? "-"}\nPlan: {model.Plan ?? "-"}\n\nMessage:\n{model.Message}",
+                    $"Reference: {referenceId}\nName: {model.Name}\nEmail: {model.Email}\nPhone: {model.Phone ?? "-"}\n\nMessage:\n{model.Message}",
                 IsBodyHtml = false,
             };
 

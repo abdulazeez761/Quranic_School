@@ -47,6 +47,7 @@
   <data name="SkipToContent" xml:space="preserve"><value>Skip to main content</value></data>
   <data name="Home" xml:space="preserve"><value>Home</value></data>
   <data name="Features" xml:space="preserve"><value>Features</value></data>
+  <data name="Tracks" xml:space="preserve"><value>Tracks</value></data>
   <data name="Roles" xml:space="preserve"><value>Portals</value></data>
   <data name="Plan" xml:space="preserve"><value>Plans</value></data>
   <data name="OurHafiz" xml:space="preserve"><value>Hafiz Stories</value></data>

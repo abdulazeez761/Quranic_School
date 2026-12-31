@@ -78,8 +78,8 @@
 
   <!-- FAQ -->
   <data name="FAQ" xml:space="preserve"><value>الأسئلة الشائعة</value></data>
-  <data name="FAQ1Q" xml:space="preserve"><value>كيف أسجّل طالباً أو أحجز جلسة تعريفية مجانية؟</value></data>
-  <data name="FAQ1A" xml:space="preserve"><value>أرسل لنا عبر النموذج في هذه الصفحة أو اختر خطتك من صفحة الخطط، وسينسّق معك فريقنا موعد الجلسة المجانية ويُنشئ حسابات الطالب وولي الأمر.</value></data>
+  <data name="FAQ1Q" xml:space="preserve"><value>كيف يبدأ مركزنا باستخدام منصة حافظ؟</value></data>
+  <data name="FAQ1A" xml:space="preserve"><value>أرسل لنا عبر النموذج في هذه الصفحة أو تواصل معنا مباشرة عبر البريد أو الهاتف، وسيتولى فريق الإدارة تجهيز مساحة مستقلة لمركزك وتسليم بيانات حساب الإدارة.</value></data>
   <data name="FAQ2Q" xml:space="preserve"><value>هل تدعم المنصة تشغيل مركز تحفيظ كامل بعدة حلقات ومعلمين؟</value></data>
   <data name="FAQ2A" xml:space="preserve"><value>نعم، صُمّمت منصة حافظ ببنية متعددة المراكز مع عزل كامل للبيانات وبوابات مخصصة للإدارة والمعلمين والطلاب وأولياء الأمور وتقارير Excel والشهادات الموثّقة.</value></data>
   <data name="FAQ3Q" xml:space="preserve"><value>كيف أحصل على بيانات الدخول لبوابتي؟</value></data>

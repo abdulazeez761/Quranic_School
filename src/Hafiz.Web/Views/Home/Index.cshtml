@@ -16,7 +16,7 @@
                 <p class="p-hero-lead">@Localizer["HeroLead"]</p>
 
                 <div class="p-hero-actions">
-                    <a class="p-btn p-btn--primary p-btn--lg" asp-controller="Home" asp-action="Plans">
+                    <a class="p-btn p-btn--primary p-btn--lg" asp-controller="Home" asp-action="Contact">
                         @Localizer["HeroPrimaryCta"]
                     </a>
                     <a class="p-btn p-btn--secondary p-btn--lg" asp-controller="Auth" asp-action="Login">
@@ -218,7 +218,100 @@
     </div>
 </section>
 
-<!-- 4. Role-Specific Portals (Interactive Switcher) -->
+<!-- 4. Supported Educational Tracks (Quran Wirds, Tajwid, Classical Matns, Sanad & Ijazah) -->
+<section class="p-section p-section--white" id="programs">
+    <div class="p-container">
+        <div class="p-section-header p-reveal">
+            <div class="p-eyebrow">@Localizer["TracksEyebrow"]</div>
+            <h2 class="p-section-title">@Localizer["TracksTitle"]</h2>
+            <p class="p-section-lead">@Localizer["TracksLead"]</p>
+        </div>
+
+        <div class="p-tracks-grid p-reveal">
+            <article class="p-track-card">
+                <span class="p-track-audience">@Localizer["Track1Badge"]</span>
+                <h3>@Localizer["Track1Title"]</h3>
+                <p>@Localizer["Track1Desc"]</p>
+                <ul class="p-check-list">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["Track1F1"]</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["Track1F2"]</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["Track1F3"]</span>
+                    </li>
+                </ul>
+            </article>
+
+            <article class="p-track-card">
+                <span class="p-track-audience">@Localizer["Track2Badge"]</span>
+                <h3>@Localizer["Track2Title"]</h3>
+                <p>@Localizer["Track2Desc"]</p>
+                <ul class="p-check-list">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["Track2F1"]</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["Track2F2"]</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["Track2F3"]</span>
+                    </li>
+                </ul>
+            </article>
+
+            <article class="p-track-card">
+                <span class="p-track-audience">@Localizer["Track3Badge"]</span>
+                <h3>@Localizer["Track3Title"]</h3>
+                <p>@Localizer["Track3Desc"]</p>
+                <ul class="p-check-list">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["Track3F1"]</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["Track3F2"]</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["Track3F3"]</span>
+                    </li>
+                </ul>
+            </article>
+
+            <article class="p-track-card">
+                <span class="p-track-audience">@Localizer["Track4Badge"]</span>
+                <h3>@Localizer["Track4Title"]</h3>
+                <p>@Localizer["Track4Desc"]</p>
+                <ul class="p-check-list">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["Track4F1"]</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["Track4F2"]</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["Track4F3"]</span>
+                    </li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- 5. Role-Specific Portals (Interactive Switcher) -->
 <section class="p-section p-section--alt" id="roles">
     <div class="p-container">
         <div class="p-section-header p-reveal">
@@ -234,7 +327,7 @@
             <button type="button" class="p-role-tab" role="tab" id="tab-parent" aria-selected="false" aria-controls="panel-parent" data-role-tab="parent" tabindex="-1">@Localizer["RoleParentTab"]</button>
         </div>
 
-        <!-- Admin Panel -->
+        <!-- Admin Panel (Expanded with complete admin capabilities) -->
         <div id="panel-admin" class="p-role-panel is-active" role="tabpanel" aria-labelledby="tab-admin" data-role-panel="admin">
             <div class="p-role-copy">
                 <h3>@Localizer["RoleAdminTitle"]</h3>
@@ -256,6 +349,14 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
                         <span>@Localizer["RoleAdminP4"]</span>
                     </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["RoleAdminP5"]</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>@Localizer["RoleAdminP6"]</span>
+                    </li>
                 </ul>
             </div>
             <div class="p-role-preview">
@@ -268,6 +369,11 @@
                     <div class="p-preview-card-kicker">@Localizer["RoleAdminK2"]</div>
                     <div class="p-preview-card-value">@Localizer["RoleAdminV2"]</div>
                     <div class="p-preview-card-note">@Localizer["RoleAdminN2"]</div>
+                </div>
+                <div class="p-preview-card">
+                    <div class="p-preview-card-kicker">@Localizer["RoleAdminK3"]</div>
+                    <div class="p-preview-card-value">@Localizer["RoleAdminV3"]</div>
+                    <div class="p-preview-card-note">@Localizer["RoleAdminN3"]</div>
                 </div>
             </div>
         </div>
@@ -388,7 +494,7 @@
     </div>
 </section>
 
-<!-- 5. How It Works (3-Step Strip) -->
+<!-- 6. How It Works (3-Step Strip) -->
 <section class="p-section" id="workflow">
     <div class="p-container">
         <div class="p-section-header p-reveal">
@@ -416,85 +522,6 @@
     </div>
 </section>
 
-<!-- 6. Educational Programs Overview -->
-<section class="p-section p-section--white" id="programs">
-    <div class="p-container">
-        <div class="p-section-header p-reveal">
-            <div class="p-eyebrow">@Localizer["TracksEyebrow"]</div>
-            <h2 class="p-section-title">@Localizer["TracksTitle"]</h2>
-            <p class="p-section-lead">@Localizer["TracksLead"]</p>
-        </div>
-
-        <div class="p-tracks-grid p-reveal">
-            <article class="p-track-card">
-                <span class="p-track-audience">@Localizer["Track1Audience"]</span>
-                <h3>@Localizer["Track1Title"]</h3>
-                <p>@Localizer["Track1Desc"]</p>
-                <ul class="p-check-list">
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                        <span>@Localizer["Track1F1"]</span>
-                    </li>
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                        <span>@Localizer["Track1F2"]</span>
-                    </li>
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                        <span>@Localizer["Track1F3"]</span>
-                    </li>
-                </ul>
-            </article>
-
-            <article class="p-track-card">
-                <span class="p-track-audience">@Localizer["Track2Audience"]</span>
-                <h3>@Localizer["Track2Title"]</h3>
-                <p>@Localizer["Track2Desc"]</p>
-                <ul class="p-check-list">
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                        <span>@Localizer["Track2F1"]</span>
-                    </li>
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                        <span>@Localizer["Track2F2"]</span>
-                    </li>
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                        <span>@Localizer["Track2F3"]</span>
-                    </li>
-                </ul>
-            </article>
-
-            <article class="p-track-card">
-                <span class="p-track-audience">@Localizer["Track3Audience"]</span>
-                <h3>@Localizer["Track3Title"]</h3>
-                <p>@Localizer["Track3Desc"]</p>
-                <ul class="p-check-list">
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                        <span>@Localizer["Track3F1"]</span>
-                    </li>
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                        <span>@Localizer["Track3F2"]</span>
-                    </li>
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                        <span>@Localizer["Track3F3"]</span>
-                    </li>
-                </ul>
-            </article>
-        </div>
-
-        <div style="margin-top: 2rem;">
-            <a class="p-btn p-btn--secondary" asp-controller="Home" asp-action="Plans">
-                @Localizer["TracksViewAll"]
-            </a>
-        </div>
-    </div>
-</section>
-
 <!-- 7. Closing Editorial CTA Band -->
 <section class="p-section p-section--dark">
     <div class="p-container">
@@ -508,7 +535,7 @@
                 <a class="p-btn p-btn--on-dark p-btn--lg" asp-controller="Home" asp-action="Contact">
                     @Localizer["CtaPrimary"]
                 </a>
-                <a class="p-btn p-btn--ghost-dark p-btn--lg" asp-controller="Home" asp-action="Plans">
+                <a class="p-btn p-btn--ghost-dark p-btn--lg" asp-controller="Auth" asp-action="Login">
                     @Localizer["CtaSecondary"]
                 </a>
             </div>

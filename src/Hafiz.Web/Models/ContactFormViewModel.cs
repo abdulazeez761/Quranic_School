@@ -21,9 +21,6 @@ public class ContactFormViewModel
     [StringLength(120)]
     public string Subject { get; set; } = string.Empty;
 
-    [StringLength(120)]
-    public string? Plan { get; set; }
-
     [Required(ErrorMessage = "Please enter your message.")]
     [StringLength(2500, MinimumLength = 10, ErrorMessage = "Please write at least 10 characters.")]
     public string Message { get; set; } = string.Empty;

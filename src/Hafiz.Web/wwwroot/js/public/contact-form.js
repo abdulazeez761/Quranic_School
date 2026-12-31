@@ -243,68 +243,7 @@
     });
   }
 
-  function initPlanSelectors() {
-    const buttons = document.querySelectorAll('[data-select-plan]');
-    if (!buttons.length) return;
-
-    const form = document.querySelector('[data-contact-form]');
-    const section = document.getElementById('trial-request');
-    if (!form) return;
-
-    const planInput = form.querySelector('[name="Plan"]');
-    const banner = form.querySelector('[data-selected-plan-banner]');
-    const bannerName = form.querySelector('[data-selected-plan-name]');
-    const clearBtn = form.querySelector('[data-clear-plan]');
-    const subjectSelect = form.querySelector('[name="Subject"]');
-    const messageInput = form.querySelector('[name="Message"]');
-    const isArabic = document.documentElement.dir === 'rtl';
-
-    if (clearBtn && banner && planInput) {
-      clearBtn.addEventListener('click', () => {
-        planInput.value = '';
-        banner.classList.remove('is-visible');
-      });
-    }
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const planTitle = btn.getAttribute('data-select-plan') || '';
-        const planPrice = btn.getAttribute('data-plan-price') || '';
-        const displayLabel = planPrice ? `${planTitle} (${planPrice})` : planTitle;
-
-        if (planInput) planInput.value = displayLabel;
-        if (banner && bannerName) {
-          bannerName.textContent = displayLabel;
-          banner.classList.add('is-visible');
-        }
-        if (subjectSelect && !subjectSelect.value) {
-          subjectSelect.value = 'registration';
-        }
-        if (messageInput && !messageInput.value.trim()) {
-          messageInput.value = isArabic
-            ? `أرغب بالتسجيل والاستفسار عن ${displayLabel} وحجز جلسة تعريفية مجانية.`
-            : `I would like to inquire about the ${displayLabel} plan and schedule a free introductory session.`;
-        }
-
-        // If previously submitted, reopen the form cleanly
-        const confirmBox = form.closest('[data-form-shell]')?.querySelector('[data-form-confirmation]');
-        if (confirmBox && !confirmBox.hidden) {
-          confirmBox.hidden = true;
-          form.hidden = false;
-        }
-
-        if (section) {
-          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        window.setTimeout(() => {
-          form.querySelector('[name="Name"]')?.focus();
-        }, 350);
-      });
-    });
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-contact-form]').forEach(initForm);
-    initPlanSelectors();
   });
 })();
