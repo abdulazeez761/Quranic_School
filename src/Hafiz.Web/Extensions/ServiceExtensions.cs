@@ -7,6 +7,7 @@ using System.Threading.RateLimiting;
 using System.Threading.Tasks;
 using Hafiz.Application;
 using Hafiz.Application.Interfaces;
+using Hafiz.Application.Interfaces.Services.Points;
 using Hafiz.Web.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -79,6 +80,7 @@ namespace Hafiz.Web.Extensions
             services.AddHttpContextAccessor();
             services.AddMemoryCache();
             services.AddScoped<IUserTimeProvider, UserTimeProvider>();
+            services.AddScoped<IRewardImageStorage, LocalRewardImageStorage>();
 
             services
                 .AddControllersWithViews(options =>

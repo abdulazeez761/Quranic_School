@@ -1,6 +1,7 @@
 using Hafiz.Application.Interfaces;
 using Hafiz.Application.Interfaces.Repositories;
 using Hafiz.Application.Interfaces.Services;
+using Hafiz.Application.Interfaces.Services.Points;
 using Hafiz.Domain.Entities;
 using Hafiz.DTOs;
 using Hafiz.Models;
@@ -16,13 +17,19 @@ namespace Hafiz.Services
         private readonly IPasswordHasher _passwordHasher;
         private readonly ICertificateTemplateService _certificateTemplates;
         private readonly IInstituteSettingsService _instituteSettingsService;
+        private readonly IPointsSettingsService _pointsSettingsService;
+        private readonly IPointsRuleService _pointsRuleService;
+        private readonly IPointsSeasonService _pointsSeasonService;
 
         public InstituteService(
             IInstituteRepository instituteRepository,
             IUserRepository userRepository,
             IPasswordHasher passwordHasher,
             ICertificateTemplateService certificateTemplates,
-            IInstituteSettingsService instituteSettingsService
+            IInstituteSettingsService instituteSettingsService,
+            IPointsSettingsService pointsSettingsService,
+            IPointsRuleService pointsRuleService,
+            IPointsSeasonService pointsSeasonService
         )
         {
             _instituteRepository = instituteRepository;
@@ -30,6 +37,9 @@ namespace Hafiz.Services
             _passwordHasher = passwordHasher;
             _certificateTemplates = certificateTemplates;
             _instituteSettingsService = instituteSettingsService;
+            _pointsSettingsService = pointsSettingsService;
+            _pointsRuleService = pointsRuleService;
+            _pointsSeasonService = pointsSeasonService;
         }
 
         public Task<List<Institute>> GetAllAsync()
@@ -59,6 +69,9 @@ namespace Hafiz.Services
             var createdInstitute = await _instituteRepository.CreateAsync(institute);
             await _certificateTemplates.SeedDefaultTemplatesForInstituteAsync(createdInstitute.Id);
             await _instituteSettingsService.EnsureExistsAsync(createdInstitute.Id);
+            await _pointsSettingsService.EnsureInitializedAsync(createdInstitute.Id);
+            await _pointsRuleService.SeedDefaultRulesForInstituteAsync(createdInstitute.Id);
+            await _pointsSeasonService.EnsureActiveSeasonAsync(createdInstitute.Id);
             return createdInstitute;
         }
 
@@ -148,6 +161,10 @@ namespace Hafiz.Services
             createdInstitute.ManagerId = adminUser.Id;
             await _instituteRepository.UpdateAsync(createdInstitute);
             await _certificateTemplates.SeedDefaultTemplatesForInstituteAsync(createdInstitute.Id, adminUser.Id);
+            await _instituteSettingsService.EnsureExistsAsync(createdInstitute.Id);
+            await _pointsSettingsService.EnsureInitializedAsync(createdInstitute.Id);
+            await _pointsRuleService.SeedDefaultRulesForInstituteAsync(createdInstitute.Id, adminUser.Id);
+            await _pointsSeasonService.EnsureActiveSeasonAsync(createdInstitute.Id);
 
             return (true, "تم إنشاء المركز والمدير بنجاح.");
         }

@@ -29,6 +29,9 @@ builder.Services.AddHostedService<Hafiz.Web.BackgroundServices.DailyBackupServic
 // Scheduled daily check → auto-archive inactive students per institute settings
 builder.Services.AddHostedService<Hafiz.Web.BackgroundServices.InactiveStudentArchiverService>();
 
+// Scheduled daily check → auto-transition expired competition seasons per institute
+builder.Services.AddHostedService<Hafiz.Web.BackgroundServices.PointsSeasonTransitionService>();
+
 var app = builder.Build();
 app.UseHafizMiddlewares();
 
@@ -46,10 +49,16 @@ using (var scope = app.Services.CreateScope())
 
     var certificateTemplates = scope.ServiceProvider.GetRequiredService<Hafiz.Application.Interfaces.Services.ICertificateTemplateService>();
     var instituteSettings = scope.ServiceProvider.GetRequiredService<Hafiz.Application.Interfaces.Services.IInstituteSettingsService>();
+    var pointsSettings = scope.ServiceProvider.GetRequiredService<Hafiz.Application.Interfaces.Services.Points.IPointsSettingsService>();
+    var pointsRules = scope.ServiceProvider.GetRequiredService<Hafiz.Application.Interfaces.Services.Points.IPointsRuleService>();
+    var pointsSeasons = scope.ServiceProvider.GetRequiredService<Hafiz.Application.Interfaces.Services.Points.IPointsSeasonService>();
     foreach (var institute in context.Institutes.ToList())
     {
         await certificateTemplates.SeedDefaultTemplatesForInstituteAsync(institute.Id);
         await instituteSettings.EnsureExistsAsync(institute.Id);
+        await pointsSettings.EnsureInitializedAsync(institute.Id);
+        await pointsRules.SeedDefaultRulesForInstituteAsync(institute.Id);
+        await pointsSeasons.EnsureActiveSeasonAsync(institute.Id);
     }
 
     if (!context.Users.Any(u => u.Role == Hafiz.Models.UserRole.SuperAdmin))

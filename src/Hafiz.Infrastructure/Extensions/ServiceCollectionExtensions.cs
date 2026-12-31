@@ -61,6 +61,14 @@ namespace Hafiz.Infrastructure.Extensions
             services.AddScoped<ISanadEvaluationRepository, SanadEvaluationRepository>();
             services.AddScoped<IStudentSanadRepository, StudentSanadRepository>();
 
+            // Points, Rewards & Leaderboard Repositories
+            services.AddScoped<IPointsSettingsRepository, PointsSettingsRepository>();
+            services.AddScoped<IPointsRuleRepository, PointsRuleRepository>();
+            services.AddScoped<IPointsLedgerRepository, PointsLedgerRepository>();
+            services.AddScoped<IPointsSeasonRepository, PointsSeasonRepository>();
+            services.AddScoped<IRewardRepository, RewardRepository>();
+            services.AddScoped<IRewardRedemptionRepository, RewardRedemptionRepository>();
+
             // Infrastructure services
             services.AddScoped<IPasswordHasher, PasswordHasher>();
             services.AddScoped<IMeetingService, MeetingService>();

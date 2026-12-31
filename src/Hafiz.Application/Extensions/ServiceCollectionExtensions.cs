@@ -1,5 +1,8 @@
 using Hafiz.Application.Interfaces.Services;
+using Hafiz.Application.Interfaces.Services.Points;
 using Hafiz.Application.Services;
+using Hafiz.Application.Services.Points;
+using Hafiz.Application.Services.Points.Evaluators;
 using Hafiz.Services;
 using Hafiz.Services.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
@@ -41,6 +44,30 @@ namespace Hafiz.Application.Extensions
             services.AddScoped<ISanadSessionService, SanadSessionService>();
             services.AddScoped<ISanadEvaluationService, SanadEvaluationService>();
             services.AddScoped<IStudentSanadService, StudentSanadService>();
+
+            // Points, Rewards & Leaderboard Services
+            services.AddScoped<IPointsSettingsService, PointsSettingsService>();
+            services.AddScoped<IPointsRuleValidator, PointsRuleValidator>();
+            services.AddScoped<IPointsRuleService, PointsRuleService>();
+            services.AddScoped<IPointsCapEnforcer, PointsCapEnforcer>();
+            services.AddScoped<IPointsEngine, PointsEngine>();
+            services.AddScoped<IPointsActivityDispatcher, PointsActivityDispatcher>();
+            services.AddScoped<IPointsQueryService, PointsQueryService>();
+            services.AddScoped<IManualPointsAdjustmentService, ManualPointsAdjustmentService>();
+            services.AddScoped<IPointsSeasonService, PointsSeasonService>();
+            services.AddScoped<ILeaderboardService, LeaderboardService>();
+            services.AddScoped<IRewardService, RewardService>();
+            services.AddScoped<IRewardRedemptionService, RewardRedemptionService>();
+
+            // Extensible Activity Evaluators (Open/Closed Strategy Registry)
+            services.AddScoped<IPointsActivityEvaluator, AttendancePointsEvaluator>();
+            services.AddScoped<IPointsActivityEvaluator, MemorizationPointsEvaluator>();
+            services.AddScoped<IPointsActivityEvaluator, RevisionPointsEvaluator>();
+            services.AddScoped<IPointsActivityEvaluator, TajwidPointsEvaluator>();
+            services.AddScoped<IPointsActivityEvaluator, ScientificProgramPointsEvaluator>();
+            services.AddScoped<IPointsActivityEvaluator, SanadPointsEvaluator>();
+            services.AddScoped<IPointsActivityEvaluator, CompetitionPointsEvaluator>();
+            services.AddScoped<IPointsActivityEvaluator, CustomActivityPointsEvaluator>();
 
             return services;
         }
