@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Hafiz Student & Parent Portals — Editorial-Modern SaaS Design System v2
+   Aligned 1:1 with Hafiz Public, SuperAdmin, Admin, and Teacher v2 portals.
+   Custom properties live on `html.hafiz-portal-root` so body scroll/class
+   toggles never trigger full-document CSS variable recalculations (low INP).
+   ========================================================================== */
+
+html.hafiz-portal-root {
+  /* Fonts: Plus Jakarta Sans (LTR) + IBM Plex Sans Arabic (RTL) */
+  --hp-font-ltr: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hp-font-rtl: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hp-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  /* Warm Scholarly Alabaster Surfaces */
+  --hp-bg: #FAF9F6;
+  --hp-surface: #FFFFFF;
+  --hp-surface-subtle: #F3F2EC;
+  --hp-surface-hover: #ECEAE2;
+  --hp-surface-active: #E4E1D7;
+  --hp-surface-row-hover: #FCFBF8;
+
+  /* Ink Hierarchy */
+  --hp-ink: #141D18;
+  --hp-ink-secondary: #46544C;
+  --hp-ink-muted: #6C7A72;
+  --hp-ink-faint: #95A19A;
+
+  /* Primary Brand — Deep Forest Emerald */
+  --hp-brand: #1B5E42;
+  --hp-brand-hover: #144832;
+  --hp-brand-deep: #113828;
+  --hp-brand-ink: #0D291D;
+  --hp-brand-soft: #EBF4EF;
+  --hp-brand-soft-hover: #DCECE4;
+  --hp-brand-border: #C4DDD0;
+  --hp-brand-ring: rgba(27, 94, 66, 0.16);
+
+  /* Secondary Editorial Accent — Burnished Brass */
+  --hp-brass: #9A7026;
+  --hp-brass-hover: #7D5A1E;
+  --hp-brass-soft: #FBF5E8;
+  --hp-brass-border: #E8D5AE;
+  --hp-brass-bright: #D49E3C;
+
+  /* Track Accents (Restrained, High-Contrast) */
+  --hp-matn: #1E4E79;
+  --hp-matn-hover: #163C5E;
+  --hp-matn-soft: #EFF5FA;
+  --hp-matn-border: #C5D8EA;
+
+  --hp-sanad: #8C621C;
+  --hp-sanad-hover: #704D14;
+  --hp-sanad-soft: #FBF5E8;
+  --hp-sanad-border: #E8D5AE;
+
+  /* Hairline Borders */
+  --hp-border: #E5E3DB;
+  --hp-border-subtle: #EFECE5;
+  --hp-border-strong: #D0CEC4;
+
+  /* Semantic Status (Muted, High-Contrast Tints) */
+  --hp-success: #166534;
+  --hp-success-bg: #F0FDF4;
+  --hp-success-border: #BBF7D0;
+
+  --hp-warning: #92400E;
+  --hp-warning-bg: #FFFBEB;
+  --hp-warning-border: #FDE68A;
+
+  --hp-danger: #991B1B;
+  --hp-danger-bg: #FEF2F2;
+  --hp-danger-border: #FECACA;
+
+  --hp-info: #0369A1;
+  --hp-info-bg: #F0F9FF;
+  --hp-info-border: #BAE6FD;
+
+  /* Whisper-Quiet Warm Shadows */
+  --hp-shadow-xs: 0 1px 2px rgba(20, 29, 24, 0.04);
+  --hp-shadow-sm: 0 2px 6px rgba(20, 29, 24, 0.05), 0 1px 2px rgba(20, 29, 24, 0.03);
+  --hp-shadow-md: 0 10px 26px -6px rgba(20, 29, 24, 0.08), 0 2px 6px rgba(20, 29, 24, 0.04);
+  --hp-shadow-lg: 0 20px 44px -12px rgba(20, 29, 24, 0.12), 0 4px 12px rgba(20, 29, 24, 0.05);
+
+  /* Radii & Shell Dimensions */
+  --hp-radius-sm: 6px;
+  --hp-radius-md: 10px;
+  --hp-radius-lg: 14px;
+  --hp-radius-xl: 18px;
+  --hp-radius-full: 9999px;
+  --hp-sidebar-w: 252px;
+  --hp-sidebar-collapsed-w: 68px;
+  --hp-topbar-h: 60px;
+  --hp-bottom-nav-h: 64px;
+  --hp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Remap legacy variables seamlessly inside Student & Parent portals */
+  --primary-green: var(--hp-brand);
+  --secondary-green: #2B7355;
+  --dark-green: var(--hp-brand-hover);
+  --light-green: var(--hp-brand-soft);
+  --accent-gold: var(--hp-brass);
+  --accent-gold-light: var(--hp-brass-soft);
+  --white: var(--hp-surface);
+  --bg-page: var(--hp-bg);
+  --light-gray: var(--hp-surface-subtle);
+  --border-color: var(--hp-border);
+  --border-subtle: var(--hp-border-subtle);
+  --text-dark: var(--hp-ink);
+  --text-medium: var(--hp-ink-secondary);
+  --text-light: var(--hp-ink-muted);
+  --text-muted: var(--hp-ink-muted);
+  --card-bg: var(--hp-surface);
+  --success: var(--hp-success);
+  --warning: var(--hp-warning);
+  --danger: var(--hp-danger);
+  --info: var(--hp-info);
+  --shadow-sm: var(--hp-shadow-xs);
+  --shadow-md: var(--hp-shadow-sm);
+  --shadow-lg: var(--hp-shadow-md);
+  --shadow-hover: var(--hp-shadow-sm);
+  --font-base: var(--hp-font-ltr);
+  --font-arabic: var(--hp-font-rtl);
+}
+
+/* Base Body Styles (no overflow-x: hidden, no universal wildcard rules) */
+body.hafiz-portal {
+  margin: 0;
+  padding: 0;
+  background-color: var(--hp-bg) !important;
+  color: var(--hp-ink);
+  font-family: var(--hp-font-ltr) !important;
+  font-size: 14.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.hafiz-portal[dir='rtl'] {
+  font-family: var(--hp-font-rtl) !important;
+  line-height: 1.68;
+}
+
+/* Zero-specificity typography defaults */
+:where(body.hafiz-portal) h1,
+:where(body.hafiz-portal) h2,
+:where(body.hafiz-portal) h3,
+:where(body.hafiz-portal) h4 {
+  color: var(--hp-ink);
+  font-weight: 700;
+  letter-spacing: -0.018em;
+}
+
+:where(body.hafiz-portal[dir='rtl']) h1,
+:where(body.hafiz-portal[dir='rtl']) h2,
+:where(body.hafiz-portal[dir='rtl']) h3,
+:where(body.hafiz-portal[dir='rtl']) h4 {
+  letter-spacing: 0;
+}
+
+/* Tabular numerals across metrics, counts, and tables */
+body.hafiz-portal .card-value,
+body.hafiz-portal .stat-value,
+body.hafiz-portal .progress-summary-value,
+body.hafiz-portal .progress-circle-value,
+body.hafiz-portal .progress-stat-value,
+body.hafiz-portal .att-bar-count,
+body.hafiz-portal td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible focus indicators */
+body.hafiz-portal :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--hp-brand);
+  outline-offset: 2px;
+}
+
+body.hafiz-portal :is(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--hp-brand);
+  box-shadow: 0 0 0 3px var(--hp-brand-ring);
+}
+
+/* Scoped scrollbars only (never global descendant wildcard) */
+body.hafiz-portal .p-sidebar-nav::-webkit-scrollbar,
+body.hafiz-portal .tabs-header::-webkit-scrollbar {
+  width: 6px;
+  height: 5px;
+}
+
+body.hafiz-portal .p-sidebar-nav::-webkit-scrollbar-track,
+body.hafiz-portal .tabs-header::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.hafiz-portal .p-sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+
+body.hafiz-portal .tabs-header::-webkit-scrollbar-thumb {
+  background: #D0CEC4;
+  border-radius: 999px;
+}

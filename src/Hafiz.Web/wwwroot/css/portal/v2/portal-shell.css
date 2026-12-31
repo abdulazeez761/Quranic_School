@@ -1,0 +1,837 @@
+/* ==========================================================================
+   Hafiz Student & Parent Portals — Architectural Editorial-Modern Shell v2
+   Deep Forest Emerald Sidebar + Sticky Alabaster Topbar + Mobile Bottom Nav
+   Scoped strictly to `body.hafiz-portal`.
+   ========================================================================== */
+
+body.hafiz-portal .p-shell {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  background-color: var(--hp-bg);
+  position: relative;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* ── Mobile Drawer Overlay ──────────────────────────────────────────────── */
+body.hafiz-portal .p-sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 25, 19, 0.54);
+  z-index: 1040;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms var(--hp-ease), visibility 0s linear 220ms;
+}
+
+body.hafiz-portal .p-sidebar-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 220ms var(--hp-ease), visibility 0s linear 0s;
+}
+
+/* ── Architectural Deep Forest Emerald Sidebar ──────────────────────────── */
+body.hafiz-portal .p-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: var(--hp-sidebar-w);
+  height: 100vh;
+  background-color: var(--hp-brand-ink);
+  color: #F4F7F5;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  z-index: 1050;
+  transition: width 220ms var(--hp-ease), transform 260ms var(--hp-ease);
+  overflow: hidden;
+  contain: layout style;
+}
+
+body.hafiz-portal[dir='ltr'] .p-sidebar {
+  left: 0;
+  right: auto;
+}
+
+body.hafiz-portal[dir='rtl'] .p-sidebar {
+  right: 0;
+  left: auto;
+}
+
+/* Collapsed Desktop Rail */
+body.hafiz-portal.p-sidebar-collapsed .p-sidebar {
+  width: var(--hp-sidebar-collapsed-w);
+}
+
+body.hafiz-portal.p-sidebar-collapsed .p-brand-text,
+body.hafiz-portal.p-sidebar-collapsed .p-nav-group-title,
+body.hafiz-portal.p-sidebar-collapsed .p-nav-label,
+body.hafiz-portal.p-sidebar-collapsed .p-sidebar-collapse-btn,
+body.hafiz-portal.p-sidebar-collapsed .p-sidebar-logout {
+  display: none;
+}
+
+body.hafiz-portal.p-sidebar-collapsed .p-sidebar-brand {
+  justify-content: center;
+  padding: 0;
+}
+
+body.hafiz-portal.p-sidebar-collapsed .p-brand-link {
+  flex: 0 0 auto;
+  justify-content: center;
+}
+
+body.hafiz-portal.p-sidebar-collapsed .p-nav-list a {
+  justify-content: center;
+  padding: 10px;
+}
+
+body.hafiz-portal.p-sidebar-collapsed .p-sidebar-footer {
+  justify-content: center;
+  padding-inline: 10px;
+}
+
+body.hafiz-portal.p-sidebar-collapsed .p-sidebar-expand-btn {
+  display: inline-flex;
+}
+
+/* Brand Header */
+body.hafiz-portal .p-sidebar-brand {
+  height: var(--hp-topbar-h);
+  min-height: var(--hp-topbar-h);
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  flex-shrink: 0;
+}
+
+body.hafiz-portal .p-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+  text-decoration: none;
+  color: #FFFFFF;
+}
+
+body.hafiz-portal .p-brand-mark {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 9px;
+  background-color: var(--hp-brand);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.hafiz-portal .p-brand-mark svg {
+  width: 19px;
+  height: 19px;
+}
+
+body.hafiz-portal .p-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+  min-width: 0;
+}
+
+body.hafiz-portal .p-brand-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.hafiz-portal .p-brand-sub {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(244, 247, 245, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.hafiz-portal .p-sidebar-collapse-btn,
+body.hafiz-portal .p-sidebar-close-btn {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: var(--hp-radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: rgba(244, 247, 245, 0.78);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+body.hafiz-portal .p-sidebar-collapse-btn:hover,
+body.hafiz-portal .p-sidebar-close-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+body.hafiz-portal .p-sidebar-close-btn {
+  display: none;
+}
+
+/* Sidebar Navigation */
+body.hafiz-portal .p-sidebar-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 10px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+body.hafiz-portal .p-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+body.hafiz-portal .p-nav-group-title {
+  padding: 14px 10px 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(244, 247, 245, 0.48);
+  user-select: none;
+}
+
+body.hafiz-portal[dir='rtl'] .p-nav-group-title {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 11.5px;
+}
+
+body.hafiz-portal .p-nav-group-title:first-child {
+  padding-top: 4px;
+}
+
+body.hafiz-portal .p-nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--hp-radius-md);
+  color: rgba(244, 247, 245, 0.78);
+  font-size: 13.75px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  position: relative;
+  transition: background 150ms ease, color 150ms ease;
+  white-space: nowrap;
+}
+
+body.hafiz-portal .p-nav-list a::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--hp-brass-bright);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+body.hafiz-portal .p-nav-list a i {
+  font-size: 19px;
+  min-width: 20px;
+  width: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(244, 247, 245, 0.72);
+  transition: color 150ms ease;
+}
+
+body.hafiz-portal .p-nav-list a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+body.hafiz-portal .p-nav-list a:hover i {
+  color: #FFFFFF;
+}
+
+body.hafiz-portal .p-nav-list li.active > a {
+  background: var(--hp-brand);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+body.hafiz-portal .p-nav-list li.active > a i {
+  color: #FFFFFF;
+}
+
+body.hafiz-portal .p-nav-list li.active > a::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+body.hafiz-portal .p-nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Sidebar Footer */
+body.hafiz-portal .p-sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  background: var(--hp-brand-ink);
+}
+
+body.hafiz-portal .p-sidebar-expand-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--hp-radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+  color: rgba(244, 247, 245, 0.78);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+body.hafiz-portal .p-sidebar-expand-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
+body.hafiz-portal .p-sidebar-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--hp-radius-md);
+  background: transparent;
+  color: rgba(244, 247, 245, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+body.hafiz-portal .p-sidebar-logout i {
+  font-size: 17px;
+  color: rgba(244, 247, 245, 0.72);
+}
+
+body.hafiz-portal .p-sidebar-logout:hover {
+  background: rgba(239, 68, 68, 0.16);
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.32);
+}
+
+body.hafiz-portal .p-sidebar-logout:hover i {
+  color: #FCA5A5;
+}
+
+/* ── Main Workspace Column ──────────────────────────────────────────────── */
+body.hafiz-portal .p-workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin-inline-start: var(--hp-sidebar-w);
+  width: calc(100% - var(--hp-sidebar-w));
+  transition: margin 220ms var(--hp-ease), width 220ms var(--hp-ease);
+}
+
+body.hafiz-portal.p-sidebar-collapsed .p-workspace {
+  margin-inline-start: var(--hp-sidebar-collapsed-w);
+  width: calc(100% - var(--hp-sidebar-collapsed-w));
+}
+
+/* ── Sticky Warm Alabaster Topbar (zero backdrop-filter for crisp FPS) ──── */
+body.hafiz-portal .p-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  height: var(--hp-topbar-h);
+  min-height: var(--hp-topbar-h);
+  background: #FAF9F6;
+  border-bottom: 1px solid var(--hp-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 24px;
+}
+
+body.hafiz-portal .p-topbar-start {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+body.hafiz-portal .p-menu-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: var(--hp-radius-md);
+  border: 1px solid var(--hp-border);
+  background: var(--hp-surface);
+  color: var(--hp-ink);
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+body.hafiz-portal .p-menu-toggle:hover {
+  background: var(--hp-surface-subtle);
+  border-color: var(--hp-border-strong);
+}
+
+body.hafiz-portal .p-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13.75px;
+}
+
+body.hafiz-portal .p-crumb-root {
+  color: var(--hp-ink-muted);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+body.hafiz-portal .p-crumb-root:hover {
+  color: var(--hp-ink);
+}
+
+body.hafiz-portal .p-crumb-sep {
+  color: var(--hp-border-strong);
+  flex-shrink: 0;
+}
+
+body.hafiz-portal .p-crumb-current {
+  color: var(--hp-ink);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.hafiz-portal .p-topbar-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+body.hafiz-portal .p-topbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--hp-border);
+}
+
+/* Language Switcher in Topbar (preserves languageSwitcher.js IDs) */
+body.hafiz-portal .p-lang-wrap {
+  position: relative;
+}
+
+body.hafiz-portal .p-lang-wrap .language-btn {
+  height: 36px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--hp-radius-md);
+  border: 1px solid var(--hp-border);
+  background: var(--hp-surface);
+  color: var(--hp-ink-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+body.hafiz-portal .p-lang-wrap .language-btn:hover,
+body.hafiz-portal .p-lang-wrap .language-btn.active {
+  background: var(--hp-surface-subtle);
+  border-color: var(--hp-border-strong);
+  color: var(--hp-ink);
+}
+
+body.hafiz-portal .p-lang-wrap .language-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  inset-inline-start: auto;
+  min-width: 148px;
+  height: auto;
+  padding: 4px;
+  margin: 0;
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius-md);
+  box-shadow: var(--hp-shadow-md);
+  z-index: 1060;
+}
+
+body.hafiz-portal[dir='ltr'] .p-lang-wrap .language-menu {
+  right: 0;
+  left: auto;
+}
+
+body.hafiz-portal[dir='rtl'] .p-lang-wrap .language-menu {
+  left: 0;
+  right: auto;
+}
+
+body.hafiz-portal .p-lang-wrap .language-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--hp-radius-sm);
+  font-size: 13px;
+  color: var(--hp-ink-secondary);
+  text-decoration: none;
+}
+
+body.hafiz-portal .p-lang-wrap .language-option:hover {
+  background: var(--hp-surface-subtle);
+  color: var(--hp-ink);
+}
+
+body.hafiz-portal .p-lang-wrap .language-option.active {
+  background: var(--hp-brand-soft);
+  color: var(--hp-brand);
+  font-weight: 600;
+}
+
+/* User Identity Chip */
+body.hafiz-portal .p-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px 3px 4px;
+  border-radius: var(--hp-radius-full);
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-border);
+  text-decoration: none;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+body.hafiz-portal .p-user-chip:hover {
+  border-color: var(--hp-border-strong);
+  background: var(--hp-surface-row-hover);
+}
+
+body.hafiz-portal[dir='rtl'] .p-user-chip {
+  padding: 3px 4px 3px 10px;
+}
+
+body.hafiz-portal .p-user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--hp-brand);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+body.hafiz-portal .p-user-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  max-width: 150px;
+}
+
+body.hafiz-portal .p-user-name {
+  font-size: 12.75px;
+  font-weight: 700;
+  color: var(--hp-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.hafiz-portal .p-user-role {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--hp-brand);
+}
+
+body.hafiz-portal .p-topbar-logout {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--hp-radius-md);
+  border: 1px solid var(--hp-danger-border);
+  background: var(--hp-danger-bg);
+  color: var(--hp-danger);
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  text-decoration: none;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+body.hafiz-portal .p-topbar-logout:hover {
+  background: var(--hp-danger);
+  color: #FFFFFF;
+}
+
+/* ── Main Content Canvas ────────────────────────────────────────────────── */
+body.hafiz-portal .student-content,
+body.hafiz-portal .parent-content {
+  padding: 24px 28px 48px;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+/* ── Toast Notifications ────────────────────────────────────────────────── */
+body.hafiz-portal .toast-notification {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--hp-radius-md);
+  padding: 12px 16px;
+  font-size: 13.75px;
+  font-weight: 600;
+  box-shadow: var(--hp-shadow-sm);
+  margin-bottom: 16px;
+}
+
+body.hafiz-portal .toast-notification i {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+body.hafiz-portal .toast-close {
+  margin-inline-start: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  font-size: 1.2rem;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--hp-radius-sm);
+}
+
+body.hafiz-portal .toast-success {
+  background: var(--hp-success-bg);
+  color: var(--hp-success);
+  border: 1px solid var(--hp-success-border);
+}
+
+body.hafiz-portal .toast-error {
+  background: var(--hp-danger-bg);
+  color: var(--hp-danger);
+  border: 1px solid var(--hp-danger-border);
+}
+
+/* ── Mobile Bottom Navigation Bar ───────────────────────────────────────── */
+body.hafiz-portal .mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--hp-border);
+  padding: 6px 6px max(8px, env(safe-area-inset-bottom, 8px));
+  z-index: 1030;
+  box-shadow: 0 -4px 16px rgba(20, 29, 24, 0.06);
+}
+
+body.hafiz-portal .mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px;
+  color: var(--hp-ink-muted);
+  text-decoration: none !important;
+  font-size: 11px;
+  font-weight: 600;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--hp-radius-md);
+  transition: color 150ms ease, background 150ms ease;
+}
+
+body.hafiz-portal .mobile-nav-item i {
+  font-size: 1.3rem;
+}
+
+body.hafiz-portal .mobile-nav-item span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+body.hafiz-portal .mobile-nav-item.active {
+  color: var(--hp-brand);
+  background: var(--hp-brand-soft);
+  font-weight: 700;
+}
+
+body.hafiz-portal .mobile-nav-item.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  background: var(--hp-brand);
+  border-radius: 0 0 4px 4px;
+}
+
+/* ── Tablet & Mobile Responsive Shell (<= 991px) ────────────────────────── */
+@media (max-width: 991.98px) {
+  body.hafiz-portal .p-sidebar {
+    width: 272px;
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  body.hafiz-portal[dir='rtl'] .p-sidebar {
+    transform: translate3d(100%, 0, 0);
+  }
+
+  body.hafiz-portal .p-sidebar.is-open,
+  body.hafiz-portal[dir='ltr'] .p-sidebar.is-open,
+  body.hafiz-portal[dir='rtl'] .p-sidebar.is-open {
+    transform: translate3d(0, 0, 0);
+    box-shadow: var(--hp-shadow-lg);
+  }
+
+  body.hafiz-portal .p-sidebar-collapse-btn,
+  body.hafiz-portal .p-sidebar-expand-btn {
+    display: none !important;
+  }
+
+  body.hafiz-portal .p-sidebar-close-btn {
+    display: inline-flex;
+  }
+
+  body.hafiz-portal .p-workspace,
+  body.hafiz-portal.p-sidebar-collapsed .p-workspace {
+    margin-inline-start: 0;
+    width: 100%;
+  }
+
+  body.hafiz-portal .p-menu-toggle {
+    display: inline-flex;
+  }
+
+  body.hafiz-portal .p-topbar {
+    padding: 0 14px;
+  }
+
+  body.hafiz-portal .p-topbar-logout {
+    display: inline-flex;
+  }
+
+  body.hafiz-portal .mobile-bottom-nav {
+    display: flex;
+  }
+
+  body.hafiz-portal .student-content,
+  body.hafiz-portal .parent-content {
+    padding: 16px 14px calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.hafiz-portal .p-crumb-root,
+  body.hafiz-portal .p-crumb-sep {
+    display: none;
+  }
+
+  body.hafiz-portal .p-topbar-divider {
+    display: none;
+  }
+
+  body.hafiz-portal .p-user-meta {
+    max-width: 92px;
+  }
+
+  body.hafiz-portal .p-user-role {
+    display: none;
+  }
+
+  body.hafiz-portal .p-lang-wrap .language-btn span,
+  body.hafiz-portal .p-lang-wrap .language-btn .bx-chevron-down {
+    display: none;
+  }
+
+  body.hafiz-portal .p-lang-wrap .language-btn {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  body.hafiz-portal .student-content,
+  body.hafiz-portal .parent-content {
+    padding: 12px 10px calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+}
