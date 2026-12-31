@@ -146,6 +146,7 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
                 }
 
                 decimal totalCost = reward.PointsCost * quantity;
+                var newRewardStamp = Guid.NewGuid();
 
                 // 1. Atomic conditional stock reservation (prevents concurrent overselling)
                 int stockUpdated;
@@ -164,7 +165,7 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
                                         r => r.TotalRedeemedCount,
                                         r => r.TotalRedeemedCount + quantity
                                     )
-                                    .SetProperty(r => r.ConcurrencyStamp, Guid.NewGuid()),
+                                    .SetProperty(r => r.ConcurrencyStamp, newRewardStamp),
                             ct
                         );
                 }
@@ -188,7 +189,7 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
                                         r => r.TotalRedeemedCount,
                                         r => r.TotalRedeemedCount + quantity
                                     )
-                                    .SetProperty(r => r.ConcurrencyStamp, Guid.NewGuid()),
+                                    .SetProperty(r => r.ConcurrencyStamp, newRewardStamp),
                             ct
                         );
                 }
@@ -224,6 +225,7 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
                 }
                 else
                 {
+                    var newBalanceStamp = Guid.NewGuid();
                     int balanceUpdated = await _context
                         .StudentPointsBalances.Where(b =>
                             b.StudentId == studentId
@@ -237,7 +239,7 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
                                         b => b.AvailablePoints - totalCost
                                     )
                                     .SetProperty(b => b.UpdatedAtUtc, nowUtc)
-                                    .SetProperty(b => b.ConcurrencyStamp, Guid.NewGuid()),
+                                    .SetProperty(b => b.ConcurrencyStamp, newBalanceStamp),
                             ct
                         );
 
@@ -297,6 +299,7 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
                     Status = RewardRedemptionStatus.Pending,
                     StudentNotes = studentNotes?.Trim(),
                     HoldTransactionId = holdTx.Id,
+                    HoldTransaction = holdTx,
                     RequestedAtUtc = nowUtc,
                     ConcurrencyStamp = Guid.NewGuid(),
                 };
@@ -339,6 +342,7 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
     )
     {
         var nowUtc = DateTime.UtcNow;
+        var newStamp = Guid.NewGuid();
         var updated = await _context
             .RewardRedemptions.Where(r =>
                 r.Id == redemptionId
@@ -351,7 +355,7 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
                         .SetProperty(r => r.ReviewedAtUtc, nowUtc)
                         .SetProperty(r => r.ReviewedByUserId, adminUserId)
                         .SetProperty(r => r.AdminNotes, adminNotes)
-                        .SetProperty(r => r.ConcurrencyStamp, Guid.NewGuid()),
+                        .SetProperty(r => r.ConcurrencyStamp, newStamp),
                 ct
             );
 
@@ -369,6 +373,8 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
     )
     {
         var nowUtc = DateTime.UtcNow;
+        var newStamp = Guid.NewGuid();
+        var hasAdminNotes = !string.IsNullOrWhiteSpace(adminNotes);
         var updated = await _context
             .RewardRedemptions.Where(r =>
                 r.Id == redemptionId
@@ -387,9 +393,9 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
                         .SetProperty(r => r.ReviewedByUserId, r => r.ReviewedByUserId ?? adminUserId)
                         .SetProperty(
                             r => r.AdminNotes,
-                            r => string.IsNullOrWhiteSpace(adminNotes) ? r.AdminNotes : adminNotes
+                            r => hasAdminNotes ? adminNotes : r.AdminNotes
                         )
-                        .SetProperty(r => r.ConcurrencyStamp, Guid.NewGuid()),
+                        .SetProperty(r => r.ConcurrencyStamp, newStamp),
                 ct
             );
 
@@ -453,23 +459,20 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
                         || r.Status == RewardRedemptionStatus.Approved
                     );
 
+                var newRedemptionStamp = Guid.NewGuid();
+                string? rejectionReasonToSet = isStudentCancel ? null : reason;
+                DateTime? reviewedAtToSet = isStudentCancel ? redemption.ReviewedAtUtc : nowUtc;
+                Guid? reviewedByToSet = isStudentCancel ? redemption.ReviewedByUserId : actorUserId;
+                DateTime? cancelledAtToSet = isStudentCancel ? nowUtc : redemption.CancelledAtUtc;
+
                 int transitioned = await guardedQuery.ExecuteUpdateAsync(
                     s =>
                         s.SetProperty(r => r.Status, targetStatus)
-                            .SetProperty(r => r.RejectionReason, isStudentCancel ? null : reason)
-                            .SetProperty(
-                                r => r.ReviewedAtUtc,
-                                r => isStudentCancel ? r.ReviewedAtUtc : nowUtc
-                            )
-                            .SetProperty(
-                                r => r.ReviewedByUserId,
-                                r => isStudentCancel ? r.ReviewedByUserId : actorUserId
-                            )
-                            .SetProperty(
-                                r => r.CancelledAtUtc,
-                                r => isStudentCancel ? nowUtc : r.CancelledAtUtc
-                            )
-                            .SetProperty(r => r.ConcurrencyStamp, Guid.NewGuid()),
+                            .SetProperty(r => r.RejectionReason, rejectionReasonToSet)
+                            .SetProperty(r => r.ReviewedAtUtc, reviewedAtToSet)
+                            .SetProperty(r => r.ReviewedByUserId, reviewedByToSet)
+                            .SetProperty(r => r.CancelledAtUtc, cancelledAtToSet)
+                            .SetProperty(r => r.ConcurrencyStamp, newRedemptionStamp),
                     ct
                 );
 
@@ -485,6 +488,7 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
                 }
 
                 // 1. Restore reward stock (ignore soft-delete filter in case reward was archived while request pending)
+                var newRewardStamp = Guid.NewGuid();
                 await _context
                     .Rewards.IgnoreQueryFilters()
                     .Where(r => r.Id == redemption.RewardId && r.InstituteId == instituteId)
@@ -504,7 +508,7 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
                                             ? r.TotalRedeemedCount - redemption.Quantity
                                             : 0
                                 )
-                                .SetProperty(r => r.ConcurrencyStamp, Guid.NewGuid()),
+                                .SetProperty(r => r.ConcurrencyStamp, newRewardStamp),
                         ct
                     );
 
@@ -554,6 +558,7 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
                 }
                 else
                 {
+                    var newBalanceStamp = Guid.NewGuid();
                     await _context
                         .StudentPointsBalances.Where(b =>
                             b.StudentId == redemption.StudentId && b.InstituteId == instituteId
@@ -565,7 +570,7 @@ public class RewardRedemptionRepository : IRewardRedemptionRepository
                                         b => b.AvailablePoints + redemption.TotalPointsDeducted
                                     )
                                     .SetProperty(b => b.UpdatedAtUtc, nowUtc)
-                                    .SetProperty(b => b.ConcurrencyStamp, Guid.NewGuid()),
+                                    .SetProperty(b => b.ConcurrencyStamp, newBalanceStamp),
                             ct
                         );
                 }
