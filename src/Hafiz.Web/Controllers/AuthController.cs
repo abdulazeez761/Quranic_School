@@ -44,7 +44,7 @@ namespace Hafiz.Controllers
                 return View(dto);
             }
 
-            if (user.Institute is not null && user.Institute.IsDeleted)
+            if (user.Institute is not null && (user.Institute.IsDeleted || !user.Institute.IsActive))
             {
                 ModelState.AddModelError(
                     string.Empty,

@@ -13,14 +13,17 @@ namespace Hafiz.Areas.SuperAdmin.Controllers
     {
         private readonly IInstituteService _instituteService;
         private readonly IContactMessageService _contactMessageService;
+        private readonly IPlatformStatsService _platformStatsService;
 
         public HomeController(
             IInstituteService instituteService,
-            IContactMessageService contactMessageService
+            IContactMessageService contactMessageService,
+            IPlatformStatsService platformStatsService
         )
         {
             _instituteService = instituteService;
             _contactMessageService = contactMessageService;
+            _platformStatsService = platformStatsService;
         }
 
         [HttpGet]
@@ -30,11 +33,15 @@ namespace Hafiz.Areas.SuperAdmin.Controllers
             var (_, archivedCount) = await _instituteService.GetCountsAsync();
             var messageCounts = await _contactMessageService.GetStatusCountsAsync();
             var recentMessages = await _contactMessageService.GetRecentAsync(5);
+            var platformStats = await _platformStatsService.GetPlatformStatsAsync();
+            var instituteSummaries = await _platformStatsService.GetAllInstituteSummariesAsync();
 
             ViewBag.ArchivedInstitutesCount = archivedCount;
             ViewBag.UnreadMessagesCount = messageCounts[Domain.Enums.ContactMessageStatus.New];
             ViewBag.TotalMessagesCount = messageCounts.Values.Sum();
             ViewBag.RecentMessages = recentMessages;
+            ViewBag.PlatformStats = platformStats;
+            ViewBag.InstituteStats = instituteSummaries;
 
             return View(institutes);
         }

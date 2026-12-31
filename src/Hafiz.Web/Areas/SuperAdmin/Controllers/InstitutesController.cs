@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Hafiz.Application.Common;
+using Hafiz.Application.DTO.SuperAdmin;
 using Hafiz.Application.Extensions;
+using Hafiz.Application.Interfaces.Services;
 using Hafiz.Domain.Entities;
 using Hafiz.DTOs;
 using Hafiz.Services.Interfaces;
@@ -17,10 +19,18 @@ namespace Hafiz.Areas.SuperAdmin.Controllers
     public class InstitutesController : Controller
     {
         private readonly IInstituteService _instituteService;
+        private readonly IPlatformStatsService _platformStatsService;
+        private readonly ISuperAdminUserService _userService;
 
-        public InstitutesController(IInstituteService instituteService)
+        public InstitutesController(
+            IInstituteService instituteService,
+            IPlatformStatsService platformStatsService,
+            ISuperAdminUserService userService
+        )
         {
             _instituteService = instituteService;
+            _platformStatsService = platformStatsService;
+            _userService = userService;
         }
 
         [HttpGet]
@@ -61,10 +71,12 @@ namespace Hafiz.Areas.SuperAdmin.Controllers
             var pagedInstitutes = filtered.ToPagedResult(page, pageSize);
 
             var (activeCount, archivedCount) = await _instituteService.GetCountsAsync();
+            var instituteSummaries = await _platformStatsService.GetAllInstituteSummariesAsync();
             ViewBag.IsArchived = archived;
             ViewBag.ActiveCount = activeCount;
             ViewBag.ArchivedCount = archivedCount;
             ViewBag.Search = search;
+            ViewBag.InstituteStats = instituteSummaries;
 
             return View(pagedInstitutes);
         }
@@ -97,6 +109,7 @@ namespace Hafiz.Areas.SuperAdmin.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateInstituteDto dto)
         {
             if (!ModelState.IsValid)
@@ -123,15 +136,91 @@ namespace Hafiz.Areas.SuperAdmin.Controllers
             if (institute == null)
                 return NotFound();
 
-            ViewBag.StudentCount = await _instituteService.GetStudentCountAsync(id);
-            ViewBag.TeacherCount = await _instituteService.GetTeacherCountAsync(id);
-            ViewBag.ClassCount = await _instituteService.GetClassCountAsync(id);
+            var detailedStats = await _platformStatsService.GetInstituteDetailedStatsAsync(id);
+            var instituteUsers = await _userService.GetUsersAsync(
+                new SuperAdminUserFilterDto
+                {
+                    InstituteId = id,
+                    Archived = false,
+                    Page = 1,
+                    PageSize = 10,
+                }
+            );
+
+            ViewBag.DetailedStats = detailedStats;
+            ViewBag.StudentCount = detailedStats.ActiveStudentsCount;
+            ViewBag.TeacherCount = detailedStats.TeachersCount;
+            ViewBag.ClassCount = detailedStats.ClassesCount;
             ViewBag.Admins = await _instituteService.GetInstituteAdminsAsync(id);
+            ViewBag.InstituteUsers = instituteUsers;
 
             return View(institute);
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Edit(Guid id)
+        {
+            var institute = await _instituteService.GetByIdAsync(id);
+            if (institute == null)
+                return NotFound();
+
+            var dto = new UpdateInstituteDto
+            {
+                Id = institute.Id,
+                Name = institute.Name,
+                Description = institute.Description,
+                Address = institute.Address,
+                PhoneNumber = institute.PhoneNumber,
+                IsActive = institute.IsActive,
+            };
+            return View(dto);
+        }
+
         [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(UpdateInstituteDto dto)
+        {
+            if (!ModelState.IsValid)
+                return View(dto);
+
+            var (success, errorMessage) = await _instituteService.UpdateAsync(dto);
+            if (!success)
+            {
+                ModelState.AddModelError(string.Empty, errorMessage);
+                return View(dto);
+            }
+
+            TempData["SuccessMessage"] = "تم تحديث بيانات المركز بنجاح.";
+            return RedirectToAction(nameof(Details), new { id = dto.Id });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ToggleActive(Guid id, string? returnUrl = null)
+        {
+            var (success, _, message) = await _instituteService.ToggleActiveAsync(id);
+            TempData[success ? "SuccessMessage" : "ErrorMessage"] = message;
+
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SetPrimaryManager(Guid instituteId, Guid adminId)
+        {
+            var (success, message) = await _userService.SetInstitutePrimaryManagerAsync(
+                instituteId,
+                adminId
+            );
+            TempData[success ? "SuccessMessage" : "ErrorMessage"] = message;
+            return RedirectToAction(nameof(Details), new { id = instituteId });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(Guid id)
         {
             await _instituteService.DeleteAsync(id);
@@ -140,6 +229,7 @@ namespace Hafiz.Areas.SuperAdmin.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Restore(Guid id)
         {
             var restored = await _instituteService.RestoreInstituteAsync(id);

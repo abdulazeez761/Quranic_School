@@ -24,5 +24,8 @@ namespace Hafiz.DTOs
         [StringLength(20)]
         [Display(Name = "هاتف المركز")]
         public string? PhoneNumber { get; set; }
+
+        [Display(Name = "الحالة النشطة")]
+        public bool IsActive { get; set; } = true;
     }
 }

@@ -76,9 +76,27 @@ namespace Hafiz.Services
             institute.Description = dto.Description;
             institute.Address = dto.Address;
             institute.PhoneNumber = dto.PhoneNumber;
+            institute.IsActive = dto.IsActive;
 
             await _instituteRepository.UpdateAsync(institute);
             return (true, "تم تحديث المركز بنجاح.");
+        }
+
+        public async Task<(bool Success, bool IsActive, string Message)> ToggleActiveAsync(Guid id)
+        {
+            var institute = await _instituteRepository.GetByIdAsync(id);
+            if (institute == null || institute.IsDeleted)
+                return (false, false, "تعذر العثور على المركز النشط.");
+
+            institute.IsActive = !institute.IsActive;
+            await _instituteRepository.UpdateAsync(institute);
+            return (
+                true,
+                institute.IsActive,
+                institute.IsActive
+                    ? $"تم تفعيل المركز «{institute.Name}» بنجاح."
+                    : $"تم إيقاف المركز «{institute.Name}» مؤقتاً بنجاح."
+            );
         }
 
         public Task DeleteAsync(Guid id)

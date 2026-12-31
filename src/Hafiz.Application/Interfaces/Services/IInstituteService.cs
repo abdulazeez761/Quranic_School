@@ -15,6 +15,7 @@ namespace Hafiz.Services.Interfaces
             string? phoneNumber
         );
         Task<(bool Success, string ErrorMessage)> UpdateAsync(UpdateInstituteDto dto);
+        Task<(bool Success, bool IsActive, string Message)> ToggleActiveAsync(Guid id);
         Task DeleteAsync(Guid id);
         Task<(bool Success, string ErrorMessage)> CreateInstituteWithAdminAsync(
             CreateInstituteDto dto
