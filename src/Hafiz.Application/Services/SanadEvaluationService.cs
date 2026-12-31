@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Hafiz.Application.DTO.Sanad;
 using Hafiz.Application.Interfaces.Services;
+using Hafiz.Application.Interfaces.Services.Points;
 using Hafiz.Domain.Entities;
 using Hafiz.Domain.Enums;
 using Hafiz.Repositories.Interfaces;
@@ -14,13 +15,16 @@ public class SanadEvaluationService : ISanadEvaluationService
 {
     private readonly ISanadEvaluationRepository _evaluationRepository;
     private readonly IStudentSanadTrackRepository _trackRepository;
+    private readonly IPointsActivityDispatcher _pointsDispatcher;
 
     public SanadEvaluationService(
         ISanadEvaluationRepository evaluationRepository,
-        IStudentSanadTrackRepository trackRepository)
+        IStudentSanadTrackRepository trackRepository,
+        IPointsActivityDispatcher pointsDispatcher)
     {
         _evaluationRepository = evaluationRepository;
         _trackRepository = trackRepository;
+        _pointsDispatcher = pointsDispatcher;
     }
 
     public async Task<List<SanadEvaluationDto>> GetEvaluationsByTrackIdAsync(Guid trackId)
@@ -64,6 +68,7 @@ public class SanadEvaluationService : ISanadEvaluationService
         };
 
         var saved = await _evaluationRepository.AddAsync(evaluation);
+        await _pointsDispatcher.OnSanadEvaluationSavedAsync(saved, track.StudentId, instituteId, examinerTeacherId);
         return (true, "تم تسجيل نتيجة الاختبار بنجاح", saved);
     }
 
@@ -73,7 +78,10 @@ public class SanadEvaluationService : ISanadEvaluationService
         if (eval == null)
             return (false, "سجل الاختبار غير موجود");
 
+        var track = await _trackRepository.GetByIdAsync(eval.TrackId);
         var deleted = await _evaluationRepository.DeleteAsync(evaluationId);
+        if (deleted && track != null)
+            await _pointsDispatcher.OnSanadEvaluationDeletedAsync(eval, track.StudentId, instituteId);
         return (deleted, deleted ? "تم حذف الاختبار بنجاح" : "فشل في حذف الاختبار");
     }
 }

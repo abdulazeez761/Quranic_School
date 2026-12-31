@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Hafiz.Application.DTO.Wird;
+using Hafiz.Application.Interfaces.Services.Points;
 using Hafiz.Common.Helper;
 using Hafiz.DTOs.Reports;
 using Hafiz.Models;
@@ -17,16 +18,19 @@ namespace Hafiz.Services
         private readonly IWirdRepository _wirdRepository;
         private readonly IStudentRepository _studentRepository;
         private readonly IStudentAttendanceService _studentAttendanceService;
+        private readonly IPointsActivityDispatcher _pointsDispatcher;
 
         public WirdService(
             IWirdRepository wirdRepository,
             IStudentRepository studentRepository,
-            IStudentAttendanceService studentAttendanceService
+            IStudentAttendanceService studentAttendanceService,
+            IPointsActivityDispatcher pointsDispatcher
         )
         {
             _wirdRepository = wirdRepository;
             _studentRepository = studentRepository;
             _studentAttendanceService = studentAttendanceService;
+            _pointsDispatcher = pointsDispatcher;
         }
 
         public async Task<(bool IsSuccess, string Message)> AddWirdAsync(AssignWirdsBatchDto dto)
@@ -57,6 +61,8 @@ namespace Hafiz.Services
             // 2. تجهيز الأوراد وحساب إجمالي الـ Delta لصفحات الحفظ والمراجعة
             foreach (var wird in dto.Wirds)
             {
+                if (wird.Id == Guid.Empty)
+                    wird.Id = Guid.NewGuid();
                 wird.StudentId = dto.StudentId;
                 wird.ClassId = dto.ClassId;
                 wird.AssignedDate = assignedDate;
@@ -86,6 +92,15 @@ namespace Hafiz.Services
                 totalMemDelta,
                 totalRevDelta
             );
+
+            // 3b. احتساب نقاط الأوراد المحفوظة تلقائياً عبر محرك النقاط
+            if (result.IsSuccess)
+            {
+                foreach (var wird in dto.Wirds)
+                {
+                    await _pointsDispatcher.OnWirdSavedAsync(wird, student.StudentInfo?.InstituteId);
+                }
+            }
 
             // 4. تسجيل حضور الطالب تلقائياً إذا تضمنت الدفعة ورداً لليوم (ليس ورداً قادماً فقط)
             if (
@@ -153,6 +168,17 @@ namespace Hafiz.Services
                 instituteId
             );
 
+            if (isUpdated)
+            {
+                if (wird.StudentId == Guid.Empty)
+                    wird.StudentId = existing.StudentId;
+                wird.IsCompleted = wird.Status != AssignmentStatus.notSet;
+                await _pointsDispatcher.OnWirdSavedAsync(
+                    wird,
+                    instituteId ?? existing.Student?.StudentInfo?.InstituteId
+                );
+            }
+
             return (
                 isUpdated,
                 isUpdated
@@ -168,12 +194,22 @@ namespace Hafiz.Services
                 return false;
 
             var (memDelta, revDelta) = ProgressContribution(wird);
-            return await _wirdRepository.DeleteWirdWithProgressDeltaAsync(
+            var deleted = await _wirdRepository.DeleteWirdWithProgressDeltaAsync(
                 id,
                 -memDelta,
                 -revDelta,
                 instituteId
             );
+
+            if (deleted)
+            {
+                await _pointsDispatcher.OnWirdDeletedAsync(
+                    wird,
+                    instituteId ?? wird.Student?.StudentInfo?.InstituteId
+                );
+            }
+
+            return deleted;
         }
 
         public async Task<WirdAssignment?> GetWirdAssignmentByIdAsync(
@@ -225,13 +261,26 @@ namespace Hafiz.Services
             };
             var (newMem, newRev) = ProgressContribution(updatedWird);
 
-            return await _wirdRepository.UpdateStatusWithProgressDeltaAsync(
+            var updated = await _wirdRepository.UpdateStatusWithProgressDeltaAsync(
                 Id,
                 status,
                 newMem - oldMem,
                 newRev - oldRev,
                 instituteId
             );
+
+            if (updated)
+            {
+                wird.Status = status;
+                wird.IsCompleted = status != AssignmentStatus.notSet;
+                wird.IsUpcoming = status == AssignmentStatus.notSet;
+                await _pointsDispatcher.OnWirdSavedAsync(
+                    wird,
+                    instituteId ?? wird.Student?.StudentInfo?.InstituteId
+                );
+            }
+
+            return updated;
         }
 
         public async Task<bool> UpdateWirdNote(Guid Id, string Note, Guid? instituteId = null)

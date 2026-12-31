@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Hafiz.Application.DTO.Certificate;
 using Hafiz.Application.DTO.Sanad;
 using Hafiz.Application.Interfaces.Services;
+using Hafiz.Application.Interfaces.Services.Points;
 using Hafiz.Domain.Entities;
 using Hafiz.Domain.Enums;
 using Hafiz.Repositories.Interfaces;
@@ -21,6 +22,7 @@ public class StudentSanadService : IStudentSanadService
     private readonly IStudentRepository _studentRepository;
     private readonly IQuranRiwayaRepository _riwayaRepository;
     private readonly ICertificateIssuanceService _certificateIssuanceService;
+    private readonly IPointsActivityDispatcher _pointsDispatcher;
 
     public StudentSanadService(
         IStudentSanadRepository sanadRepository,
@@ -30,7 +32,8 @@ public class StudentSanadService : IStudentSanadService
         ISanadSessionRepository sessionRepository,
         IStudentRepository studentRepository,
         IQuranRiwayaRepository riwayaRepository,
-        ICertificateIssuanceService certificateIssuanceService)
+        ICertificateIssuanceService certificateIssuanceService,
+        IPointsActivityDispatcher pointsDispatcher)
     {
         _sanadRepository = sanadRepository;
         _trackRepository = trackRepository;
@@ -40,6 +43,7 @@ public class StudentSanadService : IStudentSanadService
         _studentRepository = studentRepository;
         _riwayaRepository = riwayaRepository;
         _certificateIssuanceService = certificateIssuanceService;
+        _pointsDispatcher = pointsDispatcher;
     }
 
     public async Task<StudentSanadDto?> GetByIdAsync(Guid id)
@@ -171,6 +175,7 @@ public class StudentSanadService : IStudentSanadService
         };
 
         await _sanadRepository.AddAsync(studentSanad);
+        await _pointsDispatcher.OnSanadGrantedAsync(studentSanad, grantorUserId);
 
         // Mark track as completed
         await _trackRepository.UpdateStatusAsync(track.Id, SanadTrackStatus.Completed);
@@ -261,6 +266,8 @@ public class StudentSanadService : IStudentSanadService
         var revoked = await _sanadRepository.RevokeAsync(sanadId, revokedByUserId, reason?.Trim() ?? "تم الإلغاء");
         if (!revoked)
             return (false, "فشل في إلغاء السند");
+
+        await _pointsDispatcher.OnSanadRevokedAsync(sanad, revokedByUserId);
 
         // If certificate was issued, revoke it too
         if (sanad.CertificateId.HasValue)

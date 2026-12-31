@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Hafiz.Application.DTO.Sanad;
 using Hafiz.Application.DTO.StudentWird;
 using Hafiz.Application.Interfaces.Services;
+using Hafiz.Application.Interfaces.Services.Points;
 using Hafiz.Application.Mappers;
 using Hafiz.Common.Helper;
 using Hafiz.Domain.Common;
@@ -24,6 +25,7 @@ public class SanadSessionService : ISanadSessionService
     private readonly IStudentRoutinePlanService _planService;
     private readonly ISanadEvaluationRepository _evaluationRepository;
     private readonly IStudentAttendanceService _studentAttendanceService;
+    private readonly IPointsActivityDispatcher _pointsDispatcher;
 
     public SanadSessionService(
         ISanadSessionRepository sessionRepository,
@@ -31,7 +33,8 @@ public class SanadSessionService : ISanadSessionService
         IStudentRepository studentRepository,
         IStudentRoutinePlanService planService,
         ISanadEvaluationRepository evaluationRepository,
-        IStudentAttendanceService studentAttendanceService)
+        IStudentAttendanceService studentAttendanceService,
+        IPointsActivityDispatcher pointsDispatcher)
     {
         _sessionRepository = sessionRepository;
         _trackRepository = trackRepository;
@@ -39,6 +42,7 @@ public class SanadSessionService : ISanadSessionService
         _planService = planService;
         _evaluationRepository = evaluationRepository;
         _studentAttendanceService = studentAttendanceService;
+        _pointsDispatcher = pointsDispatcher;
     }
 
     public async Task<StudentSanadContextDto> GetStudentSanadContextAsync(Guid studentId, Guid classId)
@@ -258,6 +262,7 @@ public class SanadSessionService : ISanadSessionService
 
         // Recalculate track progress
         await _trackRepository.RecalculateTrackProgressAsync(track.Id);
+        await _pointsDispatcher.OnSanadSessionSavedAsync(sessionToSave, instituteId, teacherId);
 
         var message = "تم حفظ جلسة العرض بنجاح";
         if (isNewSession && !sessionToSave.IsUpcoming)
@@ -310,6 +315,9 @@ public class SanadSessionService : ISanadSessionService
 
         await _sessionRepository.UpdateAsync(session);
         await _trackRepository.RecalculateTrackProgressAsync(session.TrackId);
+        var track = await _trackRepository.GetByIdAsync(session.TrackId);
+        if (track != null)
+            await _pointsDispatcher.OnSanadSessionSavedAsync(session, track.InstituteId);
         return (true, "تم تحديث حالة الجلسة بنجاح");
     }
 
@@ -336,6 +344,7 @@ public class SanadSessionService : ISanadSessionService
             return (false, "فشل في حذف الجلسة");
 
         await _trackRepository.RecalculateTrackProgressAsync(trackId);
+        await _pointsDispatcher.OnSanadSessionDeletedAsync(session, instituteId, teacherId);
         return (true, "تم حذف الجلسة وإعادة حساب التقدم بنجاح");
     }
 

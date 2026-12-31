@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Hafiz.Application.Interfaces.Services.Points;
 using Hafiz.Domain.Entities;
 using Hafiz.Domain.Enums;
 using Hafiz.DTOs.Matn;
@@ -16,17 +17,20 @@ public class StudentMatnProgressService : IStudentMatnProgressService
     private readonly IMatnRepository _matnRepository;
     private readonly IStudentRepository _studentRepository;
     private readonly ITeacherRepository _teacherRepository;
+    private readonly IPointsActivityDispatcher _pointsDispatcher;
 
     public StudentMatnProgressService(
         IStudentMatnProgressRepository progressRepository,
         IMatnRepository matnRepository,
         IStudentRepository studentRepository,
-        ITeacherRepository teacherRepository)
+        ITeacherRepository teacherRepository,
+        IPointsActivityDispatcher pointsDispatcher)
     {
         _progressRepository = progressRepository;
         _matnRepository = matnRepository;
         _studentRepository = studentRepository;
         _teacherRepository = teacherRepository;
+        _pointsDispatcher = pointsDispatcher;
     }
 
     public async Task<StudentMatnProgressDto?> GetByIdAsync(Guid id)
@@ -96,6 +100,12 @@ public class StudentMatnProgressService : IStudentMatnProgressService
             existing.LastUpdatedAt = DateTime.UtcNow;
 
             await _progressRepository.UpdateAsync(existing);
+            existing.Matn ??= matn;
+            await _pointsDispatcher.OnMatnProgressUpdatedAsync(
+                existing,
+                student.StudentInfo?.InstituteId,
+                teacherId != Guid.Empty ? teacherId : null
+            );
             return (true, "تم تحديث سجل إنجاز المتن بنجاح.", existing.Id);
         }
 
@@ -116,6 +126,12 @@ public class StudentMatnProgressService : IStudentMatnProgressService
         ApplyStatusTimestamps(progress);
 
         var created = await _progressRepository.AddAsync(progress);
+        created.Matn ??= matn;
+        await _pointsDispatcher.OnMatnProgressUpdatedAsync(
+            created,
+            student.StudentInfo?.InstituteId,
+            teacherId != Guid.Empty ? teacherId : null
+        );
         return (true, "تم إنشاء سجل إنجاز المتن بنجاح.", created.Id);
     }
 
@@ -134,6 +150,8 @@ public class StudentMatnProgressService : IStudentMatnProgressService
         progress.LastUpdatedAt = DateTime.UtcNow;
 
         var updated = await _progressRepository.UpdateAsync(progress);
+        if (updated)
+            await _pointsDispatcher.OnMatnProgressUpdatedAsync(progress, null, teacherId != Guid.Empty ? teacherId : null);
         return updated ? (true, "تم تسجيل اكتمال مدارسة المتن بنجاح.") : (false, "فشل حفظ التعديل.");
     }
 
@@ -152,6 +170,8 @@ public class StudentMatnProgressService : IStudentMatnProgressService
         progress.LastUpdatedAt = DateTime.UtcNow;
 
         var updated = await _progressRepository.UpdateAsync(progress);
+        if (updated)
+            await _pointsDispatcher.OnMatnProgressUpdatedAsync(progress, null, teacherId != Guid.Empty ? teacherId : null);
         return updated ? (true, "تم تسجيل اكتمال حفظ المتن بنجاح.") : (false, "فشل حفظ التعديل.");
     }
 
@@ -183,6 +203,8 @@ public class StudentMatnProgressService : IStudentMatnProgressService
         progress.LastUpdatedAt = DateTime.UtcNow;
 
         var updated = await _progressRepository.UpdateAsync(progress);
+        if (updated)
+            await _pointsDispatcher.OnMatnProgressUpdatedAsync(progress, null, teacherId != Guid.Empty ? teacherId : null);
         return updated ? (true, "تم إتمام دراسة وحفظ المتن بنجاح.") : (false, "فشل حفظ التعديل.");
     }
 
@@ -214,6 +236,8 @@ public class StudentMatnProgressService : IStudentMatnProgressService
         progress.LastUpdatedAt = DateTime.UtcNow;
 
         var updated = await _progressRepository.UpdateAsync(progress);
+        if (updated)
+            await _pointsDispatcher.OnMatnProgressUpdatedAsync(progress, null, teacherId != Guid.Empty ? teacherId : null);
         return updated ? (true, "تم تسجيل نتيجة الاختبار بنجاح.") : (false, "فشل حفظ نتيجة الاختبار.");
     }
 
@@ -243,6 +267,8 @@ public class StudentMatnProgressService : IStudentMatnProgressService
         progress.LastUpdatedAt = DateTime.UtcNow;
 
         var updated = await _progressRepository.UpdateAsync(progress);
+        if (updated)
+            await _pointsDispatcher.OnMatnProgressUpdatedAsync(progress, null, teacherId != Guid.Empty ? teacherId : null);
         return updated ? (true, "تم تحديث السجل بنجاح.") : (false, "فشل حفظ التعديلات.");
     }
 

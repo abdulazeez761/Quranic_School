@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Hafiz.Application.Interfaces.Services.Points;
 using Hafiz.Domain.Entities;
 using Hafiz.Domain.Enums;
 using Hafiz.DTOs.Matn;
@@ -19,6 +20,7 @@ public class MatnAssignmentService : IMatnAssignmentService
     private readonly IMatnRepository _matnRepository;
     private readonly IStudentMatnProgressRepository _progressRepository;
     private readonly IStudentAttendanceService _studentAttendanceService;
+    private readonly IPointsActivityDispatcher _pointsDispatcher;
 
     public MatnAssignmentService(
         IMatnAssignmentRepository assignmentRepository,
@@ -26,7 +28,8 @@ public class MatnAssignmentService : IMatnAssignmentService
         IStudentRepository studentRepository,
         IMatnRepository matnRepository,
         IStudentMatnProgressRepository progressRepository,
-        IStudentAttendanceService studentAttendanceService)
+        IStudentAttendanceService studentAttendanceService,
+        IPointsActivityDispatcher pointsDispatcher)
     {
         _assignmentRepository = assignmentRepository;
         _classRepository = classRepository;
@@ -34,6 +37,7 @@ public class MatnAssignmentService : IMatnAssignmentService
         _matnRepository = matnRepository;
         _progressRepository = progressRepository;
         _studentAttendanceService = studentAttendanceService;
+        _pointsDispatcher = pointsDispatcher;
     }
 
     public async Task<MatnAssignmentDto?> GetByIdAsync(Guid id)
@@ -139,6 +143,8 @@ public class MatnAssignmentService : IMatnAssignmentService
 
         var created = await _assignmentRepository.AddAsync(assignment);
 
+        await _pointsDispatcher.OnMatnAssignmentSavedAsync(created, cls.InstituteId, teacherId);
+
         if (assignment.MatnId.HasValue)
         {
             await ReevaluateProgressAfterAssignmentChangeAsync(assignment.StudentId, assignment.MatnId.Value);
@@ -221,6 +227,7 @@ public class MatnAssignmentService : IMatnAssignmentService
         var updated = await _assignmentRepository.UpdateAsync(assignment);
         if (updated)
         {
+            await _pointsDispatcher.OnMatnAssignmentSavedAsync(assignment, cls?.InstituteId, teacherId);
             if (assignment.MatnId.HasValue)
             {
                 await ReevaluateProgressAfterAssignmentChangeAsync(assignment.StudentId, assignment.MatnId.Value);
@@ -325,6 +332,10 @@ public class MatnAssignmentService : IMatnAssignmentService
         }
 
         var updated = await _assignmentRepository.UpdateAsync(assignment);
+        if (updated)
+        {
+            await _pointsDispatcher.OnMatnAssignmentSavedAsync(assignment, null, teacherId);
+        }
         return updated ? (true, "تم تحديث التقييم بنجاح.") : (false, "فشل التحديث.");
     }
 
@@ -337,6 +348,10 @@ public class MatnAssignmentService : IMatnAssignmentService
         var studentId = assignment.StudentId;
         var matnId = assignment.MatnId;
         var deleted = await _assignmentRepository.DeleteAsync(id);
+        if (deleted)
+        {
+            await _pointsDispatcher.OnMatnAssignmentDeletedAsync(assignment, null, teacherId);
+        }
         if (deleted && matnId.HasValue)
         {
             await ReevaluateProgressAfterAssignmentChangeAsync(studentId, matnId.Value);
