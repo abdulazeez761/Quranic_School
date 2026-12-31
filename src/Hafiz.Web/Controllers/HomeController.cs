@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Net;
 using System.Net.Mail;
 using System.Security.Claims;
-using System.Text.Json;
+using Hafiz.Application.Interfaces.Services;
 using Hafiz.Data;
 using Hafiz.Models;
 using Microsoft.AspNetCore.Diagnostics;
@@ -17,24 +17,26 @@ namespace Hafiz.Controllers;
 public class HomeController : Controller
 {
     private const string SupportEmail = "abdulazizhariri@gmail.com";
-    private static readonly SemaphoreSlim InquiryWriteLock = new(1, 1);
 
     private readonly ILogger<HomeController> _logger;
     private readonly ApplicationDbContext _dbContext;
     private readonly IWebHostEnvironment _environment;
     private readonly IConfiguration _configuration;
+    private readonly IContactMessageService _contactMessageService;
 
     public HomeController(
         ILogger<HomeController> logger,
         ApplicationDbContext dbContext,
         IWebHostEnvironment environment,
-        IConfiguration configuration
+        IConfiguration configuration,
+        IContactMessageService contactMessageService
     )
     {
         _logger = logger;
         _dbContext = dbContext;
         _environment = environment;
         _configuration = configuration;
+        _contactMessageService = contactMessageService;
     }
 
     [HttpGet]
@@ -130,7 +132,15 @@ public class HomeController : Controller
             model.Subject
         );
 
-        await PersistInquiryAsync(referenceId, model);
+        await _contactMessageService.CreateAsync(
+            referenceId,
+            model.Name,
+            model.Email,
+            model.Phone,
+            model.Subject,
+            model.Message,
+            CultureInfo.CurrentCulture.Name
+        );
         await TrySendEmailNotificationAsync(referenceId, model);
 
         if (isAjax)
@@ -285,44 +295,6 @@ public class HomeController : Controller
         }
 
         return errors;
-    }
-
-    private async Task PersistInquiryAsync(string referenceId, ContactFormViewModel model)
-    {
-        try
-        {
-            var dataDir = Path.Combine(_environment.ContentRootPath, "App_Data");
-            Directory.CreateDirectory(dataDir);
-            var filePath = Path.Combine(dataDir, "contact-inquiries.jsonl");
-
-            var record = new
-            {
-                ReferenceId = referenceId,
-                SubmittedAtUtc = DateTime.UtcNow,
-                model.Name,
-                model.Email,
-                model.Phone,
-                model.Subject,
-                model.Message,
-                Culture = CultureInfo.CurrentCulture.Name,
-            };
-
-            var line = JsonSerializer.Serialize(record) + Environment.NewLine;
-
-            await InquiryWriteLock.WaitAsync();
-            try
-            {
-                await System.IO.File.AppendAllTextAsync(filePath, line);
-            }
-            finally
-            {
-                InquiryWriteLock.Release();
-            }
-        }
-        catch (Exception ex)
-        {
-            _logger.LogWarning(ex, "Unable to persist contact inquiry {ReferenceId} to App_Data.", referenceId);
-        }
     }
 
     private async Task TrySendEmailNotificationAsync(string referenceId, ContactFormViewModel model)

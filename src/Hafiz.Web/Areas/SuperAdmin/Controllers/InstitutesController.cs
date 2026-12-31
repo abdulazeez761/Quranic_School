@@ -70,9 +70,30 @@ namespace Hafiz.Areas.SuperAdmin.Controllers
         }
 
         [HttpGet]
-        public IActionResult Create()
+        public IActionResult Create(
+            string? adminName = null,
+            string? adminEmail = null,
+            string? adminPhone = null
+        )
         {
-            return View(new CreateInstituteDto());
+            var dto = new CreateInstituteDto();
+            if (!string.IsNullOrWhiteSpace(adminName))
+            {
+                var parts = adminName.Trim().Split(' ', 2, StringSplitOptions.RemoveEmptyEntries);
+                dto.AdminFirstName = parts.Length > 0 ? parts[0] : string.Empty;
+                dto.AdminSecondName = parts.Length > 1 ? parts[1] : string.Empty;
+            }
+            if (!string.IsNullOrWhiteSpace(adminEmail))
+            {
+                dto.AdminEmail = adminEmail.Trim();
+            }
+            if (!string.IsNullOrWhiteSpace(adminPhone))
+            {
+                dto.AdminPhoneNumber = adminPhone.Trim();
+                dto.InstitutePhone = adminPhone.Trim();
+            }
+
+            return View(dto);
         }
 
         [HttpPost]
