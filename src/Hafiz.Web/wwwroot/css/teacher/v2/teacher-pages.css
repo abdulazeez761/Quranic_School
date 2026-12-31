@@ -1,0 +1,1460 @@
+/* ==========================================================================
+   Hafiz Teacher Portal — Editorial-Modern SaaS Page & Component Styles
+   Covers: Dashboard/Classes, Students, Student Details, Wirds/Matn/Sanad,
+   Matn Progress Matrix, Meetings & Live Room, Attendance, Modals & Drawers.
+   Scoped strictly to `body.hafiz-teacher` so other portals remain untouched.
+   ========================================================================== */
+
+/* ── 1. Shared Buttons, Badges, Cards, Inputs & Empty States ────────────── */
+body.hafiz-teacher .t-card {
+  background: var(--ht-surface);
+  border: 1px solid var(--ht-border);
+  border-radius: var(--ht-radius-lg);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .t-card:hover {
+  border-color: var(--ht-border-strong);
+  box-shadow: var(--ht-shadow-sm);
+}
+
+body.hafiz-teacher .t-btn {
+  border-radius: var(--ht-radius-md);
+  font-weight: 600;
+  box-shadow: none;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+
+body.hafiz-teacher .t-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+body.hafiz-teacher .t-btn-primary,
+body.hafiz-teacher .btn-primary {
+  background: var(--ht-brand) !important;
+  border-color: var(--ht-brand) !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--ht-shadow-xs) !important;
+}
+
+body.hafiz-teacher .t-btn-primary:hover,
+body.hafiz-teacher .btn-primary:hover {
+  background: var(--ht-brand-hover) !important;
+  border-color: var(--ht-brand-hover) !important;
+  color: #FFFFFF !important;
+}
+
+body.hafiz-teacher .t-btn-matn {
+  background: var(--ht-matn) !important;
+  border-color: var(--ht-matn) !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--ht-shadow-xs) !important;
+}
+
+body.hafiz-teacher .t-btn-matn:hover {
+  background: var(--ht-matn-hover) !important;
+  border-color: var(--ht-matn-hover) !important;
+  color: #FFFFFF !important;
+}
+
+body.hafiz-teacher .t-btn-sanad {
+  background: var(--ht-sanad) !important;
+  border-color: var(--ht-sanad) !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--ht-shadow-xs) !important;
+}
+
+body.hafiz-teacher .t-btn-sanad:hover {
+  background: var(--ht-sanad-hover) !important;
+  border-color: var(--ht-sanad-hover) !important;
+  color: #FFFFFF !important;
+}
+
+body.hafiz-teacher .t-btn-outline,
+body.hafiz-teacher .btn-outline {
+  background: var(--ht-surface) !important;
+  border: 1px solid var(--ht-border-strong) !important;
+  color: var(--ht-ink) !important;
+  box-shadow: none !important;
+}
+
+body.hafiz-teacher .t-btn-outline:hover,
+body.hafiz-teacher .btn-outline:hover {
+  background: var(--ht-surface-subtle) !important;
+  border-color: var(--ht-ink-muted) !important;
+  color: var(--ht-ink) !important;
+}
+
+body.hafiz-teacher .t-btn-danger {
+  background: var(--ht-danger-bg) !important;
+  border: 1px solid var(--ht-danger-border) !important;
+  color: var(--ht-danger) !important;
+  box-shadow: none !important;
+}
+
+body.hafiz-teacher .t-btn-danger:hover {
+  background: var(--ht-danger) !important;
+  border-color: var(--ht-danger) !important;
+  color: #FFFFFF !important;
+}
+
+body.hafiz-teacher .t-badge-quran {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border: 1px solid var(--ht-brand-border);
+}
+
+body.hafiz-teacher .t-badge-matn {
+  background: var(--ht-matn-soft);
+  color: var(--ht-matn);
+  border: 1px solid var(--ht-matn-border);
+}
+
+body.hafiz-teacher .t-badge-sanad {
+  background: var(--ht-brass-soft);
+  color: var(--ht-brass);
+  border: 1px solid var(--ht-brass-border);
+}
+
+body.hafiz-teacher .t-empty-state,
+body.hafiz-teacher .meetings-empty-state {
+  background: var(--ht-surface);
+  border: 1px dashed var(--ht-border-strong);
+  border-radius: var(--ht-radius-lg);
+}
+
+body.hafiz-teacher .t-empty-icon {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border: 1px solid var(--ht-brand-border);
+}
+
+body.hafiz-teacher .t-toast-success {
+  background: var(--ht-success-bg);
+  color: var(--ht-success);
+  border: 1px solid var(--ht-success-border);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .t-toast-error {
+  background: var(--ht-danger-bg);
+  color: var(--ht-danger);
+  border: 1px solid var(--ht-danger-border);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+/* Pagination */
+body.hafiz-teacher .pagination-wrapper,
+body.hafiz-teacher .table-footer {
+  background: var(--ht-surface) !important;
+  border-top: 1px solid var(--ht-border) !important;
+}
+
+body.hafiz-teacher .pagination-nav-btn,
+body.hafiz-teacher .pagination-num-btn {
+  background: var(--ht-surface) !important;
+  border: 1px solid var(--ht-border-strong) !important;
+  color: var(--ht-ink) !important;
+  box-shadow: none !important;
+}
+
+body.hafiz-teacher .pagination-num-btn.active {
+  background: var(--ht-brand) !important;
+  border-color: var(--ht-brand) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+body.hafiz-teacher .pagination-nav-btn:hover:not(:disabled):not(.disabled),
+body.hafiz-teacher .pagination-num-btn:hover:not(.active) {
+  background: var(--ht-surface-subtle) !important;
+  border-color: var(--ht-border-strong) !important;
+  color: var(--ht-ink) !important;
+}
+
+/* ── 2. Teacher Dashboard & My Classes (Home/Index) ─────────────────────── */
+body.hafiz-teacher .teacher-hero-banner {
+  background: var(--ht-surface);
+  border: 1px solid var(--ht-border);
+  border-radius: var(--ht-radius-xl);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .teacher-hero-banner::before {
+  background: radial-gradient(circle, rgba(27, 94, 66, 0.06) 0%, transparent 68%);
+}
+
+body.hafiz-teacher .hero-badge {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border: 1px solid var(--ht-brand-border);
+}
+
+body.hafiz-teacher .hero-title {
+  color: var(--ht-ink);
+  font-weight: 700;
+}
+
+body.hafiz-teacher .hero-subtitle {
+  color: var(--ht-ink-secondary);
+}
+
+body.hafiz-teacher .hero-metric-item {
+  background: var(--ht-bg);
+  border: 1px solid var(--ht-border);
+  border-radius: var(--ht-radius-lg);
+  box-shadow: none;
+}
+
+body.hafiz-teacher .hero-metric-item.today-highlight {
+  background: var(--ht-brass-soft);
+  border-color: var(--ht-brass-border);
+  box-shadow: none;
+}
+
+body.hafiz-teacher .metric-icon.green {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border: 1px solid var(--ht-brand-border);
+}
+
+body.hafiz-teacher .metric-icon.blue {
+  background: var(--ht-matn-soft);
+  color: var(--ht-matn);
+  border: 1px solid var(--ht-matn-border);
+}
+
+body.hafiz-teacher .metric-icon.amber,
+body.hafiz-teacher .metric-icon.gold {
+  background: var(--ht-brass-soft);
+  color: var(--ht-brass);
+  border: 1px solid var(--ht-brass-border);
+}
+
+body.hafiz-teacher .metric-icon.purple {
+  background: var(--ht-sanad-soft);
+  color: var(--ht-sanad);
+  border: 1px solid var(--ht-sanad-border);
+}
+
+body.hafiz-teacher .class-filter-btn {
+  background: var(--ht-surface);
+  border: 1px solid var(--ht-border);
+  color: var(--ht-ink-secondary);
+  box-shadow: none;
+}
+
+body.hafiz-teacher .class-filter-btn:hover {
+  background: var(--ht-surface-subtle);
+  border-color: var(--ht-border-strong);
+  color: var(--ht-ink);
+}
+
+body.hafiz-teacher .class-filter-btn.active {
+  background: var(--ht-brand);
+  border-color: var(--ht-brand);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+body.hafiz-teacher .class-filter-btn.btn-today-filter {
+  background: var(--ht-brass-soft);
+  color: var(--ht-brass);
+  border-color: var(--ht-brass-border);
+}
+
+body.hafiz-teacher .class-filter-btn.btn-today-filter.active {
+  background: var(--ht-brass);
+  border-color: var(--ht-brass);
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .class-filter-btn.btn-quran-filter {
+  color: var(--ht-brand);
+}
+
+body.hafiz-teacher .class-filter-btn.btn-quran-filter.active {
+  background: var(--ht-brand);
+  border-color: var(--ht-brand);
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .class-filter-btn.btn-matn-filter {
+  color: var(--ht-matn);
+}
+
+body.hafiz-teacher .class-filter-btn.btn-matn-filter.active {
+  background: var(--ht-matn);
+  border-color: var(--ht-matn);
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .class-filter-btn.btn-sanad-filter {
+  color: var(--ht-sanad);
+}
+
+body.hafiz-teacher .class-filter-btn.btn-sanad-filter.active {
+  background: var(--ht-sanad);
+  border-color: var(--ht-sanad);
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .class-card {
+  background: var(--ht-surface);
+  border: 1px solid var(--ht-border);
+  border-radius: var(--ht-radius-lg);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .class-card::before {
+  height: 3px;
+}
+
+body.hafiz-teacher .class-card.is-quran-card::before {
+  background: var(--ht-brand);
+}
+
+body.hafiz-teacher .class-card.is-matn-card::before {
+  background: var(--ht-matn);
+}
+
+body.hafiz-teacher .class-card.is-sanad-card::before {
+  background: var(--ht-brass);
+}
+
+body.hafiz-teacher .class-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ht-shadow-sm);
+}
+
+body.hafiz-teacher .class-card.is-quran-card:hover,
+body.hafiz-teacher .class-card.is-today-class {
+  border-color: var(--ht-brand-border);
+  box-shadow: var(--ht-shadow-sm);
+}
+
+body.hafiz-teacher .class-card.is-matn-card:hover {
+  border-color: var(--ht-matn-border);
+  box-shadow: var(--ht-shadow-sm);
+}
+
+body.hafiz-teacher .class-card.is-sanad-card:hover {
+  border-color: var(--ht-brass-border);
+  box-shadow: var(--ht-shadow-sm);
+}
+
+body.hafiz-teacher .class-card.active,
+body.hafiz-teacher .class-card.is-quran-card.active {
+  border-color: var(--ht-brand);
+  background: #FCFDFC;
+  box-shadow: var(--ht-shadow-sm);
+}
+
+body.hafiz-teacher .class-card.is-matn-card.active {
+  border-color: var(--ht-matn);
+  background: #FCFDFE;
+  box-shadow: var(--ht-shadow-sm);
+}
+
+body.hafiz-teacher .class-card.is-sanad-card.active {
+  border-color: var(--ht-brass);
+  background: #FEFCF8;
+  box-shadow: var(--ht-shadow-sm);
+}
+
+body.hafiz-teacher .workflow-type-chip.chip-quran {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border: 1px solid var(--ht-brand-border);
+}
+
+body.hafiz-teacher .workflow-type-chip.chip-matn {
+  background: var(--ht-matn-soft);
+  color: var(--ht-matn);
+  border: 1px solid var(--ht-matn-border);
+}
+
+body.hafiz-teacher .workflow-type-chip.chip-sanad {
+  background: var(--ht-brass-soft);
+  color: var(--ht-brass);
+  border: 1px solid var(--ht-brass-border);
+}
+
+body.hafiz-teacher .today-live-chip,
+body.hafiz-teacher .day-chip.is-current-day {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border: 1px solid var(--ht-brand-border);
+  box-shadow: none;
+}
+
+body.hafiz-teacher .pulse-dot,
+body.hafiz-teacher .pulse-dot-sm {
+  background: var(--ht-brand);
+}
+
+body.hafiz-teacher .status-badge {
+  background: var(--ht-brand);
+  box-shadow: none;
+}
+
+body.hafiz-teacher .class-card.is-sanad-card .status-badge {
+  background: var(--ht-brass);
+}
+
+body.hafiz-teacher .class-info-list {
+  background: var(--ht-bg);
+  border: 1px solid var(--ht-border-subtle);
+}
+
+body.hafiz-teacher .info-icon-box {
+  background: var(--ht-surface);
+  border-color: var(--ht-border);
+  color: var(--ht-ink-muted);
+}
+
+/* ── 3. Students Roster (Student/Index) ─────────────────────────────────── */
+body.hafiz-teacher .class-header,
+body.hafiz-teacher .students-toolbar,
+body.hafiz-teacher .students-table-wrap,
+body.hafiz-teacher .student-record-row {
+  background: var(--ht-surface);
+  border-color: var(--ht-border);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .class-header-icon-box.quran-icon {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border-color: var(--ht-brand-border);
+}
+
+body.hafiz-teacher .class-header-icon-box.matn-icon {
+  background: var(--ht-matn-soft);
+  color: var(--ht-matn);
+  border-color: var(--ht-matn-border);
+}
+
+body.hafiz-teacher .class-header-icon-box.sanad-icon {
+  background: var(--ht-brass-soft) !important;
+  color: var(--ht-brass) !important;
+  border: 1px solid var(--ht-brass-border) !important;
+}
+
+body.hafiz-teacher .search-input,
+body.hafiz-teacher .att-search-box input,
+body.hafiz-teacher .filter-search-box .filter-search-input,
+body.hafiz-teacher .filter-search-box input {
+  background: var(--ht-bg);
+  border: 1px solid var(--ht-border-strong);
+  color: var(--ht-ink);
+  box-shadow: none;
+}
+
+body.hafiz-teacher .search-input:focus,
+body.hafiz-teacher .att-search-box input:focus,
+body.hafiz-teacher .filter-search-box .filter-search-input:focus,
+body.hafiz-teacher .filter-search-box input:focus {
+  background: var(--ht-surface);
+  border-color: var(--ht-brand);
+  box-shadow: 0 0 0 3px var(--ht-brand-ring);
+}
+
+body.hafiz-teacher .filter-tab {
+  background: var(--ht-bg);
+  border-color: var(--ht-border);
+  color: var(--ht-ink-secondary);
+}
+
+body.hafiz-teacher .filter-tab:hover {
+  background: var(--ht-surface-subtle);
+  color: var(--ht-ink);
+}
+
+body.hafiz-teacher .filter-tab.active {
+  background: var(--ht-brand);
+  border-color: var(--ht-brand);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+body.hafiz-teacher .students-table th,
+body.hafiz-teacher .meetings-table th,
+body.hafiz-teacher .table-attendance th,
+body.hafiz-teacher .matn-table th,
+body.hafiz-teacher .matn-matrix-table th,
+body.hafiz-teacher .sanad-table th {
+  background: var(--ht-bg);
+  color: var(--ht-ink);
+  border-bottom: 1px solid var(--ht-border);
+  font-weight: 700;
+}
+
+body.hafiz-teacher .students-table td,
+body.hafiz-teacher .meetings-table td,
+body.hafiz-teacher .table-attendance td,
+body.hafiz-teacher .matn-table td,
+body.hafiz-teacher .matn-matrix-table td {
+  border-bottom-color: var(--ht-border-subtle);
+}
+
+body.hafiz-teacher .students-table tbody tr:hover td,
+body.hafiz-teacher .meetings-table tbody tr:hover td,
+body.hafiz-teacher .matn-table tbody tr:hover td,
+body.hafiz-teacher .matn-matrix-table tbody tr:hover td,
+body.hafiz-teacher .table-attendance tbody tr:hover td {
+  background: var(--ht-surface-row-hover);
+}
+
+body.hafiz-teacher .record-avatar.avatar-male,
+body.hafiz-teacher .row-avatar.avatar-male {
+  background: var(--ht-brand);
+}
+
+body.hafiz-teacher .record-avatar.avatar-female,
+body.hafiz-teacher .row-avatar.avatar-female {
+  background: #8B4C62;
+}
+
+body.hafiz-teacher .stripe-male {
+  background: var(--ht-brand);
+}
+
+body.hafiz-teacher .stripe-female {
+  background: #9D5B72;
+}
+
+body.hafiz-teacher .row-juz-fill {
+  background: var(--ht-brand);
+}
+
+body.hafiz-teacher .record-status-pill.status-recorded-today,
+body.hafiz-teacher .unrated-wird-pill.success {
+  background: var(--ht-success-bg);
+  color: var(--ht-success);
+  border-color: var(--ht-success-border);
+  box-shadow: none;
+}
+
+body.hafiz-teacher .record-status-pill.status-not-recorded,
+body.hafiz-teacher .unrated-wird-pill.muted {
+  background: var(--ht-surface-subtle);
+  color: var(--ht-ink-muted);
+  border-color: var(--ht-border);
+}
+
+body.hafiz-teacher .rec-btn-primary,
+body.hafiz-teacher .rec-btn-grant {
+  background: var(--ht-brand);
+  border-color: var(--ht-brand);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+body.hafiz-teacher .rec-btn-primary:hover,
+body.hafiz-teacher .rec-btn-grant:hover {
+  background: var(--ht-brand-hover);
+  border-color: var(--ht-brand-hover);
+}
+
+body.hafiz-teacher .rec-btn-sanad,
+body.hafiz-teacher .rec-btn-start {
+  background: var(--ht-brass);
+  border-color: var(--ht-brass);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+body.hafiz-teacher .rec-btn-sanad:hover,
+body.hafiz-teacher .rec-btn-start:hover {
+  background: var(--ht-brass-hover);
+  border-color: var(--ht-brass-hover);
+}
+
+body.hafiz-teacher .rec-btn-matn {
+  background: var(--ht-matn);
+  border-color: var(--ht-matn);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+body.hafiz-teacher .rec-btn-matn:hover {
+  background: var(--ht-matn-hover);
+  border-color: var(--ht-matn-hover);
+}
+
+body.hafiz-teacher .rec-btn-plan {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border-color: var(--ht-brand-border);
+}
+
+body.hafiz-teacher .rec-btn-plan:hover {
+  background: var(--ht-brand-soft-hover);
+  color: var(--ht-brand-hover);
+}
+
+body.hafiz-teacher .rec-btn-outline,
+body.hafiz-teacher .rec-btn-icon {
+  background: var(--ht-surface);
+  border-color: var(--ht-border-strong);
+  color: var(--ht-ink-secondary);
+}
+
+body.hafiz-teacher .rec-btn-outline:hover,
+body.hafiz-teacher .rec-btn-icon:hover {
+  background: var(--ht-surface-subtle);
+  border-color: var(--ht-ink-muted);
+  color: var(--ht-ink);
+}
+
+/* Sanad progress inside Students table & mobile cards */
+body.hafiz-teacher .sanad-card-track-box {
+  background: var(--ht-bg);
+  border-color: var(--ht-border);
+}
+
+body.hafiz-teacher .sanad-card-riwaya-title,
+body.hafiz-teacher .sanad-table-riwaya {
+  color: var(--ht-ink);
+}
+
+body.hafiz-teacher .sanad-card-riwaya-title i,
+body.hafiz-teacher .sanad-table-riwaya i,
+body.hafiz-teacher .sanad-card-pages-text i {
+  color: var(--ht-brass);
+}
+
+body.hafiz-teacher .sanad-card-percent-badge,
+body.hafiz-teacher .sanad-table-percent {
+  background: var(--ht-brass-soft);
+  color: var(--ht-brass);
+  border: 1px solid var(--ht-brass-border);
+}
+
+body.hafiz-teacher .sanad-card-bar-wrap,
+body.hafiz-teacher .sanad-table-progress-bar {
+  background: var(--ht-border);
+}
+
+body.hafiz-teacher .sanad-card-bar-fill,
+body.hafiz-teacher .sanad-table-progress-fill {
+  background: var(--ht-brand);
+}
+
+body.hafiz-teacher .sanad-status-tag.active,
+body.hafiz-teacher .sanad-status-tag-mini.active {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border-color: var(--ht-brand-border);
+}
+
+body.hafiz-teacher .sanad-status-tag.ready,
+body.hafiz-teacher .sanad-status-tag-mini.ready {
+  background: var(--ht-brass-soft);
+  color: var(--ht-brass);
+  border-color: var(--ht-brass-border);
+}
+
+/* ── 4. Student Details (Student/Details) ───────────────────────────────── */
+body.hafiz-teacher .details-header {
+  background: var(--ht-brand-ink);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--ht-radius-xl);
+  box-shadow: var(--ht-shadow-sm);
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .details-header h1,
+body.hafiz-teacher .details-header .student-basic-info h1 {
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .details-header .student-avatar {
+  background: var(--ht-brand);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+}
+
+body.hafiz-teacher .details-header .meta-chip {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+body.hafiz-teacher .details-header .student-progress-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+body.hafiz-teacher .details-header .progress-card-fill {
+  background: var(--ht-brass-bright);
+}
+
+body.hafiz-teacher .progress-stat-card,
+body.hafiz-teacher .info-card,
+body.hafiz-teacher .wirds-section,
+body.hafiz-teacher .matn-matrix-card,
+body.hafiz-teacher .sanad-history-card {
+  background: var(--ht-surface);
+  border: 1px solid var(--ht-border);
+  border-radius: var(--ht-radius-lg);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .details-nav-tabs {
+  background: var(--ht-surface);
+  border: 1px solid var(--ht-border);
+  border-radius: var(--ht-radius-lg);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .details-nav-tab-btn.active {
+  background: var(--ht-brand);
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .sanad-active-track-banner {
+  background: var(--ht-brand-ink);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+body.hafiz-teacher .track-progress-bar-fill {
+  background: var(--ht-brass-bright);
+}
+
+body.hafiz-teacher .wird-item,
+body.hafiz-teacher .note-form-container,
+body.hafiz-teacher .note-item {
+  background: var(--ht-bg);
+  border-color: var(--ht-border);
+}
+
+body.hafiz-teacher .matn-title-icon,
+body.hafiz-teacher .sanad-title-icon {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border: 1px solid var(--ht-brand-border);
+}
+
+body.hafiz-teacher .matn-count-badge {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border-color: var(--ht-brand-border);
+}
+
+/* ── 5. Wirds & Recitation Follow-up (Wird/Index) ───────────────────────── */
+body.hafiz-teacher .wird-hero-banner,
+body.hafiz-teacher .filter-toolbar-container,
+body.hafiz-teacher .wird-card,
+body.hafiz-teacher .sanad-saas-card,
+body.hafiz-teacher .sanad-session-card {
+  background: var(--ht-surface);
+  border: 1px solid var(--ht-border);
+  border-radius: var(--ht-radius-lg);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .wird-hero-icon.quran-theme {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border-color: var(--ht-brand-border);
+}
+
+body.hafiz-teacher .wird-hero-icon.matn-theme {
+  background: var(--ht-matn-soft);
+  color: var(--ht-matn);
+  border-color: var(--ht-matn-border);
+}
+
+body.hafiz-teacher .wird-hero-icon.sanad-theme {
+  background: var(--ht-brass-soft) !important;
+  color: var(--ht-brass) !important;
+  border: 1px solid var(--ht-brass-border) !important;
+}
+
+body.hafiz-teacher .wird-stat-chip {
+  background: var(--ht-surface-subtle);
+  border-color: var(--ht-border);
+  color: var(--ht-ink-secondary);
+}
+
+body.hafiz-teacher .wird-stat-chip.total {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border-color: var(--ht-brand-border);
+}
+
+body.hafiz-teacher .wird-stat-chip.today,
+body.hafiz-teacher .wird-stat-chip.today.has-data {
+  background: var(--ht-success-bg);
+  color: var(--ht-success);
+  border-color: var(--ht-success-border);
+}
+
+body.hafiz-teacher .wird-stat-chip.unrated,
+body.hafiz-teacher .wird-stat-chip.unrated.has-unrated {
+  background: var(--ht-warning-bg);
+  color: var(--ht-warning);
+  border-color: var(--ht-warning-border);
+}
+
+body.hafiz-teacher .wird-stat-chip.upcoming {
+  background: var(--ht-brass-soft);
+  color: var(--ht-brass);
+  border-color: var(--ht-brass-border);
+}
+
+body.hafiz-teacher .wird-tabs-segmented,
+body.hafiz-teacher .filter-date-presets {
+  background: var(--ht-surface-subtle);
+  border: 1px solid var(--ht-border);
+}
+
+body.hafiz-teacher .wird-tab-pill,
+body.hafiz-teacher .date-preset-chip {
+  color: var(--ht-ink-secondary);
+}
+
+body.hafiz-teacher .wird-tab-pill.active,
+body.hafiz-teacher .date-preset-chip.active {
+  background: var(--ht-surface);
+  color: var(--ht-brand);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .wird-tab-pill.active .wird-tab-count {
+  background: var(--ht-brand);
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .filter-advanced-panel {
+  background: var(--ht-bg);
+  border-top: 1px solid var(--ht-border);
+}
+
+body.hafiz-teacher .filter-modern-select,
+body.hafiz-teacher .filter-modern-date {
+  border-color: var(--ht-border-strong);
+  color: var(--ht-ink);
+}
+
+body.hafiz-teacher .wird-card-top-stripe,
+body.hafiz-teacher .sanad-card-top-stripe {
+  height: 3px;
+  background: var(--ht-brand);
+}
+
+body.hafiz-teacher .sanad-saas-card .saas-avatar {
+  background: var(--ht-brass-soft);
+  color: var(--ht-brass);
+  border-color: var(--ht-brass-border);
+}
+
+body.hafiz-teacher .sanad-saas-card .saas-type-pill {
+  background: var(--ht-brass-soft);
+  color: var(--ht-brass);
+  border-color: var(--ht-brass-border);
+}
+
+/* ── 6. Sanad & Ijazah Portal (Sanad/Index) ─────────────────────────────── */
+body.hafiz-teacher .teacher-container {
+  padding: 0;
+  max-width: 100%;
+}
+
+body.hafiz-teacher .sanad-header-card {
+  background: var(--ht-brand-ink);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--ht-radius-xl);
+  box-shadow: var(--ht-shadow-sm);
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .sanad-title-box h2 {
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .sanad-title-box h2 i {
+  color: var(--ht-brass-bright);
+}
+
+body.hafiz-teacher .sanad-title-box p {
+  color: rgba(244, 247, 245, 0.78);
+}
+
+body.hafiz-teacher .sanad-class-select-box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+body.hafiz-teacher .sanad-class-select-box select {
+  background: var(--ht-surface);
+  color: var(--ht-ink);
+}
+
+body.hafiz-teacher .sanad-kpi-card,
+body.hafiz-teacher .sanad-students-table {
+  background: var(--ht-surface);
+  border: 1px solid var(--ht-border);
+  border-radius: var(--ht-radius-lg);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .sanad-kpi-icon.kpi-blue {
+  background: var(--ht-matn-soft);
+  color: var(--ht-matn);
+}
+
+body.hafiz-teacher .sanad-kpi-icon.kpi-green {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+}
+
+body.hafiz-teacher .sanad-kpi-icon.kpi-amber {
+  background: var(--ht-brass-soft);
+  color: var(--ht-brass);
+}
+
+body.hafiz-teacher .sanad-kpi-icon.kpi-purple {
+  background: var(--ht-success-bg);
+  color: var(--ht-success);
+}
+
+body.hafiz-teacher .sanad-student-row {
+  border-bottom-color: var(--ht-border-subtle);
+}
+
+body.hafiz-teacher .sanad-student-row.table-header {
+  background: var(--ht-bg);
+  color: var(--ht-ink-secondary);
+  border-bottom-color: var(--ht-border);
+}
+
+body.hafiz-teacher .sanad-student-row:hover:not(.table-header) {
+  background: var(--ht-surface-row-hover);
+}
+
+body.hafiz-teacher .student-avatar {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border: 1px solid var(--ht-brand-border);
+}
+
+body.hafiz-teacher .progress-bar-container {
+  background: var(--ht-surface-subtle);
+}
+
+body.hafiz-teacher .progress-bar-fill {
+  background: var(--ht-brand);
+}
+
+body.hafiz-teacher .btn-recite {
+  background: var(--ht-brand);
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .btn-recite:hover {
+  background: var(--ht-brand-hover);
+}
+
+body.hafiz-teacher .btn-start-track {
+  background: var(--ht-brand);
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .btn-start-track:hover {
+  background: var(--ht-brand-hover);
+}
+
+body.hafiz-teacher .btn-grant {
+  background: var(--ht-brass);
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .btn-grant:hover {
+  background: var(--ht-brass-hover);
+}
+
+body.hafiz-teacher .btn-icon-only {
+  border-color: var(--ht-border-strong);
+  color: var(--ht-ink-secondary);
+  background: var(--ht-surface);
+}
+
+body.hafiz-teacher .btn-icon-only:hover {
+  background: var(--ht-surface-subtle);
+  color: var(--ht-ink);
+}
+
+/* ── 7. Matn Scientific Programs (Matn/Index & ClassProgress) ───────────── */
+body.hafiz-teacher .matn-hub-header,
+body.hafiz-teacher .matn-nav-pills,
+body.hafiz-teacher .matn-form-card,
+body.hafiz-teacher .matn-table-card,
+body.hafiz-teacher .matn-kpi-card,
+body.hafiz-teacher .matn-filter-bar,
+body.hafiz-teacher .matn-ref-card {
+  background: var(--ht-surface);
+  border: 1px solid var(--ht-border);
+  border-radius: var(--ht-radius-lg);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .matn-program-tag {
+  background: var(--ht-matn-soft);
+  color: var(--ht-matn);
+  border-color: var(--ht-matn-border);
+}
+
+body.hafiz-teacher .matn-control-select,
+body.hafiz-teacher .matn-control-date,
+body.hafiz-teacher .matn-control-btn {
+  border: 1px solid var(--ht-border-strong);
+  color: var(--ht-ink);
+  background: var(--ht-surface);
+}
+
+body.hafiz-teacher .matn-control-btn:hover {
+  background: var(--ht-surface-subtle);
+  border-color: var(--ht-ink-muted);
+}
+
+body.hafiz-teacher .matn-nav-pills .nav-link {
+  color: var(--ht-ink-secondary);
+}
+
+body.hafiz-teacher .matn-nav-pills .nav-link:hover:not(.active) {
+  background: var(--ht-surface-subtle);
+  color: var(--ht-ink);
+}
+
+body.hafiz-teacher .matn-nav-pills .nav-link.active {
+  background: var(--ht-brand);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+body.hafiz-teacher .matn-kpi-card.kpi-blue::after { background: var(--ht-matn); }
+body.hafiz-teacher .matn-kpi-card.kpi-emerald::after { background: var(--ht-brand); }
+body.hafiz-teacher .matn-kpi-card.kpi-violet::after { background: var(--ht-brass); }
+body.hafiz-teacher .matn-kpi-card.kpi-amber::after { background: var(--ht-success); }
+
+body.hafiz-teacher .matn-kpi-card.kpi-blue .matn-kpi-icon {
+  background: var(--ht-matn-soft);
+  color: var(--ht-matn);
+}
+
+body.hafiz-teacher .matn-kpi-card.kpi-emerald .matn-kpi-icon {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+}
+
+body.hafiz-teacher .matn-kpi-card.kpi-violet .matn-kpi-icon {
+  background: var(--ht-brass-soft);
+  color: var(--ht-brass);
+}
+
+body.hafiz-teacher .matn-kpi-card.kpi-amber .matn-kpi-icon {
+  background: var(--ht-success-bg);
+  color: var(--ht-success);
+}
+
+body.hafiz-teacher .filter-chip {
+  background: var(--ht-bg);
+  border-color: var(--ht-border);
+  color: var(--ht-ink-secondary);
+}
+
+body.hafiz-teacher .filter-chip.active {
+  background: var(--ht-brand);
+  border-color: var(--ht-brand);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+body.hafiz-teacher .btn-grade-action,
+body.hafiz-teacher .btn-matn-action {
+  background: var(--ht-brand);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+body.hafiz-teacher .btn-grade-action:hover,
+body.hafiz-teacher .btn-matn-action:hover {
+  background: var(--ht-brand-hover);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+body.hafiz-teacher .matn-order-badge {
+  background: var(--ht-brand);
+}
+
+body.hafiz-teacher .matn-student-avatar,
+body.hafiz-teacher .student-initial-avatar {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  border: 1px solid var(--ht-brand-border);
+}
+
+body.hafiz-teacher .matn-modal-header {
+  background: var(--ht-brand-ink);
+  color: #FFFFFF;
+}
+
+/* ── 8. Meetings & Live Classroom (ManageMeetings & Meeting/Room) ───────── */
+body.hafiz-teacher .meetings-hero-banner,
+body.hafiz-teacher .meetings-toolbar,
+body.hafiz-teacher .meetings-table-wrap,
+body.hafiz-teacher .meeting-record-card,
+body.hafiz-teacher .controls-panel,
+body.hafiz-teacher .status-footer {
+  background: var(--ht-surface);
+  border-color: var(--ht-border);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .meeting-filter-tab {
+  background: var(--ht-bg);
+  border-color: var(--ht-border);
+  color: var(--ht-ink-secondary);
+}
+
+body.hafiz-teacher .meeting-filter-tab.active {
+  background: var(--ht-brand);
+  border-color: var(--ht-brand);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+body.hafiz-teacher .meeting-filter-tab.tab-live.active {
+  background: var(--ht-danger);
+  border-color: var(--ht-danger);
+}
+
+body.hafiz-teacher .avatar-quran {
+  background: var(--ht-brand);
+}
+
+body.hafiz-teacher .avatar-matn {
+  background: var(--ht-matn);
+}
+
+body.hafiz-teacher .avatar-sanad {
+  background: var(--ht-brass);
+}
+
+body.hafiz-teacher .avatar-live {
+  background: var(--ht-danger);
+}
+
+body.hafiz-teacher .meeting-header-bar {
+  background: var(--ht-brand-ink);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .meeting-title i {
+  color: var(--ht-brass-bright);
+}
+
+body.hafiz-teacher .control-btn-primary {
+  background: var(--ht-brand);
+  box-shadow: none;
+}
+
+body.hafiz-teacher .control-btn-primary:hover {
+  background: var(--ht-brand-hover);
+}
+
+body.hafiz-teacher .control-btn-secondary {
+  background: var(--ht-surface);
+  border-color: var(--ht-border-strong);
+  color: var(--ht-ink);
+}
+
+body.hafiz-teacher .control-btn-secondary:hover {
+  background: var(--ht-surface-subtle);
+}
+
+body.hafiz-teacher .control-btn-danger {
+  background: var(--ht-danger-bg);
+  border-color: var(--ht-danger-border);
+  color: var(--ht-danger);
+}
+
+body.hafiz-teacher .control-btn-danger:hover {
+  background: var(--ht-danger);
+  border-color: var(--ht-danger);
+  color: #FFFFFF;
+}
+
+/* ── 9. Student Attendance (StudentAttendance/Index) ────────────────────── */
+body.hafiz-teacher .section-title {
+  color: var(--ht-ink);
+  font-weight: 700;
+}
+
+body.hafiz-teacher .card,
+body.hafiz-teacher .table-container {
+  background: var(--ht-surface);
+  border: 1px solid var(--ht-border);
+  border-radius: var(--ht-radius-lg);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .card-header {
+  background: var(--ht-bg);
+  border-bottom: 1px solid var(--ht-border);
+}
+
+body.hafiz-teacher .card.card-stat {
+  border-radius: var(--ht-radius-lg);
+  border: 1px solid var(--ht-border);
+  box-shadow: var(--ht-shadow-xs);
+}
+
+body.hafiz-teacher .card-stat-value {
+  color: var(--ht-ink);
+}
+
+body.hafiz-teacher .card-stat-label {
+  color: var(--ht-ink-muted);
+}
+
+body.hafiz-teacher .avatar-sm.bg-primary {
+  background-color: var(--ht-brand) !important;
+  color: #FFFFFF !important;
+}
+
+body.hafiz-teacher .table-toolbar {
+  border-bottom: 1px solid var(--ht-border-subtle);
+}
+
+body.hafiz-teacher .table-search input,
+body.hafiz-teacher .form-input,
+body.hafiz-teacher .form-select {
+  background: var(--ht-surface);
+  border: 1px solid var(--ht-border-strong);
+  border-radius: var(--ht-radius-md);
+  color: var(--ht-ink);
+}
+
+body.hafiz-teacher .table-search input:focus,
+body.hafiz-teacher .form-input:focus,
+body.hafiz-teacher .form-select:focus {
+  border-color: var(--ht-brand);
+  box-shadow: 0 0 0 3px var(--ht-brand-ring);
+}
+
+/* Select2 Harmonization inside Teacher Portal */
+body.hafiz-teacher .select2-container--default .select2-selection--single {
+  height: 42px;
+  border: 1px solid var(--ht-border-strong);
+  border-radius: var(--ht-radius-md);
+  background-color: var(--ht-surface);
+  display: flex;
+  align-items: center;
+}
+
+body.hafiz-teacher .select2-container--default .select2-selection--single .select2-selection__rendered {
+  color: var(--ht-ink);
+  line-height: 40px;
+}
+
+body.hafiz-teacher .select2-container--default.select2-container--focus .select2-selection--single,
+body.hafiz-teacher .select2-container--default.select2-container--open .select2-selection--single {
+  border-color: var(--ht-brand);
+  box-shadow: 0 0 0 3px var(--ht-brand-ring);
+}
+
+body.hafiz-teacher .select2-dropdown {
+  border: 1px solid var(--ht-border);
+  border-radius: var(--ht-radius-md);
+  box-shadow: var(--ht-shadow-md);
+  background: var(--ht-surface);
+}
+
+body.hafiz-teacher .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+  background-color: var(--ht-brand);
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .save-indicator.success {
+  background: var(--ht-brand-ink);
+  color: #FFFFFF;
+}
+
+/* ── 10. Slide-Over Drawers & Modals (Wird / Matn / Sanad / Routine Plan) ─ */
+body.hafiz-teacher .drawer-backdrop,
+body.hafiz-teacher .modal-overlay,
+body.hafiz-teacher .routine-modal-backdrop,
+body.hafiz-teacher .matn-modal-overlay {
+  background: rgba(13, 25, 19, 0.54) !important;
+}
+
+body.hafiz-teacher .drawer-panel,
+body.hafiz-teacher .modal-container,
+body.hafiz-teacher .routine-modal-dialog {
+  background: var(--ht-surface) !important;
+  border-color: var(--ht-border) !important;
+  font-family: inherit;
+}
+
+body.hafiz-teacher .drawer-header,
+body.hafiz-teacher .modal-header,
+body.hafiz-teacher .routine-student-bar {
+  background: var(--ht-bg) !important;
+  border-bottom: 1px solid var(--ht-border) !important;
+}
+
+body.hafiz-teacher .drawer-student-avatar,
+body.hafiz-teacher .routine-student-avatar {
+  background: var(--ht-brand) !important;
+  box-shadow: none !important;
+}
+
+body.hafiz-teacher .drawer-close-btn {
+  background: var(--ht-surface);
+  border-color: var(--ht-border);
+  color: var(--ht-ink-secondary);
+}
+
+body.hafiz-teacher .drawer-body {
+  background: var(--ht-bg);
+}
+
+body.hafiz-teacher .segmented-nav,
+body.hafiz-teacher #matnSegmentedNav.segmented-nav {
+  background: var(--ht-surface-subtle) !important;
+  border: 1px solid var(--ht-border);
+}
+
+body.hafiz-teacher .segmented-btn.active,
+body.hafiz-teacher #matnSegmentedNav .segmented-btn.active {
+  background: var(--ht-surface) !important;
+  color: var(--ht-brand) !important;
+  box-shadow: var(--ht-shadow-xs) !important;
+}
+
+body.hafiz-teacher .drawer-footer,
+body.hafiz-teacher .modal-footer,
+body.hafiz-teacher .routine-modal-footer {
+  background: var(--ht-bg) !important;
+  border-top: 1px solid var(--ht-border) !important;
+}
+
+body.hafiz-teacher .drawer-save-next-btn,
+body.hafiz-teacher .btn-routine-save {
+  background: var(--ht-brand) !important;
+  border-color: var(--ht-brand) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+body.hafiz-teacher .drawer-save-next-btn:hover,
+body.hafiz-teacher .btn-routine-save:hover {
+  background: var(--ht-brand-hover) !important;
+  border-color: var(--ht-brand-hover) !important;
+}
+
+body.hafiz-teacher .routine-modal-header {
+  background: var(--ht-brand-ink);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.hafiz-teacher .routine-header-titles h3 {
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .routine-header-titles p {
+  color: rgba(244, 247, 245, 0.78);
+}
+
+body.hafiz-teacher .switch input:checked + .switch-slider,
+body.hafiz-teacher .switch input:checked + .slider {
+  background: var(--ht-brand);
+}
+
+body.hafiz-teacher .upcoming-badge-toggle {
+  background: var(--ht-brass-soft) !important;
+  border-color: var(--ht-brass-border) !important;
+}
+
+body.hafiz-teacher .upcoming-badge-toggle .switch input:checked + .switch-slider {
+  background: var(--ht-brass);
+}
+
+body.hafiz-teacher .upcoming-toggle {
+  background: var(--ht-brass-soft);
+  border-color: var(--ht-brass-border);
+}
+
+body.hafiz-teacher .upcoming-toggle-icon {
+  background: #F5E6C8;
+  color: var(--ht-brass);
+}
+
+body.hafiz-teacher .upcoming-toggle-title {
+  color: var(--ht-brass-hover);
+}
+
+body.hafiz-teacher .upcoming-toggle-hint {
+  color: var(--ht-brass);
+}
+
+body.hafiz-teacher .edit-modal-section {
+  background: var(--ht-surface);
+  border-color: var(--ht-border);
+  box-shadow: none;
+}
+
+body.hafiz-teacher .range-section {
+  background: var(--ht-bg);
+}
+
+body.hafiz-teacher .modal-header-icon {
+  background: var(--ht-brand-soft);
+  color: var(--ht-brand);
+  box-shadow: inset 0 0 0 1px var(--ht-brand-border);
+}
+
+body.hafiz-teacher .sanad-counter-card {
+  background: var(--ht-bg);
+  border-color: var(--ht-border);
+}
+
+body.hafiz-teacher .sanad-counter-btn,
+body.hafiz-teacher .sanad-counter-input {
+  border-color: var(--ht-border-strong);
+  background: var(--ht-surface);
+  color: var(--ht-ink);
+}
+
+body.hafiz-teacher .track-badge-header {
+  background: var(--ht-brass-soft);
+  border-color: var(--ht-brass-border);
+  color: var(--ht-brass);
+}
+
+/* ── 11. Bootstrap Utility Harmonization inside Teacher Portal ──────────── */
+body.hafiz-teacher .text-primary {
+  color: var(--ht-brand) !important;
+}
+
+body.hafiz-teacher .bg-primary {
+  background-color: var(--ht-brand) !important;
+}
+
+body.hafiz-teacher .btn-outline-primary {
+  color: var(--ht-brand) !important;
+  border-color: var(--ht-brand-border) !important;
+  background: var(--ht-brand-soft) !important;
+}
+
+body.hafiz-teacher .btn-outline-primary:hover {
+  background: var(--ht-brand) !important;
+  border-color: var(--ht-brand) !important;
+  color: #FFFFFF !important;
+}

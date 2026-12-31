@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Hafiz Teacher Portal — Editorial-Modern SaaS Design System Tokens & Base
+   Aligned 1:1 with the Hafiz Public, SuperAdmin, and Admin v2 Design System.
+   Scoped strictly to `body.hafiz-teacher` so other portals remain untouched.
+   ========================================================================== */
+
+body.hafiz-teacher {
+  /* Fonts: Plus Jakarta Sans (LTR) + IBM Plex Sans Arabic (RTL) */
+  --ht-font-ltr: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ht-font-rtl: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ht-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  /* Warm Scholarly Alabaster Surfaces */
+  --ht-bg: #FAF9F6;
+  --ht-surface: #FFFFFF;
+  --ht-surface-subtle: #F3F2EC;
+  --ht-surface-hover: #ECEAE2;
+  --ht-surface-active: #E4E1D7;
+  --ht-surface-row-hover: #FCFBF8;
+
+  /* Ink Hierarchy */
+  --ht-ink: #141D18;
+  --ht-ink-secondary: #46544C;
+  --ht-ink-muted: #6C7A72;
+  --ht-ink-faint: #95A19A;
+
+  /* Primary Brand — Deep Forest Emerald */
+  --ht-brand: #1B5E42;
+  --ht-brand-hover: #144832;
+  --ht-brand-deep: #113828;
+  --ht-brand-ink: #0D291D;
+  --ht-brand-soft: #EBF4EF;
+  --ht-brand-soft-hover: #DCECE4;
+  --ht-brand-border: #C4DDD0;
+  --ht-brand-ring: rgba(27, 94, 66, 0.16);
+
+  /* Secondary Editorial Accent — Burnished Brass */
+  --ht-brass: #9A7026;
+  --ht-brass-hover: #7D5A1E;
+  --ht-brass-soft: #FBF5E8;
+  --ht-brass-border: #E8D5AE;
+  --ht-brass-bright: #D49E3C;
+
+  /* Track Accents (Refined, Restrained, High-Contrast) */
+  --ht-matn: #1E4E79;
+  --ht-matn-hover: #163C5E;
+  --ht-matn-soft: #EFF5FA;
+  --ht-matn-border: #C5D8EA;
+
+  --ht-sanad: #8C621C;
+  --ht-sanad-hover: #704D14;
+  --ht-sanad-soft: #FBF5E8;
+  --ht-sanad-border: #E8D5AE;
+
+  /* Hairline Borders */
+  --ht-border: #E5E3DB;
+  --ht-border-subtle: #EFECE5;
+  --ht-border-strong: #D0CEC4;
+
+  /* Semantic Status (Muted, High-Contrast Tints) */
+  --ht-success: #166534;
+  --ht-success-bg: #F0FDF4;
+  --ht-success-border: #BBF7D0;
+
+  --ht-warning: #92400E;
+  --ht-warning-bg: #FFFBEB;
+  --ht-warning-border: #FDE68A;
+
+  --ht-danger: #991B1B;
+  --ht-danger-bg: #FEF2F2;
+  --ht-danger-border: #FECACA;
+
+  --ht-info: #0369A1;
+  --ht-info-bg: #F0F9FF;
+  --ht-info-border: #BAE6FD;
+
+  /* Whisper-Quiet Warm Shadows */
+  --ht-shadow-xs: 0 1px 2px rgba(20, 29, 24, 0.04);
+  --ht-shadow-sm: 0 2px 6px rgba(20, 29, 24, 0.05), 0 1px 2px rgba(20, 29, 24, 0.03);
+  --ht-shadow-md: 0 10px 26px -6px rgba(20, 29, 24, 0.08), 0 2px 6px rgba(20, 29, 24, 0.04);
+  --ht-shadow-lg: 0 20px 44px -12px rgba(20, 29, 24, 0.12), 0 4px 12px rgba(20, 29, 24, 0.05);
+
+  /* Radii & Shell Dimensions */
+  --ht-radius-sm: 6px;
+  --ht-radius-md: 10px;
+  --ht-radius-lg: 14px;
+  --ht-radius-xl: 18px;
+  --ht-radius-full: 9999px;
+  --ht-sidebar-w: 252px;
+  --ht-sidebar-collapsed-w: 68px;
+  --ht-topbar-h: 60px;
+  --ht-bottom-nav-h: 64px;
+  --ht-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ========================================================================
+     Remap Legacy Teacher & Shared CSS Variables Inside `body.hafiz-teacher`
+     so all existing views, drawers, modals, and attendance tables inherit
+     the exact Hafiz Editorial-Modern SaaS palette seamlessly!
+     ======================================================================== */
+  --t-primary: var(--ht-brand);
+  --t-primary-hover: var(--ht-brand-hover);
+  --t-primary-active: var(--ht-brand-deep);
+  --t-primary-light: var(--ht-brand-soft);
+  --t-primary-subtle: #F4F9F6;
+  --t-primary-border: var(--ht-brand-border);
+
+  --t-matn: var(--ht-matn);
+  --t-matn-hover: var(--ht-matn-hover);
+  --t-matn-light: var(--ht-matn-soft);
+  --t-matn-subtle: #F7FAFD;
+  --t-matn-border: var(--ht-matn-border);
+
+  --t-sanad: var(--ht-sanad);
+  --t-sanad-hover: var(--ht-sanad-hover);
+  --t-sanad-light: var(--ht-sanad-soft);
+  --t-sanad-subtle: #FDFBF4;
+  --t-sanad-border: var(--ht-sanad-border);
+
+  --t-gold: var(--ht-brass);
+  --t-gold-hover: var(--ht-brass-hover);
+  --t-gold-light: var(--ht-brass-soft);
+  --t-gold-border: var(--ht-brass-border);
+
+  --t-bg: var(--ht-bg);
+  --t-surface: var(--ht-surface);
+  --t-surface-elevated: var(--ht-surface);
+  --t-surface-muted: var(--ht-surface-subtle);
+  --t-surface-subtle: var(--ht-bg);
+
+  --t-border: var(--ht-border);
+  --t-border-subtle: var(--ht-border-subtle);
+  --t-border-strong: var(--ht-border-strong);
+  --t-border-focus: var(--ht-brand);
+
+  --t-text-main: var(--ht-ink);
+  --t-text-muted: var(--ht-ink-secondary);
+  --t-text-subtle: var(--ht-ink-muted);
+  --t-text-placeholder: var(--ht-ink-faint);
+  --t-text-inverse: #FFFFFF;
+
+  --t-present: #1B5E42;
+  --t-present-bg: var(--ht-success-bg);
+  --t-present-border: var(--ht-success-border);
+  --t-present-text: var(--ht-success);
+
+  --t-late: #B45309;
+  --t-late-bg: var(--ht-warning-bg);
+  --t-late-border: var(--ht-warning-border);
+  --t-late-text: var(--ht-warning);
+
+  --t-absent: #B91C1C;
+  --t-absent-bg: var(--ht-danger-bg);
+  --t-absent-border: var(--ht-danger-border);
+  --t-absent-text: var(--ht-danger);
+
+  --t-excuse: var(--ht-info);
+  --t-excuse-bg: var(--ht-info-bg);
+  --t-excuse-border: var(--ht-info-border);
+  --t-excuse-text: #075985;
+
+  --t-shadow-xs: var(--ht-shadow-xs);
+  --t-shadow-sm: var(--ht-shadow-xs);
+  --t-shadow-md: var(--ht-shadow-sm);
+  --t-shadow-lg: var(--ht-shadow-md);
+  --t-shadow-xl: var(--ht-shadow-lg);
+
+  --t-radius-xs: 6px;
+  --t-radius-sm: 8px;
+  --t-radius-md: 10px;
+  --t-radius-lg: 14px;
+  --t-radius-xl: 18px;
+  --t-radius-full: 9999px;
+
+  /* Shared legacy tokens used by Attendance / Drawers / Modals */
+  --primary-green: var(--ht-brand);
+  --secondary-green: #2B7355;
+  --dark-green: var(--ht-brand-hover);
+  --light-green: var(--ht-brand-soft);
+  --accent-gold: var(--ht-brass);
+  --accent-gold-light: var(--ht-brass-soft);
+  --white: var(--ht-surface);
+  --bg-page: var(--ht-bg);
+  --light-gray: var(--ht-surface-subtle);
+  --border-color: var(--ht-border);
+  --border-subtle: var(--ht-border-subtle);
+  --text-dark: var(--ht-ink);
+  --text-medium: var(--ht-ink-secondary);
+  --text-light: var(--ht-ink-faint);
+  --text-muted: var(--ht-ink-muted);
+  --card-bg: var(--ht-surface);
+  --success: var(--ht-success);
+  --warning: var(--ht-warning);
+  --danger: var(--ht-danger);
+  --info: var(--ht-info);
+  --font-base: var(--ht-font-ltr);
+  --font-arabic: var(--ht-font-rtl);
+
+  /* Routine Plan & Matn Modal tokens */
+  --plan-primary: var(--ht-brand);
+  --plan-primary-dark: var(--ht-brand-hover);
+  --plan-primary-light: var(--ht-brand-soft);
+  --plan-primary-border: var(--ht-brand-border);
+  --plan-blue: var(--ht-matn);
+  --plan-blue-light: var(--ht-matn-soft);
+  --plan-blue-border: var(--ht-matn-border);
+  --plan-green: var(--ht-brand);
+  --plan-green-light: var(--ht-brand-soft);
+  --plan-green-border: var(--ht-brand-border);
+  --plan-amber: var(--ht-brass);
+  --plan-amber-light: var(--ht-brass-soft);
+  --plan-amber-border: var(--ht-brass-border);
+  --plan-bg: var(--ht-surface);
+  --plan-border: var(--ht-border);
+  --plan-text-main: var(--ht-ink);
+  --plan-text-muted: var(--ht-ink-secondary);
+  --plan-text-sub: var(--ht-ink-muted);
+
+  --matn-primary: var(--ht-brand);
+  --matn-primary-dark: var(--ht-brand-hover);
+  --matn-primary-light: var(--ht-brand-soft);
+  --matn-primary-border: var(--ht-brand-border);
+  --matn-gold: var(--ht-brass);
+  --matn-gold-dark: var(--ht-brass-hover);
+  --matn-gold-light: var(--ht-brass-soft);
+  --matn-gold-border: var(--ht-brass-border);
+  --matn-slate: var(--ht-matn);
+  --matn-slate-dark: var(--ht-matn-hover);
+  --matn-slate-light: var(--ht-matn-soft);
+  --matn-slate-border: var(--ht-matn-border);
+
+  /* Base Body Styles */
+  margin: 0;
+  padding: 0;
+  background-color: var(--ht-bg) !important;
+  color: var(--ht-ink);
+  font-family: var(--ht-font-ltr) !important;
+  font-size: 14.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.hafiz-teacher[dir='rtl'] {
+  font-family: var(--ht-font-rtl) !important;
+  line-height: 1.68;
+}
+
+/* Zero-specificity typography defaults so dark-surface headings never get overridden */
+:where(body.hafiz-teacher) h1,
+:where(body.hafiz-teacher) h2,
+:where(body.hafiz-teacher) h3,
+:where(body.hafiz-teacher) h4 {
+  color: var(--ht-ink);
+  font-weight: 700;
+  letter-spacing: -0.018em;
+}
+
+:where(body.hafiz-teacher[dir='rtl']) h1,
+:where(body.hafiz-teacher[dir='rtl']) h2,
+:where(body.hafiz-teacher[dir='rtl']) h3,
+:where(body.hafiz-teacher[dir='rtl']) h4 {
+  letter-spacing: 0;
+}
+
+/* Tabular numbers across KPIs, counts, dates, and data tables */
+body.hafiz-teacher .metric-value,
+body.hafiz-teacher .card-stat-value,
+body.hafiz-teacher .sanad-kpi-value,
+body.hafiz-teacher .matn-kpi-value,
+body.hafiz-teacher .progress-stat-value,
+body.hafiz-teacher .progress-card-value,
+body.hafiz-teacher .filter-count,
+body.hafiz-teacher .wird-tab-count,
+body.hafiz-teacher td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible focus indicators */
+body.hafiz-teacher :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ht-brand);
+  outline-offset: 2px;
+}
+
+body.hafiz-teacher :is(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--ht-brand);
+  box-shadow: 0 0 0 3px var(--ht-brand-ring);
+}
+
+/* Refined Warm Scrollbar */
+body.hafiz-teacher ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+body.hafiz-teacher ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.hafiz-teacher ::-webkit-scrollbar-thumb {
+  background: #D0CEC4;
+  border-radius: 999px;
+}
+
+body.hafiz-teacher ::-webkit-scrollbar-thumb:hover {
+  background: #95A19A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.hafiz-teacher *,
+  body.hafiz-teacher *::before,
+  body.hafiz-teacher *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
