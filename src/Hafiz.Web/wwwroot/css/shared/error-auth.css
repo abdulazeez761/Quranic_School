@@ -1,74 +1,137 @@
-/* Error & Auth Pages Common Styles */
+/* ==========================================================================
+   Shared Error & Status Fallback Styles (for Admin / Non-Public Layouts)
+   ========================================================================== */
 
-/* Error Page Styles */
-.error-container {
-  max-width: 1200px;
-  margin: 3rem auto;
-  padding: 0 1rem;
+.p-status-section {
+  padding: 4rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
 }
 
-.error-center {
+.p-container {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.p-status-card {
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+  background: #ffffff;
+  border: 1px solid #e5e3db;
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(20, 29, 24, 0.05);
+}
+
+.p-status-code {
+  display: inline-flex;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.28rem 0.75rem;
+  border-radius: 9999px;
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  margin-bottom: 1.25rem;
+}
+
+.p-status-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 1.15rem;
+  border-radius: 12px;
+  background: #f3f2ec;
+  border: 1px solid #e5e3db;
+  color: #141d18;
   display: flex;
+  align-items: center;
   justify-content: center;
 }
 
-.error-card {
-  background: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
+.p-status-icon svg {
+  width: 26px;
+  height: 26px;
 }
 
-.error-header {
-  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
-  color: #ffffff;
-  text-align: center;
-  padding: 1.5rem;
-}
-
-.error-header h1 {
-  margin: 0;
-  font-size: 2rem;
+.p-status-card h1 {
+  font-size: 1.65rem;
   font-weight: 700;
+  color: #141d18;
+  margin: 0 0 0.75rem;
 }
 
-.error-body {
-  padding: 2rem;
-  text-align: center;
+.p-status-desc {
+  font-size: 0.95rem;
+  color: #46544c;
+  line-height: 1.65;
+  margin: 0 0 1.4rem;
 }
 
-.error-body p {
-  margin: 1rem 0;
-  color: #666;
-  line-height: 1.6;
+.p-status-detail {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: #faf9f6;
+  border: 1px solid #efece5;
+  font-size: 0.84rem;
+  color: #6c7a72;
+  margin-bottom: 1.35rem;
+  word-break: break-word;
 }
 
-.error-body strong {
-  color: #333;
+.p-status-ref {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: #6c7a72;
+  margin-bottom: 1.4rem;
 }
 
-/* Auth Pages Button Styles */
-.auth-button {
-  display: inline-block;
-  background: linear-gradient(135deg, #8df29c 0%, #85a67c 100%);
-  color: #2c3e50;
-  padding: 0.75rem 2rem;
-  border-radius: 6px;
-  text-decoration: none;
+.p-status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.p-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.35rem;
+  border-radius: 10px;
   font-weight: 600;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  transition: transform 150ms ease, box-shadow 150ms ease;
-  margin-top: 1rem;
-  display: inline-block;
-}
-
-.auth-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  font-size: 0.92rem;
   text-decoration: none;
-  color: #2c3e50;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.auth-button:active {
-  transform: translateY(0);
+.p-btn--primary {
+  background: #1b5e42;
+  color: #ffffff;
+  border-color: #1b5e42;
+}
+
+.p-btn--primary:hover {
+  background: #144832;
+  color: #ffffff;
+}
+
+.p-btn--secondary {
+  background: #ffffff;
+  color: #141d18;
+  border-color: #d0cec4;
+}
+
+.p-btn--secondary:hover {
+  background: #f3f2ec;
+  color: #141d18;
 }

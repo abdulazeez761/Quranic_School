@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="PageTitle" xml:space="preserve"><value>Error</value></data>
+  <data name="PageTitle" xml:space="preserve"><value>Something Went Wrong</value></data>
+  <data name="StatusBadge" xml:space="preserve"><value>Unexpected Error</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>We couldn't complete that request.</value></data>
+  <data name="ErrorDesc" xml:space="preserve"><value>An unexpected issue interrupted this page. Please return to the home page or try again in a moment.</value></data>
+  <data name="RequestIdLabel" xml:space="preserve"><value>Reference ID:</value></data>
+  <data name="BackToHome" xml:space="preserve"><value>Back to Home</value></data>
+  <data name="ContactSupport" xml:space="preserve"><value>Contact Support</value></data>
 </root>

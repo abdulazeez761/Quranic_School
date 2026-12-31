@@ -1,33 +1,65 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 @{
     ViewData["Title"] = Localizer["PageTitle"].Value;
-    Layout = (ViewData["Role"]?.ToString() == "Admin")
-    ? "~/Views/Shared/_AdminLayout.cshtml"
-    : "~/Views/Shared/_Layout.cshtml";
+    var isAdmin = ViewData["Role"]?.ToString() == "Admin";
+    Layout = isAdmin
+        ? "~/Views/Shared/_AdminLayout.cshtml"
+        : "~/Views/Shared/_Layout.cshtml";
+
+    var statusCode = ViewData["StatusCode"]?.ToString();
+    var errorMessage = ViewData["ErrorMessage"]?.ToString();
+    var requestId = ViewData["RequestId"]?.ToString();
 }
 
-@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@if (isAdmin)
+{
+    @section Styles {
+        <link rel="stylesheet" href="~/css/shared/error-auth.css" asp-append-version="true" />
+    }
+}
 
-<link rel="stylesheet" href="~/css/shared/error-auth.css" asp-append-version="true" />
+<section class="p-status-section">
+    <div class="p-container">
+        <div class="p-status-card">
+            <span class="p-status-code p-tabular">
+                @Localizer["StatusLabel"]@(!string.IsNullOrWhiteSpace(statusCode) ? $" · {statusCode}" : "")
+            </span>
 
-<div class="error-container">
-    <div class="error-center">
-        <!-- Error Icon -->
-        <div style="margin-bottom: 1.5rem; text-align: center;">
-            <svg style="width: 80px; height: 80px; color: #dc3545; margin: 0 auto;" fill="none" stroke="currentColor"
-                 viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-        </div>
-
-        <div class="error-card">
-            <div class="error-header">
-                <h1>@Localizer["ErrorTitle"]</h1>
+            <div class="p-status-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
             </div>
-            <div class="error-body">
-                <p>@ViewData["ErrorMessage"]</p>
-                <a href="/" class="auth-button">@Localizer["BackToHome"]</a>
+
+            <h1>@Localizer["ErrorTitle"]</h1>
+            <p class="p-status-desc">@Localizer["ErrorDesc"]</p>
+
+            @if (!string.IsNullOrWhiteSpace(errorMessage))
+            {
+                <div class="p-status-detail">@errorMessage</div>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(requestId))
+            {
+                <div class="p-status-ref p-ltr">
+                    @Localizer["RequestIdLabel"] <span>@requestId</span>
+                </div>
+            }
+
+            <div class="p-status-actions">
+                <a class="p-btn p-btn--primary" asp-area="" asp-controller="Home" asp-action="Index">
+                    @Localizer["BackToHome"]
+                </a>
+                <button type="button" class="p-btn p-btn--secondary" onclick="window.history.length > 1 ? window.history.back() : window.location.assign('/');">
+                    @Localizer["GoBack"]
+                </button>
+            </div>
+
+            <div style="margin-top: 1.5rem; font-size: 0.875rem;">
+                <a asp-area="" asp-controller="Home" asp-action="Contact">@Localizer["ContactSupport"]</a>
             </div>
         </div>
     </div>
-</div>
+</section>

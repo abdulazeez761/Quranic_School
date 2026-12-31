@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
   <data name="PageTitle" xml:space="preserve"><value>حدث خطأ</value></data>
+  <data name="StatusBadge" xml:space="preserve"><value>خطأ غير متوقع</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>تعذّر إكمال هذا الطلب حالياً.</value></data>
+  <data name="ErrorDesc" xml:space="preserve"><value>طرأ خلل غير متوقع أثناء معالجة طلبك. يمكنك العودة إلى الصفحة الرئيسية أو المحاولة مجدداً بعد لحظات.</value></data>
+  <data name="RequestIdLabel" xml:space="preserve"><value>الرقم المرجعي:</value></data>
+  <data name="BackToHome" xml:space="preserve"><value>العودة للصفحة الرئيسية</value></data>
+  <data name="ContactSupport" xml:space="preserve"><value>التواصل مع الدعم</value></data>
 </root>

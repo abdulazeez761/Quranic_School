@@ -4,25 +4,37 @@
     ViewData["Title"] = Localizer["PageTitle"].Value;
 }
 
-<h1 class="text-danger">Error.</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
+<section class="p-status-section">
+    <div class="p-container">
+        <div class="p-status-card">
+            <span class="p-status-code">@Localizer["StatusBadge"]</span>
 
-@if (Model.ShowRequestId)
-{
-    <p>
-        <strong>Request ID:</strong> <code>@Model.RequestId</code>
-    </p>
-}
+            <div class="p-status-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+            </div>
 
-<h3>Development Mode</h3>
-<p>
-    Swapping to <strong>Development</strong> environment will display more detailed information about the error that
-    occurred.
-</p>
-<p>
-    <strong>The Development environment shouldn't be enabled for deployed applications.</strong>
-    It can result in displaying sensitive information from exceptions to end users.
-    For local debugging, enable the <strong>Development</strong> environment by setting the
-    <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
-    and restarting the app.
-</p>
+            <h1>@Localizer["ErrorTitle"]</h1>
+            <p class="p-status-desc">@Localizer["ErrorDesc"]</p>
+
+            @if (Model?.ShowRequestId == true)
+            {
+                <div class="p-status-ref p-ltr">
+                    @Localizer["RequestIdLabel"] <span>@Model.RequestId</span>
+                </div>
+            }
+
+            <div class="p-status-actions">
+                <a class="p-btn p-btn--primary" asp-area="" asp-controller="Home" asp-action="Index">
+                    @Localizer["BackToHome"]
+                </a>
+                <a class="p-btn p-btn--secondary" asp-area="" asp-controller="Home" asp-action="Contact">
+                    @Localizer["ContactSupport"]
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

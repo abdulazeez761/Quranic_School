@@ -5,23 +5,6 @@
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
         <xsd:choice maxOccurs="unbounded">
-          <xsd:element name="metadata">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
-              </xsd:sequence>
-              <xsd:attribute name="name" use="required" type="xsd:string"/>
-              <xsd:attribute name="type" type="xsd:string"/>
-              <xsd:attribute name="mimetype" type="xsd:string"/>
-              <xsd:attribute ref="xml:space"/>
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="assembly">
-            <xsd:complexType>
-              <xsd:attribute name="alias" type="xsd:string"/>
-              <xsd:attribute name="name" type="xsd:string"/>
-            </xsd:complexType>
-          </xsd:element>
           <xsd:element name="data">
             <xsd:complexType>
               <xsd:sequence>
@@ -46,25 +29,17 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <data name="ErrorTitle" xml:space="preserve">
-    <value>عذراً! حدث خطأ ما.</value>
-    <comment/>
-  </data>
-  <data name="BackToHome" xml:space="preserve">
-    <value>العودة للصفحة الرئيسية</value>
-    <comment/>
-  </data>
-  <data name="PageTitle" xml:space="preserve"><value>حدث خطأ</value></data>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="PageTitle" xml:space="preserve"><value>حدث خطأ غير متوقع</value></data>
+  <data name="StatusLabel" xml:space="preserve"><value>خطأ</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>تعذّر إكمال هذا الطلب حالياً.</value></data>
+  <data name="ErrorDesc" xml:space="preserve"><value>طرأ خلل غير متوقع أثناء تحميل الصفحة. بياناتك محفوظة بأمان — يمكنك العودة إلى الصفحة الرئيسية أو الرجوع للصفحة السابقة.</value></data>
+  <data name="RequestIdLabel" xml:space="preserve"><value>الرقم المرجعي:</value></data>
+  <data name="BackToHome" xml:space="preserve"><value>العودة للصفحة الرئيسية</value></data>
+  <data name="GoBack" xml:space="preserve"><value>الرجوع للخلف</value></data>
+  <data name="ContactSupport" xml:space="preserve"><value>الإبلاغ عن مشكلة أو التواصل مع الدعم</value></data>
 </root>
