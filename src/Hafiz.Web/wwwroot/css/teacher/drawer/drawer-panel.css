@@ -12,18 +12,18 @@
    - Mobile & Tablet (<= 1100px): Smooth Centered Dialog Modal (Identical to StudentRoutinePlanModal)
    ========================================================================== */
 
-/* Backdrop overlay (Unified on all screens) */
+/* Backdrop overlay (Unified on all screens — smooth gentle fade) */
 .drawer-backdrop {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 23, 42, 0.56);
   z-index: 2000;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.24s ease;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.28s;
   pointer-events: none;
   touch-action: manipulation;
   will-change: opacity;
@@ -33,12 +33,13 @@
 .drawer-backdrop.is-open {
   opacity: 1;
   visibility: visible;
+  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
   pointer-events: auto;
 }
 
 /* Base Drawer Panel Structure */
 .drawer-panel {
-  contain: layout paint;
+  contain: layout style paint;
   background: var(--white) !important;
   display: flex !important;
   flex-direction: column !important;
@@ -96,10 +97,10 @@
     box-shadow: -8px 0 30px rgba(0, 0, 0, 0.18) !important;
     border: 1px solid var(--border-color) !important;
     border-left: none !important;
-    transform: translate3d(-105%, 0, 0) !important;
+    transform: translate3d(-104%, 0, 0) !important;
     opacity: 0 !important;
     visibility: hidden !important;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease !important;
+    transition: transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0s linear 0.30s !important;
     margin: 0 !important;
   }
 
@@ -109,6 +110,7 @@
     transform: translate3d(0, 0, 0) !important;
     opacity: 1 !important;
     visibility: visible !important;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0s linear 0s !important;
     pointer-events: auto !important;
   }
 }
@@ -121,7 +123,7 @@
     left: 50% !important;
     bottom: auto !important;
     right: auto !important;
-    transform: translate(-50%, -48%) scale(0.96) !important;
+    transform: translate3d(-50%, -46%, 0) scale(0.96) !important;
     width: 92% !important;
     max-width: 760px !important;
     max-height: 90vh !important;
@@ -130,7 +132,7 @@
     border: 1px solid var(--border-color) !important;
     opacity: 0 !important;
     visibility: hidden !important;
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.20s ease !important;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0s linear 0.26s !important;
     margin: 0 !important;
     overflow: hidden !important;
     box-sizing: border-box !important;
@@ -141,9 +143,10 @@
   .drawer-panel.active,
   .drawer-panel.is-open,
   .drawer-panel.mobile-open {
-    transform: translate(-50%, -50%) scale(1) !important;
+    transform: translate3d(-50%, -50%, 0) scale(1) !important;
     opacity: 1 !important;
     visibility: visible !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0s linear 0s !important;
     pointer-events: auto !important;
   }
 }

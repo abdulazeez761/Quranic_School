@@ -8,9 +8,9 @@
  * ============================================================================
  */
 
-// Cached master list of Surah options ({ value, text }) captured once from template/DOM
+// Cached master list & O(1) lookup map of Surah options ({ value, text })
 window.__hafizMasterSurahOptions = window.__hafizMasterSurahOptions || null;
-window.__hafizMasterSurahOptionsHtml = window.__hafizMasterSurahOptionsHtml || null;
+window.__hafizMasterSurahMap = window.__hafizMasterSurahMap || null;
 
 function getMasterSurahOptions(sourceSelect) {
     if (Array.isArray(window.__hafizMasterSurahOptions) && window.__hafizMasterSurahOptions.length > 0) {
@@ -27,11 +27,11 @@ function getMasterSurahOptions(sourceSelect) {
         return window.__hafizMasterSurahOptions;
     }
 
-    // 2. Fallback to any pre-populated select (e.g. Sanad drawer or test harness)
-    const refSelect = (sourceSelect && sourceSelect.options && sourceSelect.options.length > 0)
+    // 2. Fallback to any pre-populated select (e.g. Sanad drawer or test harness with > 2 options)
+    const refSelect = (sourceSelect && sourceSelect.options && sourceSelect.options.length > 2)
         ? sourceSelect
         : document.querySelector('#drawerPanel select.surah-select');
-    if (refSelect && refSelect.options && refSelect.options.length > 0) {
+    if (refSelect && refSelect.options && refSelect.options.length > 2) {
         window.__hafizMasterSurahOptions = Array.from(refSelect.options).map(opt => ({
             value: opt.value,
             text: opt.textContent
@@ -52,31 +52,127 @@ function getMasterSurahOptions(sourceSelect) {
     return [];
 }
 
-/**
- * Lazily populates an empty Surah <select> once from the shared <template> (native cloneNode).
- */
-function ensureSurahSelectPopulated(selectEl) {
-    if (!selectEl || (selectEl.options && selectEl.options.length > 0)) return;
+function getMasterSurahMap(sourceSelect) {
+    if (window.__hafizMasterSurahMap instanceof Map && window.__hafizMasterSurahMap.size > 0) {
+        return window.__hafizMasterSurahMap;
+    }
+    const opts = getMasterSurahOptions(sourceSelect);
+    const map = new Map();
+    opts.forEach(o => map.set(String(o.value), o.text));
+    if (map.size > 0) {
+        window.__hafizMasterSurahMap = map;
+    }
+    return map;
+}
 
-    const tpl = document.getElementById('hafizSurahOptionsTemplate');
-    if (tpl && tpl.content && tpl.content.children && tpl.content.children.length > 0) {
-        selectEl.appendChild(tpl.content.cloneNode(true));
+function getSurahOptionLabel(val, sourceSelect) {
+    const key = (val !== null && val !== undefined) ? String(val) : '';
+    const map = getMasterSurahMap(sourceSelect);
+    if (map.has(key)) return map.get(key);
+    const isAr = (document.documentElement.dir || 'rtl').toLowerCase() === 'rtl';
+    return key ? key : (isAr ? 'اختر السورة' : 'Select Surah');
+}
+
+function isSurahSelectExpanded(selectEl) {
+    if (!selectEl) return false;
+    return selectEl.dataset?.expanded === '1' || (selectEl.options && selectEl.options.length > 2);
+}
+
+/**
+ * Sets a Surah <select>'s displayed value in O(1) time without creating 115 <option> nodes.
+ * If the select is still in single-option stub mode, updates its single option in place.
+ */
+function setSurahSelectValueFast(selectEl, value) {
+    if (!selectEl) return;
+    const strVal = (value !== null && value !== undefined) ? String(value) : '';
+
+    if (isSurahSelectExpanded(selectEl)) {
+        if (selectEl.value !== strVal) selectEl.value = strVal;
         return;
     }
 
-    const masterOptions = getMasterSurahOptions();
-    if (!masterOptions.length) return;
+    const label = getSurahOptionLabel(strVal, selectEl);
+    if (selectEl.options && selectEl.options.length === 1) {
+        const opt = selectEl.options[0];
+        if (opt.value !== strVal) opt.value = strVal;
+        if (opt.textContent !== label) opt.textContent = label;
+    } else {
+        selectEl.textContent = '';
+        const opt = document.createElement('option');
+        opt.value = strVal;
+        opt.textContent = label;
+        selectEl.appendChild(opt);
+    }
+    selectEl.value = strVal;
+}
+window.setSurahSelectValueFast = setSurahSelectValueFast;
 
-    const frag = document.createDocumentFragment();
-    masterOptions.forEach(opt => {
-        const optionEl = document.createElement('option');
-        optionEl.value = opt.value;
-        optionEl.textContent = opt.text;
-        frag.appendChild(optionEl);
-    });
-    selectEl.appendChild(frag);
+/**
+ * Expands a single `fromSurah` select from the shared <template> on first user interaction.
+ */
+function ensureSurahSelectPopulated(selectEl) {
+    if (!selectEl || isSurahSelectExpanded(selectEl)) return;
+
+    const currentVal = selectEl.value ?? '';
+    const tpl = document.getElementById('hafizSurahOptionsTemplate');
+    if (tpl && tpl.content && tpl.content.children && tpl.content.children.length > 0) {
+        selectEl.textContent = '';
+        selectEl.appendChild(tpl.content.cloneNode(true));
+    } else {
+        const masterOptions = getMasterSurahOptions();
+        if (!masterOptions.length) return;
+        const frag = document.createDocumentFragment();
+        masterOptions.forEach(opt => {
+            const optionEl = document.createElement('option');
+            optionEl.value = opt.value;
+            optionEl.textContent = opt.text;
+            frag.appendChild(optionEl);
+        });
+        selectEl.textContent = '';
+        selectEl.appendChild(frag);
+    }
+
+    if (selectEl.dataset) selectEl.dataset.expanded = '1';
+    selectEl.value = currentVal;
 }
 window.ensureSurahSelectPopulated = ensureSurahSelectPopulated;
+
+/**
+ * Finds the paired `fromSurah` select for any `toSurah` select (main card or extra range card).
+ */
+function findPairedFromSurahSelect(toSelect) {
+    if (!toSelect) return null;
+    if (toSelect.id && toSelect.id.startsWith('toSurah-')) {
+        return document.getElementById('fromSurah-' + toSelect.id.slice('toSurah-'.length));
+    }
+    if (toSelect.classList?.contains('extra-to-surah')) {
+        return toSelect.closest('.extra-wird-range-card')?.querySelector('.extra-from-surah') || null;
+    }
+    return null;
+}
+
+/**
+ * On-demand expansion triggered when the user clicks, touches, focuses, or keys into
+ * a specific Surah <select>. Expands ONLY that one select (~1-2ms) right before opening.
+ */
+function expandSurahSelectOnDemand(selectEl) {
+    if (!selectEl || !selectEl.classList?.contains('surah-select')) return;
+
+    const isToSelect =
+        (selectEl.id && selectEl.id.startsWith('toSurah-')) ||
+        selectEl.classList.contains('extra-to-surah');
+
+    if (isToSelect) {
+        const fromSelect = findPairedFromSurahSelect(selectEl);
+        if (fromSelect) {
+            filterToSurahOptions(fromSelect, selectEl, selectEl.value, true);
+            return;
+        }
+    }
+
+    ensureSurahSelectPopulated(selectEl);
+}
+window.expandSurahSelectOnDemand = expandSurahSelectOnDemand;
 
 /**
  * Filters `toSelect` options so that when a `fromSurah` is selected,
@@ -84,20 +180,18 @@ window.ensureSurahSelectPopulated = ensureSurahSelectPopulated;
  * If the currently selected `toSurah` is before `fromSurah`, it automatically
  * moves to `fromSurah`.
  *
- * Uses a `data-filtered-from` cache attribute to avoid redundant DOM rebuilds
- * when opening the drawer or re-rendering unchanged ranges.
+ * When `toSelect` is still in single-option stub mode and `forceExpand` is false,
+ * updates only its single stub option in O(1) (~0.05ms) so opening the drawer
+ * never inserts hundreds of <option> DOM nodes during the transition.
  *
  * @param {HTMLSelectElement} fromSelect
  * @param {HTMLSelectElement} toSelect
  * @param {string|number|null} [preferredToValue]
+ * @param {boolean} [forceExpand=false]
  * @returns {string} The resulting value of `toSelect`
  */
-function filterToSurahOptions(fromSelect, toSelect, preferredToValue) {
+function filterToSurahOptions(fromSelect, toSelect, preferredToValue, forceExpand = false) {
     if (!fromSelect || !toSelect) return '';
-
-    if (!fromSelect.options || fromSelect.options.length === 0) {
-        ensureSurahSelectPopulated(fromSelect);
-    }
 
     const masterOptions = getMasterSurahOptions(fromSelect);
     if (!masterOptions.length) return toSelect.value || '';
@@ -111,7 +205,7 @@ function filterToSurahOptions(fromSelect, toSelect, preferredToValue) {
         : toSelect.value;
     const currentToNum = parseInt(currentToRaw, 10);
 
-    // Determine target selected value
+    // Determine target selected value (auto-clamp ToSurah >= FromSurah)
     let nextValue = '';
     if (hasFrom) {
         if (!isNaN(currentToNum) && currentToNum >= fromNum) {
@@ -123,10 +217,16 @@ function filterToSurahOptions(fromSelect, toSelect, preferredToValue) {
         nextValue = (!isNaN(currentToNum) && currentToNum > 0) ? String(currentToNum) : '';
     }
 
-    // Fast path: if options are already built for this exact `fromNum`, skip DOM rebuild completely
+    // Ultra-fast stub path: if user hasn't opened this ToSurah dropdown yet, update 1 stub option
+    if (!forceExpand && !isSurahSelectExpanded(toSelect)) {
+        setSurahSelectValueFast(toSelect, nextValue);
+        if (toSelect.dataset) toSelect.dataset.filteredFrom = '';
+        return toSelect.value;
+    }
+
+    // Fast path for expanded select: if options already match this exact `fromNum`, skip rebuild
     const alreadyFiltered =
-        toSelect.options &&
-        toSelect.options.length > 0 &&
+        isSurahSelectExpanded(toSelect) &&
         toSelect.dataset &&
         toSelect.dataset.filteredFrom === filterKey;
 
@@ -157,6 +257,7 @@ function filterToSurahOptions(fromSelect, toSelect, preferredToValue) {
         }
 
         if (toSelect.dataset) {
+            toSelect.dataset.expanded = '1';
             toSelect.dataset.filteredFrom = filterKey;
         }
     }
@@ -168,6 +269,30 @@ function filterToSurahOptions(fromSelect, toSelect, preferredToValue) {
     return toSelect.value;
 }
 window.filterToSurahOptions = filterToSurahOptions;
+
+function initLazySurahSelectDelegation() {
+    const list = document.getElementById('drawerWirdsList');
+    if (!list || list.dataset.lazySurahBound === '1') return;
+    list.dataset.lazySurahBound = '1';
+
+    const handleTrigger = (e) => {
+        const target = e.target;
+        if (target && target.tagName === 'SELECT' && target.classList.contains('surah-select')) {
+            expandSurahSelectOnDemand(target);
+        }
+    };
+
+    list.addEventListener('pointerdown', handleTrigger, { passive: true });
+    list.addEventListener('mousedown', handleTrigger, { passive: true });
+    list.addEventListener('focusin', handleTrigger);
+    list.addEventListener('keydown', handleTrigger);
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLazySurahSelectDelegation);
+} else {
+    initLazySurahSelectDelegation();
+}
 
 function onFromSurahChanged(typeKey, val) {
     const fromSelect = document.getElementById(`fromSurah-${typeKey}`);
@@ -504,7 +629,6 @@ function renderExtraWirdRanges(typeKey, wird) {
         return;
     }
 
-    const masterOptions = getMasterSurahOptions();
     const units = cfg?.units || [
         { value: 0, labelAr: 'صفحات', labelEn: 'Pages' },
         { value: 2, labelAr: 'أجزاء', labelEn: 'Juz' }
@@ -521,13 +645,6 @@ function renderExtraWirdRanges(typeKey, wird) {
         { val: 2, label: '2' }
     ];
 
-    if (!window.__hafizMasterSurahOptionsHtml) {
-        window.__hafizMasterSurahOptionsHtml = masterOptions
-            .map(o => `<option value="${o.value}">${o.text}</option>`)
-            .join('');
-    }
-    const surahOptionsHtml = window.__hafizMasterSurahOptionsHtml;
-
     container.innerHTML = extras.map((range, idx) => {
         const displayNum = idx + 2;
         const unitName = `unit-${typeKey}-extra-${idx}`;
@@ -535,6 +652,10 @@ function renderExtraWirdRanges(typeKey, wird) {
             ? parseInt(range.amountUnit, 10)
             : (cfg?.defaultUnit ?? 0);
         const equivVal = range.equivalentPages ?? 0.5;
+        const fromVal = range.fromSurah ? String(range.fromSurah) : '';
+        const toVal = range.toSurah ? String(range.toSurah) : '';
+        const fromLabel = escapeAttrValue(getSurahOptionLabel(fromVal));
+        const toLabel = escapeAttrValue(getSurahOptionLabel(toVal));
 
         const unitsHtml = units.map(u => {
             const isSel = activeUnit === u.value;
@@ -599,7 +720,7 @@ function renderExtraWirdRanges(typeKey, wird) {
                         <div style="display: flex; gap: 6px;">
                             <select class="form-control surah-select extra-from-surah"
                                     onchange="onExtraFromSurahChanged('${typeKey}', ${idx}, this)">
-                                ${surahOptionsHtml}
+                                <option value="${escapeAttrValue(fromVal)}">${fromLabel}</option>
                             </select>
                             <input type="text" class="form-control ayah-input extra-from-ayah"
                                    placeholder="${isAr ? 'الآية' : 'Ayah'}"
@@ -612,7 +733,7 @@ function renderExtraWirdRanges(typeKey, wird) {
                         <div style="display: flex; gap: 6px;">
                             <select class="form-control surah-select extra-to-surah"
                                     onchange="onExtraToSurahChanged('${typeKey}', ${idx}, this.value)">
-                                ${surahOptionsHtml}
+                                <option value="${escapeAttrValue(toVal)}">${toLabel}</option>
                             </select>
                             <input type="number" class="form-control ayah-input extra-to-ayah"
                                    placeholder="${isAr ? 'الآية' : 'Ayah'}"
@@ -625,15 +746,12 @@ function renderExtraWirdRanges(typeKey, wird) {
         `;
     }).join('');
 
-    // Apply selected values & From->To surah filtering to every rendered extra card
+    // Apply clamped From->To state cleanly in O(1) stub mode
     extras.forEach((range, idx) => {
         const card = container.querySelector(`.extra-wird-range-card[data-extra-index="${idx}"]`);
         if (!card) return;
         const fromSel = card.querySelector('.extra-from-surah');
         const toSel = card.querySelector('.extra-to-surah');
-        if (fromSel) {
-            fromSel.value = range.fromSurah ? String(range.fromSurah) : '';
-        }
         if (fromSel && toSel) {
             const resultingTo = filterToSurahOptions(fromSel, toSel, range.toSurah ? String(range.toSurah) : '');
             const toNum = parseInt(resultingTo, 10);

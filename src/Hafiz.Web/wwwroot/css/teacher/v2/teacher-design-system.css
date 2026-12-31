@@ -1,10 +1,11 @@
 /* ==========================================================================
    Hafiz Teacher Portal — Editorial-Modern SaaS Design System Tokens & Base
    Aligned 1:1 with the Hafiz Public, SuperAdmin, and Admin v2 Design System.
-   Scoped strictly to `body.hafiz-teacher` so other portals remain untouched.
+   Custom properties live on `html.hafiz-teacher-root` so body scroll/class
+   toggles never trigger full-document CSS variable recalculations (low INP).
    ========================================================================== */
 
-body.hafiz-teacher {
+html.hafiz-teacher-root {
   /* Fonts: Plus Jakarta Sans (LTR) + IBM Plex Sans Arabic (RTL) */
   --ht-font-ltr: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ht-font-rtl: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -227,8 +228,10 @@ body.hafiz-teacher {
   --matn-slate-dark: var(--ht-matn-hover);
   --matn-slate-light: var(--ht-matn-soft);
   --matn-slate-border: var(--ht-matn-border);
+}
 
-  /* Base Body Styles */
+/* Base Body Styles (kept free of 140+ custom properties & overflow-x: hidden to avoid INP spikes) */
+body.hafiz-teacher {
   margin: 0;
   padding: 0;
   background-color: var(--ht-bg) !important;
@@ -238,7 +241,6 @@ body.hafiz-teacher {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
 }
 
 body.hafiz-teacher[dir='rtl'] {
@@ -288,31 +290,25 @@ body.hafiz-teacher :is(input, select, textarea):focus-visible {
   box-shadow: 0 0 0 3px var(--ht-brand-ring);
 }
 
-/* Refined Warm Scrollbar */
-body.hafiz-teacher ::-webkit-scrollbar {
+/* Refined Warm Scrollbar (scoped to scrollable regions only — avoids global descendant recalc) */
+body.hafiz-teacher .t-sidebar-nav::-webkit-scrollbar,
+body.hafiz-teacher .drawer-body::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
-body.hafiz-teacher ::-webkit-scrollbar-track {
+body.hafiz-teacher .t-sidebar-nav::-webkit-scrollbar-track,
+body.hafiz-teacher .drawer-body::-webkit-scrollbar-track {
   background: transparent;
 }
 
-body.hafiz-teacher ::-webkit-scrollbar-thumb {
+body.hafiz-teacher .t-sidebar-nav::-webkit-scrollbar-thumb,
+body.hafiz-teacher .drawer-body::-webkit-scrollbar-thumb {
   background: #D0CEC4;
   border-radius: 999px;
 }
 
-body.hafiz-teacher ::-webkit-scrollbar-thumb:hover {
+body.hafiz-teacher .t-sidebar-nav::-webkit-scrollbar-thumb:hover,
+body.hafiz-teacher .drawer-body::-webkit-scrollbar-thumb:hover {
   background: #95A19A;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.hafiz-teacher *,
-  body.hafiz-teacher *::before,
-  body.hafiz-teacher *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
 }
