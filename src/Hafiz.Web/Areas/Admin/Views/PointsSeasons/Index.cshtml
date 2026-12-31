@@ -84,7 +84,15 @@
                                     @if (s.Status == PointsSeasonStatus.Active)
                                     {
                                         <form asp-action="CloseAndStartNext" method="post" style="display:inline;"
-                                              onsubmit="return confirm('إغلاق الموسم الحالي وبدء موسم جديد؟ لن تتأثر النقاط التراكمية أو أرصدة المكافآت المتاحة للطلاب.');">
+                                              data-admin-no-guard
+                                              data-pts-modal="confirm"
+                                              data-pts-variant="warning"
+                                              data-pts-icon="bx-calendar-star"
+                                              data-pts-title="إغلاق الموسم الحالي وبدء موسم جديد"
+                                              data-pts-subtitle="@s.Name"
+                                              data-pts-message="سيتم إغلاق الموسم النشط وحفظ ترتيبه النهائي في الأرشيف، ثم فتح موسم تنافسي جديد يبدأ فيه الترتيب من الصفر."
+                                              data-pts-note="لن تتأثر النقاط التراكمية أو أرصدة المكافآت المتاحة للاستبدال لدى الطلاب بأي شكل."
+                                              data-pts-ok="إنهاء وبدء موسم جديد">
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="seasonId" value="@s.Id" />
                                             <button type="submit" class="btn btn-outline btn-sm">
@@ -114,7 +122,7 @@
                         <label class="form-label">اسم الموسم <span class="text-danger">*</span></label>
                         <input type="text" name="Name" class="form-input" required placeholder="مثال: موسم رمضان المبارك 1448" />
                     </div>
-                    <div class="pts-form-grid mb-md">
+                    <div class="pts-form-grid--2 mb-md">
                         <div class="form-group">
                             <label class="form-label">تاريخ البداية</label>
                             <input type="date" name="StartDateUtc" value="@Model.NewSeason.StartDateUtc.ToString("yyyy-MM-dd")" class="form-input" required />
@@ -124,13 +132,21 @@
                             <input type="date" name="EndDateUtc" value="@Model.NewSeason.EndDateUtc.ToString("yyyy-MM-dd")" class="form-input" required />
                         </div>
                     </div>
-                    <div class="form-group mb-md">
-                        <label class="d-flex align-center gap-sm" style="cursor:pointer;">
-                            <input type="checkbox" name="ActivateImmediately" value="true" checked />
-                            <span>تفعيل هذا الموسم فوراً وإغلاق الموسم النشط السابق</span>
+                    <div class="form-group">
+                        <label class="pts-toggle-card pts-toggle-card--compact">
+                            <span class="pts-toggle-content">
+                                <span class="pts-toggle-title">تفعيل هذا الموسم فوراً</span>
+                                <span class="pts-toggle-desc">يُغلق الموسم النشط السابق تلقائياً ويحفظ ترتيبه في السجل التاريخي.</span>
+                            </span>
+                            <span class="pts-switch">
+                                <input type="checkbox" name="ActivateImmediately" value="true" checked />
+                                <span class="pts-switch-track"></span>
+                            </span>
                         </label>
                     </div>
-                    <button type="submit" class="btn btn-primary"><i class='bx bx-check'></i> إنشاء الموسم</button>
+                    <div class="pts-form-actions pts-form-actions--flush">
+                        <button type="submit" class="btn btn-primary"><i class='bx bx-check'></i> إنشاء الموسم</button>
+                    </div>
                 </form>
 
                 <hr style="border-color: var(--pts-border); margin: 22px 0;" />
@@ -138,7 +154,7 @@
                 <h3 style="font-size:0.98rem; margin-bottom:12px;">إعدادات التجديد التلقائي للمواسم</h3>
                 <form asp-action="UpdateSeasonOptions" method="post">
                     @Html.AntiForgeryToken()
-                    <div class="pts-form-grid mb-md">
+                    <div class="pts-form-grid--2 mb-md">
                         <div class="form-group">
                             <label class="form-label">مدة الموسم الافتراضية (بالأشهر)</label>
                             <input type="number" name="DefaultDurationMonths" min="1" max="24" value="@Model.SeasonOptions.DefaultDurationMonths" class="form-input" required />
@@ -148,13 +164,21 @@
                             <input type="text" name="SeasonNamePrefix" value="@Model.SeasonOptions.SeasonNamePrefix" class="form-input" required />
                         </div>
                     </div>
-                    <div class="form-group mb-md">
-                        <label class="d-flex align-center gap-sm" style="cursor:pointer;">
-                            <input type="checkbox" name="AutoCreateNextSeason" value="true" @(Model.SeasonOptions.AutoCreateNextSeason ? "checked" : "") />
-                            <span>إنشاء وتفعيل الموسم التالي تلقائياً عند انتهاء الموسم الحالي</span>
+                    <div class="form-group">
+                        <label class="pts-toggle-card pts-toggle-card--compact">
+                            <span class="pts-toggle-content">
+                                <span class="pts-toggle-title">التجديد التلقائي للمواسم</span>
+                                <span class="pts-toggle-desc">إنشاء وتفعيل الموسم التالي تلقائياً فور انتهاء مدة الموسم الحالي.</span>
+                            </span>
+                            <span class="pts-switch">
+                                <input type="checkbox" name="AutoCreateNextSeason" value="true" @(Model.SeasonOptions.AutoCreateNextSeason ? "checked" : "") />
+                                <span class="pts-switch-track"></span>
+                            </span>
                         </label>
                     </div>
-                    <button type="submit" class="btn btn-outline btn-sm"><i class='bx bx-save'></i> حفظ إعدادات المواسم</button>
+                    <div class="pts-form-actions pts-form-actions--flush">
+                        <button type="submit" class="btn btn-outline btn-sm"><i class='bx bx-save'></i> حفظ إعدادات المواسم</button>
+                    </div>
                 </form>
             </div>
         </div>
@@ -168,27 +192,42 @@
                 <form asp-action="UpdateLeaderboardOptions" method="post">
                     @Html.AntiForgeryToken()
 
-                    <div class="form-group mb-md">
-                        <label class="d-flex align-center gap-sm" style="cursor:pointer;">
-                            <input type="checkbox" name="IsEnabled" value="true" @(Model.LeaderboardOptions.IsEnabled ? "checked" : "") />
-                            <div>
-                                <strong>تفعيل لوحة الصدارة لأعضاء المركز</strong>
-                                <div class="text-muted" style="font-size:0.82rem;">تتيح للطلاب والمعلمين وأولياء الأمور المسجلين متابعة الترتيب التنافسي للمركز.</div>
-                            </div>
+                    <div class="pts-toggle-stack mb-md">
+                        <label class="pts-toggle-card">
+                            <span class="pts-toggle-content">
+                                <span class="pts-toggle-title">تفعيل لوحة الصدارة لأعضاء المركز</span>
+                                <span class="pts-toggle-desc">تتيح للطلاب والمعلمين وأولياء الأمور المسجلين متابعة الترتيب التنافسي للمركز.</span>
+                            </span>
+                            <span class="pts-switch">
+                                <input type="checkbox" name="IsEnabled" value="true" @(Model.LeaderboardOptions.IsEnabled ? "checked" : "") />
+                                <span class="pts-switch-track"></span>
+                            </span>
+                        </label>
+
+                        <label class="pts-toggle-card">
+                            <span class="pts-toggle-content">
+                                <span class="pts-toggle-title">تفعيل رابط عام للقراءة فقط</span>
+                                <span class="pts-toggle-desc">يعرض فقط الأسماء المعتمدة والترتيب ونقاط الموسم دون أي بيانات شخصية أو غياب أو خصومات.</span>
+                            </span>
+                            <span class="pts-switch">
+                                <input type="checkbox" name="PublicAccessEnabled" value="true" @(Model.LeaderboardOptions.PublicAccessEnabled ? "checked" : "") />
+                                <span class="pts-switch-track"></span>
+                            </span>
+                        </label>
+
+                        <label class="pts-toggle-card pts-toggle-card--compact">
+                            <span class="pts-toggle-content">
+                                <span class="pts-toggle-title">إظهار عدد الإنجازات المميزة</span>
+                                <span class="pts-toggle-desc">عرض شارة الإنجازات بجانب نقاط الموسم في الرابط العام.</span>
+                            </span>
+                            <span class="pts-switch">
+                                <input type="checkbox" name="ShowAchievementsOnPublic" value="true" @(Model.LeaderboardOptions.ShowAchievementsOnPublic ? "checked" : "") />
+                                <span class="pts-switch-track"></span>
+                            </span>
                         </label>
                     </div>
 
-                    <div class="form-group mb-md">
-                        <label class="d-flex align-center gap-sm" style="cursor:pointer;">
-                            <input type="checkbox" name="PublicAccessEnabled" value="true" @(Model.LeaderboardOptions.PublicAccessEnabled ? "checked" : "") />
-                            <div>
-                                <strong>تفعيل رابط عام للقراءة فقط (Public Leaderboard)</strong>
-                                <div class="text-muted" style="font-size:0.82rem;">يعرض فقط الأسماء المعتمدة والترتيب ونقاط الموسم دون أي بيانات شخصية أو غياب أو خصومات.</div>
-                            </div>
-                        </label>
-                    </div>
-
-                    <div class="pts-form-grid mb-md">
+                    <div class="pts-form-grid--2">
                         <div class="form-group">
                             <label class="form-label">صيغة عرض أسماء الطلاب في الرابط العام</label>
                             <select name="PublicDisplayNameMode" class="form-input">
@@ -203,14 +242,9 @@
                         </div>
                     </div>
 
-                    <div class="form-group mb-md">
-                        <label class="d-flex align-center gap-sm" style="cursor:pointer;">
-                            <input type="checkbox" name="ShowAchievementsOnPublic" value="true" @(Model.LeaderboardOptions.ShowAchievementsOnPublic ? "checked" : "") />
-                            <span>إظهار عدد الإنجازات المميزة بجانب نقاط الموسم</span>
-                        </label>
+                    <div class="pts-form-actions">
+                        <button type="submit" class="btn btn-primary"><i class='bx bx-check'></i> حفظ إعدادات الصدارة</button>
                     </div>
-
-                    <button type="submit" class="btn btn-primary"><i class='bx bx-check'></i> حفظ إعدادات الصدارة</button>
                 </form>
 
                 @if (!string.IsNullOrWhiteSpace(Model.PublicLeaderboardFullUrl))
@@ -219,13 +253,22 @@
                         <label class="form-label">رابط لوحة الصدارة العامة الآمن</label>
                         <div class="pts-share-box">
                             <input type="text" id="seasonPublicUrl" class="form-input" value="@Model.PublicLeaderboardFullUrl" readonly />
-                            <button type="button" class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('seasonPublicUrl').value); this.textContent='تم النسخ!';">
-                                نسخ
+                            <button type="button" class="btn btn-outline btn-sm" data-pts-copy="#seasonPublicUrl">
+                                <i class='bx bx-copy'></i> نسخ
                             </button>
-                            <a href="@Model.PublicLeaderboardFullUrl" target="_blank" class="btn btn-primary btn-sm">معاينة</a>
+                            <a href="@Model.PublicLeaderboardFullUrl" target="_blank" class="btn btn-primary btn-sm">
+                                <i class='bx bx-link-external'></i> معاينة
+                            </a>
                         </div>
                         <form asp-action="RegeneratePublicToken" method="post" class="mt-sm"
-                              onsubmit="return confirm('توليد رمز جديد سيلغي الرابط العام القديم فوراً. هل تريد المتابعة؟');">
+                              data-admin-no-guard
+                              data-pts-modal="confirm"
+                              data-pts-variant="warning"
+                              data-pts-icon="bx-refresh"
+                              data-pts-title="تجديد الرابط العام الآمن"
+                              data-pts-message="هل تريد توليد رمز أمان جديد لرابط لوحة الصدارة العامة؟"
+                              data-pts-note="سيتم إبطال الرابط القديم فوراً ولن يتمكن أي شخص يمتلكه من الوصول إلى اللوحة."
+                              data-pts-ok="تجديد الرابط الآن">
                             @Html.AntiForgeryToken()
                             <button type="submit" class="btn btn-outline btn-sm">
                                 <i class='bx bx-refresh'></i> تدوير / تجديد الرابط الآمن
@@ -237,3 +280,7 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script src="~/js/points/points-modal.js" asp-append-version="true"></script>
+}

@@ -69,16 +69,24 @@
                                   placeholder="مثال: تميّز في الأدب والالتزام داخل الحلقة..."></textarea>
                     </div>
 
-                    <div class="form-group mb-md">
-                        <label class="d-flex align-center gap-sm" style="cursor:pointer;">
-                            <input type="checkbox" name="IncludeInActiveSeason" value="true" checked />
-                            <span>احتساب هذا التعديل ضمن نقاط الموسم التنافسي النشط (لوحة الصدارة)</span>
+                    <div class="form-group">
+                        <label class="pts-toggle-card pts-toggle-card--compact">
+                            <span class="pts-toggle-content">
+                                <span class="pts-toggle-title">احتساب التعديل ضمن الموسم النشط</span>
+                                <span class="pts-toggle-desc">ينعكس القيد مباشرة في ترتيب الطالب على لوحة الصدارة للموسم الحالي.</span>
+                            </span>
+                            <span class="pts-switch">
+                                <input type="checkbox" name="IncludeInActiveSeason" value="true" checked />
+                                <span class="pts-switch-track"></span>
+                            </span>
                         </label>
                     </div>
 
-                    <button type="submit" class="btn btn-primary">
-                        <i class='bx bx-check'></i> تنفيذ وتسجيل القيد
-                    </button>
+                    <div class="pts-form-actions pts-form-actions--flush">
+                        <button type="submit" class="btn btn-primary">
+                            <i class='bx bx-check'></i> تنفيذ وتسجيل القيد
+                        </button>
+                    </div>
                 </form>
             </div>
         </div>
@@ -126,14 +134,16 @@
                             <input type="text" name="Description" maxlength="300" class="form-input" placeholder="مثال: المركز الأول في مسابقة رمضان القرآنية" />
                         </div>
 
-                        <div class="form-group mb-md">
+                        <div class="form-group">
                             <label class="form-label">ملاحظات إضافية</label>
                             <input type="text" name="Notes" maxlength="500" class="form-input" />
                         </div>
 
-                        <button type="submit" class="btn btn-primary">
-                            <i class='bx bx-star'></i> احتساب ومنح النقاط
-                        </button>
+                        <div class="pts-form-actions pts-form-actions--flush">
+                            <button type="submit" class="btn btn-primary">
+                                <i class='bx bx-star'></i> احتساب ومنح النقاط
+                            </button>
+                        </div>
                     </form>
                 }
                 else

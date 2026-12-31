@@ -721,7 +721,7 @@
     });
 
     // Add dismiss buttons to server-rendered TempData alerts
-    document.querySelectorAll('.main-content > .alert, .settings-container > .alert, .prog-page > .alert, .matn-page > .alert, .cert-admin-page > .alert').forEach((alertEl) => {
+    document.querySelectorAll('.main-content > .alert, .settings-container > .alert, .prog-page > .alert, .matn-page > .alert, .cert-admin-page > .alert, .pts-page > .alert').forEach((alertEl) => {
       if (alertEl.querySelector('.alert-dismiss-btn, .btn-close')) return;
       const btn = document.createElement('button');
       btn.type = 'button';

@@ -87,7 +87,16 @@
                                     <i class='bx @(reward.IsActive ? "bx-pause-circle" : "bx-play-circle")'></i>
                                 </button>
                             </form>
-                            <form asp-action="Delete" method="post" style="display:inline;" onsubmit="return confirm('حذف المكافأة من الكتالوج؟');">
+                            <form asp-action="Delete" method="post" style="display:inline;"
+                                  data-admin-no-guard
+                                  data-pts-modal="confirm"
+                                  data-pts-variant="danger"
+                                  data-pts-icon="bx-trash"
+                                  data-pts-title="حذف المكافأة من الكتالوج"
+                                  data-pts-subtitle="@reward.Name"
+                                  data-pts-message="هل تريد حذف هذه المكافأة وإخفاءها عن الطلاب؟"
+                                  data-pts-note="ستبقى جميع طلبات الاستبدال السابقة المرتبطة بهذه المكافأة محفوظة في السجل."
+                                  data-pts-ok="نعم، حذف المكافأة">
                                 @Html.AntiForgeryToken()
                                 <input type="hidden" name="id" value="@reward.Id" />
                                 <button type="submit" class="btn btn-outline btn-sm" style="color:var(--danger,#991B1B);" title="حذف">
@@ -111,3 +120,7 @@
         </div>
     }
 </div>
+
+@section Scripts {
+    <script src="~/js/points/points-modal.js" asp-append-version="true"></script>
+}

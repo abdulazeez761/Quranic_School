@@ -123,10 +123,12 @@
                     <i class='bx bx-link-alt' style="font-size: 1.3rem; color: var(--pts-accent);"></i>
                     <strong>رابط لوحة الصدارة العامة (للقراءة فقط):</strong>
                     <input type="text" id="publicLbUrl" class="form-input" value="@Model.PublicLeaderboardFullUrl" readonly />
-                    <button type="button" class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('publicLbUrl').value); this.textContent='تم النسخ!';">
-                        نسخ الرابط
+                    <button type="button" class="btn btn-outline btn-sm" data-pts-copy="#publicLbUrl">
+                        <i class='bx bx-copy'></i> نسخ الرابط
                     </button>
-                    <a href="@Model.PublicLeaderboardFullUrl" target="_blank" class="btn btn-primary btn-sm">فتح اللوحة</a>
+                    <a href="@Model.PublicLeaderboardFullUrl" target="_blank" class="btn btn-primary btn-sm">
+                        <i class='bx bx-link-external'></i> فتح اللوحة
+                    </a>
                 </div>
             </div>
         </div>
@@ -227,3 +229,7 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script src="~/js/points/points-modal.js" asp-append-version="true"></script>
+}

@@ -111,14 +111,35 @@
                                         }
                                         @if (item.Status == RewardRedemptionStatus.Pending || item.Status == RewardRedemptionStatus.Approved)
                                         {
-                                            <form asp-action="MarkRedeemed" method="post" style="display:inline;">
+                                            <form asp-action="MarkRedeemed" method="post" style="display:inline;"
+                                                  data-admin-no-guard
+                                                  data-pts-modal="confirm"
+                                                  data-pts-variant="primary"
+                                                  data-pts-icon="bx-package"
+                                                  data-pts-title="تأكيد تسليم المكافأة"
+                                                  data-pts-subtitle="@item.StudentName — @item.RewardName"
+                                                  data-pts-message="هل تم تسليم المكافأة للطالب وتريد إغلاق الطلب كـ «تم التسليم»؟"
+                                                  data-pts-note="النقاط المحجوزة (@item.TotalPointsDeducted.ToString("0.##") نقطة) ستُعتمد نهائياً ولن يمكن إلغاء الطلب بعد ذلك."
+                                                  data-pts-ok="تأكيد التسليم">
                                                 @Html.AntiForgeryToken()
                                                 <input type="hidden" name="id" value="@item.Id" />
                                                 <input type="hidden" name="statusFilter" value="@selectedStatus" />
                                                 <button type="submit" class="btn btn-primary btn-sm"><i class='bx bx-package'></i> تم التسليم</button>
                                             </form>
                                             <form asp-action="Reject" method="post" style="display:inline;"
-                                                  onsubmit="const r = prompt('يرجى إدخال سبب رفض الطلب (ستُعاد النقاط والمخزون تلقائياً):'); if(!r || !r.trim()) return false; this.querySelector('input[name=reason]').value = r.trim(); return true;">
+                                                  data-admin-no-guard
+                                                  data-pts-modal="prompt"
+                                                  data-pts-variant="danger"
+                                                  data-pts-icon="bx-x-circle"
+                                                  data-pts-title="رفض الطلب واسترداد النقاط"
+                                                  data-pts-subtitle="@item.StudentName — @item.RewardName"
+                                                  data-pts-message="أدخل سبب رفض طلب الاستبدال ليظهر للطالب في سجل طلباته."
+                                                  data-pts-note="ستُعاد النقاط المحجوزة (@item.TotalPointsDeducted.ToString("0.##") نقطة) والكمية المحجوزة في المخزون تلقائياً فور الرفض."
+                                                  data-pts-input-label="سبب الرفض (إلزامي)"
+                                                  data-pts-input-placeholder="مثال: نفدت القطعة مؤقتاً في الفرع، يرجى اختيار مكافأة بديلة..."
+                                                  data-pts-input-target="input[name=reason]"
+                                                  data-pts-input-error="يرجى كتابة سبب واضح للرفض قبل المتابعة."
+                                                  data-pts-ok="رفض واسترداد النقاط">
                                                 @Html.AntiForgeryToken()
                                                 <input type="hidden" name="id" value="@item.Id" />
                                                 <input type="hidden" name="reason" value="" />
@@ -145,3 +166,7 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script src="~/js/points/points-modal.js" asp-append-version="true"></script>
+}

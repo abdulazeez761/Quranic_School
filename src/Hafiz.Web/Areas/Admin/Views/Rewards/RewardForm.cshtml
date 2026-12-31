@@ -42,7 +42,7 @@
                         <input asp-for="Reward.PointsCost" type="number" step="0.5" min="0.5" class="form-input" required />
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group" id="rewardStockQuantityGroup">
                         <label asp-for="Reward.AvailableQuantity" class="form-label">الكمية المتوفرة في المخزون</label>
                         <input asp-for="Reward.AvailableQuantity" type="number" min="0" class="form-input" />
                     </div>
@@ -53,30 +53,62 @@
                     </div>
                 </div>
 
-                <div class="d-flex flex-column gap-sm mb-md">
-                    <label class="d-flex align-center gap-sm" style="cursor:pointer;">
-                        <input asp-for="Reward.IsUnlimitedStock" type="checkbox" />
-                        <span>مخزون غير محدود (مناسب للمكافآت المعنوية أو الشهادات الخاصة)</span>
+                <div class="pts-toggle-stack mb-md">
+                    <label class="pts-toggle-card">
+                        <span class="pts-toggle-content">
+                            <span class="pts-toggle-title">مخزون غير محدود</span>
+                            <span class="pts-toggle-desc">مناسب للمكافآت المعنوية أو الشهادات الخاصة التي لا تتطلب عدداً محدوداً في المخزون.</span>
+                        </span>
+                        <span class="pts-switch">
+                            <input asp-for="Reward.IsUnlimitedStock" type="checkbox" id="rewardUnlimitedToggle" />
+                            <span class="pts-switch-track"></span>
+                        </span>
                     </label>
-                    <label class="d-flex align-center gap-sm" style="cursor:pointer;">
-                        <input asp-for="Reward.IsActive" type="checkbox" />
-                        <span>المكافأة مفعّلة ومتاحة للطلاب</span>
+
+                    <label class="pts-toggle-card">
+                        <span class="pts-toggle-content">
+                            <span class="pts-toggle-title">المكافأة مفعّلة ومتاحة للطلاب</span>
+                            <span class="pts-toggle-desc">تظهر هذه المكافأة في متجر المكافآت ويمكن للطلاب طلب استبدال نقاطهم بها.</span>
+                        </span>
+                        <span class="pts-switch">
+                            <input asp-for="Reward.IsActive" type="checkbox" />
+                            <span class="pts-switch-track"></span>
+                        </span>
                     </label>
                 </div>
 
-                <div class="form-group mb-lg">
-                    <label class="form-label">صورة المكافأة (JPG, PNG, WebP — بحد أقصى 2 ميجابايت)</label>
+                <div class="form-group">
+                    <label class="form-label">صورة المكافأة (اختياري)</label>
                     @if (!string.IsNullOrWhiteSpace(Model.Reward.ImageUrl))
                     {
-                        <div class="mb-sm">
-                            <img src="@Model.Reward.ImageUrl" alt="صورة المكافأة" style="max-height:110px; border-radius:10px; border:1px solid var(--pts-border);" />
-                            <input type="hidden" asp-for="Reward.ImageUrl" />
-                        </div>
+                        <input type="hidden" asp-for="Reward.ImageUrl" />
                     }
-                    <input asp-for="ImageFile" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-input" />
+
+                    <div class="pts-dropzone" data-pts-dropzone data-preview-target="rewardImagePreview">
+                        <input asp-for="ImageFile" type="file" accept=".jpg,.jpeg,.png,.webp" class="pts-dropzone-input" />
+                        <div class="pts-dropzone-icon">
+                            <i class='bx bx-cloud-upload'></i>
+                        </div>
+                        <div class="pts-dropzone-title">اضغط لاختيار صورة أو اسحبها وأفلتها هنا</div>
+                        <div class="pts-dropzone-hint">الصيغ المدعومة: JPG, PNG, WebP — بحد أقصى 2 ميجابايت</div>
+                    </div>
+
+                    <div class="pts-dropzone-preview"
+                         id="rewardImagePreview"
+                         data-existing-src="@(Model.Reward.ImageUrl ?? "")"
+                         @(string.IsNullOrWhiteSpace(Model.Reward.ImageUrl) ? "hidden" : "")>
+                        <img src="@(Model.Reward.ImageUrl ?? "")" alt="معاينة صورة المكافأة" />
+                        <div class="pts-dropzone-meta">
+                            <div class="pts-dropzone-filename" data-dz-name>@(string.IsNullOrWhiteSpace(Model.Reward.ImageUrl) ? "" : "الصورة الحالية للمكافأة")</div>
+                            <div class="pts-dropzone-filesize" data-dz-size></div>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" data-dz-clear>
+                            <i class='bx bx-x'></i> إلغاء الاختيار
+                        </button>
+                    </div>
                 </div>
 
-                <div class="d-flex gap-sm">
+                <div class="pts-form-actions">
                     <button type="submit" class="btn btn-primary"><i class='bx bx-check'></i> @(isEdit ? "حفظ التغييرات" : "إضافة المكافأة")</button>
                     <a asp-action="Index" class="btn btn-outline">إلغاء</a>
                 </div>
@@ -84,3 +116,7 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script src="~/js/points/points-modal.js" asp-append-version="true"></script>
+}

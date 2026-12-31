@@ -127,7 +127,15 @@
                             @if (canRedeem)
                             {
                                 <form asp-action="Redeem" method="post" style="width:100%;"
-                                      onsubmit="return confirm('@(isArabic ? $"هل تريد استبدال {reward.PointsCost:0.##} نقطة للحصول على «{reward.Name}»؟" : $"Redeem {reward.PointsCost:0.##} points for {reward.Name}?")');">
+                                      data-pts-modal="confirm"
+                                      data-pts-variant="brass"
+                                      data-pts-icon="bx-gift"
+                                      data-pts-title="@(isArabic ? "تأكيد طلب استبدال المكافأة" : "Confirm Reward Redemption")"
+                                      data-pts-subtitle="@reward.Name · @reward.PointsCost.ToString("0.##") @(isArabic ? "نقطة" : "pts")"
+                                      data-pts-message="@(isArabic ? $"سيتم حجز {reward.PointsCost:0.##} نقطة من رصيدك المتاح لتقديم طلب الحصول على «{reward.Name}»." : $"This will reserve {reward.PointsCost:0.##} points from your available balance for «{reward.Name}».")"
+                                      data-pts-note="@(isArabic ? "لن تنقص نقاطك التراكمية أو ترتيبك في الموسم التنافسي، ويمكنك إلغاء الطلب ما دام قيد المراجعة." : "Your lifetime points and seasonal ranking will not decrease, and you can cancel while pending.")"
+                                      data-pts-ok="@(isArabic ? "تأكيد طلب الاستبدال" : "Confirm Redemption")"
+                                      data-pts-cancel="@(isArabic ? "تراجع" : "Cancel")">
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="RewardId" value="@reward.Id" />
                                     <input type="hidden" name="Quantity" value="1" />
@@ -203,7 +211,16 @@
                                         <td>
                                             @if (r.Status == RewardRedemptionStatus.Pending)
                                             {
-                                                <form asp-action="CancelRedemption" method="post" onsubmit="return confirm('@(isArabic ? "إلغاء الطلب واستعادة النقاط المحجوزة؟" : "Cancel request and restore points?")');">
+                                                <form asp-action="CancelRedemption" method="post"
+                                                      data-pts-modal="confirm"
+                                                      data-pts-variant="warning"
+                                                      data-pts-icon="bx-undo"
+                                                      data-pts-title="@(isArabic ? "إلغاء طلب الاستبدال" : "Cancel Redemption Request")"
+                                                      data-pts-subtitle="@r.RewardName · @r.TotalPointsDeducted.ToString("0.##") @(isArabic ? "نقطة" : "pts")"
+                                                      data-pts-message="@(isArabic ? "هل تريد إلغاء هذا الطلب المعلّق؟" : "Do you want to cancel this pending request?")"
+                                                      data-pts-note="@(isArabic ? $"ستُعاد {r.TotalPointsDeducted:0.##} نقطة فوراً إلى رصيدك المتاح للاستبدال." : $"{r.TotalPointsDeducted:0.##} points will be immediately restored to your available balance.")"
+                                                      data-pts-ok="@(isArabic ? "نعم، إلغاء الطلب" : "Yes, Cancel Request")"
+                                                      data-pts-cancel="@(isArabic ? "إبقاء الطلب" : "Keep Request")">
                                                     @Html.AntiForgeryToken()
                                                     <input type="hidden" name="redemptionId" value="@r.Id" />
                                                     <button type="submit" class="btn btn-outline btn-sm">@(isArabic ? "إلغاء الطلب" : "Cancel")</button>
@@ -292,3 +309,7 @@
         </div>
     }
 </div>
+
+@section Scripts {
+    <script src="~/js/points/points-modal.js" asp-append-version="true"></script>
+}

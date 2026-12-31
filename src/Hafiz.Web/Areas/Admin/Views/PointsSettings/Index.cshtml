@@ -46,7 +46,15 @@
             <a asp-action="CreateRule" asp-route-category="@Model.SelectedCategory" class="btn btn-primary">
                 <i class='bx bx-plus'></i> إضافة قاعدة جديدة
             </a>
-            <form asp-action="RestoreDefaults" method="post" style="display:inline;">
+            <form asp-action="RestoreDefaults" method="post" style="display:inline;"
+                  data-admin-no-guard
+                  data-pts-modal="confirm"
+                  data-pts-variant="primary"
+                  data-pts-icon="bx-reset"
+                  data-pts-title="استعادة القواعد الافتراضية الناقصة"
+                  data-pts-message="سيتم إضافة القواعد الافتراضية غير الموجودة حالياً فقط دون تعديل أو حذف قواعدك المخصّصة."
+                  data-pts-note="القواعد الحالية والمعدّلة ستبقى كما هي تماماً."
+                  data-pts-ok="استعادة القواعد">
                 @Html.AntiForgeryToken()
                 <button type="submit" class="btn btn-outline">
                     <i class='bx bx-reset'></i> استعادة القواعد الافتراضية الناقصة
@@ -69,23 +77,31 @@
         <div class="pts-panel-body">
             <form asp-action="UpdateEngineSettings" method="post">
                 @Html.AntiForgeryToken()
-                <div class="pts-form-grid mb-md">
-                    <label class="d-flex align-center gap-sm" style="padding:12px; border:1px solid var(--pts-border); border-radius:10px; cursor:pointer;">
-                        <input type="checkbox" name="IsEnabled" value="true" @(Model.Engine.IsEnabled ? "checked" : "") />
-                        <div>
-                            <strong>تفعيل نظام النقاط تلقائياً</strong>
-                            <div class="text-muted" style="font-size:0.82rem;">احتساب النقاط تلقائياً عند تسجيل الحضور والحفظ والمراجعة والمتون والسند.</div>
-                        </div>
+                <div class="pts-toggle-grid mb-md">
+                    <label class="pts-toggle-card">
+                        <span class="pts-toggle-content">
+                            <span class="pts-toggle-title">تفعيل نظام النقاط تلقائياً</span>
+                            <span class="pts-toggle-desc">احتساب النقاط تلقائياً عند تسجيل الحضور والحفظ والمراجعة والمتون والسند.</span>
+                        </span>
+                        <span class="pts-switch">
+                            <input type="checkbox" name="IsEnabled" value="true" @(Model.Engine.IsEnabled ? "checked" : "") />
+                            <span class="pts-switch-track"></span>
+                        </span>
                     </label>
 
-                    <label class="d-flex align-center gap-sm" style="padding:12px; border:1px solid var(--pts-border); border-radius:10px; cursor:pointer;">
-                        <input type="checkbox" name="AllowNegativeBalance" value="true" @(Model.Engine.AllowNegativeBalance ? "checked" : "") />
-                        <div>
-                            <strong>السماح بالرصيد السالب</strong>
-                            <div class="text-muted" style="font-size:0.82rem;">عند الإيقاف (الموصى به)، لا ينخفض رصيد الطالب المتاح تحت الصفر أبداً.</div>
-                        </div>
+                    <label class="pts-toggle-card">
+                        <span class="pts-toggle-content">
+                            <span class="pts-toggle-title">السماح بالرصيد السالب</span>
+                            <span class="pts-toggle-desc">عند الإيقاف (الموصى به)، لا ينخفض رصيد الطالب المتاح تحت الصفر أبداً.</span>
+                        </span>
+                        <span class="pts-switch">
+                            <input type="checkbox" name="AllowNegativeBalance" value="true" @(Model.Engine.AllowNegativeBalance ? "checked" : "") />
+                            <span class="pts-switch-track"></span>
+                        </span>
                     </label>
+                </div>
 
+                <div class="pts-form-grid">
                     <div>
                         <label class="form-label">سياسة انتهاء صلاحية رصيد المكافآت</label>
                         <select name="ExpirationPolicy" class="form-input">
@@ -108,9 +124,12 @@
                         </select>
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary btn-sm">
-                    <i class='bx bx-check'></i> حفظ الإعدادات العامة
-                </button>
+
+                <div class="pts-form-actions pts-form-actions--flush">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class='bx bx-check'></i> حفظ الإعدادات العامة
+                    </button>
+                </div>
             </form>
         </div>
     </div>
@@ -227,7 +246,16 @@
                                                 <i class='bx @(rule.IsActive ? "bx-pause-circle" : "bx-play-circle")'></i>
                                             </button>
                                         </form>
-                                        <form asp-action="DeleteRule" method="post" style="display:inline;" onsubmit="return confirm('حذف القاعدة؟ ستبقى جميع الحركات التاريخية محفوظة.');">
+                                        <form asp-action="DeleteRule" method="post" style="display:inline;"
+                                              data-admin-no-guard
+                                              data-pts-modal="confirm"
+                                              data-pts-variant="danger"
+                                              data-pts-icon="bx-trash"
+                                              data-pts-title="حذف قاعدة النقاط"
+                                              data-pts-subtitle="@rule.Name"
+                                              data-pts-message="هل تريد حذف هذه القاعدة نهائياً من قائمة القواعد النشطة؟"
+                                              data-pts-note="ستبقى جميع الحركات والنقاط التاريخية الممنوحة مسبقاً محفوظة بالكامل دون أي تغيير."
+                                              data-pts-ok="نعم، حذف القاعدة">
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="id" value="@rule.Id" />
                                             <input type="hidden" name="category" value="@Model.SelectedCategory" />
@@ -253,3 +281,7 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script src="~/js/points/points-modal.js" asp-append-version="true"></script>
+}
