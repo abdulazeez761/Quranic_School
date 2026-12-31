@@ -1,0 +1,1030 @@
+/* ==========================================================================
+   Hafiz Public Platform — Unified Design System & Shared Layout
+   A restrained, editorial-modern SaaS design language crafted for
+   Quranic institutes, teachers, students, and families.
+   Native Arabic (RTL) & English (LTR) support via logical properties.
+   ========================================================================== */
+
+:root {
+  /* Fonts */
+  --p-font-sans-ltr: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --p-font-sans-rtl: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --p-font-serif: 'Amiri', Georgia, 'Times New Roman', serif;
+  --p-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  /* Surface & Canvas — Warm Scholarly Alabaster */
+  --p-bg: #FAF9F6;
+  --p-surface: #FFFFFF;
+  --p-surface-subtle: #F3F2EC;
+  --p-surface-hover: #ECEAE2;
+
+  /* Ink Hierarchy */
+  --p-ink: #141D18;
+  --p-ink-secondary: #46544C;
+  --p-ink-muted: #6C7A72;
+  --p-ink-faint: #95A19A;
+
+  /* Brand — Deep Forest Emerald (aligned with Hafiz Admin v2) */
+  --p-brand: #1B5E42;
+  --p-brand-hover: #144832;
+  --p-brand-deep: #113828;
+  --p-brand-ink: #0D291D;
+  --p-brand-soft: #EBF4EF;
+  --p-brand-border: #C4DDD0;
+  --p-brand-ring: rgba(27, 94, 66, 0.16);
+
+  /* Editorial Accent — Burnished Brass (used with restraint) */
+  --p-brass: #9A7026;
+  --p-brass-soft: #FBF5E8;
+  --p-brass-border: #E8D5AE;
+
+  /* Hairline Borders */
+  --p-border: #E5E3DB;
+  --p-border-subtle: #EFECE5;
+  --p-border-strong: #D0CEC4;
+
+  /* Semantic */
+  --p-success: #166534;
+  --p-success-bg: #F0FDF4;
+  --p-success-border: #BBF7D0;
+  --p-danger: #991B1B;
+  --p-danger-bg: #FEF2F2;
+  --p-danger-border: #FECACA;
+  --p-warning: #92400E;
+  --p-warning-bg: #FFFBEB;
+  --p-warning-border: #FDE68A;
+
+  /* Elevation — Whisper-quiet architectural depth */
+  --p-shadow-xs: 0 1px 2px rgba(20, 29, 24, 0.04);
+  --p-shadow-sm: 0 2px 6px rgba(20, 29, 24, 0.05), 0 1px 2px rgba(20, 29, 24, 0.03);
+  --p-shadow-md: 0 10px 26px -6px rgba(20, 29, 24, 0.08), 0 2px 6px rgba(20, 29, 24, 0.04);
+  --p-shadow-lg: 0 20px 44px -12px rgba(20, 29, 24, 0.12), 0 4px 12px rgba(20, 29, 24, 0.05);
+
+  /* Radii */
+  --p-radius-sm: 6px;
+  --p-radius-md: 10px;
+  --p-radius-lg: 14px;
+  --p-radius-xl: 18px;
+  --p-radius-full: 9999px;
+
+  /* Layout */
+  --p-container: 1180px;
+  --p-container-narrow: 820px;
+  --p-header-h: 70px;
+  --p-section-py: clamp(4rem, 7.5vw, 6.25rem);
+
+  /* Motion */
+  --p-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --p-fast: 150ms ease;
+  --p-base: 240ms var(--p-ease);
+}
+
+/* ==========================================================================
+   Base Reset & Typography (Scoped to body.hafiz-public)
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--p-header-h) + 20px);
+}
+
+body.hafiz-public {
+  margin: 0;
+  padding: 0;
+  background-color: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--p-font-sans-ltr);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+body.hafiz-public[dir='rtl'] {
+  font-family: var(--p-font-sans-rtl);
+  line-height: 1.75;
+}
+
+body.hafiz-public main.p-main {
+  flex: 1 0 auto;
+  margin-top: 0;
+  width: 100%;
+}
+
+body.hafiz-public *,
+body.hafiz-public *::before,
+body.hafiz-public *::after {
+  box-sizing: border-box;
+}
+
+body.hafiz-public h1,
+body.hafiz-public h2,
+body.hafiz-public h3,
+body.hafiz-public h4,
+body.hafiz-public h5 {
+  color: var(--p-ink);
+  margin-top: 0;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+}
+
+body.hafiz-public[dir='rtl'] h1,
+body.hafiz-public[dir='rtl'] h2,
+body.hafiz-public[dir='rtl'] h3,
+body.hafiz-public[dir='rtl'] h4,
+body.hafiz-public[dir='rtl'] h5 {
+  letter-spacing: 0;
+  line-height: 1.32;
+}
+
+body.hafiz-public p {
+  color: var(--p-ink-secondary);
+  margin-top: 0;
+}
+
+body.hafiz-public a {
+  color: var(--p-brand);
+  text-decoration: none;
+  transition: color var(--p-fast);
+}
+
+body.hafiz-public a:hover {
+  color: var(--p-brand-hover);
+}
+
+body.hafiz-public :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--p-brand);
+  outline-offset: 2px;
+}
+
+body.hafiz-public .p-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+body.hafiz-public .p-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+body.hafiz-public .p-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip Link for Accessibility */
+.p-skip-link {
+  position: absolute;
+  top: -100px;
+  inset-inline-start: 16px;
+  background: var(--p-brand);
+  color: #fff !important;
+  padding: 10px 18px;
+  border-radius: var(--p-radius-md);
+  font-weight: 600;
+  font-size: 0.9rem;
+  z-index: 2000;
+  transition: top var(--p-fast);
+}
+
+.p-skip-link:focus {
+  top: 12px;
+}
+
+/* ==========================================================================
+   Layout Primitives
+   ========================================================================== */
+
+.p-container {
+  width: 100%;
+  max-width: var(--p-container);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.p-container--narrow {
+  max-width: var(--p-container-narrow);
+}
+
+.p-section {
+  padding-block: var(--p-section-py);
+  position: relative;
+}
+
+.p-section--alt {
+  background-color: var(--p-surface-subtle);
+  border-block: 1px solid var(--p-border);
+}
+
+.p-section--white {
+  background-color: var(--p-surface);
+  border-block: 1px solid var(--p-border);
+}
+
+.p-section--dark {
+  background-color: var(--p-brand-ink);
+  color: #F4F7F5;
+}
+
+.p-section--dark h2,
+.p-section--dark h3,
+.p-section--dark h4 {
+  color: #FFFFFF;
+}
+
+.p-section--dark p {
+  color: rgba(244, 247, 245, 0.78);
+}
+
+.p-section-header {
+  max-width: 660px;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.p-section-header--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.p-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--p-brand);
+  margin-bottom: 0.85rem;
+}
+
+body.hafiz-public[dir='rtl'] .p-eyebrow {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.p-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1.5px;
+  background-color: var(--p-brass);
+  flex-shrink: 0;
+}
+
+.p-section-header--center .p-eyebrow::before {
+  display: none;
+}
+
+.p-section--dark .p-eyebrow {
+  color: #A5D6BC;
+}
+
+.p-section-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+.p-section-lead {
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  color: var(--p-ink-secondary);
+  margin-bottom: 0;
+  line-height: 1.7;
+}
+
+/* Page Header (Sub-pages: Plans, Hafiz, Contact) */
+.p-page-head {
+  padding-block: clamp(3.25rem, 6vw, 4.75rem) clamp(2.25rem, 4.5vw, 3.25rem);
+  border-bottom: 1px solid var(--p-border);
+  background-color: var(--p-surface);
+}
+
+.p-page-head-inner {
+  max-width: 720px;
+}
+
+.p-page-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+}
+
+.p-page-subtitle {
+  font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+  color: var(--p-ink-secondary);
+  margin-bottom: 0;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.p-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--p-radius-md);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--p-fast),
+    border-color var(--p-fast),
+    color var(--p-fast),
+    transform 120ms ease,
+    box-shadow var(--p-fast);
+}
+
+.p-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.p-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.p-btn--sm {
+  min-height: 38px;
+  padding: 0.45rem 1rem;
+  font-size: 0.875rem;
+  border-radius: var(--p-radius-sm);
+}
+
+.p-btn--lg {
+  min-height: 50px;
+  padding: 0.8rem 1.7rem;
+  font-size: 1rem;
+}
+
+.p-btn--block {
+  width: 100%;
+}
+
+.p-btn--primary {
+  background-color: var(--p-brand);
+  color: #FFFFFF !important;
+  border-color: var(--p-brand);
+}
+
+.p-btn--primary:hover {
+  background-color: var(--p-brand-hover);
+  border-color: var(--p-brand-hover);
+  color: #FFFFFF !important;
+}
+
+.p-btn--secondary {
+  background-color: var(--p-surface);
+  color: var(--p-ink) !important;
+  border-color: var(--p-border-strong);
+}
+
+.p-btn--secondary:hover {
+  background-color: var(--p-surface-subtle);
+  border-color: var(--p-ink-muted);
+  color: var(--p-ink) !important;
+}
+
+.p-btn--subtle {
+  background-color: var(--p-brand-soft);
+  color: var(--p-brand) !important;
+  border-color: var(--p-brand-border);
+}
+
+.p-btn--subtle:hover {
+  background-color: #DCECE4;
+  color: var(--p-brand-hover) !important;
+}
+
+.p-btn--on-dark {
+  background-color: #FFFFFF;
+  color: var(--p-brand-ink) !important;
+  border-color: #FFFFFF;
+}
+
+.p-btn--on-dark:hover {
+  background-color: #EAF2EE;
+  border-color: #EAF2EE;
+  color: var(--p-brand-ink) !important;
+}
+
+.p-btn--ghost-dark {
+  background-color: transparent;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.p-btn--ghost-dark:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #FFFFFF !important;
+}
+
+.p-btn--ghost {
+  background-color: transparent;
+  color: var(--p-ink-secondary) !important;
+  border-color: transparent;
+  padding-inline: 0.75rem;
+}
+
+.p-btn--ghost:hover {
+  background-color: var(--p-surface-subtle);
+  color: var(--p-ink) !important;
+}
+
+/* ==========================================================================
+   Form Controls & Validation States
+   ========================================================================== */
+
+.p-field {
+  margin-bottom: 1.25rem;
+}
+
+.p-field:last-child {
+  margin-bottom: 0;
+}
+
+.p-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--p-ink);
+  margin-bottom: 0.45rem;
+}
+
+.p-label-required {
+  color: var(--p-danger);
+  margin-inline-start: 3px;
+}
+
+.p-label-optional {
+  font-weight: 400;
+  color: var(--p-ink-muted);
+  font-size: 0.8125rem;
+  margin-inline-start: 6px;
+}
+
+.p-input,
+.p-select,
+.p-textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--p-ink);
+  background-color: var(--p-surface);
+  border: 1px solid var(--p-border-strong);
+  border-radius: var(--p-radius-md);
+  transition:
+    border-color var(--p-fast),
+    box-shadow var(--p-fast),
+    background-color var(--p-fast);
+  appearance: none;
+}
+
+.p-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236C7A72' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  padding-inline-end: 2.5rem;
+}
+
+body.hafiz-public[dir='rtl'] .p-select {
+  background-position: left 0.85rem center;
+}
+
+.p-textarea {
+  min-height: 132px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.p-input::placeholder,
+.p-textarea::placeholder {
+  color: var(--p-ink-faint);
+}
+
+.p-input:hover,
+.p-select:hover,
+.p-textarea:hover {
+  border-color: #B4B8B0;
+}
+
+.p-input:focus,
+.p-select:focus,
+.p-textarea:focus {
+  outline: none;
+  border-color: var(--p-brand);
+  box-shadow: 0 0 0 3px var(--p-brand-ring);
+}
+
+.p-input.is-invalid,
+.p-select.is-invalid,
+.p-textarea.is-invalid,
+.p-input.input-validation-error,
+.p-select.input-validation-error,
+.p-textarea.input-validation-error {
+  border-color: var(--p-danger);
+  background-color: #FFFCFC;
+}
+
+.p-input.is-invalid:focus,
+.p-select.is-invalid:focus,
+.p-textarea.is-invalid:focus,
+.p-input.input-validation-error:focus {
+  box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.12);
+}
+
+.p-field-error,
+.field-validation-error {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--p-danger);
+  font-weight: 500;
+}
+
+.field-validation-valid {
+  display: none;
+}
+
+.p-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+@media (max-width: 640px) {
+  .p-form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Alerts & Validation Summary */
+.p-alert {
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--p-radius-md);
+  border: 1px solid var(--p-border);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-bottom: 1.35rem;
+}
+
+.p-alert--error {
+  background-color: var(--p-danger-bg);
+  border-color: var(--p-danger-border);
+  color: var(--p-danger);
+}
+
+.p-alert--success {
+  background-color: var(--p-success-bg);
+  border-color: var(--p-success-border);
+  color: var(--p-success);
+}
+
+.p-validation-summary.validation-summary-valid {
+  display: none;
+}
+
+.p-validation-summary ul {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+
+.p-validation-summary li + li {
+  margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+
+.p-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--p-header-h);
+  background-color: rgba(250, 249, 246, 0.92);
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--p-border-subtle);
+  transition: border-color var(--p-fast), box-shadow var(--p-fast), background-color var(--p-fast);
+}
+
+.p-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-bottom-color: var(--p-border);
+  box-shadow: var(--p-shadow-xs);
+}
+
+.p-header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Brand Mark */
+.p-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--p-ink) !important;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.p-brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background-color: var(--p-brand);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.p-brand-mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.p-brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.p-brand-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--p-ink);
+  letter-spacing: -0.015em;
+}
+
+body.hafiz-public[dir='rtl'] .p-brand-name {
+  letter-spacing: 0;
+  font-size: 1.175rem;
+}
+
+.p-brand-sub {
+  font-size: 0.72rem;
+  color: var(--p-ink-muted);
+  font-weight: 500;
+}
+
+/* Primary Nav */
+.p-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.p-nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--p-radius-sm);
+  font-size: 0.9125rem;
+  font-weight: 500;
+  color: var(--p-ink-secondary) !important;
+  text-decoration: none;
+  position: relative;
+  transition: color var(--p-fast), background-color var(--p-fast);
+}
+
+.p-nav-link:hover {
+  color: var(--p-ink) !important;
+  background-color: var(--p-surface-subtle);
+}
+
+.p-nav-link.is-active {
+  color: var(--p-brand) !important;
+  background-color: var(--p-brand-soft);
+  font-weight: 600;
+}
+
+/* Header Actions */
+.p-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+/* Language Toggle Pill */
+.p-lang-form {
+  margin: 0;
+  display: inline-flex;
+}
+
+.p-lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--p-radius-sm);
+  border: 1px solid var(--p-border);
+  background-color: var(--p-surface);
+  color: var(--p-ink-secondary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--p-fast), color var(--p-fast), background-color var(--p-fast);
+}
+
+.p-lang-toggle:hover {
+  border-color: var(--p-border-strong);
+  color: var(--p-ink);
+  background-color: var(--p-surface-subtle);
+}
+
+.p-lang-toggle svg {
+  width: 15px;
+  height: 15px;
+  color: var(--p-ink-muted);
+}
+
+/* Mobile Menu Button */
+.p-menu-btn {
+  display: none;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--p-radius-sm);
+  border: 1px solid var(--p-border);
+  background-color: var(--p-surface);
+  color: var(--p-ink);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--p-fast), border-color var(--p-fast);
+}
+
+.p-menu-btn:hover {
+  background-color: var(--p-surface-subtle);
+}
+
+.p-menu-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Mobile Navigation Drawer */
+.p-mobile-nav {
+  display: none;
+  position: fixed;
+  top: var(--p-header-h);
+  inset-inline: 0;
+  background-color: var(--p-surface);
+  border-bottom: 1px solid var(--p-border);
+  box-shadow: var(--p-shadow-lg);
+  padding: 1.25rem;
+  z-index: 999;
+}
+
+.p-mobile-nav.is-open {
+  display: block;
+}
+
+.p-mobile-nav-list {
+  list-style: none;
+  margin: 0 0 1rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.p-mobile-nav-list .p-nav-link {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  font-size: 1rem;
+}
+
+.p-mobile-nav-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--p-border-subtle);
+}
+
+.p-mobile-nav-actions .p-lang-form,
+.p-mobile-nav-actions .p-lang-toggle {
+  width: 100%;
+  justify-content: center;
+  min-height: 44px;
+}
+
+@media (max-width: 960px) {
+  .p-nav,
+  .p-header-actions {
+    display: none;
+  }
+
+  .p-menu-btn {
+    display: inline-flex;
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.p-footer {
+  background-color: var(--p-surface);
+  border-top: 1px solid var(--p-border);
+  color: var(--p-ink-secondary);
+  margin-top: auto;
+}
+
+.p-footer-main {
+  padding-block: clamp(3rem, 5.5vw, 4.25rem) clamp(2.25rem, 4vw, 3rem);
+}
+
+.p-footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.35fr;
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.p-footer-brand-desc {
+  margin-top: 1rem;
+  font-size: 0.925rem;
+  line-height: 1.7;
+  color: var(--p-ink-secondary);
+  max-width: 340px;
+}
+
+.p-footer-heading {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--p-ink);
+  margin-bottom: 1rem;
+}
+
+body.hafiz-public[dir='rtl'] .p-footer-heading {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9rem;
+}
+
+.p-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.p-footer-links a {
+  font-size: 0.925rem;
+  color: var(--p-ink-secondary);
+  text-decoration: none;
+  transition: color var(--p-fast);
+}
+
+.p-footer-links a:hover {
+  color: var(--p-brand);
+}
+
+.p-footer-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.p-footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.925rem;
+  color: var(--p-ink-secondary);
+}
+
+.p-footer-contact-item svg {
+  width: 17px;
+  height: 17px;
+  color: var(--p-brand);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.p-footer-contact-item a {
+  color: var(--p-ink);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.p-footer-contact-item a:hover {
+  color: var(--p-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.p-footer-bottom {
+  border-top: 1px solid var(--p-border-subtle);
+  padding-block: 1.35rem;
+}
+
+.p-footer-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--p-ink-muted);
+}
+
+.p-footer-bottom p {
+  margin: 0;
+  color: var(--p-ink-muted);
+}
+
+@media (max-width: 960px) {
+  .p-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .p-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .p-footer-bottom-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Subtle Reveal Motion (Progressive Enhancement)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .p-reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 420ms var(--p-ease), transform 420ms var(--p-ease);
+  }
+
+  .p-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Print */
+@media print {
+  .p-header,
+  .p-footer,
+  .p-mobile-nav {
+    display: none !important;
+  }
+}
