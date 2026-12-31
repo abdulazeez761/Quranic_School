@@ -109,6 +109,22 @@
                 <p class="card-value">@(((IEnumerable<Hafiz.Models.WirdAssignment>)ViewBag.PendingWirds).Count())</p>
             </div>
         </div>
+
+        @if (ViewBag.PointsBalance is Hafiz.Application.DTO.Points.StudentPointsBalanceDto pts)
+        {
+            <a asp-area="Student" asp-controller="Points" asp-action="Index" class="info-card" style="text-decoration:none; color:inherit;">
+                <div class="card-icon" style="background: var(--hp-brass-soft, #FBF5E8); color: var(--hp-brass, #9A7026);">
+                    <i class='bx bx-trophy'></i>
+                </div>
+                <div class="card-content">
+                    <h3>@(isArabic ? "نقاطي المتاحة" : "Available Points")</h3>
+                    <p class="card-value">
+                        @pts.AvailablePoints.ToString("0.##")
+                        <small>@(isArabic ? $"· الموسم: {pts.SeasonPoints:0.##}" : $"· Season: {pts.SeasonPoints:0.##}")</small>
+                    </p>
+                </div>
+            </a>
+        }
     </div>
 
     <!-- Recent Activity Section -->

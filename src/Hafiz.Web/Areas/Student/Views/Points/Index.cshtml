@@ -1,0 +1,294 @@
+@model Hafiz.Web.Models.Points.StudentPointsPortalViewModel
+@using Hafiz.Domain.Enums
+@using Hafiz.Web.Helpers
+@{
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = isArabic ? "نقاطي ومكافآتي" : "My Points & Rewards";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/points/points-system.css" asp-append-version="true" />
+}
+
+<div class="pts-page" dir="@(isArabic ? "rtl" : "ltr")">
+    <div class="pts-header">
+        <div>
+            <h1 class="pts-header-title">
+                <i class='bx bx-trophy'></i>
+                <span>@(isArabic ? "نقاطي ومكافآتي" : "My Points & Rewards")</span>
+            </h1>
+            <p class="pts-header-sub">
+                @(isArabic
+                    ? "تابع رصيدك من النقاط، إنجازات الموسم التنافسي، واستبدل نقاطك المتاحة بالمكافآت."
+                    : "Track your earned points, seasonal ranking, and redeem available rewards.")
+            </p>
+        </div>
+        <div class="pts-header-actions">
+            <a asp-area="" asp-controller="Leaderboard" asp-action="Index" class="btn btn-primary">
+                <i class='bx bx-medal'></i>
+                <span>@(isArabic ? "لوحة الصدارة" : "Leaderboard")</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Three-Bucket Balance Cards -->
+    <div class="pts-kpi-grid">
+        <div class="pts-kpi-card pts-kpi-card--featured">
+            <div class="pts-kpi-icon pts-kpi-icon--glass"><i class='bx bx-wallet'></i></div>
+            <div>
+                <div class="pts-kpi-label">@(isArabic ? "النقاط المتاحة للاستبدال" : "Available Points")</div>
+                <div class="pts-kpi-value">@Model.Balance.AvailablePoints.ToString("0.##")</div>
+                <div class="pts-kpi-sub">@(isArabic ? "يمكنك استبدالها بالمكافآت" : "Ready for rewards")</div>
+            </div>
+        </div>
+
+        <div class="pts-kpi-card pts-kpi-card--brass">
+            <div class="pts-kpi-icon pts-kpi-icon--brass"><i class='bx bx-calendar-star'></i></div>
+            <div>
+                <div class="pts-kpi-label">@(isArabic ? "نقاط الموسم الحالي" : "Season Points")</div>
+                <div class="pts-kpi-value">@Model.Balance.SeasonPoints.ToString("0.##")</div>
+                <div class="pts-kpi-sub">
+                    @(Model.Balance.ActiveSeasonName ?? (isArabic ? "الموسم النشط" : "Active Season"))
+                    @if (Model.Balance.CurrentSeasonRank.HasValue)
+                    {
+                        <span> · @(isArabic ? $"المركز #{Model.Balance.CurrentSeasonRank}" : $"Rank #{Model.Balance.CurrentSeasonRank}")</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="pts-kpi-card">
+            <div class="pts-kpi-icon"><i class='bx bx-star'></i></div>
+            <div>
+                <div class="pts-kpi-label">@(isArabic ? "إجمالي النقاط التراكمية" : "Lifetime Earned Points")</div>
+                <div class="pts-kpi-value">@Model.Balance.LifetimePoints.ToString("0.##")</div>
+                <div class="pts-kpi-sub">@(isArabic ? "لا ينقص عند استبدال المكافآت" : "Never decreases on redemption")</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="pts-tabs">
+        <a asp-action="Index" asp-route-tab="overview" class="pts-tab @(Model.ActiveTab == "overview" ? "is-active" : "")">
+            <i class='bx bx-history'></i> @(isArabic ? "سجل النقاط" : "Points History") (@Model.Transactions.TotalCount)
+        </a>
+        <a asp-action="Index" asp-route-tab="rewards" class="pts-tab @(Model.ActiveTab == "rewards" ? "is-active" : "")">
+            <i class='bx bx-gift'></i> @(isArabic ? "متجر المكافآت" : "Available Rewards") (@Model.AvailableRewards.Count)
+        </a>
+        <a asp-action="Index" asp-route-tab="redemptions" class="pts-tab @(Model.ActiveTab == "redemptions" ? "is-active" : "")">
+            <i class='bx bx-receipt'></i> @(isArabic ? "طلبات الاستبدال" : "My Redemptions") (@Model.Redemptions.TotalCount)
+        </a>
+    </div>
+
+    @if (Model.ActiveTab == "rewards")
+    {
+        @if (Model.AvailableRewards.Any())
+        {
+            <div class="pts-rewards-grid">
+                @foreach (var reward in Model.AvailableRewards)
+                {
+                    bool canAfford = Model.Balance.AvailablePoints >= reward.PointsCost;
+                    bool canRedeem = Model.IsPointsSystemEnabled && reward.IsInStock && canAfford;
+
+                    <div class="pts-reward-card">
+                        <div class="pts-reward-media">
+                            @if (!string.IsNullOrWhiteSpace(reward.ImageUrl))
+                            {
+                                <img src="@reward.ImageUrl" alt="@reward.Name" loading="lazy" />
+                            }
+                            else
+                            {
+                                <i class='bx bx-gift pts-reward-media-placeholder'></i>
+                            }
+                            <span class="pts-reward-cost-pill">
+                                <i class='bx bxs-star'></i>
+                                @reward.PointsCost.ToString("0.##") @(isArabic ? "نقطة" : "pts")
+                            </span>
+                        </div>
+                        <div class="pts-reward-body">
+                            <h3 class="pts-reward-name">@reward.Name</h3>
+                            <p class="pts-reward-desc">@(reward.Description ?? (isArabic ? "مكافأة متاحة للاستبدال." : "Available reward."))</p>
+                            <div class="text-muted" style="font-size:0.82rem;">
+                                @if (!reward.IsInStock)
+                                {
+                                    <span class="pts-badge pts-badge--danger">@(isArabic ? "نفدت الكمية" : "Out of Stock")</span>
+                                }
+                                else if (!reward.IsUnlimitedStock)
+                                {
+                                    <span>@(isArabic ? $"المتبقي: {reward.AvailableQuantity}" : $"In stock: {reward.AvailableQuantity}")</span>
+                                }
+                                else
+                                {
+                                    <span class="pts-badge pts-badge--success">@(isArabic ? "متوفر دائماً" : "Always available")</span>
+                                }
+                            </div>
+                        </div>
+                        <div class="pts-reward-footer">
+                            @if (canRedeem)
+                            {
+                                <form asp-action="Redeem" method="post" style="width:100%;"
+                                      onsubmit="return confirm('@(isArabic ? $"هل تريد استبدال {reward.PointsCost:0.##} نقطة للحصول على «{reward.Name}»؟" : $"Redeem {reward.PointsCost:0.##} points for {reward.Name}?")');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="RewardId" value="@reward.Id" />
+                                    <input type="hidden" name="Quantity" value="1" />
+                                    <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">
+                                        <i class='bx bx-gift'></i> @(isArabic ? "طلب الاستبدال الآن" : "Redeem Now")
+                                    </button>
+                                </form>
+                            }
+                            else if (!reward.IsInStock)
+                            {
+                                <button type="button" class="btn btn-outline btn-sm" disabled style="width:100%;">
+                                    @(isArabic ? "غير متوفرة حالياً" : "Unavailable")
+                                </button>
+                            }
+                            else
+                            {
+                                var needed = reward.PointsCost - Model.Balance.AvailablePoints;
+                                <span class="text-muted" style="font-size:0.82rem;">
+                                    @(isArabic ? $"تحتاج {needed:0.##} نقطة إضافية" : $"Need {needed:0.##} more pts")
+                                </span>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="pts-panel">
+                <div class="pts-empty">
+                    <i class='bx bx-gift'></i>
+                    <p>@(isArabic ? "لا توجد مكافآت متاحة للاستبدال حالياً." : "No rewards are currently available.")</p>
+                </div>
+            </div>
+        }
+    }
+    else if (Model.ActiveTab == "redemptions")
+    {
+        <div class="pts-panel">
+            <div class="pts-panel-header">
+                <h2 class="pts-panel-title"><i class='bx bx-receipt'></i> @(isArabic ? "سجل طلبات الاستبدال" : "Redemption History")</h2>
+            </div>
+            <div class="pts-panel-body" style="padding:0;">
+                @if (Model.Redemptions.Items.Any())
+                {
+                    <div class="pts-table-wrap">
+                        <table class="pts-table">
+                            <thead>
+                                <tr>
+                                    <th>@(isArabic ? "المكافأة" : "Reward")</th>
+                                    <th>@(isArabic ? "النقاط" : "Points")</th>
+                                    <th>@(isArabic ? "الحالة" : "Status")</th>
+                                    <th>@(isArabic ? "تاريخ الطلب" : "Requested")</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var r in Model.Redemptions.Items)
+                                {
+                                    <tr>
+                                        <td><strong>@r.RewardName</strong> @(r.Quantity > 1 ? $"×{r.Quantity}" : "")</td>
+                                        <td><strong>@r.TotalPointsDeducted.ToString("0.##")</strong></td>
+                                        <td>
+                                            <span class="pts-badge @PointsViewHelper.RedemptionStatusBadgeClass(r.Status)">
+                                                @PointsViewHelper.RedemptionStatusLabel(r.Status, isArabic)
+                                            </span>
+                                            @if (!string.IsNullOrWhiteSpace(r.RejectionReason))
+                                            {
+                                                <div class="text-muted" style="font-size:0.78rem; margin-top:3px;">@r.RejectionReason</div>
+                                            }
+                                        </td>
+                                        <td class="text-muted">@r.RequestedAtUtc.ToUserTime(Context).ToString("yyyy-MM-dd HH:mm")</td>
+                                        <td>
+                                            @if (r.Status == RewardRedemptionStatus.Pending)
+                                            {
+                                                <form asp-action="CancelRedemption" method="post" onsubmit="return confirm('@(isArabic ? "إلغاء الطلب واستعادة النقاط المحجوزة؟" : "Cancel request and restore points?")');">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="redemptionId" value="@r.Id" />
+                                                    <button type="submit" class="btn btn-outline btn-sm">@(isArabic ? "إلغاء الطلب" : "Cancel")</button>
+                                                </form>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="pts-empty">
+                        <i class='bx bx-receipt'></i>
+                        <p>@(isArabic ? "لم تقم بتقديم أي طلب استبدال بعد." : "You have no redemption requests yet.")</p>
+                        <a asp-action="Index" asp-route-tab="rewards" class="btn btn-primary btn-sm">@(isArabic ? "تصفح المكافآت" : "Browse Rewards")</a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="pts-panel">
+            <div class="pts-panel-header">
+                <h2 class="pts-panel-title"><i class='bx bx-history'></i> @(isArabic ? "سجل حركات النقاط" : "Points Ledger History")</h2>
+            </div>
+            <div class="pts-panel-body" style="padding:0;">
+                @if (Model.Transactions.Items.Any())
+                {
+                    <div class="pts-table-wrap">
+                        <table class="pts-table">
+                            <thead>
+                                <tr>
+                                    <th>@(isArabic ? "النشاط والوصف" : "Activity")</th>
+                                    <th>@(isArabic ? "الفئة" : "Category")</th>
+                                    <th>@(isArabic ? "النقاط" : "Points")</th>
+                                    <th>@(isArabic ? "التاريخ" : "Date")</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var tx in Model.Transactions.Items)
+                                {
+                                    <tr class="@(tx.IsReversed ? "pts-row-reversed" : "")">
+                                        <td>
+                                            <div><strong>@tx.Description</strong></div>
+                                            @if (!string.IsNullOrWhiteSpace(tx.Reason))
+                                            {
+                                                <small class="text-muted">@tx.Reason</small>
+                                            }
+                                        </td>
+                                        <td><span class="pts-badge pts-badge--muted">@PointsViewHelper.CategoryLabel(tx.Category, isArabic)</span></td>
+                                        <td>
+                                            <span class="@(tx.Points >= 0 ? "pts-delta-pos" : "pts-delta-neg")">
+                                                @(tx.Points > 0 ? "+" : "")@tx.Points.ToString("0.##")
+                                            </span>
+                                        </td>
+                                        <td class="text-muted" style="white-space:nowrap;">@tx.CreatedAtUtc.ToUserTime(Context).ToString("yyyy-MM-dd HH:mm")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    @if (Model.Transactions.TotalPages > 1)
+                    {
+                        <div class="p-3 d-flex justify-center gap-sm flex-wrap">
+                            @for (int i = 1; i <= Model.Transactions.TotalPages; i++)
+                            {
+                                <a asp-action="Index" asp-route-tab="overview" asp-route-txPage="@i"
+                                   class="btn btn-sm @(i == Model.Transactions.PageNumber ? "btn-primary" : "btn-outline")">@i</a>
+                            }
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="pts-empty">
+                        <i class='bx bx-star'></i>
+                        <p>@(isArabic ? "ابدأ بالحضور والحفظ والمراجعة لتظهر نقاطك هنا!" : "Attend classes and complete your wirds to earn points!")</p>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

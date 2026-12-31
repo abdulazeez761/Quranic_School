@@ -2,6 +2,8 @@ using System;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using Hafiz.Application.DTO.Points;
+using Hafiz.Application.Interfaces.Services.Points;
 using Hafiz.Common.Helper;
 using Hafiz.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
@@ -19,13 +21,15 @@ namespace Hafiz.Areas.Parent.Controllers
         private readonly IStudentService _studentService;
         private readonly IParentNoteService _parentNoteService;
         private readonly Hafiz.Application.Interfaces.Services.IStudentSanadService _studentSanadService;
+        private readonly IPointsQueryService _pointsQueryService;
 
         public ChildrenController(
             ILogger<ChildrenController> logger,
             IParentService parentService,
             IStudentService studentService,
             IParentNoteService parentNoteService,
-            Hafiz.Application.Interfaces.Services.IStudentSanadService studentSanadService
+            Hafiz.Application.Interfaces.Services.IStudentSanadService studentSanadService,
+            IPointsQueryService pointsQueryService
         )
         {
             _logger = logger;
@@ -33,6 +37,7 @@ namespace Hafiz.Areas.Parent.Controllers
             _studentService = studentService;
             _parentNoteService = parentNoteService;
             _studentSanadService = studentSanadService;
+            _pointsQueryService = pointsQueryService;
         }
 
         public async Task<IActionResult> Index()
@@ -133,6 +138,25 @@ namespace Hafiz.Areas.Parent.Controllers
             ViewBag.AbsentCount = absentCount;
             ViewBag.ExcusedCount = excusedCount;
             ViewBag.SanadProfile = await _studentSanadService.GetStudentProfileAsync(studentId);
+
+            if (child.StudentInfo?.InstituteId is { } childInstituteId)
+            {
+                ViewBag.ChildPointsBalance = await _pointsQueryService.GetStudentBalanceAsync(
+                    childInstituteId,
+                    studentId
+                );
+                ViewBag.ChildPointsTransactions = (
+                    await _pointsQueryService.GetTransactionsAsync(
+                        childInstituteId,
+                        new PointsTransactionFilterDto
+                        {
+                            StudentId = studentId,
+                            Page = 1,
+                            PageSize = 10,
+                        }
+                    )
+                ).Items;
+            }
 
             return View(child);
         }

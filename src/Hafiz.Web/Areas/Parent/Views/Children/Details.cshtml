@@ -95,6 +95,13 @@
                     }
                 </button>
             }
+            @if (ViewBag.ChildPointsBalance is Hafiz.Application.DTO.Points.StudentPointsBalanceDto childPtsBtn)
+            {
+                <button class="tab-btn" onclick="openTab(event, 'points')">
+                    <i class='bx bx-trophy'></i> @(isArabic ? "النقاط والمكافآت" : "Points")
+                    <span class="tab-badge">@childPtsBtn.AvailablePoints.ToString("0.##")</span>
+                </button>
+            }
         </div>
 
         <!-- Overview Tab -->
@@ -719,6 +726,68 @@
                         }
                     </div>
                 </div>
+            </div>
+        }
+
+        @if (ViewBag.ChildPointsBalance is Hafiz.Application.DTO.Points.StudentPointsBalanceDto childPts)
+        {
+            var childTxs = ViewBag.ChildPointsTransactions as IEnumerable<Hafiz.Application.DTO.Points.StudentPointsTransactionDto>
+                ?? Enumerable.Empty<Hafiz.Application.DTO.Points.StudentPointsTransactionDto>();
+            <div id="points" class="tab-content" style="display:none;">
+                <div class="overview-cards" style="margin-bottom:20px;">
+                    <div class="overview-card">
+                        <div class="card-icon" style="background:#EBF4EF; color:#1B5E42;"><i class='bx bx-wallet'></i></div>
+                        <div class="card-content">
+                            <h3>@childPts.AvailablePoints.ToString("0.##")</h3>
+                            <p>@(isArabic ? "النقاط المتاحة للاستبدال" : "Available Points")</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon" style="background:#FBF5E8; color:#9A7026;"><i class='bx bx-calendar-star'></i></div>
+                        <div class="card-content">
+                            <h3>@childPts.SeasonPoints.ToString("0.##")</h3>
+                            <p>@(childPts.ActiveSeasonName ?? (isArabic ? "نقاط الموسم" : "Season Points")) @(childPts.CurrentSeasonRank.HasValue ? $"(#{childPts.CurrentSeasonRank})" : "")</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon" style="background:#F0F9FF; color:#0369A1;"><i class='bx bx-star'></i></div>
+                        <div class="card-content">
+                            <h3>@childPts.LifetimePoints.ToString("0.##")</h3>
+                            <p>@(isArabic ? "إجمالي النقاط التراكمية" : "Lifetime Points")</p>
+                        </div>
+                    </div>
+                </div>
+
+                @if (childTxs.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover" style="font-size:0.9rem;">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>@(isArabic ? "النشاط" : "Activity")</th>
+                                    <th>@(isArabic ? "النقاط" : "Points")</th>
+                                    <th>@(isArabic ? "التاريخ" : "Date")</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var tx in childTxs)
+                                {
+                                    <tr>
+                                        <td>@tx.Description</td>
+                                        <td style="font-weight:700; color:@(tx.Points >= 0 ? "#166534" : "#991B1B");">
+                                            @(tx.Points > 0 ? "+" : "")@tx.Points.ToString("0.##")
+                                        </td>
+                                        <td>@tx.CreatedAtUtc.ToUserTime(Context).ToString("yyyy-MM-dd HH:mm")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">@(isArabic ? "لا توجد حركات نقاط مسجلة لهذا الطالب بعد." : "No points transactions recorded yet.")</p>
+                }
             </div>
         }
     </div>

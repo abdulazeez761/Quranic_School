@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using Hafiz.Application.Interfaces.Services.Points;
 using Hafiz.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -16,11 +17,17 @@ namespace Hafiz.Areas.Student.Controllers
     {
         private readonly ILogger<HomeController> _logger;
         private readonly IStudentService _studentService;
+        private readonly IPointsQueryService _pointsQueryService;
 
-        public HomeController(ILogger<HomeController> logger, IStudentService studentService)
+        public HomeController(
+            ILogger<HomeController> logger,
+            IStudentService studentService,
+            IPointsQueryService pointsQueryService
+        )
         {
             _logger = logger;
             _studentService = studentService;
+            _pointsQueryService = pointsQueryService;
         }
 
         public async Task<IActionResult> Index()
@@ -44,6 +51,15 @@ namespace Hafiz.Areas.Student.Controllers
                 .Where(w => w.Status == Models.AssignmentStatus.notSet)
                 .OrderBy(w => w.AssignedDate)
                 .Take(5);
+
+            var instituteIdClaim = User.FindFirstValue("InstituteId");
+            if (Guid.TryParse(instituteIdClaim, out var instituteId))
+            {
+                ViewBag.PointsBalance = await _pointsQueryService.GetStudentBalanceAsync(
+                    instituteId,
+                    student.UserId
+                );
+            }
 
             return View(student);
         }
