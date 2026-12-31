@@ -46,7 +46,13 @@
 | **ملاحظات أولياء الأمور** | تواصل ثنائي الاتجاه بين المعلّم وولي الأمر مع توثيق حالة القراءة وتاريخها (`IsRead`, `ReadAt`) |
 | **إدارة المناطق الزمنية** | كشف وضبط التوقيت المحلي لكل مستخدم تلقائياً عبر الكوكيز لعرض المواعيد بدقة |
 | **دعم اللغات (Localization)** | دعم كامل للغتين العربية والإنجليزية مع تبديل الاتجاه (RTL / LTR) |
+| **نظام النقاط والمكافآت ولوحة الصدارة (SSE)** | محرك نقاط قابل للتخصيص بالكامل، دفتر حركات محاسبي غير قابل للحذف، مواسم تنافسية تلقائية، مكافآت واستبدال آمن بالتزامن، ولوحة صدارة داخلية وعامة بتحديث لحظي عبر **Server-Sent Events** |
+| **البرامج التعليمية ومكتبة المتون العلمية** | إدارة البرامج الدراسية والمتون العلمية وتكليفات الحفظ والمدارسة والاختبارات وتتبع إتمام المتن والبرنامج |
+| **نظام الإسناد والإجازات القرآنية (Sanad & Ijaza)** | إدارة الروايات القرآنية وسلاسل الأسانيد المتصلة ومسارات السند وجلسات العرض والاختبارات ومنح الإجازات |
+| **الشهادات المخصصة والتحقق عبر QR** | تصميم وإصدار قوالب شهادات متعددة الإصدارات، سجل تدقيق للإصدار، والتحقق العام الفوري عبر رمز **QR Code** |
+| **إعدادات المركز والأرشفة التلقائية** | تحكم مرن بإعدادات كل مركز، تسجيل حضور تلقائي عند إسناد الورد، وأرشفة تلقائية مجدولة للطلاب غير النشطين مع معاينة مسبقة |
 | **النسخ الاحتياطي السحابي** | نسخ احتياطي لقاعدة البيانات يدوي ومجدول يومياً ورفعه تلقائياً إلى Google Drive |
+| **رسائل التواصل والاستفسارات** | بوابة تواصل عامة بأرقام مرجعية فريدة (`ReferenceId`) موجّهة مباشرة إلى لوحة المشرف العام (SuperAdmin) |
 
 ---
 
@@ -102,9 +108,33 @@
 
 #### 8. تطبيق الويب التقدمي (PWA) وإدارة التوقيت
 * ملف بيان `manifest.json` وتوافق كامل مع شاشات الهواتف والأجهزة اللوحية.
-* Service Worker مخصص لإدارة التخزين المؤقت وتحسين سرعة التصفح.
+* Service Worker مخصص لإدارة التخزين المؤقت وتحسين سرعة التصفح (مع استثناء مسارات البث اللحظي SSE ولقطات JSON).
 * صفحة مستقلة للعمل دون اتصال بالإنترنت (`offline.html`).
 * اكتشاف المنطقة الزمنية للمستخدم وتخزينها لضبط أوقات الحلقات وجداول الحضور بدقة محلية.
+
+#### 9. نظام النقاط والمكافآت ولوحة الصدارة اللحظية (Points, Rewards & Leaderboard)
+* **قواعد قابلة للتخصيص بالكامل لكل مركز:** 30 قاعدة افتراضية قابلة للتعديل أو التعطيل دون أي قيم ثابتة في الكود، تغطي الحضور (حضور، التزام بالوقت، تأخير، غياب، أسبوع حضور كامل)، الحفظ والمراجعة والتجويد (صفحات/أجزاء/آيات + مكافآت الجودة والإنجاز + سقوف الجلسة واليوم)، المتون والبرامج العلمية، الإسناد والإجازات، المسابقات، والأنشطة المخصصة التي يعرّفها المدير دون الحاجة لكتابة كود.
+* **دفتر حركات محاسبي غير قابل للحذف (Immutable Financial Ledger):** كل حركة تُحفظ بلقطة القاعدة والكمية (التعديلات المستقبلية لا تغيّر الماضي)، مع عكس محاسبي (`Reversal`) عند تعديل أو حذف الأنشطة، وفهارس فريدة تمنع التكرار، وفصل صارم بين **النقاط التراكمية (`Lifetime`)**، **النقاط المتاحة للاستبدال (`Available`)**، و**نقاط الموسم (`Season`)**.
+* **المواسم التنافسية ولوحة الصدارة:** مواسم تلقائية (3 أشهر افتراضياً) عبر `PointsSeasonTransitionService` تبدأ الترتيب من الصفر مع حفظ كامل للأرشيف والأرصدة المتاحة والتراكمية؛ لوحة صدارة داخلية مرقّمة ومصفّاة بالفئة والموسم مع كسر تعادل حتمي، بالإضافة إلى **لوحة صدارة عامة اختيارية للقراءة فقط** محمية برمز تشفيري قابل للتدوير مع خيار إخفاء اسم العائلة لحماية الخصوصية.
+* **المكافآت والاستبدال الآمن بالتزامن:** كتالوج مكافآت لكل مركز مع رفع صور محلي آمن (فحص Magic Bytes)، ونظام استبدال يحجز الرصيد والمخزون ذرياً في معاملة واحدة (يمنع الصرف المزدوج أو المخزون السالب تحت الطلبات المتزامنة) ويعيدها تلقائياً عند الرفض أو إلغاء الطالب.
+* **تحديث لحظي عبر Server-Sent Events (SSE):** تحديث فوري للوحة نقاط المدير، طلبات الاستبدال، بوابة الطالب، ولوحتي الصدارة الداخلية والعامة بدون تحديث الصفحة عبر `EventSource` مع عزل كامل لكل مركز وإلغاء فوري للبث عند تدوير أو تعطيل الرابط العام.
+* 📖 **توثيق تفصيلي:** [الوثيقة المعمارية (Markdown)](docs/points-rewards-architecture.md) · [الدليل التفاعلي الشامل بالعربية (HTML)](docs/points-rewards-guide-ar.html).
+
+#### 10. البرامج التعليمية ومكتبة المتون العلمية (Study Programs & Matun)
+* تنظيم الحلقات تحت برامج تعليمية مخصصة (قرآن، متون علمية، إسناد) ومكتبة متون قابلة للترتيب والتصنيف لكل مركز.
+* تسجيل تكليفات المتون (`MatnAssignment`) ومتابعة تقدم الطالب في الدراسة والحفظ والاختبارات (`StudentMatnProgress`) مع كشف تلقائي لإتمام البرنامج العلمي بالكامل.
+
+#### 11. نظام الإسناد والإجازات القرآنية (Sanad & Ijaza System)
+* إدارة الروايات القرآنية (`QuranRiwaya`) وسلاسل الأسانيد المتصلة (`SanadChain` و`SanadChainLink`) وربطها بالمعلمين المجيزين.
+* فتح مسارات إسناد للطلاب (`StudentSanadTrack`)، توثيق جلسات العرض (`SanadSession`) والاختبارات المرحلية والنهائية (`SanadEvaluation`)، وإصدار السند والإجازات (`StudentSanad`) مع ربطها بالشهادات.
+
+#### 12. نظام الشهادات المخصصة والتحقق عبر QR Code
+* إدارة قوالب شهادات متعددة الإصدارات (`CertificateTemplate` / `CertificateTemplateVersion`) مع سجل تدقيق شامل (`CertificateAuditLog`).
+* إصدار الشهادات للطلاب مع رمز تحقق فريد و**QR Code** يتيح لأي جهة التحقق الفوري من صحة الشهادة عبر صفحة التحقق العامة (`CertificateVerificationController`).
+
+#### 13. إعدادات المركز والأرشفة التلقائية للطلاب غير النشطين
+* تحكم مرن على مستوى كل مركز عبر `InstituteSettings`: تفعيل تسجيل الحضور التلقائي عند إسناد الورد، وضبط سياسة أرشفة الطلاب المنقطعين (عدد أيام الخمول، احتساب الغياب بعذر، اشتراط تسجيل غياب).
+* خدمة خلفية مجدولة (`InactiveStudentArchiverService`) مع شاشة معاينة وتشخيص مسبقة للطلاب المرشحين للأرشفة قبل التنفيذ.
 
 ---
 
@@ -116,7 +146,10 @@
 | **Data Access & ORM** | Entity Framework Core 9.0 |
 | **Database Engine** | Microsoft SQL Server |
 | **Live Virtual Classes** | Jitsi Meet External API (WebRTC) |
+| **Real-Time Updates** | Server-Sent Events (SSE / Native `EventSource`) + `System.Threading.Channels` |
+| **QR & Certificates** | QRCoder + Versioned Certificate Templates & Public Verification |
 | **Excel Reporting** | ClosedXML / Document Format Exporters |
+| **Automated Testing** | xUnit + EF Core SQLite Relational Integration & Concurrency Tests |
 | **PWA & Offline** | Service Workers + Web Manifest + Cache API |
 | **Security & Rate Limiting** | ASP.NET Core Token Bucket & Fixed Window Limiters |
 | **Frontend** | Razor Views + Bootstrap 5 + Boxicons / FontAwesome + Select2 |
@@ -159,37 +192,42 @@
 Hifz.sln
 ├── src/
 │   ├── Hafiz.Domain/                  ← الطبقة الجوهرية (Core)
-│   │   ├── Entities/                  # Institute, User, Student, Teacher, Parent, Class
-│   │   │                              # StudentRoutinePlan, WirdAssignment, ParentNote
-│   │   │                              # StudentAttendance, TeacherAttendance, Video
-│   │   └── Enums/                     # UserRole, Surah (114), AssignmentType, AssignmentStatus
-│   │                                  # WirdUnit, TajwidLevel, AttendanceStatus, ClassDays
+│   │   ├── Entities/                  # Institute, User, Student, Teacher, Parent, Class, WirdAssignment
+│   │   │                              # StudyProgram, Matn, Sanad & Ijaza, Certificates, InstituteSettings
+│   │   │                              # Points/ (Settings, Rules, Seasons, Ledger, Balances, Rewards, Redemptions)
+│   │   └── Enums/                     # UserRole, Surah (114), AssignmentType, WirdUnit, AttendanceStatus
+│   │                                  # Points/ (ActivityCategory, ActivityType, Units, TransactionKind, ...)
 │   │
 │   ├── Hafiz.Application/             ← طبقة التطبيق (Application)
-│   │   ├── Interfaces/                # واجهات الخدمات والمستودعات
-│   │   ├── Services/                  # منطق الأعمال (Auth, Institute, Wird, StudentPlan, ...)
+│   │   ├── Interfaces/                # واجهات الخدمات والمستودعات والبث اللحظي
+│   │   ├── Services/                  # منطق الأعمال (Wird, Matn, Sanad, Certificates, Points/ + Evaluators/)
 │   │   ├── DTO/                       # كائنات نقل البيانات مصنفة حسب الميزات
 │   │   ├── Common/Helper/             # حاسبة الأوراد (WirdPageCalculator), Formatting, Paging
 │   │   └── Resources/                 # ملفات الترجمة (.resx)
 │   │
 │   ├── Hafiz.Infrastructure/          ← طبقة البنية التحتية (Infrastructure)
-│   │   ├── Data/                      # ApplicationDbContext (Global Filters & Soft Delete)
-│   │   ├── Repositories/              # تطبيق واجهات المستودعات
-│   │   ├── Services/                  # خدمات خارجية (MeetingService, DashboardService, Backup)
+│   │   ├── Data/                      # ApplicationDbContext + Configurations/Points/
+│   │   ├── Repositories/              # تطبيق واجهات المستودعات (بما فيها الدفتر والاستبدال الذري)
+│   │   ├── Services/                  # MeetingService, DashboardService, Backup, QRCode, InMemoryPointsRealtimeHub
 │   │   └── Migrations/                # ترحيلات EF Core
 │   │
 │   └── Hafiz.Web/                     ← طبقة العرض (Presentation)
 │       ├── Areas/
-│       │   ├── SuperAdmin/            # لوحة مشرف النظام العام (المراكز، التقارير، النسخ الاحتياطي)
-│       │   ├── Admin/                 # لوحة إدارة المركز (الحلقات، الطلاب، المعلمون، التقارير)
-│       │   ├── Teacher/               # بوابة المعلّم (الطلاب، الأوراد، الفصول المباشرة، الحضور)
-│       │   ├── Student/               # بوابة الطالب (لوحة الإنجاز، الأوراد، الحضور، الفصول المباشرة)
-│       │   └── Parent/                # بوابة ولي الأمر (متابعة الأبناء، الملاحظات، الفصول المباشرة)
-│       ├── Controllers/               # متحكمات عامة (Auth, Home)
+│       │   ├── SuperAdmin/            # لوحة مشرف النظام العام (المراكز، التقارير، الرسائل، النسخ الاحتياطي)
+│       │   ├── Admin/                 # إدارة المركز (الحلقات، الطلاب، المتون، السند، الشهادات، النقاط والمكافآت، الإعدادات)
+│       │   ├── Teacher/               # بوابة المعلّم (الطلاب، الأوراد، المتون، السند، الفصول المباشرة، الحضور)
+│       │   ├── Student/               # بوابة الطالب (الإنجاز، الأوراد، الحضور، نقاطي ومكافآتي، الفصول المباشرة)
+│       │   └── Parent/                # بوابة ولي الأمر (متابعة الأبناء ونقاطهم، الملاحظات، الفصول المباشرة)
+│       ├── Controllers/               # متحكمات عامة (Auth, Home, Leaderboard, PublicLeaderboard, Certificates)
 │       ├── Reporting/                 # مصدّر تقارير الإكسل (WirdReportExcelExporter)
-│       ├── Helpers/                   # محول المناطق الزمنية (TimeZoneHelper)
-│       ├── BackgroundServices/        # مهام النسخ الاحتياطي المجدولة (DailyBackupService)
-│       └── wwwroot/                   # ملفات ثابتة، Service Worker (sw.js)، offline.html، الأيقونات
+│       ├── Helpers/                   # TimeZoneHelper, PointsViewHelper, SseStreamHelper
+│       ├── BackgroundServices/        # DailyBackupService, InactiveStudentArchiverService, PointsSeasonTransitionService
+│       └── wwwroot/                   # ملفات ثابتة، points-modal.js، points-realtime.js، sw.js، offline.html
+│
+├── tests/
+│   └── Hafiz.Tests/                   ← اختبارات xUnit التكاملية والتزامنية والأمنية (SQLite العلائقي)
+│
+├── docs/                              ← التوثيق المعماري والدليل التفاعلي العربي لنظام النقاط والمكافآت
 │
 └── tools/
     └── DriveAuth/                     # أداة ترخيص Google Drive OAuth لمرة واحدة
@@ -218,6 +256,9 @@ cd Hifz
 # 3. تشغيل المشروع (التهجير وقاعدة البيانات تُطبّق تلقائياً عند الإقلاع)
 cd src/Hafiz.Web
 dotnet run
+
+# 4. تشغيل الاختبارات الآلية (اختياري)
+dotnet test tests/Hafiz.Tests/Hafiz.Tests.csproj --verbosity normal
 ```
 
 بعد التشغيل، افتح المتصفح على: `https://localhost:5001` (أو الرابط المعروض في الطرفية).
