@@ -1,86 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!--
-    Microsoft ResX Schema
-
-    Version 2.0
-
-    The primary goals of this format is to allow a simple XML format
-    that is mostly human readable. The generation and parsing of the
-    various data types are done through the TypeConverter classes
-    associated with the data types.
-
-    Example:
-
-    ... ado.net/XML headers & schema ...
-    <resheader name="resmimetype">text/microsoft-resx</resheader>
-    <resheader name="version">2.0</resheader>
-    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
-    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
-    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
-    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
-    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
-        <value>[base64 mime encoded serialized .NET Framework object]</value>
-    </data>
-    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
-        <comment>This is a comment</comment>
-    </data>
-
-    There are any number of "resheader" rows that contain simple
-    name/value pairs.
-
-    Each data row contains a name, and value. The row also contains a
-    type or mimetype. Type corresponds to a .NET class that support
-    text/value conversion through the TypeConverter architecture.
-    Classes that don't support this are serialized and stored with the
-    mimetype set.
-
-    The mimetype is used for serialized objects, and tells the
-    ResXResourceReader how to depersist the object. This is currently not
-    extensible. For a given mimetype the value must be set accordingly:
-
-    Note - application/x-microsoft.net.object.binary.base64 is the format
-    that the ResXResourceWriter will generate, however the reader can
-    read any of the formats listed below.
-
-    mimetype: application/x-microsoft.net.object.binary.base64
-    value   : The object must be serialized with
-            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
-            : and then encoded with base64 encoding.
-
-    mimetype: application/x-microsoft.net.object.soap.base64
-    value   : The object must be serialized with
-            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
-            : and then encoded with base64 encoding.
-
-    mimetype: application/x-microsoft.net.object.bytearray.base64
-    value   : The object must be serialized into a byte array
-            : using a System.ComponentModel.TypeConverter
-            : and then encoded with base64 encoding.
-    -->
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
         <xsd:choice maxOccurs="unbounded">
-          <xsd:element name="metadata">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
-              </xsd:sequence>
-              <xsd:attribute name="name" use="required" type="xsd:string"/>
-              <xsd:attribute name="type" type="xsd:string"/>
-              <xsd:attribute name="mimetype" type="xsd:string"/>
-              <xsd:attribute ref="xml:space"/>
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="assembly">
-            <xsd:complexType>
-              <xsd:attribute name="alias" type="xsd:string"/>
-              <xsd:attribute name="name" type="xsd:string"/>
-            </xsd:complexType>
-          </xsd:element>
           <xsd:element name="data">
             <xsd:complexType>
               <xsd:sequence>
@@ -105,465 +29,189 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <data name="Welcome" xml:space="preserve">
-    <value>مرحبًا بكم في منصة حافظ</value>
-    <comment/>
-  </data>
-  <data name="Heart" xml:space="preserve">
-    <value>من التربية الربانية يبدأ البناء الحقيقي</value>
-    <comment/>
-  </data>
-  <data name="PlatForm" xml:space="preserve">
-    <value>منصة شاملة تربط الطلاب وأولياء الأمور والمعلمين في رحلة جميلة لحفظ القرآن الكريم وفهمه.</value>
-    <comment/>
-  </data>
-  <data name="Track" xml:space="preserve">
-    <value>تتبع التقدم المحرز</value>
-    <comment/>
-  </data>
-  <data name="Monitor" xml:space="preserve">
-    <value>مراقبة الحفظ والمراجعة</value>
-    <comment/>
-  </data>
-  <data name="Feature" xml:space="preserve">
-    <value>ميزات المنصة</value>
-    <comment/>
-  </data>
-  <data name="TrackDescription" xml:space="preserve">
-    <value>راقب إنجاز الورد اليومي والصفحات المحفوظة ومراجعة الجداول الزمنية مع تحليلات مفصلة.</value>
-    <comment/>
-  </data>
-  <data name="Portal" xml:space="preserve">
-    <value>بوابة الوالدين</value>
-    <comment/>
-  </data>
-  <data name="PortalDescription" xml:space="preserve">
-    <value>يمكن لأولياء الأمور الاطلاع على تقدم ابنائهم والواجبات القادمة.</value>
-    <comment/>
-  </data>
-  <data name="Wird" xml:space="preserve">
-    <value>ادارة الورد</value>
-    <comment/>
-  </data>
-  <data name="WirdDescription" xml:space="preserve">
-    <value>نظِّم مهام الحفظ حسب الأجزاء أو الصفحات أو الآيات واضافة تقييمات.</value>
-    <comment/>
-  </data>
-  <data name="Dashboard" xml:space="preserve">
-    <value>لوحة تحكم للمدرس</value>
-    <comment/>
-  </data>
-  <data name="DashboardDescription" xml:space="preserve">
-    <value>أدوات شاملة للمعلمين لتعيين المهام وتتبع تقدم الطلاب وتقديم الملاحظات.</value>
-    <comment/>
-  </data>
-  <data name="Review" xml:space="preserve">
-    <value>نظام المراجعة</value>
-    <comment/>
-  </data>
-  <data name="ReviewDescription" xml:space="preserve">
-    <value>جدولة المراجعة الذكية لضمان ممارسة المحتوى المحفوظ مسبقًا بانتظام.</value>
-    <comment/>
-  </data>
-  <data name="Mobile" xml:space="preserve">
-    <value>يدعم الجوال</value>
-    <comment/>
-  </data>
-  <data name="MobileDescription" xml:space="preserve">
-    <value>تمتع بالوصول إلى منصة التعلُّم الخاصة بك في أي مكان وفي أي وقت مع تصميمنا سريع الاستجابة.</value>
-    <comment/>
-  </data>
-  <data name="Mission" xml:space="preserve">
-    <value>مهمتنا</value>
-    <comment/>
-  </data>
-  <data name="MissionDescription" xml:space="preserve">
-    <value>توفير منصة عصرية وفعّالة تقوّي الروابط بين الطلاب وأولياء الأمور والمعلمين في رحلة تحفيظ القرآن الكريم.</value>
-    <comment/>
-  </data>
-  <data name="missionPoint-1" xml:space="preserve">
-    <value>مسارات تعليمية منظمة لكل طالب</value>
-    <comment/>
-  </data>
-  <data name="missionPoint-2" xml:space="preserve">
-    <value>مراقبة التقدم المحرز في الوقت الحقيقي وإعداد التقارير</value>
-    <comment/>
-  </data>
-  <data name="missionPoint-3" xml:space="preserve">
-    <value>تواصل قوي بين الوالدين والمعلم والطالب</value>
-    <comment/>
-  </data>
-  <data name="missionPoint-4" xml:space="preserve">
-    <value>الجداول الزمنية المخصصة والمراجعة</value>
-    <comment/>
-  </data>
-  <data name="Students" xml:space="preserve">
-    <value>عدد الطلاب</value>
-    <comment/>
-  </data>
-  <data name="QTeachers" xml:space="preserve">
-    <value>المعلمون المؤهلون</value>
-    <comment/>
-  </data>
-  <data name="PagesMemorized" xml:space="preserve">
-    <value>الصفحات المحفوظة</value>
-    <comment/>
-  </data>
-  <data name="Hafiz" xml:space="preserve">
-    <value>عدد الحفاظ</value>
-    <comment/>
-  </data>
-  <data name="Vision" xml:space="preserve">
-    <value>رؤيتنا</value>
-    <comment/>
-  </data>
-  <data name="VisionDescription" xml:space="preserve">
-    <value>تمكين الطلاب في جميع أنحاء العالم من التواصل مع كلام الله تعالى من خلال التكنولوجيا المبتكرة وأساليب التعليم الإسلامي التقليدية.</value>
-    <comment/>
-  </data>
-  <data name="Stories" xml:space="preserve">
-    <value>قصص نجاح الطلاب</value>
-    <comment/>
-  </data>
-  <data name="StoriesDescription" xml:space="preserve">
-    <value>استمع الى قصص نجاح الطلاب من الطلاب انفسهم</value>
-    <comment/>
-  </data>
-  <data name="Achievements" xml:space="preserve">
-    <value>انجازاتنا</value>
-    <comment/>
-  </data>
-  <data name="AchievementsHeader" xml:space="preserve">
-    <value>معالم بارزة في رحلتنا للتميز</value>
-    <comment/>
-  </data>
-  <data name="Excellence Award" xml:space="preserve">
-    <value>جائزة التميز</value>
-    <comment/>
-  </data>
-  <data name="Best Quran Academy 2024" xml:space="preserve">
-    <value>أفضل أكاديمية قرآنية 2024</value>
-    <comment/>
-  </data>
-  <data name="Digital Innovation" xml:space="preserve">
-    <value>الابتكار الرقمي</value>
-    <comment/>
-  </data>
-  <data name="Technology in Education Award" xml:space="preserve">
-    <value>جائزة التكنولوجيا في التعليم</value>
-    <comment/>
-  </data>
-  <data name="Community Impact" xml:space="preserve">
-    <value>التأثير المجتمعي</value>
-    <comment/>
-  </data>
-  <data name="Outstanding Service Recognition" xml:space="preserve">
-    <value>تقدير الخدمة المتميزة</value>
-    <comment/>
-  </data>
-  <data name="Student Success" xml:space="preserve">
-    <value>نجاح الطلاب</value>
-    <comment/>
-  </data>
-  <data name="100% Completion Rate" xml:space="preserve">
-    <value>نسبة إتمام 100%</value>
-    <comment/>
-  </data>
-  <data name="Start Learning" xml:space="preserve">
-    <value>ابدأ التعلم</value>
-    <comment/>
-  </data>
-  <data name="Learn More" xml:space="preserve">
-    <value>اعرف المزيد</value>
-    <comment/>
-  </data>
-  <data name="TargetTitle" xml:space="preserve">
-    <value>لمن هذه الأكاديمية؟</value>
-    <comment/>
-  </data>
-  <data name="TargetSubtitle" xml:space="preserve">
-    <value>برامج متخصصة لكل فئة عمرية</value>
-    <comment/>
-  </data>
-  <data name="TargetChildren" xml:space="preserve">
-    <value>الأطفال من 5-12 سنة</value>
-    <comment/>
-  </data>
-  <data name="TargetChildrenDesc" xml:space="preserve">
-    <value>برنامج تحفيظ القرآن الكريم مع فهم بسيط للمعاني وتربية إيمانية متدرجة</value>
-    <comment/>
-  </data>
-  <data name="TargetGirls" xml:space="preserve">
-    <value>الفتيات من 10-17 سنة</value>
-    <comment/>
-  </data>
-  <data name="TargetGirlsDesc" xml:space="preserve">
-    <value>برنامج التربية الإيمانية الشامل: سيرة نبوية، عقيدة، أخلاق، وفقه مبسط</value>
-    <comment/>
-  </data>
-  <data name="TargetParents" xml:space="preserve">
-    <value>الأهالي المهتمين</value>
-    <comment/>
-  </data>
-  <data name="TargetParentsDesc" xml:space="preserve">
-    <value>أولياء أمور يبحثون عن تعليم شرعي آمن وفعّال لأبنائهم من المنزل</value>
-    <comment/>
-  </data>
-  <data name="FeaturesTitle" xml:space="preserve">
-    <value>مميزات أكاديمية ذِكر</value>
-    <comment/>
-  </data>
-  <data name="FeaturesSubtitle" xml:space="preserve">
-    <value>لماذا تختار منصتنا لتعليم أبنائك؟</value>
-    <comment/>
-  </data>
-  <data name="ProgramsTitle" xml:space="preserve">
-    <value>🎓 برامجنا التعليمية</value>
-    <comment/>
-  </data>
-  <data name="ProgramsSubtitle" xml:space="preserve">
-    <value>برامج متنوعة تناسب جميع الأعمار والمستويات</value>
-    <comment/>
-  </data>
-  <data name="ProgramQuran" xml:space="preserve">
-    <value>تحفيظ القرآن الكريم</value>
-    <comment/>
-  </data>
-  <data name="ProgramQuranAge" xml:space="preserve">
-    <value>أطفال من 5 إلى 12 سنة</value>
-    <comment/>
-  </data>
-  <data name="ProgramQuranF1" xml:space="preserve">
-    <value>حفظ متدرج ومنظم</value>
-    <comment/>
-  </data>
-  <data name="ProgramQuranF2" xml:space="preserve">
-    <value>مراجعة دورية مستمرة</value>
-    <comment/>
-  </data>
-  <data name="ProgramQuranF3" xml:space="preserve">
-    <value>فهم بسيط للمعاني</value>
-    <comment/>
-  </data>
-  <data name="ProgramQuranF4" xml:space="preserve">
-    <value>تربية إيمانية متدرجة</value>
-    <comment/>
-  </data>
-  <data name="ProgramFaith" xml:space="preserve">
-    <value>التربية الإيمانية</value>
-    <comment/>
-  </data>
-  <data name="ProgramFaithAge" xml:space="preserve">
-    <value>فتيات من 10 إلى 17 سنة</value>
-    <comment/>
-  </data>
-  <data name="ProgramFaithF1" xml:space="preserve">
-    <value>السيرة النبوية الشريفة</value>
-    <comment/>
-  </data>
-  <data name="ProgramFaithF2" xml:space="preserve">
-    <value>العقيدة الصحيحة</value>
-    <comment/>
-  </data>
-  <data name="ProgramFaithF3" xml:space="preserve">
-    <value>الأخلاق والآداب الإسلامية</value>
-    <comment/>
-  </data>
-  <data name="ProgramFaithF4" xml:space="preserve">
-    <value>الفقه المبسط</value>
-    <comment/>
-  </data>
-  <data name="ProgramFollowup" xml:space="preserve">
-    <value>التثبيت والمتابعة</value>
-    <comment/>
-  </data>
-  <data name="ProgramFollowupAge" xml:space="preserve">
-    <value>لكل الأعمار</value>
-    <comment/>
-  </data>
-  <data name="ProgramFollowupF1" xml:space="preserve">
-    <value>مراجعة دورية شاملة</value>
-    <comment/>
-  </data>
-  <data name="ProgramFollowupF2" xml:space="preserve">
-    <value>نظام جوائز محفز</value>
-    <comment/>
-  </data>
-  <data name="ProgramFollowupF3" xml:space="preserve">
-    <value>متابعة حثيثة ومستمرة</value>
-    <comment/>
-  </data>
-  <data name="ProgramFollowupF4" xml:space="preserve">
-    <value>تقييم مستمر للإنجاز</value>
-    <comment/>
-  </data>
-  <data name="WhyChooseTitle" xml:space="preserve">
-    <value>💡 لماذا تختار "ذِكر"؟</value>
-    <comment/>
-  </data>
-  <data name="WhyChooseSubtitle" xml:space="preserve">
-    <value>تجربة تعليمية فريدة ومتميزة</value>
-    <comment/>
-  </data>
-  <data name="WhyItem1Title" xml:space="preserve">
-    <value>🟢 تجربة تعليمية مريحة وآمنة من المنزل</value>
-    <comment/>
-  </data>
-  <data name="WhyItem1Desc" xml:space="preserve">
-    <value>بيئة تعليمية آمنة ومريحة تضمن راحة الطالب والأهل</value>
-    <comment/>
-  </data>
-  <data name="WhyItem2Title" xml:space="preserve">
-    <value>🟢 أسلوب ممتع يجمع بين الجدية والأنشطة التربوية</value>
-    <comment/>
-  </data>
-  <data name="WhyItem2Desc" xml:space="preserve">
-    <value>منهجية متوازنة تحقق الأهداف التعليمية بطريقة محببة</value>
-    <comment/>
-  </data>
-  <data name="WhyItem3Title" xml:space="preserve">
-    <value>🟢 متابعة دقيقة لكل طالب من خلال صفحة خاصة</value>
-    <comment/>
-  </data>
-  <data name="WhyItem3Desc" xml:space="preserve">
-    <value>نظام متطور لمتابعة تقدم كل طالب بشكل فردي ومفصل</value>
-    <comment/>
-  </data>
-  <data name="WhyItem4Title" xml:space="preserve">
-    <value>🟢 إشعارات فورية لكل واجب أو تقييم</value>
-    <comment/>
-  </data>
-  <data name="WhyItem4Desc" xml:space="preserve">
-    <value>تنبيهات لحظية تبقي الأهل على اطلاع دائم بتقدم أبنائهم</value>
-    <comment/>
-  </data>
-  <data name="WhyItem5Title" xml:space="preserve">
-    <value>🟢 معلمون معتمدون في التعليم الرقمي والشرعي</value>
-    <comment/>
-  </data>
-  <data name="WhyItem5Desc" xml:space="preserve">
-    <value>كادر تعليمي مؤهل ومتخصص في التعامل مع الأطفال والتعليم الإلكتروني</value>
-    <comment/>
-  </data>
-  <data name="RegistrationTitle" xml:space="preserve">
-    <value>🎁 احصل على جلسة تعريفية مجانية!</value>
-    <comment/>
-  </data>
-  <data name="RegistrationSubtitle" xml:space="preserve">
-    <value>هل تريد تجربة أول حصة مجانًا لطفلك؟ املئ النموذج الآن وسنتواصل معك خلال 24 ساعة</value>
-    <comment/>
-  </data>
-  <data name="FullName" xml:space="preserve">
-    <value>📍 الاسم الكامل</value>
-    <comment/>
-  </data>
-  <data name="ChildAge" xml:space="preserve">
-    <value>📍 عمر الطفل</value>
-    <comment/>
-  </data>
-  <data name="SelectAge" xml:space="preserve">
-    <value>اختر العمر</value>
-    <comment/>
-  </data>
-  <data name="5Years" xml:space="preserve">
-    <value>5 سنوات</value>
-    <comment/>
-  </data>
-  <data name="6Years" xml:space="preserve">
-    <value>6 سنوات</value>
-    <comment/>
-  </data>
-  <data name="7Years" xml:space="preserve">
-    <value>7 سنوات</value>
-    <comment/>
-  </data>
-  <data name="8Years" xml:space="preserve">
-    <value>8 سنوات</value>
-    <comment/>
-  </data>
-  <data name="9Years" xml:space="preserve">
-    <value>9 سنوات</value>
-    <comment/>
-  </data>
-  <data name="10Years" xml:space="preserve">
-    <value>10 سنوات</value>
-    <comment/>
-  </data>
-  <data name="11Years" xml:space="preserve">
-    <value>11 سنة</value>
-    <comment/>
-  </data>
-  <data name="12Years" xml:space="preserve">
-    <value>12 سنة</value>
-    <comment/>
-  </data>
-  <data name="13Years" xml:space="preserve">
-    <value>13 سنة</value>
-    <comment/>
-  </data>
-  <data name="14Years" xml:space="preserve">
-    <value>14 سنة</value>
-    <comment/>
-  </data>
-  <data name="15Years" xml:space="preserve">
-    <value>15 سنة</value>
-    <comment/>
-  </data>
-  <data name="16Years" xml:space="preserve">
-    <value>16 سنة</value>
-    <comment/>
-  </data>
-  <data name="17Years" xml:space="preserve">
-    <value>17 سنة</value>
-    <comment/>
-  </data>
-  <data name="Country" xml:space="preserve">
-    <value>📍 الدولة</value>
-    <comment/>
-  </data>
-  <data name="WhatsApp" xml:space="preserve">
-    <value>📍 رقم التواصل (واتساب)</value>
-    <comment/>
-  </data>
-  <data name="Notes" xml:space="preserve">
-    <value>📍 ملاحظات</value>
-    <comment/>
-  </data>
-  <data name="NotesPlaceholder" xml:space="preserve">
-    <value>أي ملاحظات أو متطلبات خاصة...</value>
-    <comment/>
-  </data>
-  <data name="SubmitRequest" xml:space="preserve">
-    <value>إرسال الطلب</value>
-    <comment/>
-  </data>
-  <data name="CTATitle" xml:space="preserve">
-    <value>💚 ذِكْر ليست مجرد منصة تحفيظ</value>
-    <comment/>
-  </data>
-  <data name="CTASubtitle" xml:space="preserve">
-    <value>بل رفيق تربوي ينشئ أبناءك على القرآن ويحبّب إليهم الدين</value>
-    <comment/>
-  </data>
-  <data name="RegisterNow" xml:space="preserve">
-    <value>✅ سجل الآن</value>
-    <comment/>
-  </data>
-  <data name="ContactUs" xml:space="preserve">
-    <value>تواصل معنا</value>
-    <comment/>
-  </data>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
   <data name="PageTitle" xml:space="preserve"><value>حافظ</value></data>
+
+  <!-- Hero -->
+  <data name="HeroEyebrow" xml:space="preserve"><value>منصة إدارة دور ومراكز التحفيظ</value></data>
+  <data name="HeroTitlePart1" xml:space="preserve"><value>إدارة منظمة لحلقات القرآن،</value></data>
+  <data name="HeroTitleAccent" xml:space="preserve"><value>تجمع المركز والمعلم والأسرة.</value></data>
+  <data name="HeroLead" xml:space="preserve"><value>تُوحّد منصة حافظ إدارة المراكز القرآنية والمعلمين والطلاب وأولياء الأمور في بيئة واضحة وهادئة — لمتابعة الأوراد اليومية، والفصول الافتراضية المباشرة، ومسارات المتون والأسانيد، والشهادات الموثّقة.</value></data>
+  <data name="HeroPrimaryCta" xml:space="preserve"><value>استعراض الخطط</value></data>
+  <data name="HeroSecondaryCta" xml:space="preserve"><value>تسجيل الدخول للبوابة</value></data>
+  <data name="HeroMeta1" xml:space="preserve"><value>دعم كامل للعربية والإنجليزية</value></data>
+  <data name="HeroMeta2" xml:space="preserve"><value>فصول مرئية مدمجة داخل المنصة</value></data>
+  <data name="HeroMeta3" xml:space="preserve"><value>تطبيق ويب قابل للتثبيت (PWA)</value></data>
+
+  <!-- Workspace Preview Mock -->
+  <data name="MockTopbarTitle" xml:space="preserve"><value>متابعة الورد اليومي · حلقة الفجر</value></data>
+  <data name="MockActiveBadge" xml:space="preserve"><value>متابعة لحظية</value></data>
+  <data name="MockStudentInitials" xml:space="preserve"><value>ي أ</value></data>
+  <data name="MockStudentName" xml:space="preserve"><value>يوسف الأحمد</value></data>
+  <data name="MockStudentTrack" xml:space="preserve"><value>خطة الحفظ والمراجعة · سورة البقرة</value></data>
+  <data name="MockStudentJuz" xml:space="preserve"><value>14 / 30 جزءاً</value></data>
+  <data name="MockWird1Type" xml:space="preserve"><value>حفظ جديد</value></data>
+  <data name="MockWird1Range" xml:space="preserve"><value>سورة البقرة · الصفحات 34 – 35 (صفحتان)</value></data>
+  <data name="MockWird1Status" xml:space="preserve"><value>ممتاز</value></data>
+  <data name="MockWird2Type" xml:space="preserve"><value>مراجعة قريبة</value></data>
+  <data name="MockWird2Range" xml:space="preserve"><value>سورة البقرة · الصفحات 24 – 33 (10 صفحات)</value></data>
+  <data name="MockWird2Status" xml:space="preserve"><value>مكتمل</value></data>
+  <data name="MockWird3Type" xml:space="preserve"><value>مراجعة بعيدة</value></data>
+  <data name="MockWird3Range" xml:space="preserve"><value>الجزء الثاني عشر · مراجعة كاملة</value></data>
+  <data name="MockWird3Status" xml:space="preserve"><value>مجدول لليوم</value></data>
+  <data name="MockStat1Val" xml:space="preserve"><value>286</value></data>
+  <data name="MockStat1Lbl" xml:space="preserve"><value>صفحة محفوظة</value></data>
+  <data name="MockStat2Val" xml:space="preserve"><value>96%</value></data>
+  <data name="MockStat2Lbl" xml:space="preserve"><value>نسبة الحضور</value></data>
+  <data name="MockStat3Val" xml:space="preserve"><value>4:30 م</value></data>
+  <data name="MockStat3Lbl" xml:space="preserve"><value>الحلقة المباشرة القادمة</value></data>
+
+  <!-- Scope Strip -->
+  <data name="Scope1Val" xml:space="preserve"><value>114 سورة</value></data>
+  <data name="Scope1Lbl" xml:space="preserve"><value>قاعدة قرآنية كاملة تحسب المكافئ بالصفحات والأجزاء والآيات تلقائياً</value></data>
+  <data name="Scope2Val" xml:space="preserve"><value>5 بوابات</value></data>
+  <data name="Scope2Lbl" xml:space="preserve"><value>واجهات مخصصة للمشرف العام، إدارة المركز، المعلم، الطالب، وولي الأمر</value></data>
+  <data name="Scope3Val" xml:space="preserve"><value>4 مسارات</value></data>
+  <data name="Scope3Lbl" xml:space="preserve"><value>حفظ جديد، مراجعة قريبة، مراجعة بعيدة، وتلاوة وتجويد لكل طالب</value></data>
+  <data name="Scope4Val" xml:space="preserve"><value>توثيق QR</value></data>
+  <data name="Scope4Lbl" xml:space="preserve"><value>شهادات رقمية قابلة للتحقق الفوري للقرآن والمتون والإجازات</value></data>
+
+  <!-- Core Capabilities -->
+  <data name="CapEyebrow" xml:space="preserve"><value>قدرات المنصة</value></data>
+  <data name="CapTitle" xml:space="preserve"><value>كل ما يحتاجه المركز القرآني في منظومة واحدة متماسكة.</value></data>
+  <data name="CapLead" xml:space="preserve"><value>صُمّمت الأدوات بناءً على واقع الحلقات اليومي؛ لتُغني عن الجداول المبعثرة والدفاتر الورقية وتمنح الجميع صورة دقيقة وواضحة.</value></data>
+
+  <data name="Cap1Title" xml:space="preserve"><value>محرك الأوراد والخطط الروتينية</value></data>
+  <data name="Cap1Desc" xml:space="preserve"><value>حدّد خطة يومية مخصصة لكل طالب في الحفظ والمراجعة القريبة والبعيدة والتجويد. أسند الأوراد دفعة واحدة، وقيّم جودة التسميع، مع حساب آلي لمكافئ الصفحات وصولاً إلى إتمام الأجزاء الثلاثين.</value></data>
+  <data name="Cap1Tag1" xml:space="preserve"><value>114 سورة</value></data>
+  <data name="Cap1Tag2" xml:space="preserve"><value>إسناد جماعي</value></data>
+  <data name="Cap1Tag3" xml:space="preserve"><value>خطط روتينية</value></data>
+
+  <data name="Cap2Title" xml:space="preserve"><value>فصول افتراضية مباشرة مدمجة</value></data>
+  <data name="Cap2Desc" xml:space="preserve"><value>أقِم حلقات التسميع المباشرة عبر الفيديو داخل المنصة دون تطبيقات خارجية. يتحكم المعلم ببدء الجلسة وكتم الصوت ومشاركة الشاشة وتنبيهات رفع الأيدي، وينضم الطالب بضغطة واحدة.</value></data>
+  <data name="Cap2Tag1" xml:space="preserve"><value>فيديو داخل المتصفح</value></data>
+  <data name="Cap2Tag2" xml:space="preserve"><value>تحكم كامل للمعلم</value></data>
+  <data name="Cap2Tag3" xml:space="preserve"><value>انضمام فوري</value></data>
+
+  <data name="Cap3Title" xml:space="preserve"><value>المتون والأسانيد والشهادات الموثّقة</value></data>
+  <data name="Cap3Desc" xml:space="preserve"><value>أدِر برامج المتون العلمية، وسجّل الروايات وسلاسل الأسانيد المتصلة وجلسات الإجازة، وأصدِر شهادات مخصّصة تحمل رمز QR للتحقق العام من صحتها في أي وقت.</value></data>
+  <data name="Cap3Tag1" xml:space="preserve"><value>الأسانيد والروايات</value></data>
+  <data name="Cap3Tag2" xml:space="preserve"><value>تقدم المتون</value></data>
+  <data name="Cap3Tag3" xml:space="preserve"><value>تحقق عبر QR</value></data>
+
+  <data name="Cap4Title" xml:space="preserve"><value>الحضور والتقارير وتعدد المراكز</value></data>
+  <data name="Cap4Desc" xml:space="preserve"><value>وثّق حضور الطلاب وساعات عمل المعلمين، واستعرض التقارير اليومية للحلقات وإحصائيات الإنجاز المتقدمة مع تصدير فوري لملفات Excel، ضمن بنية متعددة المراكز بعزل تام للبيانات.</value></data>
+  <data name="Cap4Tag1" xml:space="preserve"><value>تصدير Excel</value></data>
+  <data name="Cap4Tag2" xml:space="preserve"><value>تقارير يومية</value></data>
+  <data name="Cap4Tag3" xml:space="preserve"><value>تعدد المراكز</value></data>
+
+  <!-- Role Portals -->
+  <data name="RolesEyebrow" xml:space="preserve"><value>بوابات مخصصة لكل دور</value></data>
+  <data name="RolesTitle" xml:space="preserve"><value>نظام واحد، بواجهة تناسب مسؤوليات كل مستخدم.</value></data>
+  <data name="RolesLead" xml:space="preserve"><value>بمجرد تسجيل الدخول، يُوجَّه كل مستخدم تلقائياً إلى البوابة المصمّمة بدقة لاحتياجاته اليومية.</value></data>
+
+  <data name="RoleAdminTab" xml:space="preserve"><value>إدارة المركز</value></data>
+  <data name="RoleTeacherTab" xml:space="preserve"><value>المعلم</value></data>
+  <data name="RoleStudentTab" xml:space="preserve"><value>الطالب</value></data>
+  <data name="RoleParentTab" xml:space="preserve"><value>ولي الأمر</value></data>
+
+  <data name="RoleAdminTitle" xml:space="preserve"><value>رؤية شاملة للحلقات والكادر التعليمي ومعدلات الإنجاز.</value></data>
+  <data name="RoleAdminDesc" xml:space="preserve"><value>أدِر جميع عمليات المركز من لوحة واضحة — بدءاً من تسجيل الطلاب وبناء البرامج الدراسية وحتى تصدير التقارير وإصدار الشهادات.</value></data>
+  <data name="RoleAdminP1" xml:space="preserve"><value>لوحة إحصائيات حية تقارن الحضور المتوقع بالفعلي وتعرض شريط الأنشطة المباشر</value></data>
+  <data name="RoleAdminP2" xml:space="preserve"><value>تقارير يومية للحلقات وتقارير أوراد متقدمة قابلة للتصفية والتصدير إلى Excel</value></data>
+  <data name="RoleAdminP3" xml:space="preserve"><value>تسجيل حضور المعلمين وساعات العمل مع أرشفة آلية للطلاب المنقطعين</value></data>
+  <data name="RoleAdminP4" xml:space="preserve"><value>منشئ قوالب الشهادات وإدارة الأسانيد مع أرشيف آمن للاستعادة (Soft Delete)</value></data>
+  <data name="RoleAdminK1" xml:space="preserve"><value>شريط الأنشطة الحي</value></data>
+  <data name="RoleAdminV1" xml:space="preserve"><value>متابعة لحظية للحلقات والأوراد</value></data>
+  <data name="RoleAdminN1" xml:space="preserve"><value>اطّلع على التسميع والحضور والتقييمات فور تسجيلها في جميع الشعب.</value></data>
+  <data name="RoleAdminK2" xml:space="preserve"><value>التقارير والتصدير</value></data>
+  <data name="RoleAdminV2" xml:space="preserve"><value>ملخصات يومية وملفات Excel منسّقة</value></data>
+  <data name="RoleAdminN2" xml:space="preserve"><value>صفِّ البيانات حسب الحلقة أو الطالب أو التاريخ وصدّرها بضغطة زر.</value></data>
+
+  <data name="RoleTeacherTitle" xml:space="preserve"><value>وقت أقل في التوثيق الإداري، وتركيز أكبر على التسميع والمتابعة.</value></data>
+  <data name="RoleTeacherDesc" xml:space="preserve"><value>جميع أدوات المعلم أثناء الحلقة الحضورية أو المرئية متوفرة في واجهة سريعة ومهيأة للهواتف الذكية.</value></data>
+  <data name="RoleTeacherP1" xml:space="preserve"><value>درج سياق سريع يعرض خطة الطالب الروتينية وآخر أوراده المنجزة فوراً</value></data>
+  <data name="RoleTeacherP2" xml:space="preserve"><value>إسناد جماعي لأوراد الحفظ والمراجعة والمتون وجلسات السند في خطوة واحدة</value></data>
+  <data name="RoleTeacherP3" xml:space="preserve"><value>تسجيل سريع لحضور الطلاب وبدء الفصول الافتراضية المباشرة من نفس الصفحة</value></data>
+  <data name="RoleTeacherP4" xml:space="preserve"><value>إرسال ملاحظات مباشرة لولي الأمر مع توثيق حالة القراءة</value></data>
+  <data name="RoleTeacherK1" xml:space="preserve"><value>درج الأوراد السريع</value></data>
+  <data name="RoleTeacherV1" xml:space="preserve"><value>اقتراح تلقائي للورد التالي</value></data>
+  <data name="RoleTeacherN1" xml:space="preserve"><value>يحسب النظام الصفحات التالية تلقائياً استناداً إلى خطة الطالب وآخر تسميع.</value></data>
+  <data name="RoleTeacherK2" xml:space="preserve"><value>إدارة الحلقات المرئية</value></data>
+  <data name="RoleTeacherV2" xml:space="preserve"><value>بدء وإغلاق الغرفة والتحكم الكامل</value></data>
+  <data name="RoleTeacherN2" xml:space="preserve"><value>افتح غرفة مخصصة وآمنة لكل حلقة مباشرة من بوابة المعلم.</value></data>
+
+  <data name="RoleStudentTitle" xml:space="preserve"><value>وضوح كامل للورد اليومي، وتحفيز مستمر برؤية التقدم الحقيقي.</value></data>
+  <data name="RoleStudentDesc" xml:space="preserve"><value>يعرف الطالب دائماً ما هو مطلوب منه قبل الحلقة القادمة، ويراجع تقييمات معلمه، وينضم للجلسات المباشرة بسهولة.</value></data>
+  <data name="RoleStudentP1" xml:space="preserve"><value>عرض منظم للأوراد اليومية والقادمة مرتبة حسب المسار والسورة</value></data>
+  <data name="RoleStudentP2" xml:space="preserve"><value>متابعة تراكمية لعدد الصفحات المحفوظة والأجزاء وسجل المراجعة</value></data>
+  <data name="RoleStudentP3" xml:space="preserve"><value>سجل حضور شخصي ودخول مباشر إلى الجلسات المرئية النشطة</value></data>
+  <data name="RoleStudentP4" xml:space="preserve"><value>تجربة سلسة على الجوال والكمبيوتر مع دعم العمل كتطبيق ويب (PWA)</value></data>
+  <data name="RoleStudentK1" xml:space="preserve"><value>مسار الإنجاز</value></data>
+  <data name="RoleStudentV1" xml:space="preserve"><value>طريق واضح نحو إتمام 600 صفحة</value></data>
+  <data name="RoleStudentN1" xml:space="preserve"><value>كل ورد وتقييم يضاف تلقائياً إلى السجل التراكمي لإنجاز الطالب.</value></data>
+  <data name="RoleStudentK2" xml:space="preserve"><value>الأوراد القادمة</value></data>
+  <data name="RoleStudentV2" xml:space="preserve"><value>جاهزية مسبقة قبل موعد الحلقة</value></data>
+  <data name="RoleStudentN2" xml:space="preserve"><value>تمييز واضح للأوراد المجدولة حتى يحضّر الطالب قبل موعد التسميع.</value></data>
+
+  <data name="RoleParentTitle" xml:space="preserve"><value>طمأنينة ومتابعة دقيقة للأسرة دون الحاجة للسؤال المستمر.</value></data>
+  <data name="RoleParentDesc" xml:space="preserve"><value>يبقى ولي الأمر على اطلاع دائم برحلة أبنائه مع كتاب الله من خلال بوابة أسرية شفافة ومباشرة.</value></data>
+  <data name="RoleParentP1" xml:space="preserve"><value>عرض موحد لجميع الأبناء المسجلين وحلقاتهم ومستوى حفظهم التراكمي</value></data>
+  <data name="RoleParentP2" xml:space="preserve"><value>الاطلاع على تقييمات الأوراد اليومية والواجبات القادمة وسجل الحضور</value></data>
+  <data name="RoleParentP3" xml:space="preserve"><value>تواصل منظم مع المعلم عبر الملاحظات مع تأكيد قراءة كل رسالة</value></data>
+  <data name="RoleParentP4" xml:space="preserve"><value>متابعة الجلسات المباشرة للأبناء من المنزل في بيئة آمنة وموثوقة</value></data>
+  <data name="RoleParentK1" xml:space="preserve"><value>متابعة الأبناء</value></data>
+  <data name="RoleParentV1" xml:space="preserve"><value>جميع تفاصيل التقدم في مكان واحد</value></data>
+  <data name="RoleParentN1" xml:space="preserve"><value>راجع الحفظ والمراجعة والحضور لجميع الأبناء المسجلين بسهولة.</value></data>
+  <data name="RoleParentK2" xml:space="preserve"><value>ملاحظات المعلم</value></data>
+  <data name="RoleParentV2" xml:space="preserve"><value>تواصل مباشر وموثّق</value></data>
+  <data name="RoleParentN2" xml:space="preserve"><value>ابقَ على توافق مع المعلم حول نقاط التميز ومجالات التثبيت.</value></data>
+
+  <!-- How It Works -->
+  <data name="HowEyebrow" xml:space="preserve"><value>كيف تبدأ معنا</value></data>
+  <data name="HowTitle" xml:space="preserve"><value>من أول تواصل إلى حلقات يومية منتظمة.</value></data>
+  <data name="Step1Title" xml:space="preserve"><value>اختر البرنامج المناسب أو سجّل مركزك</value></data>
+  <data name="Step1Desc" xml:space="preserve"><value>استعرض الخطط التعليمية المناسبة لعمر الطالب، أو تواصل معنا لتجهيز بيئة مستقلة ومتكاملة لمركز التحفيظ الخاص بك.</value></data>
+  <data name="Step2Title" xml:space="preserve"><value>إعداد الحلقات والخطط الروتينية</value></data>
+  <data name="Step2Desc" xml:space="preserve"><value>يُسلَّم كل معلم وطالب وولي أمر حساباً موحداً مع تحديد وتيرة الحفظ والمراجعة بما يلائم مستوى كل طالب.</value></data>
+  <data name="Step3Title" xml:space="preserve"><value>متابعة يومية وتقارير وشهادات موثّقة</value></data>
+  <data name="Step3Desc" xml:space="preserve"><value>تُعقد الحلقات حضورياً أو عبر الفيديو، وتُوثّق الأوراد والحضور لحظياً، وتُصدر الشهادات القابلة للتحقق عند كل إنجاز.</value></data>
+
+  <!-- Educational Tracks -->
+  <data name="TracksEyebrow" xml:space="preserve"><value>البرامج التعليمية</value></data>
+  <data name="TracksTitle" xml:space="preserve"><value>مسارات واضحة تناسب كل عمر ومستوى.</value></data>
+  <data name="TracksLead" xml:space="preserve"><value>سواء كان الطالب في بداية رحلته مع الحفظ، أو في مسار التربية الإيمانية، أو يسعى لتثبيت محفوظاته السابقة — لكل مسار خطة ومتابعة دقيقة.</value></data>
+  <data name="TracksViewAll" xml:space="preserve"><value>مقارنة جميع الخطط والأسعار</value></data>
+
+  <data name="Track1Audience" xml:space="preserve"><value>الأطفال 5 – 12 سنة</value></data>
+  <data name="Track1Title" xml:space="preserve"><value>تحفيظ القرآن الكريم</value></data>
+  <data name="Track1Desc" xml:space="preserve"><value>حفظ متدرج ومحبب يجمع بين الإتقان والمراجعة الدورية والفهم المبسط لمعاني الآيات.</value></data>
+  <data name="Track1F1" xml:space="preserve"><value>جلسات تحفيظ وتسميع تفاعلية منتظمة</value></data>
+  <data name="Track1F2" xml:space="preserve"><value>مراجعة دورية متواصلة للمحفوظات</value></data>
+  <data name="Track1F3" xml:space="preserve"><value>تقييم أسبوعي وتقارير شهرية لولي الأمر</value></data>
+
+  <data name="Track2Audience" xml:space="preserve"><value>الفتيات 10 – 17 سنة</value></data>
+  <data name="Track2Title" xml:space="preserve"><value>التربية الإيمانية الشاملة</value></data>
+  <data name="Track2Desc" xml:space="preserve"><value>منهج تربوي متكامل يجمع السيرة النبوية والعقيدة الصحيحة والأخلاق والفقه الميسّر.</value></data>
+  <data name="Track2F1" xml:space="preserve"><value>دروس منظمة في السيرة والعقيدة والفقه</value></data>
+  <data name="Track2F2" xml:space="preserve"><value>أنشطة تربوية تفاعلية وإشراف مباشر</value></data>
+  <data name="Track2F3" xml:space="preserve"><value>متابعة فردية دقيقة عبر بوابة الطالبة</value></data>
+
+  <data name="Track3Audience" xml:space="preserve"><value>جميع الأعمار</value></data>
+  <data name="Track3Title" xml:space="preserve"><value>التثبيت والمتابعة</value></data>
+  <data name="Track3Desc" xml:space="preserve"><value>برنامج مخصص لمراجعة المحفوظات السابقة وتقوية الإتقان عبر جداول منظمة وتقييم مستمر.</value></data>
+  <data name="Track3F1" xml:space="preserve"><value>خطط شاملة للمراجعة القريبة والبعيدة</value></data>
+  <data name="Track3F2" xml:space="preserve"><value>تقييم شهري وإرشاد تربوي مستمر</value></data>
+  <data name="Track3F3" xml:space="preserve"><value>محطات تحفيزية حتى إتمام الختمة</value></data>
+
+  <!-- Closing CTA -->
+  <data name="CtaEyebrow" xml:space="preserve"><value>ابدأ بخطوة واضحة</value></data>
+  <data name="CtaTitle" xml:space="preserve"><value>هل أنت مستعد لتجربة منظمة في تعليم القرآن الكريم؟</value></data>
+  <data name="CtaDesc" xml:space="preserve"><value>احجز جلسة تعريفية مجانية، أو قارن خططنا التعليمية، أو تواصل مع فريقنا مباشرة لتهيئة منصة حافظ لمركزك.</value></data>
+  <data name="CtaPrimary" xml:space="preserve"><value>تواصل مع فريقنا</value></data>
+  <data name="CtaSecondary" xml:space="preserve"><value>عرض الخطط</value></data>
 </root>

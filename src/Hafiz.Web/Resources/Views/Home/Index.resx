@@ -1,86 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!--
-    Microsoft ResX Schema
-
-    Version 2.0
-
-    The primary goals of this format is to allow a simple XML format
-    that is mostly human readable. The generation and parsing of the
-    various data types are done through the TypeConverter classes
-    associated with the data types.
-
-    Example:
-
-    ... ado.net/XML headers & schema ...
-    <resheader name="resmimetype">text/microsoft-resx</resheader>
-    <resheader name="version">2.0</resheader>
-    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
-    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
-    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
-    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
-    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
-        <value>[base64 mime encoded serialized .NET Framework object]</value>
-    </data>
-    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
-        <comment>This is a comment</comment>
-    </data>
-
-    There are any number of "resheader" rows that contain simple
-    name/value pairs.
-
-    Each data row contains a name, and value. The row also contains a
-    type or mimetype. Type corresponds to a .NET class that support
-    text/value conversion through the TypeConverter architecture.
-    Classes that don't support this are serialized and stored with the
-    mimetype set.
-
-    The mimetype is used for serialized objects, and tells the
-    ResXResourceReader how to depersist the object. This is currently not
-    extensible. For a given mimetype the value must be set accordingly:
-
-    Note - application/x-microsoft.net.object.binary.base64 is the format
-    that the ResXResourceWriter will generate, however the reader can
-    read any of the formats listed below.
-
-    mimetype: application/x-microsoft.net.object.binary.base64
-    value   : The object must be serialized with
-            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
-            : and then encoded with base64 encoding.
-
-    mimetype: application/x-microsoft.net.object.soap.base64
-    value   : The object must be serialized with
-            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
-            : and then encoded with base64 encoding.
-
-    mimetype: application/x-microsoft.net.object.bytearray.base64
-    value   : The object must be serialized into a byte array
-            : using a System.ComponentModel.TypeConverter
-            : and then encoded with base64 encoding.
-    -->
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
         <xsd:choice maxOccurs="unbounded">
-          <xsd:element name="metadata">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
-              </xsd:sequence>
-              <xsd:attribute name="name" use="required" type="xsd:string"/>
-              <xsd:attribute name="type" type="xsd:string"/>
-              <xsd:attribute name="mimetype" type="xsd:string"/>
-              <xsd:attribute ref="xml:space"/>
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="assembly">
-            <xsd:complexType>
-              <xsd:attribute name="alias" type="xsd:string"/>
-              <xsd:attribute name="name" type="xsd:string"/>
-            </xsd:complexType>
-          </xsd:element>
           <xsd:element name="data">
             <xsd:complexType>
               <xsd:sequence>
@@ -105,465 +29,189 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <data name="Welcome" xml:space="preserve">
-    <value>Welcome to Hafiz Academy</value>
-    <comment/>
-  </data>
-  <data name="Heart" xml:space="preserve">
-    <value>The journey of true transformation begins with divine guidance.</value>
-    <comment/>
-  </data>
-  <data name="PlatForm" xml:space="preserve">
-    <value>A comprehensive platform connecting students, parents, and teachers in the beautiful journey of Quran memorization and understanding.</value>
-    <comment/>
-  </data>
-  <data name="Track" xml:space="preserve">
-    <value>Track Progress</value>
-    <comment/>
-  </data>
-  <data name="Monitor" xml:space="preserve">
-    <value>Monitor memorization &amp; review</value>
-    <comment/>
-  </data>
-  <data name="Feature" xml:space="preserve">
-    <value>Platform Features</value>
-    <comment/>
-  </data>
-  <data name="TrackDescription" xml:space="preserve">
-    <value>Monitor daily wird completion, pages memorized, and review schedules with detailed analytics.</value>
-    <comment/>
-  </data>
-  <data name="Portal" xml:space="preserve">
-    <value>Parent Portal</value>
-    <comment/>
-  </data>
-  <data name="PortalDescription" xml:space="preserve">
-    <value>Parents can view their child's progress, upcoming assignments.</value>
-    <comment/>
-  </data>
-  <data name="Wird" xml:space="preserve">
-    <value>Wird Management</value>
-    <comment/>
-  </data>
-  <data name="WirdDescription" xml:space="preserve">
-    <value>Organize memorization tasks by Juz, pages, or verses with automated scheduling.</value>
-    <comment/>
-  </data>
-  <data name="Dashboard" xml:space="preserve">
-    <value>Teacher Dashboard</value>
-    <comment/>
-  </data>
-  <data name="DashboardDescription" xml:space="preserve">
-    <value>Comprehensive tools for teachers to assign tasks, track student progress, and provide feedback.</value>
-    <comment/>
-  </data>
-  <data name="Review" xml:space="preserve">
-    <value>Review System</value>
-    <comment/>
-  </data>
-  <data name="ReviewDescription" xml:space="preserve">
-    <value>Smart review scheduling to ensure previously memorized content is regularly practiced.</value>
-    <comment/>
-  </data>
-  <data name="Mobile" xml:space="preserve">
-    <value>Mobile Friendly</value>
-    <comment/>
-  </data>
-  <data name="MobileDescription" xml:space="preserve">
-    <value>Access your learning platform anywhere, anytime with our responsive design.</value>
-    <comment/>
-  </data>
-  <data name="Mission" xml:space="preserve">
-    <value>Our Mission</value>
-    <comment/>
-  </data>
-  <data name="MissionDescription" xml:space="preserve">
-    <value>To provide a modern, efficient platform that strengthens the bond between students, parents, and teachers in the sacred journey of Quran memorization.</value>
-    <comment/>
-  </data>
-  <data name="missionPoint-1" xml:space="preserve">
-    <value>Structured learning paths for every studen</value>
-    <comment/>
-  </data>
-  <data name="missionPoint-2" xml:space="preserve">
-    <value>Real-time progress monitoring and reporting</value>
-    <comment/>
-  </data>
-  <data name="missionPoint-3" xml:space="preserve">
-    <value>Strong parent-teacher-student communication</value>
-    <comment/>
-  </data>
-  <data name="missionPoint-4" xml:space="preserve">
-    <value>Personalized wird and review schedules</value>
-    <comment/>
-  </data>
-  <data name="Students" xml:space="preserve">
-    <value>Active Students</value>
-    <comment/>
-  </data>
-  <data name="QTeachers" xml:space="preserve">
-    <value>Qualified Teachers</value>
-    <comment/>
-  </data>
-  <data name="PagesMemorized" xml:space="preserve">
-    <value>Pages Memorized</value>
-    <comment/>
-  </data>
-  <data name="Hafiz" xml:space="preserve">
-    <value>Completed Hafiz</value>
-    <comment/>
-  </data>
-  <data name="VisionDescription" xml:space="preserve">
-    <value>To become the leading digital platform for Quran education, empowering students worldwide to connect with the divine words of Allah through innovative technology and traditional Islamic teaching methods.</value>
-    <comment/>
-  </data>
-  <data name="Vision" xml:space="preserve">
-    <value>Our Vision</value>
-    <comment/>
-  </data>
-  <data name="Stories" xml:space="preserve">
-    <value>Student Success Stories</value>
-    <comment/>
-  </data>
-  <data name="StoriesDescription" xml:space="preserve">
-    <value>Hear from our students and their journey</value>
-    <comment/>
-  </data>
-  <data name="Achievements" xml:space="preserve">
-    <value>Our Achievements</value>
-    <comment/>
-  </data>
-  <data name="AchievementsHeader" xml:space="preserve">
-    <value>Milestones in our journey of excellence</value>
-    <comment/>
-  </data>
-  <data name="Excellence Award" xml:space="preserve">
-    <value>Excellence Award</value>
-    <comment/>
-  </data>
-  <data name="Best Quran Academy 2024" xml:space="preserve">
-    <value>Best Quran Academy 2024</value>
-    <comment/>
-  </data>
-  <data name="Digital Innovation" xml:space="preserve">
-    <value>Digital Innovation</value>
-    <comment/>
-  </data>
-  <data name="Technology in Education Award" xml:space="preserve">
-    <value>Technology in Education Award</value>
-    <comment/>
-  </data>
-  <data name="Community Impact" xml:space="preserve">
-    <value>Community Impact</value>
-    <comment/>
-  </data>
-  <data name="Outstanding Service Recognition" xml:space="preserve">
-    <value>Outstanding Service Recognition</value>
-    <comment/>
-  </data>
-  <data name="Student Success" xml:space="preserve">
-    <value>Student Success</value>
-    <comment/>
-  </data>
-  <data name="100% Completion Rate" xml:space="preserve">
-    <value>100% Completion Rate</value>
-    <comment/>
-  </data>
-  <data name="Start Learning" xml:space="preserve">
-    <value>Start Learning</value>
-    <comment/>
-  </data>
-  <data name="Learn More" xml:space="preserve">
-    <value>Learn More</value>
-    <comment/>
-  </data>
-  <data name="TargetTitle" xml:space="preserve">
-    <value>Who Is This Academy For?</value>
-    <comment/>
-  </data>
-  <data name="TargetSubtitle" xml:space="preserve">
-    <value>Specialized programs for every age group</value>
-    <comment/>
-  </data>
-  <data name="TargetChildren" xml:space="preserve">
-    <value>Children aged 5-12</value>
-    <comment/>
-  </data>
-  <data name="TargetChildrenDesc" xml:space="preserve">
-    <value>Quran memorization program with simple understanding of meanings and gradual faith-based education</value>
-    <comment/>
-  </data>
-  <data name="TargetGirls" xml:space="preserve">
-    <value>Girls aged 10-17</value>
-    <comment/>
-  </data>
-  <data name="TargetGirlsDesc" xml:space="preserve">
-    <value>Comprehensive faith education program: Prophetic biography, creed, ethics, and simplified jurisprudence</value>
-    <comment/>
-  </data>
-  <data name="TargetParents" xml:space="preserve">
-    <value>Interested Parents</value>
-    <comment/>
-  </data>
-  <data name="TargetParentsDesc" xml:space="preserve">
-    <value>Parents seeking safe and effective Islamic education for their children from home</value>
-    <comment/>
-  </data>
-  <data name="FeaturesTitle" xml:space="preserve">
-    <value>Dhikr Academy Features</value>
-    <comment/>
-  </data>
-  <data name="FeaturesSubtitle" xml:space="preserve">
-    <value>Why choose our platform to educate your children?</value>
-    <comment/>
-  </data>
-  <data name="ProgramsTitle" xml:space="preserve">
-    <value>Our Educational Programs</value>
-    <comment/>
-  </data>
-  <data name="ProgramsSubtitle" xml:space="preserve">
-    <value>Diverse programs suitable for all ages and levels</value>
-    <comment/>
-  </data>
-  <data name="ProgramQuran" xml:space="preserve">
-    <value>Quran Memorization</value>
-    <comment/>
-  </data>
-  <data name="ProgramQuranAge" xml:space="preserve">
-    <value>Children aged 5 to 12</value>
-    <comment/>
-  </data>
-  <data name="ProgramQuranF1" xml:space="preserve">
-    <value>Gradual and organized memorization</value>
-    <comment/>
-  </data>
-  <data name="ProgramQuranF2" xml:space="preserve">
-    <value>Continuous periodic review</value>
-    <comment/>
-  </data>
-  <data name="ProgramQuranF3" xml:space="preserve">
-    <value>Simple understanding of meanings</value>
-    <comment/>
-  </data>
-  <data name="ProgramQuranF4" xml:space="preserve">
-    <value>Gradual faith-based education</value>
-    <comment/>
-  </data>
-  <data name="ProgramFaith" xml:space="preserve">
-    <value>Faith Education</value>
-    <comment/>
-  </data>
-  <data name="ProgramFaithAge" xml:space="preserve">
-    <value>Girls aged 10 to 17</value>
-    <comment/>
-  </data>
-  <data name="ProgramFaithF1" xml:space="preserve">
-    <value>Noble Prophetic Biography</value>
-    <comment/>
-  </data>
-  <data name="ProgramFaithF2" xml:space="preserve">
-    <value>Correct Creed</value>
-    <comment/>
-  </data>
-  <data name="ProgramFaithF3" xml:space="preserve">
-    <value>Islamic Ethics and Manners</value>
-    <comment/>
-  </data>
-  <data name="ProgramFaithF4" xml:space="preserve">
-    <value>Simplified Jurisprudence</value>
-    <comment/>
-  </data>
-  <data name="ProgramFollowup" xml:space="preserve">
-    <value>Reinforcement and Follow-up</value>
-    <comment/>
-  </data>
-  <data name="ProgramFollowupAge" xml:space="preserve">
-    <value>All ages</value>
-    <comment/>
-  </data>
-  <data name="ProgramFollowupF1" xml:space="preserve">
-    <value>Comprehensive periodic review</value>
-    <comment/>
-  </data>
-  <data name="ProgramFollowupF2" xml:space="preserve">
-    <value>Motivating rewards system</value>
-    <comment/>
-  </data>
-  <data name="ProgramFollowupF3" xml:space="preserve">
-    <value>Diligent and continuous follow-up</value>
-    <comment/>
-  </data>
-  <data name="ProgramFollowupF4" xml:space="preserve">
-    <value>Continuous achievement assessment</value>
-    <comment/>
-  </data>
-  <data name="WhyChooseTitle" xml:space="preserve">
-    <value>Why Choose "Dhikr"?</value>
-    <comment/>
-  </data>
-  <data name="WhyChooseSubtitle" xml:space="preserve">
-    <value>A unique and distinguished educational experience</value>
-    <comment/>
-  </data>
-  <data name="WhyItem1Title" xml:space="preserve">
-    <value>Comfortable and safe learning from home</value>
-    <comment/>
-  </data>
-  <data name="WhyItem1Desc" xml:space="preserve">
-    <value>A safe and comfortable learning environment that ensures the comfort of the student and family</value>
-    <comment/>
-  </data>
-  <data name="WhyItem2Title" xml:space="preserve">
-    <value>Fun approach combining seriousness and educational activities</value>
-    <comment/>
-  </data>
-  <data name="WhyItem2Desc" xml:space="preserve">
-    <value>A balanced methodology that achieves educational goals in an engaging way</value>
-    <comment/>
-  </data>
-  <data name="WhyItem3Title" xml:space="preserve">
-    <value>Precise follow-up for each student through a dedicated page</value>
-    <comment/>
-  </data>
-  <data name="WhyItem3Desc" xml:space="preserve">
-    <value>An advanced system for tracking each student's progress individually and in detail</value>
-    <comment/>
-  </data>
-  <data name="WhyItem4Title" xml:space="preserve">
-    <value>Instant notifications for every assignment or evaluation</value>
-    <comment/>
-  </data>
-  <data name="WhyItem4Desc" xml:space="preserve">
-    <value>Real-time alerts that keep parents constantly informed of their children's progress</value>
-    <comment/>
-  </data>
-  <data name="WhyItem5Title" xml:space="preserve">
-    <value>Certified teachers in digital and Islamic education</value>
-    <comment/>
-  </data>
-  <data name="WhyItem5Desc" xml:space="preserve">
-    <value>Qualified teaching staff specialized in working with children and e-learning</value>
-    <comment/>
-  </data>
-  <data name="RegistrationTitle" xml:space="preserve">
-    <value>Get a Free Introductory Session!</value>
-    <comment/>
-  </data>
-  <data name="RegistrationSubtitle" xml:space="preserve">
-    <value>Want to try the first session free for your child? Fill out the form now and we'll contact you within 24 hours</value>
-    <comment/>
-  </data>
-  <data name="FullName" xml:space="preserve">
-    <value>Full Name</value>
-    <comment/>
-  </data>
-  <data name="ChildAge" xml:space="preserve">
-    <value>Child's Age</value>
-    <comment/>
-  </data>
-  <data name="SelectAge" xml:space="preserve">
-    <value>Select age</value>
-    <comment/>
-  </data>
-  <data name="5Years" xml:space="preserve">
-    <value>5 years</value>
-    <comment/>
-  </data>
-  <data name="6Years" xml:space="preserve">
-    <value>6 years</value>
-    <comment/>
-  </data>
-  <data name="7Years" xml:space="preserve">
-    <value>7 years</value>
-    <comment/>
-  </data>
-  <data name="8Years" xml:space="preserve">
-    <value>8 years</value>
-    <comment/>
-  </data>
-  <data name="9Years" xml:space="preserve">
-    <value>9 years</value>
-    <comment/>
-  </data>
-  <data name="10Years" xml:space="preserve">
-    <value>10 years</value>
-    <comment/>
-  </data>
-  <data name="11Years" xml:space="preserve">
-    <value>11 years</value>
-    <comment/>
-  </data>
-  <data name="12Years" xml:space="preserve">
-    <value>12 years</value>
-    <comment/>
-  </data>
-  <data name="13Years" xml:space="preserve">
-    <value>13 years</value>
-    <comment/>
-  </data>
-  <data name="14Years" xml:space="preserve">
-    <value>14 years</value>
-    <comment/>
-  </data>
-  <data name="15Years" xml:space="preserve">
-    <value>15 years</value>
-    <comment/>
-  </data>
-  <data name="16Years" xml:space="preserve">
-    <value>16 years</value>
-    <comment/>
-  </data>
-  <data name="17Years" xml:space="preserve">
-    <value>17 years</value>
-    <comment/>
-  </data>
-  <data name="Country" xml:space="preserve">
-    <value>Country</value>
-    <comment/>
-  </data>
-  <data name="WhatsApp" xml:space="preserve">
-    <value>Contact Number (WhatsApp)</value>
-    <comment/>
-  </data>
-  <data name="Notes" xml:space="preserve">
-    <value>Notes</value>
-    <comment/>
-  </data>
-  <data name="NotesPlaceholder" xml:space="preserve">
-    <value>Any notes or special requirements...</value>
-    <comment/>
-  </data>
-  <data name="SubmitRequest" xml:space="preserve">
-    <value>Submit Request</value>
-    <comment/>
-  </data>
-  <data name="CTATitle" xml:space="preserve">
-    <value>Dhikr is not just a memorization platform</value>
-    <comment/>
-  </data>
-  <data name="CTASubtitle" xml:space="preserve">
-    <value>It's an educational companion that raises your children on the Quran and instills the love of religion in them</value>
-    <comment/>
-  </data>
-  <data name="RegisterNow" xml:space="preserve">
-    <value>Register Now</value>
-    <comment/>
-  </data>
-  <data name="ContactUs" xml:space="preserve">
-    <value>Contact Us</value>
-    <comment/>
-  </data>
-  <data name="PageTitle" xml:space="preserve"><value>حافظ</value></data>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="PageTitle" xml:space="preserve"><value>Hafiz</value></data>
+
+  <!-- Hero -->
+  <data name="HeroEyebrow" xml:space="preserve"><value>Quranic Education &amp; Institute Platform</value></data>
+  <data name="HeroTitlePart1" xml:space="preserve"><value>Structured Quran memorization,</value></data>
+  <data name="HeroTitleAccent" xml:space="preserve"><value>built for modern institutes.</value></data>
+  <data name="HeroLead" xml:space="preserve"><value>Hafiz brings Quran centers, teachers, students, and parents into one calm workspace—combining daily wird tracking, live virtual classrooms, Sanad &amp; Matn programs, and verifiable certificates.</value></data>
+  <data name="HeroPrimaryCta" xml:space="preserve"><value>Explore Plans</value></data>
+  <data name="HeroSecondaryCta" xml:space="preserve"><value>Sign In to Portal</value></data>
+  <data name="HeroMeta1" xml:space="preserve"><value>Arabic &amp; English (RTL / LTR)</value></data>
+  <data name="HeroMeta2" xml:space="preserve"><value>Built-in Live Classrooms</value></data>
+  <data name="HeroMeta3" xml:space="preserve"><value>Installable Web App (PWA)</value></data>
+
+  <!-- Workspace Preview Mock -->
+  <data name="MockTopbarTitle" xml:space="preserve"><value>Daily Wird Workspace · Al-Fajr Circle</value></data>
+  <data name="MockActiveBadge" xml:space="preserve"><value>Live Tracking</value></data>
+  <data name="MockStudentInitials" xml:space="preserve"><value>YA</value></data>
+  <data name="MockStudentName" xml:space="preserve"><value>Yusuf Al-Ahmad</value></data>
+  <data name="MockStudentTrack" xml:space="preserve"><value>Hifz &amp; Revision Routine · Surah Al-Baqarah</value></data>
+  <data name="MockStudentJuz" xml:space="preserve"><value>14 / 30 Juz</value></data>
+  <data name="MockWird1Type" xml:space="preserve"><value>New Memorization</value></data>
+  <data name="MockWird1Range" xml:space="preserve"><value>Al-Baqarah · Pages 34 – 35 (2 pages)</value></data>
+  <data name="MockWird1Status" xml:space="preserve"><value>Excellent</value></data>
+  <data name="MockWird2Type" xml:space="preserve"><value>Recent Revision</value></data>
+  <data name="MockWird2Range" xml:space="preserve"><value>Al-Baqarah · Pages 24 – 33 (10 pages)</value></data>
+  <data name="MockWird2Status" xml:space="preserve"><value>Completed</value></data>
+  <data name="MockWird3Type" xml:space="preserve"><value>Old Revision</value></data>
+  <data name="MockWird3Range" xml:space="preserve"><value>Juz 12 · Full Section Review</value></data>
+  <data name="MockWird3Status" xml:space="preserve"><value>Scheduled Today</value></data>
+  <data name="MockStat1Val" xml:space="preserve"><value>286</value></data>
+  <data name="MockStat1Lbl" xml:space="preserve"><value>Pages Memorized</value></data>
+  <data name="MockStat2Val" xml:space="preserve"><value>96%</value></data>
+  <data name="MockStat2Lbl" xml:space="preserve"><value>Attendance Rate</value></data>
+  <data name="MockStat3Val" xml:space="preserve"><value>4:30 PM</value></data>
+  <data name="MockStat3Lbl" xml:space="preserve"><value>Next Live Class</value></data>
+
+  <!-- Scope Strip -->
+  <data name="Scope1Val" xml:space="preserve"><value>114</value></data>
+  <data name="Scope1Lbl" xml:space="preserve"><value>Surahs indexed with automatic page, Juz, and verse equivalents</value></data>
+  <data name="Scope2Val" xml:space="preserve"><value>5 Portals</value></data>
+  <data name="Scope2Lbl" xml:space="preserve"><value>Dedicated views for SuperAdmin, Admin, Teacher, Student &amp; Parent</value></data>
+  <data name="Scope3Val" xml:space="preserve"><value>4 Tracks</value></data>
+  <data name="Scope3Lbl" xml:space="preserve"><value>Memorization, Recent Review, Old Review, and Tajwid per student</value></data>
+  <data name="Scope4Val" xml:space="preserve"><value>QR Verified</value></data>
+  <data name="Scope4Lbl" xml:space="preserve"><value>Authentic digital certificates for Quran, Matn, and Sanad tracks</value></data>
+
+  <!-- Core Capabilities -->
+  <data name="CapEyebrow" xml:space="preserve"><value>Core Capabilities</value></data>
+  <data name="CapTitle" xml:space="preserve"><value>Every workflow a Quranic center relies on, thoughtfully unified.</value></data>
+  <data name="CapLead" xml:space="preserve"><value>Built directly around the day-to-day realities of teaching circles—removing spreadsheets, scattered chat groups, and manual progress logs.</value></data>
+
+  <data name="Cap1Title" xml:space="preserve"><value>Daily Wird &amp; Routine Plan Engine</value></data>
+  <data name="Cap1Desc" xml:space="preserve"><value>Define personalized daily goals per student across memorization, recent revision, old revision, and tajwid. Assign multiple wirds in one batch, grade recitation quality, and automatically calculate equivalent pages toward completing the full 30 Juz.</value></data>
+  <data name="Cap1Tag1" xml:space="preserve"><value>114 Surahs</value></data>
+  <data name="Cap1Tag2" xml:space="preserve"><value>Batch Assignment</value></data>
+  <data name="Cap1Tag3" xml:space="preserve"><value>Routine Plans</value></data>
+
+  <data name="Cap2Title" xml:space="preserve"><value>Integrated Live Virtual Classrooms</value></data>
+  <data name="Cap2Desc" xml:space="preserve"><value>Host interactive Quran sessions inside the browser without external installs. Teachers start and close dedicated circle rooms, manage audio and screen sharing, and receive hand-raise alerts while students join in one click.</value></data>
+  <data name="Cap2Tag1" xml:space="preserve"><value>In-Browser Video</value></data>
+  <data name="Cap2Tag2" xml:space="preserve"><value>Teacher Moderation</value></data>
+  <data name="Cap2Tag3" xml:space="preserve"><value>One-Click Join</value></data>
+
+  <data name="Cap3Title" xml:space="preserve"><value>Sanad, Ijazah, Matn &amp; Verified Certificates</value></data>
+  <data name="Cap3Desc" xml:space="preserve"><value>Manage structured study programs for classical Islamic texts (Matun), record Riwayat and connected Sanad chains, track evaluations, and issue customizable certificates with public QR verification.</value></data>
+  <data name="Cap3Tag1" xml:space="preserve"><value>Sanad &amp; Riwayat</value></data>
+  <data name="Cap3Tag2" xml:space="preserve"><value>Matn Progress</value></data>
+  <data name="Cap3Tag3" xml:space="preserve"><value>QR Verification</value></data>
+
+  <data name="Cap4Title" xml:space="preserve"><value>Attendance, Reports &amp; Multi-Center Architecture</value></data>
+  <data name="Cap4Desc" xml:space="preserve"><value>Monitor student and teacher attendance with working hours, inspect daily circle summaries and advanced wird analytics, export formatted Excel reports, and operate multiple centers with complete tenant isolation.</value></data>
+  <data name="Cap4Tag1" xml:space="preserve"><value>Excel Export</value></data>
+  <data name="Cap4Tag2" xml:space="preserve"><value>Daily Analytics</value></data>
+  <data name="Cap4Tag3" xml:space="preserve"><value>Multi-Institute</value></data>
+
+  <!-- Role Portals -->
+  <data name="RolesEyebrow" xml:space="preserve"><value>Role-Specific Portals</value></data>
+  <data name="RolesTitle" xml:space="preserve"><value>One platform, tailored to each person in the circle.</value></data>
+  <data name="RolesLead" xml:space="preserve"><value>A single sign-in routes every member directly to a focused workspace designed around their exact responsibilities.</value></data>
+
+  <data name="RoleAdminTab" xml:space="preserve"><value>Center Admin</value></data>
+  <data name="RoleTeacherTab" xml:space="preserve"><value>Teacher</value></data>
+  <data name="RoleStudentTab" xml:space="preserve"><value>Student</value></data>
+  <data name="RoleParentTab" xml:space="preserve"><value>Parent</value></data>
+
+  <data name="RoleAdminTitle" xml:space="preserve"><value>Full visibility over circles, staff, and measurable progress.</value></data>
+  <data name="RoleAdminDesc" xml:space="preserve"><value>Run an entire institute from one clear console—from enrolling students and configuring study programs to exporting reports and issuing certificates.</value></data>
+  <data name="RoleAdminP1" xml:space="preserve"><value>Live dashboard with attendance comparisons, gender distribution, and activity feed</value></data>
+  <data name="RoleAdminP2" xml:space="preserve"><value>Daily circle reports, advanced wird filters, and one-click Excel (.xlsx) exports</value></data>
+  <data name="RoleAdminP3" xml:space="preserve"><value>Teacher attendance and working-hours logging plus configurable student inactivity archiving</value></data>
+  <data name="RoleAdminP4" xml:space="preserve"><value>Certificate template builder, Sanad registry, and safe soft-delete recovery</value></data>
+  <data name="RoleAdminK1" xml:space="preserve"><value>Daily Activity Feed</value></data>
+  <data name="RoleAdminV1" xml:space="preserve"><value>Real-time circle &amp; wird updates</value></data>
+  <data name="RoleAdminN1" xml:space="preserve"><value>Track assignments, attendance, and evaluations across every class as they happen.</value></data>
+  <data name="RoleAdminK2" xml:space="preserve"><value>Structured Reporting</value></data>
+  <data name="RoleAdminV2" xml:space="preserve"><value>Instant Excel &amp; Daily Summaries</value></data>
+  <data name="RoleAdminN2" xml:space="preserve"><value>Filter by class, student, wird type, or date range and export clean workbooks.</value></data>
+
+  <data name="RoleTeacherTitle" xml:space="preserve"><value>Spend less time on paperwork and more time listening to recitation.</value></data>
+  <data name="RoleTeacherDesc" xml:space="preserve"><value>Every tool teachers need during a live or in-person session sits inside a fast, mobile-ready portal built for quick daily recording.</value></data>
+  <data name="RoleTeacherP1" xml:space="preserve"><value>Quick context drawer showing each student's routine plan and latest completed wird</value></data>
+  <data name="RoleTeacherP2" xml:space="preserve"><value>Batch assignment across memorization, revision, Matn, and Sanad sessions in one action</value></data>
+  <data name="RoleTeacherP3" xml:space="preserve"><value>Fast student attendance marking and instant live Jitsi classroom launch</value></data>
+  <data name="RoleTeacherP4" xml:space="preserve"><value>Direct notes to parents with read-status confirmation</value></data>
+  <data name="RoleTeacherK1" xml:space="preserve"><value>Quick Wird Drawer</value></data>
+  <data name="RoleTeacherV1" xml:space="preserve"><value>Auto-computed next page range</value></data>
+  <data name="RoleTeacherN1" xml:space="preserve"><value>Automatically suggests the student's next assignment from their routine plan.</value></data>
+  <data name="RoleTeacherK2" xml:space="preserve"><value>Live Circle Controls</value></data>
+  <data name="RoleTeacherV2" xml:space="preserve"><value>Start, moderate &amp; close sessions</value></data>
+  <data name="RoleTeacherN2" xml:space="preserve"><value>Launch a private room per circle directly from the teacher workspace.</value></data>
+
+  <data name="RoleStudentTitle" xml:space="preserve"><value>Clarity on today's wird and motivation from seeing steady progress.</value></data>
+  <data name="RoleStudentDesc" xml:space="preserve"><value>Students always know what to prepare for their next session, can review past teacher evaluations, and join live classes with zero friction.</value></data>
+  <data name="RoleStudentP1" xml:space="preserve"><value>Clear daily and upcoming wird schedule organized by track and Surah</value></data>
+  <data name="RoleStudentP2" xml:space="preserve"><value>Cumulative progress view across memorized pages, Juz count, and revision history</value></data>
+  <data name="RoleStudentP3" xml:space="preserve"><value>Personal attendance log and one-click access to active live classes</value></data>
+  <data name="RoleStudentP4" xml:space="preserve"><value>Responsive on phones, tablets, and desktops with offline fallback support</value></data>
+  <data name="RoleStudentK1" xml:space="preserve"><value>Personal Milestone</value></data>
+  <data name="RoleStudentV1" xml:space="preserve"><value>Clear path to 600 pages (30 Juz)</value></data>
+  <data name="RoleStudentN1" xml:space="preserve"><value>Every completed page and revision session updates the student's cumulative record.</value></data>
+  <data name="RoleStudentK2" xml:space="preserve"><value>Upcoming Schedule</value></data>
+  <data name="RoleStudentV2" xml:space="preserve"><value>Prepared before every circle</value></data>
+  <data name="RoleStudentN2" xml:space="preserve"><value>Upcoming wirds are clearly distinguished so students prepare ahead of time.</value></data>
+
+  <data name="RoleParentTitle" xml:space="preserve"><value>Peace of mind for families, without chasing updates.</value></data>
+  <data name="RoleParentDesc" xml:space="preserve"><value>Parents stay closely connected to each child's Quranic journey through a dedicated family portal with transparent daily records.</value></data>
+  <data name="RoleParentP1" xml:space="preserve"><value>Unified view of all linked children, their classes, and cumulative memorization</value></data>
+  <data name="RoleParentP2" xml:space="preserve"><value>Review daily wird grades, upcoming tasks, and attendance records anytime</value></data>
+  <data name="RoleParentP3" xml:space="preserve"><value>Two-way teacher communication notes with verified read receipts</value></data>
+  <data name="RoleParentP4" xml:space="preserve"><value>Monitor active live sessions from home in a safe, supervised environment</value></data>
+  <data name="RoleParentK1" xml:space="preserve"><value>Family Transparency</value></data>
+  <data name="RoleParentV1" xml:space="preserve"><value>Every child's progress in one place</value></data>
+  <data name="RoleParentN1" xml:space="preserve"><value>Inspect evaluations, pages memorized, and attendance across all enrolled children.</value></data>
+  <data name="RoleParentK2" xml:space="preserve"><value>Teacher Notes</value></data>
+  <data name="RoleParentV2" xml:space="preserve"><value>Direct feedback with read receipts</value></data>
+  <data name="RoleParentN2" xml:space="preserve"><value>Stay aligned with teachers on strengths, review needs, and upcoming milestones.</value></data>
+
+  <!-- How It Works -->
+  <data name="HowEyebrow" xml:space="preserve"><value>Getting Started</value></data>
+  <data name="HowTitle" xml:space="preserve"><value>From first inquiry to structured daily circles.</value></data>
+  <data name="Step1Title" xml:space="preserve"><value>Choose a track or onboard your center</value></data>
+  <data name="Step1Desc" xml:space="preserve"><value>Select the educational plan that fits your child or contact us to configure a dedicated multi-class workspace for your institute.</value></data>
+  <data name="Step2Title" xml:space="preserve"><value>Set routine plans and assign circles</value></data>
+  <data name="Step2Desc" xml:space="preserve"><value>Teachers, students, and parents receive secure accounts with personalized memorization and revision pacing.</value></data>
+  <data name="Step3Title" xml:space="preserve"><value>Track daily progress and celebrate milestones</value></data>
+  <data name="Step3Desc" xml:space="preserve"><value>Run live or in-person sessions, record every wird and attendance mark, share transparent reports, and issue QR-verified certificates.</value></data>
+
+  <!-- Educational Tracks -->
+  <data name="TracksEyebrow" xml:space="preserve"><value>Educational Programs</value></data>
+  <data name="TracksTitle" xml:space="preserve"><value>Structured programs for every age and stage.</value></data>
+  <data name="TracksLead" xml:space="preserve"><value>Whether starting a child's first Surah, building a strong faith foundation, or reinforcing previously memorized Juz, each track has a clear cadence.</value></data>
+  <data name="TracksViewAll" xml:space="preserve"><value>Compare all plans &amp; pricing</value></data>
+
+  <data name="Track1Audience" xml:space="preserve"><value>Ages 5 – 12</value></data>
+  <data name="Track1Title" xml:space="preserve"><value>Quran Memorization</value></data>
+  <data name="Track1Desc" xml:space="preserve"><value>Gradual, joyful memorization paired with consistent revision and age-appropriate understanding of meanings.</value></data>
+  <data name="Track1F1" xml:space="preserve"><value>Interactive recitation &amp; memorization circles</value></data>
+  <data name="Track1F2" xml:space="preserve"><value>Structured periodic review of past Surahs</value></data>
+  <data name="Track1F3" xml:space="preserve"><value>Weekly assessments and monthly parent reports</value></data>
+
+  <data name="Track2Audience" xml:space="preserve"><value>Girls · Ages 10 – 17</value></data>
+  <data name="Track2Title" xml:space="preserve"><value>Faith &amp; Character Track</value></data>
+  <data name="Track2Desc" xml:space="preserve"><value>A holistic Islamic curriculum covering Prophetic biography, creed, Islamic manners, and simplified jurisprudence.</value></data>
+  <data name="Track2F1" xml:space="preserve"><value>Guided lessons in Seerah, Aqeedah &amp; Fiqh</value></data>
+  <data name="Track2F2" xml:space="preserve"><value>Interactive educational activities and mentoring</value></data>
+  <data name="Track2F3" xml:space="preserve"><value>Individual follow-up through the student portal</value></data>
+
+  <data name="Track3Audience" xml:space="preserve"><value>All Ages</value></data>
+  <data name="Track3Title" xml:space="preserve"><value>Reinforcement &amp; Mastery</value></data>
+  <data name="Track3Desc" xml:space="preserve"><value>Focused revision schedules and continuous assessment designed to protect and strengthen memorized portions.</value></data>
+  <data name="Track3F1" xml:space="preserve"><value>Comprehensive recent &amp; old revision plans</value></data>
+  <data name="Track3F2" xml:space="preserve"><value>Monthly mastery evaluations and guidance</value></data>
+  <data name="Track3F3" xml:space="preserve"><value>Motivating milestones toward full completion</value></data>
+
+  <!-- Closing CTA -->
+  <data name="CtaEyebrow" xml:space="preserve"><value>Begin With Clarity</value></data>
+  <data name="CtaTitle" xml:space="preserve"><value>Ready to bring structure to your Quranic journey?</value></data>
+  <data name="CtaDesc" xml:space="preserve"><value>Book a free introductory session, compare our educational plans, or speak directly with our team about setting up your center on Hafiz.</value></data>
+  <data name="CtaPrimary" xml:space="preserve"><value>Contact Our Team</value></data>
+  <data name="CtaSecondary" xml:space="preserve"><value>View Plans</value></data>
 </root>
