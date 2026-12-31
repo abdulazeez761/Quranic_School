@@ -49,8 +49,7 @@ SanadSessionDto>();
     <div class="class-header">
         <div class="class-header-left">
             <div class="class-header-title">
-                <div class="class-header-icon-box @(isSanadClass ? "sanad-icon" : (isMatnClass ? "matn-icon" : "quran-icon"))"
-                     style="@(isSanadClass ? "background: #eff6ff; color: #2563eb;" : "")">
+                <div class="class-header-icon-box @(isSanadClass ? "sanad-icon" : (isMatnClass ? "matn-icon" : "quran-icon"))">
                     <i class='bx @(isSanadClass ? "bx-award" : (isMatnClass ? "bx-bookmarks" : "bx-book-reader"))'></i>
                 </div>
                 <div>
@@ -58,7 +57,7 @@ SanadSessionDto>();
                         <h2>@className</h2>
                         @if (isSanadClass)
                         {
-                            <span class="t-badge" style="background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe;">
+                            <span class="t-badge t-badge-sanad">
                                 <i class='bx bx-award'></i>
                                 @(ViewBag.StudyProgramName ?? "حلقة إسناد وإجازة")
                             </span>
@@ -157,7 +156,7 @@ SanadSessionDto>();
                 @if (students.Any(s => WirdPageCalculator.IsHafiz(s)))
                 {
                     <button type="button" class="filter-tab" data-filter="hafiz">
-                        الحفّاظ ⭐
+                        <i class='bx bxs-award'></i> الحفّاظ
                     </button>
                 }
             </div>

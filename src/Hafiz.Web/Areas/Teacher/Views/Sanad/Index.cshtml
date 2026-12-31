@@ -20,7 +20,7 @@
 }
 
 <link rel="stylesheet" href="~/css/teacher/shared.css" asp-append-version="true" />
-<link rel="stylesheet" href="~/css/teacher/student.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/teacher/Students.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/teacher/modals/editWirdModal.css" asp-append-version="true" />
 
 <link rel="stylesheet" href="~/css/teacher/sanad.css" asp-append-version="true" />
@@ -165,7 +165,7 @@
                                             <span style="color: #94a3b8;">لم يبدأ بعد</span>
                                         }
                                     </span>
-                                    <strong style="color: #2563eb;">@(track.ProgressPercent)%</strong>
+                                    <strong style="color: var(--t-primary);">@(track.ProgressPercent)%</strong>
                                 </div>
                             </div>
                         }

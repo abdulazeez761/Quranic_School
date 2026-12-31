@@ -196,18 +196,24 @@ Enumerable.Empty<Hafiz.DTOs.StudyProgram.MatnSummaryDto>();
                                             @{
                                                 var pColor = item.PerformanceType switch
                                                 {
-                                                    MatnPerformanceType.Memorization => "#2563eb",
-                                                    MatnPerformanceType.Revision => "#059669",
-                                                    _ => "#d97706"
+                                                    MatnPerformanceType.Memorization => "var(--t-matn)",
+                                                    MatnPerformanceType.Revision => "var(--t-primary)",
+                                                    _ => "var(--t-gold)"
                                                 };
                                                 var pBg = item.PerformanceType switch
                                                 {
-                                                    MatnPerformanceType.Memorization => "#eff6ff",
-                                                    MatnPerformanceType.Revision => "#ecfdf5",
-                                                    _ => "#fffbeb"
+                                                    MatnPerformanceType.Memorization => "var(--t-matn-light)",
+                                                    MatnPerformanceType.Revision => "var(--t-primary-light)",
+                                                    _ => "var(--t-gold-light)"
+                                                };
+                                                var pBorder = item.PerformanceType switch
+                                                {
+                                                    MatnPerformanceType.Memorization => "var(--t-matn-border)",
+                                                    MatnPerformanceType.Revision => "var(--t-primary-border)",
+                                                    _ => "var(--t-gold-border)"
                                                 };
                                             }
-                                            <span class="status-pill" style="background: @pBg; color: @pColor; border-color: @pColor;">
+                                            <span class="status-pill" style="background: @pBg; color: @pColor; border: 1px solid @pBorder;">
                                                 @item.PerformanceTypeName
                                             </span>
                                         </td>
@@ -232,7 +238,7 @@ Enumerable.Empty<Hafiz.DTOs.StudyProgram.MatnSummaryDto>();
                                                     var (rateClass, rateText) = item.Status switch
                                                     {
                                                         AssignmentStatus.excellent => ("rate-excellent",
-                                    Formatting.GetLocalizedStatusName(AssignmentStatus.excellent) + " 🌟"),
+                                    Formatting.GetLocalizedStatusName(AssignmentStatus.excellent)),
                                                         AssignmentStatus.veryGood => ("rate-verygood",
                                     Formatting.GetLocalizedStatusName(AssignmentStatus.veryGood)),
                                                         AssignmentStatus.good => ("rate-good",

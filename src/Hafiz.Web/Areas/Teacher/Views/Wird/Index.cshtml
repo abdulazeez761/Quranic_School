@@ -44,8 +44,7 @@ StringComparison.OrdinalIgnoreCase);
     <!-- HERO BANNER -->
     <div class="wird-hero-banner">
         <div class="wird-hero-left">
-            <div class="wird-hero-icon @(isSanadClass ? "sanad-theme" : (isMatnClass ? "matn-theme" : "quran-theme"))"
-                 style="@(isSanadClass ? "background: #eff6ff; color: #2563eb;" : "")">
+            <div class="wird-hero-icon @(isSanadClass ? "sanad-theme" : (isMatnClass ? "matn-theme" : "quran-theme"))">
                 <i class='bx @(isSanadClass ? "bx-award" : (isMatnClass ? "bx-bookmarks" : "bx-book-open"))'></i>
             </div>
             <div class="wird-hero-details">
@@ -53,7 +52,7 @@ StringComparison.OrdinalIgnoreCase);
                     <h2>@className</h2>
                     @if (isSanadClass)
                     {
-                        <span class="t-badge" style="background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe;">
+                        <span class="t-badge t-badge-sanad">
                             <i class='bx bx-award'></i>
                             @(studyProgramName ?? (isAr ? "حلقة إسناد وإجازة" : "Sanad & Ijazah Class"))
                         </span>
@@ -368,14 +367,14 @@ StringComparison.OrdinalIgnoreCase);
                 else
                 {
                     <div class="t-empty-state">
-                        <div class="t-empty-icon" style="background: #eff6ff; color: #2563eb;">
+                        <div class="t-empty-icon" style="background: var(--t-sanad-light); color: var(--t-sanad); border-color: var(--t-sanad-border);">
                             <i class='bx bx-award'></i>
                         </div>
                         <h4 class="t-empty-title">لا توجد جلسات إسناد مسجلة لهذه الحلقة</h4>
                         <p class="t-empty-text">
                             يمكنك استخدام زر التسميع في صفحة طلاب الحلقة لرصد جلسات العرض والتسميع بالسند المتصل لطلاب هذه الحلقة.
                         </p>
-                        <a asp-controller="Student" asp-action="Index" class="t-btn" style="background: #2563eb; color: #fff;">
+                        <a asp-controller="Student" asp-action="Index" class="t-btn t-btn-sanad">
                             <i class='bx bx-group'></i>
                             <span>الانتقال لطلاب الحلقة</span>
                         </a>

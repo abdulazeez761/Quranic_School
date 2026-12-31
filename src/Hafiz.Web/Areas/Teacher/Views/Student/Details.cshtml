@@ -221,7 +221,7 @@
             <button type="button" class="details-nav-tab-btn" data-tab-target="section-sanad">
                 <i class='bx bx-award'></i>
                 <span>سجل وتاريخ الإسناد</span>
-                <span class="tab-badge" style="background: rgba(124, 58, 237, 0.15); color: #7c3aed;">
+                <span class="tab-badge" style="background: var(--t-sanad-light); color: var(--t-sanad);">
                     @(sanadSessions.Count + sanadCount + (activeTrack != null ? 1 : 0))
                 </span>
             </button>
@@ -678,7 +678,7 @@
                 }
                 @if (sanadCount > 0)
                 {
-                    <span class="t-badge" style="background:#fefce8;color:#a16207;border:1px solid #fef08a;">
+                    <span class="t-badge t-badge-gold">
                         <i class='bx bxs-award'></i>
                         <span>@sanadCount @(sanadCount == 1 ? "إجازة معتمدة" : "إجازات معتمدة")</span>
                     </span>
