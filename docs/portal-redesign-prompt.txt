@@ -1,0 +1,314 @@
+================================================================================
+HAFIZ PLATFORM — PORTAL UI/UX REDESIGN PROMPT
+(Reusable Master Prompt for Teacher, Student, Parent, SuperAdmin, & Admin Portals)
+================================================================================
+
+Target Portal to Redesign: [REPLACE WITH: Teacher Portal / Student Portal / Parent Portal / SuperAdmin Portal / Admin Portal]
+
+--------------------------------------------------------------------------------
+1. OBJECTIVE & CONTEXT
+--------------------------------------------------------------------------------
+Perform a complete, human-crafted UI/UX redesign of the [TARGET PORTAL] in this
+ASP.NET Core 8 MVC platform (`Hafiz` / منصة حافظ), unifying its visual identity,
+typography, spacing, color palette, components, and interaction quality with the
+redesigned public platform (`design/public-platform-redesign`).
+
+Your goal is NOT to merely tweak legacy colors or restyle existing markup. Rethink
+the portal's layout, information hierarchy, navigation shell, and workflows so it
+feels like a calm, cohesive, production-grade modern SaaS product designed by an
+experienced human product designer—while preserving 100% of existing business logic,
+controllers, routes, authentication, authorization, JavaScript modules (including
+modals, drawers, Select2, Jitsi meetings, Excel exports, and AJAX endpoints),
+database operations, and bilingual Arabic/English localization (`.resx`).
+
+Before making changes:
+1. Explore the entire target portal: its `_Layout`, controllers, Razor views,
+   partials, `.resx` resource files (`.ar.resx` & `.en.resx`), CSS, and JS files.
+2. Inspect the canonical reference files for the Hafiz design system already in
+   this repository so your implementation matches seamlessly:
+   - `src/Hafiz.Web/wwwroot/css/public/public-system.css`
+   - `src/Hafiz.Web/wwwroot/css/public/public-pages.css`
+   - `src/Hafiz.Web/wwwroot/js/public/public-ui.js`
+   - `src/Hafiz.Web/Views/Shared/_Layout.cshtml`
+   - `src/Hafiz.Web/wwwroot/css/admin/v2/design-system.css` (Admin v2 reference)
+3. Identify any broken UI interactions, untranslated strings, missing validation
+   states, RTL alignment bugs, clipped mobile tables/modals, or dead links in the
+   target portal and fix them along the way.
+
+--------------------------------------------------------------------------------
+2. DESIGN PHILOSOPHY ("HAFIZ EDITORIAL-MODERN SAAS")
+--------------------------------------------------------------------------------
+The Hafiz aesthetic is calm, scholarly, warm-neutral, disciplined, and functional—
+taking inspiration from high-craft SaaS tools (Linear, Stripe, Notion) while
+maintaining a warm, dignified identity suited for Quranic centers, teachers,
+students, and families.
+
+Core Design Principles:
+- Minimalist, warm-neutral, clean, and functional.
+- Crisp 1px architectural hairline borders instead of heavy box shadows.
+- Strong typographic hierarchy with generous whitespace and disciplined density.
+- Single restrained brand accent (Deep Forest Emerald `#1B5E42`) with Burnished
+  Brass (`#9A7026`) used sparingly for key milestones, featured badges, and
+  subtle editorial markers.
+- Purposeful, whisper-quiet micro-interactions only when they improve usability
+  (respecting `prefers-reduced-motion: reduce`).
+- Native bilingual excellence: Arabic (`dir="rtl"`) and English (`dir="ltr"`)
+  must feel equally native and symmetrical, never like a flipped afterthought.
+
+Strict Anti-Patterns (NEVER DO THESE):
+- NO saturated green-to-light-green gradients (`linear-gradient(135deg, #648c51, #85a67c)`).
+- NO glassmorphism (`backdrop-filter: blur` translucent cards over colored gradients).
+- NO emojis (`🕌`, `📖`, `✅`, `🎁`, `📍`, `🏆`) as UI icons, labels, or headings.
+  Use crisp, consistent stroke-based SVG icons (1.8px–2px stroke, `stroke-linecap="round"`)
+  or clean Boxicons consistently across the portal.
+- NO repetitive identical cards with big colored circles behind icons.
+- NO cheesy hover shine sweeps, floating/bouncing animations, or giant shadows
+  (`0 20px 60px rgba(...)`).
+- NO empty validation summary boxes rendered on fresh page load.
+- NO `window.alert()` / `window.confirm()` for routine feedback if an inline
+  confirmation, toast, or clean accessible modal is appropriate.
+- NO monospace fonts applied to Arabic words/badges.
+- NO hardcoded fake placeholders or unlocalized English strings inside Arabic mode.
+
+--------------------------------------------------------------------------------
+3. EXACT DESIGN TOKENS (USE THESE EXACT VALUES)
+--------------------------------------------------------------------------------
+Scope all portal design system styles strictly to a portal body class (for example:
+`body.hafiz-teacher`, `body.hafiz-student`, `body.hafiz-parent`, or
+`body.hafiz-superadmin`) so other portals are NEVER affected, and DO NOT break or
+remove legacy tokens in `wwwroot/css/variables.css` or `wwwroot/css/site.css`.
+
+### 3.1 Color Palette
+Canvas & Surfaces (Warm Scholarly Alabaster):
+- Primary Canvas / Page Background: `#FAF9F6`
+- Primary Elevated Surface / Cards: `#FFFFFF`
+- Subtle / Inset Surface:           `#F3F2EC`
+- Hover Surface:                    `#ECEAE2`
+
+Typography Ink Hierarchy:
+- Primary Ink (headings, data):     `#141D18`
+- Secondary Ink (body copy):        `#46544C`
+- Muted Ink (captions, metadata):   `#6C7A72`
+- Faint Ink (placeholders, dashes): `#95A19A`
+
+Primary Brand — Deep Forest Emerald:
+- Brand Primary:                    `#1B5E42`
+- Brand Hover:                      `#144832`
+- Brand Deep:                       `#113828`
+- Brand Dark Surface (aside/bands): `#0D291D`
+- Brand Soft Tint (active pills):   `#EBF4EF`
+- Brand Soft Border:                `#C4DDD0`
+- Focus Ring:                       `rgba(27, 94, 66, 0.16)`
+
+Secondary Editorial Accent — Burnished Brass (use sparingly):
+- Brass Primary:                    `#9A7026`
+- Brass Soft Surface:               `#FBF5E8`
+- Brass Border:                     `#E8D5AE`
+
+Hairline Borders:
+- Standard Border:                  `#E5E3DB`
+- Subtle Divider:                   `#EFECE5`
+- Strong / Input Border:            `#D0CEC4`
+
+Semantic Status (Muted, High-Contrast Tints):
+- Success: text `#166534` | bg `#F0FDF4` | border `#BBF7D0`
+- Warning: text `#92400E` | bg `#FFFBEB` | border `#FDE68A`
+- Danger:  text `#991B1B` | bg `#FEF2F2` | border `#FECACA`
+- Info:    text `#0369A1` | bg `#F0F9FF` | border `#BAE6FD`
+
+### 3.2 Typography
+Google Fonts `<link>` (with `preconnect` and `display=swap`):
+https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap
+
+Font Stacks:
+- LTR Sans: `'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif`
+- RTL Sans: `'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif`
+- Monospace (strictly for Latin IDs, reference codes, certificate numbers):
+  `ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace`
+
+Typographic Rules:
+- Body size: `14px–15px` for dense portal workspaces (`16px` for spacious pages).
+- Body line-height: `1.6`–`1.65` (LTR), `1.7`–`1.75` (RTL).
+- Headings: `font-weight: 700`, `color: #141D18`, `letter-spacing: -0.022em` (LTR),
+  `letter-spacing: 0` (RTL), `line-height: 1.2` (LTR) / `1.32` (RTL).
+- Always apply `font-variant-numeric: tabular-nums` to ALL metrics, KPI counts,
+  page/Juz numbers, dates, times, phone numbers, and table numeric columns.
+- Eyebrow labels: `0.78rem–0.8125rem`, `font-weight: 600`, brand `#1B5E42`, with
+  a subtle `20px × 1.5px` brass (`#9A7026`) leading hairline rule (uppercase with
+  `0.08em` tracking in LTR; natural case with `0` tracking in RTL).
+
+### 3.3 Radii, Elevation & Motion
+Border Radii:
+- `--radius-sm: 6px` (small buttons, tags, badges, inputs in dense filters)
+- `--radius-md: 10px` (standard buttons, form controls, nested cards)
+- `--radius-lg: 14px` (main surface cards, tables, modals, panels)
+- `--radius-xl: 18px` (feature shells, auth/dialog frames)
+- `--radius-full: 9999px` (filter pills, status dots, avatars)
+
+Elevation (Whisper-quiet shadows):
+- `--shadow-xs: 0 1px 2px rgba(20, 29, 24, 0.04)`
+- `--shadow-sm: 0 2px 6px rgba(20, 29, 24, 0.05), 0 1px 2px rgba(20, 29, 24, 0.03)`
+- `--shadow-md: 0 10px 26px -6px rgba(20, 29, 24, 0.08), 0 2px 6px rgba(20, 29, 24, 0.04)`
+- `--shadow-lg: 0 20px 44px -12px rgba(20, 29, 24, 0.12), 0 4px 12px rgba(20, 29, 24, 0.05)`
+
+Motion:
+- Easing: `cubic-bezier(0.16, 1, 0.3, 1)`
+- Fast transitions: `150ms ease` (colors, borders, backgrounds)
+- Base transitions: `240ms cubic-bezier(0.16, 1, 0.3, 1)` (drawers, panels)
+- Active button feedback: `transform: translateY(1px)` on `:active:not(:disabled)`
+- Always respect `@media (prefers-reduced-motion: reduce)`.
+
+--------------------------------------------------------------------------------
+4. COMPONENT & SHELL SPECIFICATIONS FOR PORTALS
+--------------------------------------------------------------------------------
+Apply these consistent component patterns across the entire portal:
+
+1. **App Shell (Header / Sidebar / Mobile Navigation)**:
+   - Sticky top bar (`64px–70px`) on translucent warm surface `rgba(250, 249, 246, 0.92)`
+     with `1px solid #EFECE5` bottom border (elevates softly on scroll to `#FFFFFF`
+     with `#E5E3DB` border).
+   - Brand emblem: `36px × 36px` rounded square (`9px` radius) in `#1B5E42` with
+     the clean open-book SVG mark + crisp wordmark & portal subtitle.
+   - Sidebar (if portal uses one) OR clean horizontal top nav:
+     - Active item: soft emerald tint `#EBF4EF`, `#1B5E42` text, `font-weight: 600`
+       (or crisp deep-emerald `#0D291D` sidebar with subtle `rgba(255,255,255,0.08)`
+       active states and high-contrast white labels).
+   - One-click Language Switcher button (`EN` / `العربية`) preserving `Path + QueryString`.
+   - Mobile (`<= 768px` / `<= 960px`): Clean slide-down/slide-in drawer or sticky
+     bottom navigation bar with `44px+` touch targets, safe-area inset support,
+     Escape-to-close, and zero horizontal page overflow.
+
+2. **Page Header & KPI Strip**:
+   - Crisp page header with title, concise 1-line subtitle, and right/end-aligned
+     primary action button(s).
+   - KPI summary strip: Clean bordered cards (`#FFFFFF`, `1px solid #E5E3DB`,
+     `14px` radius), restrained `38px–42px` square tinted icon badges (`#EBF4EF`
+     / `#FBF5E8` / `#F0F9FF`), tabular bold values, muted labels. No heavy gradients.
+
+3. **Buttons**:
+   - Minimum `44px` height (`38px` for compact table/toolbar actions), `10px` radius,
+     `font-weight: 600`.
+   - Primary: `#1B5E42` bg, `#FFFFFF` text, hover `#144832`.
+   - Secondary: `#FFFFFF` bg, `#141D18` text, `1px solid #D0CEC4`, hover `#F3F2EC`.
+   - Subtle: `#EBF4EF` bg, `#1B5E42` text, `1px solid #C4DDD0`, hover `#DCECE4`.
+   - Ghost: transparent bg, `#46544C` text, hover `#F3F2EC`.
+   - Danger: `#FEF2F2` bg, `#991B1B` text, `1px solid #FECACA` (or solid `#991B1B`
+     for destructive confirm buttons).
+   - Focus ring: `2px solid #1B5E42` with `2px` offset (`:focus-visible`).
+
+4. **Forms, Filters, Search & Select2**:
+   - Inputs/Selects/Textareas: `44px–46px` min-height, `#FFFFFF` bg, `1px solid #D0CEC4`,
+     `10px` radius, focus border `#1B5E42` + `0 0 0 3px rgba(27, 94, 66, 0.16)`.
+   - Error state: `.is-invalid` / `.input-validation-error` with `#991B1B` border,
+     `#FFFCFC` tint, and crisp inline `.field-validation-error` message below.
+   - Filter toolbars: Single clean horizontal bar (`#FFFFFF`, `1px solid #E5E3DB`,
+     `14px` radius) containing search input with leading icon, compact select filters,
+     and reset action—wrapping cleanly on mobile.
+   - Style Select2 dropdowns (where used) to match exact input height, border
+     `#D0CEC4`, radius `10px`, emerald focus ring, and warm alabaster hover rows.
+
+5. **Data Tables & Mobile Cards**:
+   - Wrap tables in `.table-wrap` (`#FFFFFF`, `1px solid #E5E3DB`, `14px` radius,
+     `overflow-x: auto`).
+   - Table header: `#FAF9F6` background, `#141D18` `font-weight: 700`, `1px solid #E5E3DB`
+     bottom rule. Rows separated by `1px solid #EFECE5`, subtle hover `#FCFBF8`.
+   - On narrow mobile screens (`<= 768px`), either provide clean stacked record
+     cards or smooth horizontal scroll without causing page-level overflow.
+
+6. **Segmented Tabs, Status Badges & Empty States**:
+   - Tabs: Compact pill or segmented container (`#FFFFFF` + `1px solid #E5E3DB`)
+     with `#1B5E42` active pill and optional tabular count chip.
+   - Status badges: Soft semantic tints with matching hairline border (`6px` or
+     `9999px` radius), never neon or harsh saturated fills.
+   - Empty states: Clean dashed-border card (`1px dashed #D0CEC4`, `#FFFFFF`),
+     restrained `48px` neutral icon tile, concise title, 1-line guidance, and
+     action/reset button.
+
+7. **Modals & Slide-Over Drawers** (e.g., Wird Drawer, Matn Drawer, Sanad Drawer,
+   Routine Plan Modal, Confirm Modal):
+   - Keep ALL existing DOM IDs, `data-*` attributes, form field names, and JS hooks
+     intact so every portal script continues to work seamlessly!
+   - Restyle surfaces with `#FFFFFF`, `#FAF9F6` sticky header/footer with `1px`
+     hairline dividers, `#0D291D` dimmed backdrop (`rgba(13, 25, 19, 0.55)`), clean
+     close button, and mobile full-width / bottom-sheet ergonomics.
+
+8. **Live Classrooms / Jitsi Rooms**:
+   - Frame the embedded Jitsi container cleanly in a crisp dark/neutral surface
+     with clear status pill, session controls, and responsive height without
+     breaking Jitsi External API initialization or callbacks.
+
+--------------------------------------------------------------------------------
+5. BATTLE-TESTED CSS, RTL/LTR & ACCESSIBILITY RULES
+--------------------------------------------------------------------------------
+Follow these exact lessons learned during QA of the public platform redesign:
+
+1. **CSS Specificity Rule (Prevent Dark-Surface Contrast Bugs)**:
+   Wrap base typography defaults (`h1–h5`, `p`) in `:where(body.<portal-class>)`
+   so they have `(0,0,0)` specificity and NEVER override dark-band, button, or
+   aside text color utilities. Explicitly qualify dark-surface overrides (e.g.,
+   `body.<portal-class> .section--dark h2 { color: #FFFFFF; }`).
+2. **Native Logical Properties Everywhere**:
+   Always use `margin-inline-start/end`, `padding-inline`, `inset-inline-start/end`,
+   `border-inline-start/end`, and `text-align: start` instead of `left`/`right`
+   so Arabic RTL and English LTR mirror automatically.
+3. **Bidi Isolation for Emails, Phones, Numbers & Reference Codes**:
+   Wrap emails, phone numbers, and Latin reference codes in `dir="ltr"` with
+   `unicode-bidi: isolate; font-variant-numeric: tabular-nums;`. Inside RTL cards,
+   set `display: inline-block; text-align: right;` so LTR values align flush-right
+   underneath their Arabic labels instead of floating to the far left.
+4. **Arabic Badge Typography**:
+   Never apply monospace fonts to badges containing Arabic text. Use `IBM Plex
+   Sans Arabic` + `font-variant-numeric: tabular-nums` in `[dir="rtl"]`, and
+   reserve `<code>` monospace strictly for isolated Latin IDs.
+5. **Razor TagHelper Rules**:
+   Never put inline C# expressions like `@(cond ? "hidden" : null)` inside a Razor
+   TagHelper (`<form asp-action="...">`); use native boolean attributes such as
+   `hidden="@cond"` instead.
+6. **Accessible Controls & Clean DevTools**:
+   - Every `<input>`, `<select>`, and `<textarea>` must have an `id` and `name`
+     plus an associated `<label for="...">` or `aria-label`.
+   - Use `<button type="button" aria-expanded="..." aria-controls="...">` for
+     accordions, drawers, and dropdowns (never `<div onclick>`).
+   - Include `<meta name="mobile-web-app-capable" content="yes" />` alongside
+     Apple PWA meta tags, and update `theme-color` to `#1B5E42`.
+   - Render `@await RenderSectionAsync("Styles", required: false)` inside `<head>`
+     (not at the bottom of `<body>`) to eliminate FOUC.
+   - Always use `asp-append-version="true"` on local CSS/JS links and bump
+     `CACHE_VERSION` in `wwwroot/sw.js` when adding or updating cached assets.
+
+--------------------------------------------------------------------------------
+6. TECHNICAL GUARDRAILS
+--------------------------------------------------------------------------------
+- Preserve ASP.NET Core 8 MVC Clean Architecture, Areas routing, cookie auth,
+  rate limiting, AntiForgery tokens (`AutoValidateAntiforgeryTokenAttribute`),
+  and EF Core operations.
+- Do NOT introduce unnecessary NuGet or npm dependencies.
+- Keep all existing JS element IDs, CSS hook classes used by JS, form input names,
+  and controller action signatures intact (or update both sides safely together).
+- Update BOTH `.ar.resx` and `.en.resx` whenever adding or improving copy so both
+  languages stay 100% localized with zero duplicate resource keys.
+- Never break other portals: keep all new stylesheets under a dedicated folder
+  (e.g., `wwwroot/css/<portal>/v2/...`) scoped to `body.hafiz-<portal>`.
+
+--------------------------------------------------------------------------------
+7. EXECUTION, VERIFICATION & GIT WORKFLOW
+--------------------------------------------------------------------------------
+1. Create a new dedicated git branch from the current base (e.g.,
+   `design/<portal>-redesign`).
+2. Work systematically and commit after EVERY achieved milestone (design system
+   tokens -> portal layout/shell -> dashboard/home -> each feature module/page ->
+   modals/drawers -> QA polish fixes). Do NOT squash into one giant commit.
+3. Run `dotnet build src/Hafiz.Web/Hafiz.Web.csproj` and ensure `0` errors and no
+   new warnings in modified files.
+4. Start the app locally (`dotnet run --project src/Hafiz.Web/Hafiz.Web.csproj`)
+   and verify EVERY redesigned view in a real browser across:
+   - Desktop (`~1440px`) and Mobile (`~390px`) — assert zero horizontal overflow
+     (`document.documentElement.scrollWidth <= window.innerWidth`).
+   - Both Arabic (`dir="rtl"`) and English (`dir="ltr"`) via the language toggle.
+   - All core portal interactions (forms, validation, filters, search, tabs,
+     modals/drawers, navigation, logout/portal links).
+   - Zero HTTP 404/500 errors, zero JS console errors, and accessible text
+     contrast on both light and dark surfaces.
+5. Fix every visual, contrast, RTL, or interaction issue found during browser QA,
+   commit the fixes, re-verify with cache bypass, and confirm a clean git working
+   tree before finishing.
