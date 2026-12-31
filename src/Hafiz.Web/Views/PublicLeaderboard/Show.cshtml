@@ -40,6 +40,12 @@
         }
         .pub-hero-sub { opacity: 0.85; font-size: 0.92rem; margin: 0; }
         .pub-footer { text-align: center; margin-top: 28px; color: #6C7A72; font-size: 0.82rem; }
+        @@media (max-width: 640px) {
+            body { padding: 14px 12px 36px; }
+            .pub-hero { padding: 20px 16px; border-radius: 14px; margin-bottom: 16px; }
+            .pub-hero h1 { font-size: 1.35rem; }
+            .pub-hero-sub { font-size: 0.82rem; }
+        }
     </style>
 </head>
 <body>
@@ -56,12 +62,6 @@
             <p class="pub-hero-sub">
                 @Model.SeasonName · @Model.SeasonStartDateUtc.ToString("yyyy-MM-dd") ← @Model.SeasonEndDateUtc.ToString("yyyy-MM-dd")
             </p>
-            <div style="margin-top: 12px;">
-                <span class="pts-live-pill is-reconnecting" data-pts-live-pill style="background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.24); color: #FFFFFF;">
-                    <span class="pts-live-dot"></span>
-                    <span data-pts-live-label>@(isArabic ? "جارٍ الاتصال..." : "Connecting...")</span>
-                </span>
-            </div>
         </header>
 
         <div class="pts-live-banner" data-live-revoked-notice hidden style="background:#FEF2F2; border-color:#FECACA; color:#991B1B;">

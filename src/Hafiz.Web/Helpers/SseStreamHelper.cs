@@ -12,7 +12,8 @@ namespace Hafiz.Web.Helpers;
 /// <summary>
 /// Standardized Server-Sent Events (SSE) writer following the MDN EventSource specification:
 /// disables response buffering, emits reconnect directive + initial connected event, sends periodic
-/// keep-alive comments, and tears down cleanly on client abort or access revocation.
+/// keep-alive comments on a synchronized timer, and tears down cleanly on client abort or revocation
+/// without ever disposing an in-flight async iterator.
 /// </summary>
 public static class SseStreamHelper
 {
@@ -35,42 +36,70 @@ public static class SseStreamHelper
         response.Headers["Pragma"] = "no-cache";
         response.Headers["X-Accel-Buffering"] = "no";
 
-        await response.WriteAsync("retry: 3000\n", cancellationToken);
-        await response.WriteAsync("event: connected\ndata: {\"ok\":true}\n\n", cancellationToken);
-        await response.Body.FlushAsync(cancellationToken);
+        using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        var ct = linkedCts.Token;
+        using var writeLock = new SemaphoreSlim(1, 1);
 
-        await using var enumerator = stream.GetAsyncEnumerator(cancellationToken);
-        var moveNextTask = enumerator.MoveNextAsync().AsTask();
+        async Task WriteFrameAsync(string frame, CancellationToken token)
+        {
+            await writeLock.WaitAsync(token);
+            try
+            {
+                await response.WriteAsync(frame, token);
+                await response.Body.FlushAsync(token);
+            }
+            finally
+            {
+                writeLock.Release();
+            }
+        }
 
         try
         {
-            while (!cancellationToken.IsCancellationRequested)
+            await WriteFrameAsync("retry: 3000\nevent: connected\ndata: {\"ok\":true}\n\n", ct);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+
+        // Dedicated keep-alive heartbeat loop synchronized via writeLock so await foreach owns enumerator lifecycle cleanly
+        var heartbeatTask = Task.Run(
+            async () =>
             {
-                var heartbeatTask = Task.Delay(HeartbeatInterval, cancellationToken);
-                var completed = await Task.WhenAny(moveNextTask, heartbeatTask);
-
-                if (completed == heartbeatTask)
+                using var timer = new PeriodicTimer(HeartbeatInterval);
+                try
                 {
-                    await response.WriteAsync(": keep-alive\n\n", cancellationToken);
-                    await response.Body.FlushAsync(cancellationToken);
-                    continue;
+                    while (await timer.WaitForNextTickAsync(ct))
+                    {
+                        await WriteFrameAsync(": keep-alive\n\n", ct);
+                    }
                 }
+                catch (OperationCanceledException)
+                {
+                    // Normal shutdown
+                }
+                catch (ObjectDisposedException)
+                {
+                    // Connection already closed
+                }
+            },
+            CancellationToken.None
+        );
 
-                if (!await moveNextTask)
-                    break;
-
-                var evt = enumerator.Current;
-
+        try
+        {
+            await foreach (var evt in stream.WithCancellation(ct))
+            {
                 if (verifyStillAllowed != null)
                 {
-                    bool allowed = await verifyStillAllowed(evt, cancellationToken);
+                    bool allowed = await verifyStillAllowed(evt, ct);
                     if (!allowed)
                     {
-                        await response.WriteAsync(
+                        await WriteFrameAsync(
                             "event: revoked\ndata: {\"revoked\":true}\n\n",
-                            cancellationToken
+                            ct
                         );
-                        await response.Body.FlushAsync(cancellationToken);
                         break;
                     }
                 }
@@ -84,19 +113,25 @@ public static class SseStreamHelper
                             ts = evt.TimestampUtc.ToString("O"),
                         }
                     );
-                    await response.WriteAsync(
-                        $"event: update\ndata: {payload}\n\n",
-                        cancellationToken
-                    );
-                    await response.Body.FlushAsync(cancellationToken);
+                    await WriteFrameAsync($"event: update\ndata: {payload}\n\n", ct);
                 }
-
-                moveNextTask = enumerator.MoveNextAsync().AsTask();
             }
         }
         catch (OperationCanceledException)
         {
             // Normal client disconnect / tab close
+        }
+        finally
+        {
+            linkedCts.Cancel();
+            try
+            {
+                await heartbeatTask;
+            }
+            catch (OperationCanceledException)
+            {
+                // Ignore cancellation during cleanup
+            }
         }
     }
 }

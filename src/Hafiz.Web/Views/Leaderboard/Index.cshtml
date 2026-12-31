@@ -33,13 +33,6 @@
             <h1 class="pts-header-title">
                 <i class='bx bx-trophy'></i>
                 <span>@(isArabic ? "لوحة صدارة المركز" : "Institute Leaderboard")</span>
-                @if (Model.IsEnabled)
-                {
-                    <span class="pts-live-pill is-reconnecting" data-pts-live-pill>
-                        <span class="pts-live-dot"></span>
-                        <span data-pts-live-label>@(isArabic ? "جارٍ الاتصال..." : "Connecting...")</span>
-                    </span>
-                }
             </h1>
             @if (Model.SelectedSeason != null)
             {
