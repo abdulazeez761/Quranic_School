@@ -191,7 +191,7 @@
     position: fixed;
     inset: 0;
     z-index: 2040;
-    background: rgba(17, 24, 39, 0.48);
+    background: rgba(13, 25, 19, 0.5);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
     opacity: 0;
@@ -225,7 +225,7 @@
     border-top: 1px solid var(--s-border) !important;
     border-radius: 18px 18px 0 0 !important;
     padding: 12px 14px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
-    box-shadow: 0 -12px 36px rgba(17, 24, 39, 0.18) !important;
+    box-shadow: 0 -12px 36px rgba(20, 29, 24, 0.18) !important;
     z-index: 2060 !important;
     max-height: 78dvh;
     overflow-y: auto;
@@ -809,12 +809,12 @@
     inset-inline-start: 0;
     background: var(--s-surface);
     z-index: 2;
-    box-shadow: 2px 0 6px -2px rgba(17, 24, 39, 0.06);
+    box-shadow: 2px 0 6px -2px rgba(20, 29, 24, 0.06);
   }
 
   body.admin-portal[dir='rtl'] .table-attendance th:nth-child(2),
   body.admin-portal[dir='rtl'] .table-attendance td:nth-child(2) {
-    box-shadow: -2px 0 6px -2px rgba(17, 24, 39, 0.06);
+    box-shadow: -2px 0 6px -2px rgba(20, 29, 24, 0.06);
   }
 
   body.admin-portal .table-attendance thead th:nth-child(2) {

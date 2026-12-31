@@ -16,7 +16,7 @@ body.admin-portal .admin-mobile-header {
   display: none !important;
 }
 
-/* ── Minimalist Light Neutral Sidebar ───────────────────────────────────── */
+/* ── Architectural Deep Forest Sidebar ──────────────────────────────────── */
 body.admin-portal .sidebar {
   position: fixed;
   top: 0;
@@ -27,9 +27,9 @@ body.admin-portal .sidebar {
   right: auto;
   width: var(--s-sidebar-w);
   height: 100vh;
-  background: var(--s-surface);
-  color: var(--s-text);
-  border-inline-end: 1px solid var(--s-border);
+  background: var(--s-brand-ink);
+  color: #F4F7F5;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: none;
   padding: 0;
   display: flex !important;
@@ -104,7 +104,7 @@ body.admin-portal .sidebar-brand {
   justify-content: space-between;
   gap: 10px;
   padding: 0 14px;
-  border-bottom: 1px solid var(--s-border-subtle);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   flex-shrink: 0;
 }
 
@@ -117,7 +117,7 @@ body.admin-portal .sidebar .sidebar-brand-link {
   padding: 0 !important;
   margin: 0 !important;
   text-decoration: none;
-  color: var(--s-text);
+  color: #FFFFFF;
   background: transparent !important;
   border-radius: var(--s-radius-md);
   overflow: visible;
@@ -132,7 +132,7 @@ body.admin-portal .sidebar .sidebar-brand-link::before {
 body.admin-portal .sidebar .sidebar-brand-link:hover,
 body.admin-portal .sidebar .sidebar-brand-link:focus-visible {
   background: transparent !important;
-  color: var(--s-text);
+  color: #FFFFFF;
   transform: none !important;
 }
 
@@ -142,17 +142,18 @@ body.admin-portal .sidebar .sidebar-brand-link i {
 }
 
 body.admin-portal .sidebar-brand-mark {
-  width: 30px;
-  height: 30px;
-  min-width: 30px;
-  border-radius: var(--s-radius-md);
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 9px;
   background: var(--s-accent);
-  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 17px;
-  box-shadow: 0 1px 2px rgba(27, 94, 66, 0.25);
+  box-shadow: none;
 }
 
 body.admin-portal .sidebar-brand-text {
@@ -162,9 +163,9 @@ body.admin-portal .sidebar-brand-text {
 }
 
 body.admin-portal .sidebar-brand-name {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
-  color: var(--s-text);
+  color: #FFFFFF;
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -174,7 +175,7 @@ body.admin-portal .sidebar-brand-name {
 body.admin-portal .sidebar-brand-sub {
   font-size: 11px;
   font-weight: 500;
-  color: var(--s-text-muted);
+  color: rgba(244, 247, 245, 0.65);
   line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
@@ -189,18 +190,18 @@ body.admin-portal .sidebar-collapse-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--s-text-muted);
+  color: rgba(244, 247, 245, 0.78);
   background: transparent;
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 17px;
   cursor: pointer;
   transition: background var(--s-fast), color var(--s-fast), border-color var(--s-fast);
 }
 
 body.admin-portal .sidebar-collapse-btn:hover {
-  background: var(--s-surface-subtle);
-  color: var(--s-text);
-  border-color: var(--s-border);
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 /* Mobile Close Button inside Sidebar */
@@ -211,13 +212,15 @@ body.admin-portal .sidebar-mobile-close {
   border-radius: var(--s-radius-sm);
   align-items: center;
   justify-content: center;
-  color: var(--s-text-muted);
+  color: rgba(244, 247, 245, 0.78);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 20px;
 }
 
 body.admin-portal .sidebar-mobile-close:hover {
-  background: var(--s-surface-subtle);
-  color: var(--s-text);
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
 }
 
 /* Sidebar Navigation List */
@@ -239,11 +242,11 @@ body.admin-portal .sidebar .sidebar-nav-list {
   flex-direction: column;
   gap: 2px;
   scrollbar-width: thin;
-  scrollbar-color: #d1d5db transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
 }
 
 body.admin-portal .sidebar .sidebar-nav-list::-webkit-scrollbar-thumb {
-  background: #e5e7eb;
+  background: rgba(255, 255, 255, 0.22);
 }
 
 body.admin-portal .sidebar .sidebar-nav-group-title {
@@ -252,7 +255,7 @@ body.admin-portal .sidebar .sidebar-nav-group-title {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--s-text-faint);
+  color: rgba(244, 247, 245, 0.48);
   user-select: none;
 }
 
@@ -280,7 +283,7 @@ body.admin-portal .sidebar .sidebar-nav-list a {
   gap: 10px;
   padding: 7px 10px;
   border-radius: var(--s-radius-md);
-  color: var(--s-text-secondary);
+  color: rgba(244, 247, 245, 0.78);
   font-size: 13.5px;
   font-weight: 500;
   line-height: 1.4;
@@ -304,7 +307,7 @@ body.admin-portal .sidebar .sidebar-nav-list a::before {
   width: 3px;
   height: auto;
   border-radius: 999px;
-  background: var(--s-accent);
+  background: #D49E3C;
   opacity: 0;
   transform: scaleY(0.4);
   transition: opacity var(--s-fast), transform var(--s-fast);
@@ -328,18 +331,18 @@ body.admin-portal .sidebar .sidebar-nav-list a i {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--s-text-muted);
+  color: rgba(244, 247, 245, 0.72);
   transition: color var(--s-fast);
   transform: none !important;
 }
 
 body.admin-portal .sidebar .sidebar-nav-list a:hover {
-  background: var(--s-surface-subtle);
-  color: var(--s-text);
+  background: rgba(255, 255, 255, 0.07);
+  color: #FFFFFF;
 }
 
 body.admin-portal .sidebar .sidebar-nav-list a:hover i {
-  color: var(--s-text);
+  color: #FFFFFF;
 }
 
 body.admin-portal .sidebar .sidebar-nav-list a:hover::before {
@@ -348,14 +351,14 @@ body.admin-portal .sidebar .sidebar-nav-list a:hover::before {
 
 body.admin-portal .sidebar .sidebar-nav-list li.active > a,
 body.admin-portal .sidebar .sidebar-nav-list a.active {
-  background: var(--s-accent-soft);
-  color: var(--s-accent);
+  background: var(--s-accent);
+  color: #FFFFFF;
   font-weight: 600;
 }
 
 body.admin-portal .sidebar .sidebar-nav-list li.active > a i,
 body.admin-portal .sidebar .sidebar-nav-list a.active i {
-  color: var(--s-accent);
+  color: #FFFFFF;
 }
 
 body.admin-portal .sidebar .sidebar-nav-list li.active > a::before,
@@ -373,13 +376,13 @@ body.admin-portal .sidebar-nav-label {
 /* Sidebar Footer (minimal, pinned at bottom) */
 body.admin-portal .sidebar-footer-bar {
   padding: 10px 12px;
-  border-top: 1px solid var(--s-border-subtle);
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   flex-shrink: 0;
-  background: var(--s-surface);
+  background: var(--s-brand-ink);
 }
 
 body.admin-portal .sidebar-expand-rail-btn {
@@ -387,18 +390,18 @@ body.admin-portal .sidebar-expand-rail-btn {
   width: 38px;
   height: 38px;
   border-radius: var(--s-radius-md);
-  border: 1px solid var(--s-border);
-  background: var(--s-surface);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
   align-items: center;
   justify-content: center;
-  color: var(--s-text-secondary);
+  color: rgba(244, 247, 245, 0.78);
   font-size: 18px;
 }
 
 body.admin-portal .sidebar-expand-rail-btn:hover {
-  background: var(--s-surface-subtle);
-  border-color: var(--s-border-strong);
-  color: var(--s-text);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
 }
 
 body.admin-portal.sidebar-collapsed .sidebar-expand-rail-btn {
@@ -420,8 +423,8 @@ body.admin-portal .sidebar-logout-link {
   margin: 0 !important;
   border-radius: var(--s-radius-md) !important;
   background: transparent !important;
-  color: var(--s-text-secondary) !important;
-  border: 1px solid var(--s-border) !important;
+  color: rgba(244, 247, 245, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   box-shadow: none !important;
@@ -435,19 +438,19 @@ body.admin-portal .sidebar-logout-link::before {
 
 body.admin-portal .sidebar-logout-link i {
   font-size: 16px;
-  color: var(--s-text-muted);
+  color: rgba(244, 247, 245, 0.72);
 }
 
 body.admin-portal .sidebar-logout-link:hover {
-  background: var(--s-danger-bg) !important;
-  color: var(--s-danger) !important;
-  border-color: var(--s-danger-border) !important;
+  background: rgba(239, 68, 68, 0.16) !important;
+  color: #FCA5A5 !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
   transform: none !important;
   box-shadow: none !important;
 }
 
 body.admin-portal .sidebar-logout-link:hover i {
-  color: var(--s-danger);
+  color: #FCA5A5;
 }
 
 /* ── Main Shell Workspace ───────────────────────────────────────────────── */
@@ -499,7 +502,7 @@ body.admin-portal .saas-topbar {
   z-index: 1020;
   height: var(--s-topbar-h);
   min-height: var(--s-topbar-h);
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(250, 249, 246, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--s-border);
@@ -1133,7 +1136,7 @@ body.admin-portal .saas-notif-skeleton {
 }
 
 body.admin-portal .saas-skel-box {
-  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+  background: linear-gradient(90deg, #F3F2EC 25%, #E5E3DB 50%, #F3F2EC 75%);
   background-size: 200% 100%;
   animation: saasSkelShimmer 1.3s ease-in-out infinite;
   border-radius: var(--s-radius-sm);
@@ -1199,7 +1202,7 @@ body.admin-portal .cmd-backdrop {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: rgba(17, 24, 39, 0.45);
+  background: rgba(13, 25, 19, 0.5);
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
   display: none;
@@ -1396,7 +1399,7 @@ body.admin-portal .saas-confirm-backdrop {
   position: fixed;
   inset: 0;
   z-index: 2050;
-  background: rgba(17, 24, 39, 0.45);
+  background: rgba(13, 25, 19, 0.5);
   backdrop-filter: blur(2px);
   display: none;
   align-items: center;
@@ -1476,9 +1479,9 @@ body.admin-portal .saas-confirm-footer {
 
 /* ── Mobile Bottom Nav Refinement ───────────────────────────────────────── */
 body.admin-portal .admin-bottom-nav {
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(250, 249, 246, 0.96);
   border-top: 1px solid var(--s-border);
-  box-shadow: 0 -2px 12px rgba(17, 24, 39, 0.04);
+  box-shadow: 0 -2px 12px rgba(20, 29, 24, 0.05);
   height: calc(var(--s-bottom-nav-h) + env(safe-area-inset-bottom, 0px));
 }
 
@@ -1521,7 +1524,9 @@ body.admin-portal .admin-bottom-nav-item.active i {
     transform: translateX(100%) !important;
   }
 
-  body.admin-portal .sidebar.active {
+  body.admin-portal .sidebar.active,
+  body.admin-portal[dir='ltr'] .sidebar.active,
+  body.admin-portal[dir='rtl'] .sidebar.active {
     transform: translateX(0) !important;
     opacity: 1 !important;
     visibility: visible !important;
@@ -1579,7 +1584,7 @@ body.admin-portal .admin-bottom-nav-item.active i {
     display: block !important;
     position: fixed;
     inset: 0;
-    background: rgba(17, 24, 39, 0.42);
+    background: rgba(13, 25, 19, 0.5);
     backdrop-filter: blur(2px);
     z-index: 1035;
     opacity: 0;

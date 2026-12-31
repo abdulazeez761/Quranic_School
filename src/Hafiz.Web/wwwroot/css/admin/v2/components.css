@@ -185,8 +185,8 @@ body.admin-portal .btn-danger {
 }
 
 body.admin-portal .btn-danger:hover {
-  background: #991b1b;
-  border-color: #991b1b;
+  background: #7F1D1D;
+  border-color: #7F1D1D;
   color: #ffffff;
 }
 
@@ -628,7 +628,7 @@ body.admin-portal .table td {
 }
 
 body.admin-portal .table tbody tr:hover {
-  background: #f9fafb;
+  background: #FCFBF8;
 }
 
 /* Pagination */
@@ -764,9 +764,9 @@ body.admin-portal .record-badge--green {
 }
 
 body.admin-portal .record-badge--gold {
-  background: var(--s-surface-subtle);
-  color: var(--s-text-secondary);
-  border: 1px solid var(--s-border);
+  background: var(--s-brass-soft);
+  color: var(--s-brass);
+  border: 1px solid var(--s-brass-border);
 }
 
 body.admin-portal .record-badge--empty {
@@ -786,7 +786,7 @@ body.admin-portal .record-info {
   gap: 8px;
   border-top: 1px solid var(--s-border-subtle);
   border-bottom: 1px solid var(--s-border-subtle);
-  background: #fcfcfd;
+  background: #FCFBF9;
 }
 
 body.admin-portal .record-info-row {
@@ -895,7 +895,7 @@ body.admin-portal .record-btn-restore:hover {
   }
 
   body.admin-portal .record-grid.is-list-view .record-card:hover {
-    background: #f9fafb;
+    background: #FCFBF8;
     box-shadow: none;
   }
 
@@ -1052,7 +1052,7 @@ body.admin-portal .is-invalid {
 
 body.admin-portal .input-validation-error:focus,
 body.admin-portal .is-invalid:focus {
-  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12) !important;
+  box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.14) !important;
 }
 
 body.admin-portal .divider {

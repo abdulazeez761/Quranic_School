@@ -303,9 +303,9 @@ body.admin-portal .saas-chart-dot {
   flex-shrink: 0;
 }
 
-body.admin-portal .saas-chart-dot.--mem { background: #1b5e42; }
-body.admin-portal .saas-chart-dot.--rev { background: #4b7a67; }
-body.admin-portal .saas-chart-dot.--taj { background: #94a3b8; }
+body.admin-portal .saas-chart-dot.--mem { background: #1B5E42; }
+body.admin-portal .saas-chart-dot.--rev { background: #9A7026; }
+body.admin-portal .saas-chart-dot.--taj { background: #4B7A67; }
 
 body.admin-portal .saas-chart-row-val {
   display: inline-flex;
@@ -336,13 +336,13 @@ body.admin-portal .saas-chart-track {
   background-image: linear-gradient(
     to right,
     transparent 24.8%,
-    rgba(17, 24, 39, 0.05) 25%,
+    rgba(20, 29, 24, 0.05) 25%,
     transparent 25.2%,
     transparent 49.8%,
-    rgba(17, 24, 39, 0.05) 50%,
+    rgba(20, 29, 24, 0.05) 50%,
     transparent 50.2%,
     transparent 74.8%,
-    rgba(17, 24, 39, 0.05) 75%,
+    rgba(20, 29, 24, 0.05) 75%,
     transparent 75.2%
   );
 }
@@ -354,9 +354,9 @@ body.admin-portal .saas-chart-fill {
   min-width: 2px;
 }
 
-body.admin-portal .saas-chart-fill.--mem { background: #1b5e42; }
-body.admin-portal .saas-chart-fill.--rev { background: #4b7a67; }
-body.admin-portal .saas-chart-fill.--taj { background: #94a3b8; }
+body.admin-portal .saas-chart-fill.--mem { background: #1B5E42; }
+body.admin-portal .saas-chart-fill.--rev { background: #9A7026; }
+body.admin-portal .saas-chart-fill.--taj { background: #4B7A67; }
 
 /* 3-Column Quran Summary Strip under Chart */
 body.admin-portal .saas-metric-strip {
@@ -421,14 +421,14 @@ body.admin-portal .saas-donut-svg {
 body.admin-portal .saas-donut-center-num {
   font-size: 18px;
   font-weight: 700;
-  fill: #111827;
+  fill: var(--s-text);
   font-family: var(--font-sans);
 }
 
 body.admin-portal .saas-donut-center-lbl {
   font-size: 10px;
   font-weight: 500;
-  fill: #6b7280;
+  fill: var(--s-text-muted);
   font-family: var(--font-sans);
 }
 
@@ -461,8 +461,8 @@ body.admin-portal .saas-legend-swatch {
   border-radius: 50%;
 }
 
-body.admin-portal .saas-legend-swatch.--male { background: #1b5e42; }
-body.admin-portal .saas-legend-swatch.--female { background: #94b8a6; }
+body.admin-portal .saas-legend-swatch.--male { background: #1B5E42; }
+body.admin-portal .saas-legend-swatch.--female { background: #C59B48; }
 
 body.admin-portal .saas-legend-val {
   font-weight: 600;
@@ -729,7 +729,7 @@ body.admin-portal .dashboard-activity-item:last-child {
 }
 
 body.admin-portal .dashboard-activity-item:hover {
-  background: #f9fafb;
+  background: #FCFBF8;
   border-color: var(--s-border-subtle);
 }
 

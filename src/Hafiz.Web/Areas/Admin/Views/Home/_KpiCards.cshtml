@@ -224,16 +224,16 @@
             <!-- Minimalist SVG Donut Chart -->
             <div class="saas-donut-wrap">
                 <svg class="saas-donut-svg" viewBox="0 0 112 112" aria-label="@(isArabic ? "مخطط توزيع الطلاب" : "Student gender distribution chart")">
-                    <circle cx="56" cy="56" r="42" fill="none" stroke="#eef0f2" stroke-width="10" />
+                    <circle cx="56" cy="56" r="42" fill="none" stroke="#EFECE5" stroke-width="10" />
                     @if (totalStudents > 0)
                     {
                         <circle cx="56" cy="56" r="42" fill="none"
-                                stroke="#94b8a6" stroke-width="10"
+                                stroke="#C59B48" stroke-width="10"
                                 stroke-dasharray="@inv(femaleDash) @inv(donutCircumference)"
                                 stroke-dashoffset="@inv(-maleDash)"
                                 transform="rotate(-90 56 56)" />
                         <circle cx="56" cy="56" r="42" fill="none"
-                                stroke="#1b5e42" stroke-width="10"
+                                stroke="#1B5E42" stroke-width="10"
                                 stroke-dasharray="@inv(maleDash) @inv(donutCircumference)"
                                 stroke-dashoffset="0"
                                 transform="rotate(-90 56 56)" />
@@ -286,7 +286,7 @@
                         <strong>@(Model.ExpectedTeachersToday > 0 ? $"{Model.AttendedTeachersToday} / {Model.ExpectedTeachersToday} ({teacherAttRate}%)" : "—")</strong>
                     </div>
                     <div class="saas-mini-bar">
-                        <div class="saas-mini-bar-fill" style="width: @(teacherAttRate)%; background: #4b7a67;"></div>
+                        <div class="saas-mini-bar-fill" style="width: @(teacherAttRate)%; background: #9A7026;"></div>
                     </div>
                 </div>
 

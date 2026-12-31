@@ -5,64 +5,70 @@
    ========================================================================== */
 
 body.admin-portal {
-  /* Typography: Inter for Latin/numbers + Cairo for crisp Arabic */
-  --font-sans: 'Inter', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  /* Typography: Plus Jakarta Sans (LTR) + IBM Plex Sans Arabic (RTL) */
+  --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Override legacy font tokens inside Admin Portal */
   --font-base: var(--font-sans);
   --font-arabic: var(--font-sans);
 
-  /* Neutral Canvas & Surfaces */
-  --s-bg: #f8f9fa;
-  --s-surface: #ffffff;
-  --s-surface-subtle: #f4f5f6;
-  --s-surface-hover: #f1f3f5;
-  --s-surface-active: #ebeef1;
+  /* Warm Scholarly Alabaster Canvas & Surfaces */
+  --s-bg: #FAF9F6;
+  --s-surface: #FFFFFF;
+  --s-surface-subtle: #F3F2EC;
+  --s-surface-hover: #ECEAE2;
+  --s-surface-active: #E4E1D7;
 
   /* Hairline Borders */
-  --s-border: #e5e7eb;
-  --s-border-subtle: #eef0f2;
-  --s-border-strong: #d1d5db;
+  --s-border: #E5E3DB;
+  --s-border-subtle: #EFECE5;
+  --s-border-strong: #D0CEC4;
 
-  /* Text Hierarchy */
-  --s-text: #111827;
-  --s-text-secondary: #4b5563;
-  --s-text-muted: #6b7280;
-  --s-text-faint: #9ca3af;
+  /* Ink Hierarchy */
+  --s-text: #141D18;
+  --s-text-secondary: #46544C;
+  --s-text-muted: #6C7A72;
+  --s-text-faint: #95A19A;
 
-  /* Single Restrained Accent — Deep Emerald Forest */
-  --s-accent: #1b5e42;
-  --s-accent-hover: #154a34;
-  --s-accent-active: #103a28;
-  --s-accent-soft: #eef6f2;
-  --s-accent-soft-hover: #e1efe8;
-  --s-accent-border: #c5dfd2;
-  --s-accent-ring: rgba(27, 94, 66, 0.14);
+  /* Brand — Deep Forest Emerald */
+  --s-accent: #1B5E42;
+  --s-accent-hover: #144832;
+  --s-accent-active: #113828;
+  --s-brand-ink: #0D291D;
+  --s-accent-soft: #EBF4EF;
+  --s-accent-soft-hover: #DCECE4;
+  --s-accent-border: #C4DDD0;
+  --s-accent-ring: rgba(27, 94, 66, 0.16);
+
+  /* Secondary Accent — Burnished Brass */
+  --s-brass: #9A7026;
+  --s-brass-soft: #FBF5E8;
+  --s-brass-border: #E8D5AE;
 
   /* Semantic Status (Muted, high-contrast tints) */
-  --s-success: #15803d;
-  --s-success-bg: #f0fdf4;
-  --s-success-border: #dcfce7;
+  --s-success: #166534;
+  --s-success-bg: #F0FDF4;
+  --s-success-border: #BBF7D0;
 
-  --s-warning: #b45309;
-  --s-warning-bg: #fffbeb;
-  --s-warning-border: #fef3c7;
+  --s-warning: #92400E;
+  --s-warning-bg: #FFFBEB;
+  --s-warning-border: #FDE68A;
 
-  --s-danger: #b91c1c;
-  --s-danger-bg: #fef2f2;
-  --s-danger-border: #fee2e2;
+  --s-danger: #991B1B;
+  --s-danger-bg: #FEF2F2;
+  --s-danger-border: #FECACA;
 
-  --s-info: #0369a1;
-  --s-info-bg: #f0f9ff;
-  --s-info-border: #e0f2fe;
+  --s-info: #0369A1;
+  --s-info-bg: #F0F9FF;
+  --s-info-border: #BAE6FD;
 
-  /* Elevation — Soft, barely-there SaaS shadows */
-  --s-shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
-  --s-shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.03);
-  --s-shadow-md: 0 4px 12px rgba(17, 24, 39, 0.06), 0 2px 4px rgba(17, 24, 39, 0.03);
-  --s-shadow-lg: 0 12px 28px -4px rgba(17, 24, 39, 0.1), 0 4px 10px -2px rgba(17, 24, 39, 0.04);
-  --s-shadow-popover: 0 10px 30px -5px rgba(17, 24, 39, 0.12), 0 0 0 1px rgba(17, 24, 39, 0.05);
+  /* Elevation — Soft, warm-tinted shadows */
+  --s-shadow-xs: 0 1px 2px rgba(20, 29, 24, 0.04);
+  --s-shadow-sm: 0 2px 6px rgba(20, 29, 24, 0.05), 0 1px 2px rgba(20, 29, 24, 0.03);
+  --s-shadow-md: 0 4px 12px rgba(20, 29, 24, 0.06), 0 2px 4px rgba(20, 29, 24, 0.03);
+  --s-shadow-lg: 0 12px 28px -4px rgba(20, 29, 24, 0.1), 0 4px 10px -2px rgba(20, 29, 24, 0.04);
+  --s-shadow-popover: 0 10px 30px -5px rgba(20, 29, 24, 0.12), 0 0 0 1px rgba(20, 29, 24, 0.05);
 
   /* Consistent Spacing Scale */
   --s-space-1: 4px;
@@ -95,9 +101,9 @@ body.admin-portal {
 
   /* Remap legacy variables inside admin portal so older views inherit seamlessly */
   --primary-green: var(--s-accent);
-  --secondary-green: #2b7355;
+  --secondary-green: #2B7355;
   --dark-green: var(--s-accent-hover);
-  --accent-gold: #a16207;
+  --accent-gold: var(--s-brass);
   --gradient-brand: var(--s-accent);
   --white: var(--s-surface);
   --light-gray: var(--s-bg);
@@ -123,9 +129,12 @@ body.admin-portal {
   --admin-primary: var(--s-accent);
   --admin-primary-hover: var(--s-accent-hover);
   --admin-primary-active: var(--s-accent-active);
-  --admin-primary-light: #2b7355;
+  --admin-primary-light: #2B7355;
   --admin-primary-surface: var(--s-accent-soft);
   --admin-primary-border: var(--s-accent-border);
+  --admin-accent-gold: var(--s-brass);
+  --admin-accent-gold-surface: var(--s-brass-soft);
+  --admin-accent-gold-border: var(--s-brass-border);
   --admin-bg: var(--s-bg);
   --admin-surface: var(--s-surface);
   --admin-surface-subtle: var(--s-surface-subtle);
@@ -160,6 +169,11 @@ body.admin-portal {
 
 body.admin-portal[dir='ltr'] {
   letter-spacing: -0.006em;
+}
+
+body.admin-portal[dir='rtl'] {
+  --font-sans: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.65;
 }
 
 /* Crisp tabular numbers for metrics, dates, counts */
@@ -211,12 +225,12 @@ body.admin-portal ::-webkit-scrollbar-track {
 }
 
 body.admin-portal ::-webkit-scrollbar-thumb {
-  background: #d1d5db;
+  background: #D0CEC4;
   border-radius: 999px;
 }
 
 body.admin-portal ::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
+  background: #95A19A;
 }
 
 /* Screen-reader helper */
