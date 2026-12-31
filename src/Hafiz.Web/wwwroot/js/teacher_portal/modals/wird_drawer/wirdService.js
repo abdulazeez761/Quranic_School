@@ -45,6 +45,10 @@ async function saveDrawerWirds(shouldClose = false) {
 
     const upcomingToggle = document.getElementById(`isUpcoming-${typeKey}`);
     if (upcomingToggle) wird.isUpcoming = upcomingToggle.checked;
+
+    if (typeof syncExtraRangesFromDom === 'function') {
+      syncExtraRangesFromDom(typeKey);
+    }
   });
 
   const classIdVal = document.getElementById('ClassId')?.value?.trim();
@@ -64,8 +68,19 @@ async function saveDrawerWirds(shouldClose = false) {
     const hasNote = w.note !== null && w.note !== undefined && w.note.length > 0;
     const isUpcoming = !!w.isUpcoming;
 
-    // Only include cards that have actual content or are explicitly scheduled as upcoming
-    if (!hasAmount && !hasAyahs && !hasStatus && !hasNote && !isUpcoming) {
+    const sharedStatus = isUpcoming ? 0 : (parseInt(w.status, 10) || 0);
+    const sharedNote = w.note || null;
+    const extrasList = Array.isArray(w.extraRanges) ? w.extraRanges : [];
+    const filledExtras = extrasList.filter((ex) => {
+      const exHasAmount = ex.amount !== '' && ex.amount !== null && ex.amount !== undefined && !isNaN(ex.amount) && Number(ex.amount) > 0;
+      const exHasSurah = (ex.fromSurah && Number(ex.fromSurah) > 0) || (ex.toSurah && Number(ex.toSurah) > 0);
+      const exHasAyahs = (ex.fromAyah !== null && ex.fromAyah !== undefined && String(ex.fromAyah).trim() !== '') ||
+                         (ex.toAyah !== null && ex.toAyah !== undefined && String(ex.toAyah).trim() !== '' && !isNaN(ex.toAyah));
+      return exHasAmount || exHasSurah || exHasAyahs;
+    });
+
+    // Only include cards that have actual content, extra ranges, or are explicitly scheduled as upcoming
+    if (!hasAmount && !hasAyahs && !hasStatus && !hasNote && !isUpcoming && filledExtras.length === 0) {
       return;
     }
 
@@ -77,28 +92,69 @@ async function saveDrawerWirds(shouldClose = false) {
       ? parseFloat(w.equivalentPages)
       : null;
 
-    const wirdItem = {
-      Type: window.WIRD_TYPE_CONFIG[typeKey].typeCode,
-      Amount: hasAmount ? Number(w.amount) : null,
-      AmountUnit: amountUnit,
-      EquivalentPages: equivPages,
-      FromSurah: w.fromSurah || null,
-      FromAyah: w.fromAyah || null,
-      ToSurah: w.toSurah || null,
-      ToAyah: w.toAyah || null,
-      Status: isUpcoming ? 0 : (parseInt(w.status, 10) || 0),
-      Note: w.note || null,
-      IsUpcoming: isUpcoming,
-    };
+    // Include primary range if it has content (or if no filled extras exist so status/note/upcoming still saves)
+    const primaryHasRangeData = hasAmount || hasAyahs || (w.fromSurah && Number(w.fromSurah) > 1) || (w.toSurah && Number(w.toSurah) > 1);
+    if (primaryHasRangeData || filledExtras.length === 0) {
+      const wirdItem = {
+        Type: window.WIRD_TYPE_CONFIG[typeKey].typeCode,
+        Amount: hasAmount ? Number(w.amount) : null,
+        AmountUnit: amountUnit,
+        EquivalentPages: equivPages,
+        FromSurah: w.fromSurah || null,
+        FromAyah: w.fromAyah || null,
+        ToSurah: w.toSurah || null,
+        ToAyah: w.toAyah || null,
+        Status: sharedStatus,
+        Note: sharedNote,
+        IsUpcoming: isUpcoming,
+      };
 
-    if (typeof window.WIRD_DRAWER_HOOKS?.collectExtra === 'function') {
-      const extras = window.WIRD_DRAWER_HOOKS.collectExtra(typeKey, w);
-      if (extras && typeof extras === 'object') {
-        Object.assign(wirdItem, extras);
+      if (typeof window.WIRD_DRAWER_HOOKS?.collectExtra === 'function') {
+        const extras = window.WIRD_DRAWER_HOOKS.collectExtra(typeKey, w);
+        if (extras && typeof extras === 'object') {
+          Object.assign(wirdItem, extras);
+        }
       }
+
+      wirdsList.push(wirdItem);
     }
 
-    wirdsList.push(wirdItem);
+    // Include each additional location/range under the same wird type, sharing the exact same evaluation, note, and upcoming status
+    filledExtras.forEach((ex) => {
+      const exHasAmount = ex.amount !== '' && ex.amount !== null && ex.amount !== undefined && !isNaN(ex.amount) && Number(ex.amount) > 0;
+      const exUnit = (ex.amountUnit !== null && ex.amountUnit !== undefined && !isNaN(ex.amountUnit))
+        ? parseInt(ex.amountUnit, 10)
+        : amountUnit;
+      const exEquivPages = (exUnit === 1 && ex.equivalentPages !== null && ex.equivalentPages !== undefined && !isNaN(ex.equivalentPages))
+        ? parseFloat(ex.equivalentPages)
+        : null;
+      const exFromSurah = parseInt(ex.fromSurah, 10);
+      const exToSurah = parseInt(ex.toSurah, 10);
+      const exToAyah = parseInt(ex.toAyah, 10);
+
+      const extraItem = {
+        Type: window.WIRD_TYPE_CONFIG[typeKey].typeCode,
+        Amount: exHasAmount ? Number(ex.amount) : null,
+        AmountUnit: exUnit,
+        EquivalentPages: exEquivPages,
+        FromSurah: !isNaN(exFromSurah) && exFromSurah > 0 ? exFromSurah : null,
+        FromAyah: ex.fromAyah && String(ex.fromAyah).trim() !== '' ? String(ex.fromAyah).trim() : null,
+        ToSurah: !isNaN(exToSurah) && exToSurah > 0 ? exToSurah : null,
+        ToAyah: !isNaN(exToAyah) && exToAyah > 0 ? exToAyah : null,
+        Status: sharedStatus,
+        Note: sharedNote,
+        IsUpcoming: isUpcoming,
+      };
+
+      if (typeof window.WIRD_DRAWER_HOOKS?.collectExtra === 'function') {
+        const extras = window.WIRD_DRAWER_HOOKS.collectExtra(typeKey, w);
+        if (extras && typeof extras === 'object') {
+          Object.assign(extraItem, extras);
+        }
+      }
+
+      wirdsList.push(extraItem);
+    });
   });
 
   if (wirdsList.length === 0) {

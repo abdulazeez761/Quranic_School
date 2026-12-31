@@ -148,15 +148,42 @@ function setupEditFormValidation() {
     });
   }
 
-  // 3. Surah dependency filter
-  fromSurah?.addEventListener('change', function () {
-    if (!toSurah) return;
+  // 3. Surah dependency filter (cross-browser safe: rebuilds ToSurah options starting from FromSurah to 114)
+  const masterToSurahOptions = toSurah
+    ? Array.from(toSurah.options).map(o => ({ value: o.value, text: o.textContent }))
+    : [];
+
+  function syncEditToSurahOptions() {
+    if (!fromSurah || !toSurah || !masterToSurahOptions.length) return;
     const fromNum = parseInt(fromSurah.value, 10);
-    for (const option of toSurah.options) {
-      option.style.display =
-        option.value && fromNum && parseInt(option.value, 10) < fromNum ? 'none' : '';
+    const hasFrom = !isNaN(fromNum) && fromNum > 0;
+    const prevToNum = parseInt(toSurah.value, 10);
+
+    const allowed = hasFrom
+      ? masterToSurahOptions.filter(o => {
+          const n = parseInt(o.value, 10);
+          return !isNaN(n) && n >= fromNum;
+        })
+      : masterToSurahOptions;
+
+    const frag = document.createDocumentFragment();
+    allowed.forEach(o => {
+      const opt = document.createElement('option');
+      opt.value = o.value;
+      opt.textContent = o.text;
+      frag.appendChild(opt);
+    });
+    toSurah.innerHTML = '';
+    toSurah.appendChild(frag);
+
+    if (hasFrom) {
+      toSurah.value = (!isNaN(prevToNum) && prevToNum >= fromNum) ? String(prevToNum) : String(fromNum);
+    } else {
+      toSurah.value = (!isNaN(prevToNum) && prevToNum > 0) ? String(prevToNum) : '';
     }
-  });
+  }
+
+  fromSurah?.addEventListener('change', syncEditToSurahOptions);
 
   // 4. Upcoming wird toggle & Grade mutual exclusivity
   const upcomingToggle = document.getElementById('IsUpcoming');

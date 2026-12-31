@@ -113,21 +113,33 @@ function renderStudentWirdsFields(student) {
       }
     }
 
-    // 4. Quran Surah & Ayah Range (Dirty Check)
-    if (el.fromSurah && wird.fromSurah && el.fromSurah.value !== String(wird.fromSurah)) {
-      el.fromSurah.value = wird.fromSurah;
+    // 4. Quran Surah & Ayah Range (Dirty Check + From->To Surah Filtering)
+    const targetFromSurah = wird.fromSurah ? String(wird.fromSurah) : '';
+    if (el.fromSurah && el.fromSurah.value !== targetFromSurah) {
+      el.fromSurah.value = targetFromSurah;
     }
     const targetFromAyah = wird.fromAyah ? String(wird.fromAyah) : '';
     if (el.fromAyah && el.fromAyah.value !== targetFromAyah) {
       el.fromAyah.value = targetFromAyah;
     }
 
-    if (el.toSurah && wird.toSurah && el.toSurah.value !== String(wird.toSurah)) {
-      el.toSurah.value = wird.toSurah;
+    const targetToSurah = wird.toSurah ? String(wird.toSurah) : '';
+    if (el.fromSurah && el.toSurah && typeof filterToSurahOptions === 'function') {
+      const filteredTo = filterToSurahOptions(el.fromSurah, el.toSurah, targetToSurah);
+      const parsedTo = parseInt(filteredTo, 10);
+      wird.toSurah = (!isNaN(parsedTo) && parsedTo > 0) ? parsedTo : null;
+    } else if (el.toSurah && targetToSurah && el.toSurah.value !== targetToSurah) {
+      el.toSurah.value = targetToSurah;
     }
+
     const targetToAyah = wird.toAyah ? String(wird.toAyah) : '';
     if (el.toAyah && el.toAyah.value !== targetToAyah) {
       el.toAyah.value = targetToAyah;
+    }
+
+    // 4b. Additional locations / ranges under the same wird card
+    if (typeof renderExtraWirdRanges === 'function') {
+      renderExtraWirdRanges(typeKey, wird);
     }
 
     // 5. Rating

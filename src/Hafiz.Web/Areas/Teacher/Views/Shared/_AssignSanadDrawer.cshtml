@@ -158,7 +158,8 @@
                     <div class="range-box">
                         <label class="compact-label">من سورة وآية:</label>
                         <div style="display: flex; gap: 6px;">
-                            <select class="form-control surah-select" id="fromSurah-sanad">
+                            <select class="form-control surah-select" id="fromSurah-sanad"
+                                    onchange="onFromSurahChanged('sanad', this.value)">
                                 @await Html.PartialAsync("_SurahOptions")
                             </select>
                             <input type="text" class="form-control ayah-input" id="fromAyah-sanad"
@@ -168,7 +169,8 @@
                     <div class="range-box">
                         <label class="compact-label">إلى سورة وآية:</label>
                         <div style="display: flex; gap: 6px;">
-                            <select class="form-control surah-select" id="toSurah-sanad">
+                            <select class="form-control surah-select" id="toSurah-sanad"
+                                    onchange="onToSurahChanged('sanad', this.value)">
                                 @await Html.PartialAsync("_SurahOptions")
                             </select>
                             <input type="text" class="form-control ayah-input" id="toAyah-sanad"

@@ -71,6 +71,12 @@ function populateEditModal(data) {
   setVal('FromSurah', (data.fromSurah && data.fromSurah !== 0) ? data.fromSurah : '');
   setVal('FromAyah', data.fromAyah);
 
+  // Trigger FromSurah change BEFORE setting ToSurah so ToSurah options are rebuilt from FromSurah..114
+  const fromSurahEl = document.getElementById('FromSurah');
+  if (fromSurahEl) {
+    fromSurahEl.dispatchEvent(new Event('change'));
+  }
+
   // 5. To Range
   setVal('ToJuz', data.toJuz);
   setVal('ToPage', data.toPage);
@@ -90,12 +96,6 @@ function populateEditModal(data) {
     if (typeof syncEditModalUpcomingState === 'function') {
       syncEditModalUpcomingState(upcomingEl.checked);
     }
-  }
-
-  // Trigger FromSurah change to filter ToSurah options
-  const fromSurahEl = document.getElementById('FromSurah');
-  if (fromSurahEl) {
-    fromSurahEl.dispatchEvent(new Event('change'));
   }
 }
 

@@ -153,7 +153,8 @@ StringComparison.OrdinalIgnoreCase);
                             <div class="range-box">
                                 <label class="compact-label">من سورة وآية:</label>
                                 <div style="display: flex; gap: 6px;">
-                                    <select class="form-control surah-select" id="fromSurah-memorization">
+                                    <select class="form-control surah-select" id="fromSurah-memorization"
+                                            onchange="onFromSurahChanged('memorization', this.value)">
                                         @await Html.PartialAsync("_SurahOptions")
                                     </select>
                                     <input type="text" class="form-control ayah-input" id="fromAyah-memorization"
@@ -163,7 +164,8 @@ StringComparison.OrdinalIgnoreCase);
                             <div class="range-box">
                                 <label class="compact-label">إلى سورة وآية:</label>
                                 <div style="display: flex; gap: 6px;">
-                                    <select class="form-control surah-select" id="toSurah-memorization">
+                                    <select class="form-control surah-select" id="toSurah-memorization"
+                                            onchange="onToSurahChanged('memorization', this.value)">
                                         @await Html.PartialAsync("_SurahOptions")
                                     </select>
                                     <input type="number" class="form-control ayah-input" id="toAyah-memorization"
@@ -172,12 +174,24 @@ StringComparison.OrdinalIgnoreCase);
                             </div>
                         </div>
 
+                        <!-- Additional Memorization Ranges (shared evaluation & note) -->
+                        <div class="extra-wird-ranges" id="extraRanges-memorization"></div>
+                        <div class="add-extra-range-wrap">
+                            <button type="button" class="btn-add-extra-range" id="btnAddExtra-memorization"
+                                    onclick="addExtraWirdRange('memorization')">
+                                <i class='bx bx-plus-circle'></i>
+                                <span>@(isAr ? "موضع حفظ آخر" : "Add another memorization range")</span>
+                                <span class="extra-range-shared-hint">@(isAr ? "بنفس التقييم" : "same evaluation")</span>
+                            </button>
+                        </div>
+
                         <!-- Touch Rating Bar -->
                         <div class="wird-rating-group" id="ratingGroup-memorization">
                             <div class="wird-rating-header">
                                 <div class="wird-rating-title">
                                     <i class='bx bxs-award'></i>
                                     <span>تقييم تسميع الورد وإتقانه:</span>
+                                    <span class="rating-ranges-pill" id="ratingRangesPill-memorization" style="display: none;"></span>
                                 </div>
                                 <div class="wird-rating-header-actions">
                                     <span class="wird-rating-badge rate-none" id="ratingBadge-memorization">لم يُسمّع / لم
@@ -291,7 +305,8 @@ StringComparison.OrdinalIgnoreCase);
                                 <div class="range-box">
                                     <label class="compact-label">من سورة وآية:</label>
                                     <div style="display: flex; gap: 6px;">
-                                        <select class="form-control surah-select" id="fromSurah-recentRevision">
+                                        <select class="form-control surah-select" id="fromSurah-recentRevision"
+                                                onchange="onFromSurahChanged('recentRevision', this.value)">
                                             @await Html.PartialAsync("_SurahOptions")
                                         </select>
                                         <input type="text" class="form-control ayah-input" id="fromAyah-recentRevision"
@@ -301,7 +316,8 @@ StringComparison.OrdinalIgnoreCase);
                                 <div class="range-box">
                                     <label class="compact-label">إلى سورة وآية:</label>
                                     <div style="display: flex; gap: 6px;">
-                                        <select class="form-control surah-select" id="toSurah-recentRevision">
+                                        <select class="form-control surah-select" id="toSurah-recentRevision"
+                                                onchange="onToSurahChanged('recentRevision', this.value)">
                                             @await Html.PartialAsync("_SurahOptions")
                                         </select>
                                         <input type="number" class="form-control ayah-input" id="toAyah-recentRevision"
@@ -310,12 +326,24 @@ StringComparison.OrdinalIgnoreCase);
                                 </div>
                             </div>
 
+                            <!-- Additional Recent Revision Ranges (shared evaluation & note) -->
+                            <div class="extra-wird-ranges" id="extraRanges-recentRevision"></div>
+                            <div class="add-extra-range-wrap">
+                                <button type="button" class="btn-add-extra-range" id="btnAddExtra-recentRevision"
+                                        onclick="addExtraWirdRange('recentRevision')">
+                                    <i class='bx bx-plus-circle'></i>
+                                    <span>@(isAr ? "موضع مراجعة قريبة آخر" : "Add another recent revision range")</span>
+                                    <span class="extra-range-shared-hint">@(isAr ? "بنفس التقييم" : "same evaluation")</span>
+                                </button>
+                            </div>
+
                             <!-- Touch Rating Bar -->
                             <div class="wird-rating-group" id="ratingGroup-recentRevision">
                                 <div class="wird-rating-header">
                                     <div class="wird-rating-title">
                                         <i class='bx bxs-award'></i>
                                         <span>تقييم تسميع الورد وإتقانه:</span>
+                                        <span class="rating-ranges-pill" id="ratingRangesPill-recentRevision" style="display: none;"></span>
                                     </div>
                                     <div class="wird-rating-header-actions">
                                         <span class="wird-rating-badge rate-none" id="ratingBadge-recentRevision">لم يُسمّع / لم
@@ -429,7 +457,8 @@ StringComparison.OrdinalIgnoreCase);
                                     <div class="range-box">
                                         <label class="compact-label">من سورة وآية:</label>
                                         <div style="display: flex; gap: 6px;">
-                                            <select class="form-control surah-select" id="fromSurah-oldRevision">
+                                            <select class="form-control surah-select" id="fromSurah-oldRevision"
+                                                    onchange="onFromSurahChanged('oldRevision', this.value)">
                                                 @await Html.PartialAsync("_SurahOptions")
                                             </select>
                                             <input type="text" class="form-control ayah-input" id="fromAyah-oldRevision"
@@ -439,7 +468,8 @@ StringComparison.OrdinalIgnoreCase);
                                     <div class="range-box">
                                         <label class="compact-label">إلى سورة وآية:</label>
                                         <div style="display: flex; gap: 6px;">
-                                            <select class="form-control surah-select" id="toSurah-oldRevision">
+                                            <select class="form-control surah-select" id="toSurah-oldRevision"
+                                                    onchange="onToSurahChanged('oldRevision', this.value)">
                                                 @await Html.PartialAsync("_SurahOptions")
                                             </select>
                                             <input type="number" class="form-control ayah-input" id="toAyah-oldRevision"
@@ -448,12 +478,24 @@ StringComparison.OrdinalIgnoreCase);
                                     </div>
                                 </div>
 
+                                <!-- Additional Old Revision Ranges (shared evaluation & note) -->
+                                <div class="extra-wird-ranges" id="extraRanges-oldRevision"></div>
+                                <div class="add-extra-range-wrap">
+                                    <button type="button" class="btn-add-extra-range" id="btnAddExtra-oldRevision"
+                                            onclick="addExtraWirdRange('oldRevision')">
+                                        <i class='bx bx-plus-circle'></i>
+                                        <span>@(isAr ? "موضع مراجعة بعيدة آخر" : "Add another old revision range")</span>
+                                        <span class="extra-range-shared-hint">@(isAr ? "بنفس التقييم" : "same evaluation")</span>
+                                    </button>
+                                </div>
+
                                 <!-- Touch Rating Bar -->
                                 <div class="wird-rating-group" id="ratingGroup-oldRevision">
                                     <div class="wird-rating-header">
                                         <div class="wird-rating-title">
                                             <i class='bx bxs-award'></i>
                                             <span>تقييم تسميع الورد وإتقانه:</span>
+                                            <span class="rating-ranges-pill" id="ratingRangesPill-oldRevision" style="display: none;"></span>
                                         </div>
                                         <div class="wird-rating-header-actions">
                                             <span class="wird-rating-badge rate-none" id="ratingBadge-oldRevision">لم يُسمّع / لم يُقيّم
@@ -566,7 +608,8 @@ StringComparison.OrdinalIgnoreCase);
                                         <div class="range-box">
                                             <label class="compact-label">من سورة وآية:</label>
                                             <div style="display: flex; gap: 6px;">
-                                                <select class="form-control surah-select" id="fromSurah-recitation">
+                                                <select class="form-control surah-select" id="fromSurah-recitation"
+                                                        onchange="onFromSurahChanged('recitation', this.value)">
                                                     @await Html.PartialAsync("_SurahOptions")
                                                 </select>
                                                 <input type="text" class="form-control ayah-input" id="fromAyah-recitation"
@@ -576,7 +619,8 @@ StringComparison.OrdinalIgnoreCase);
                                         <div class="range-box">
                                             <label class="compact-label">إلى سورة وآية:</label>
                                             <div style="display: flex; gap: 6px;">
-                                                <select class="form-control surah-select" id="toSurah-recitation">
+                                                <select class="form-control surah-select" id="toSurah-recitation"
+                                                        onchange="onToSurahChanged('recitation', this.value)">
                                                     @await Html.PartialAsync("_SurahOptions")
                                                 </select>
                                                 <input type="number" class="form-control ayah-input" id="toAyah-recitation"
@@ -585,12 +629,24 @@ StringComparison.OrdinalIgnoreCase);
                                         </div>
                                     </div>
 
+                                    <!-- Additional Recitation Ranges (shared evaluation & note) -->
+                                    <div class="extra-wird-ranges" id="extraRanges-recitation"></div>
+                                    <div class="add-extra-range-wrap">
+                                        <button type="button" class="btn-add-extra-range" id="btnAddExtra-recitation"
+                                                onclick="addExtraWirdRange('recitation')">
+                                            <i class='bx bx-plus-circle'></i>
+                                            <span>@(isAr ? "موضع تجويد آخر" : "Add another recitation range")</span>
+                                            <span class="extra-range-shared-hint">@(isAr ? "بنفس التقييم" : "same evaluation")</span>
+                                        </button>
+                                    </div>
+
                                     <!-- Touch Rating Bar -->
                                     <div class="wird-rating-group" id="ratingGroup-recitation">
                                         <div class="wird-rating-header">
                                             <div class="wird-rating-title">
                                                 <i class='bx bxs-award'></i>
                                                 <span>تقييم تسميع الورد وإتقانه:</span>
+                                                <span class="rating-ranges-pill" id="ratingRangesPill-recitation" style="display: none;"></span>
                                             </div>
                                             <div class="wird-rating-header-actions">
                                                 <span class="wird-rating-badge rate-none" id="ratingBadge-recitation">لم يُسمّع / لم يُقيّم

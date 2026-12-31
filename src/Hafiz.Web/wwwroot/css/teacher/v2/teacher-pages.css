@@ -1438,6 +1438,193 @@ body.hafiz-teacher .track-badge-header {
   color: var(--ht-brass);
 }
 
+/* ── 10b. Multi-Location Extra Wird Ranges & Ayah Input Polish ──────────── */
+body.hafiz-teacher .range-box .ayah-input {
+  width: 66px;
+  min-width: 62px;
+  padding-inline: 6px;
+}
+
+body.hafiz-teacher .extra-wird-ranges {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+body.hafiz-teacher .extra-wird-ranges:empty {
+  display: none;
+  margin-bottom: 0;
+}
+
+body.hafiz-teacher .extra-wird-range-card {
+  background: var(--ht-surface);
+  border: 1px solid var(--ht-border);
+  border-inline-start: 3px solid var(--ht-brand);
+  border-radius: var(--ht-radius-md);
+  padding: 12px 13px;
+  box-shadow: var(--ht-shadow-xs);
+  animation: extraRangeReveal 180ms var(--ht-ease);
+}
+
+body.hafiz-teacher .drawer-wird-box.type-memorization .extra-wird-range-card {
+  border-inline-start-color: var(--ht-brand);
+}
+
+body.hafiz-teacher .drawer-wird-box.type-recentRevision .extra-wird-range-card {
+  border-inline-start-color: var(--ht-brand);
+}
+
+body.hafiz-teacher .drawer-wird-box.type-oldRevision .extra-wird-range-card {
+  border-inline-start-color: var(--ht-brass);
+}
+
+body.hafiz-teacher .drawer-wird-box.type-recitation .extra-wird-range-card {
+  border-inline-start-color: var(--ht-matn);
+}
+
+@keyframes extraRangeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body.hafiz-teacher .extra-range-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed var(--ht-border);
+}
+
+body.hafiz-teacher .extra-range-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+body.hafiz-teacher .extra-range-num {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ht-ink);
+}
+
+body.hafiz-teacher .extra-range-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--ht-radius-full);
+  background: var(--ht-brand-soft);
+  border: 1px solid var(--ht-brand-border);
+  color: var(--ht-brand);
+  font-size: 0.69rem;
+  font-weight: 600;
+}
+
+body.hafiz-teacher .btn-remove-extra-range {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--ht-radius-sm);
+  border: 1px solid var(--ht-danger-border);
+  background: var(--ht-danger-bg);
+  color: var(--ht-danger);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+  flex-shrink: 0;
+}
+
+body.hafiz-teacher .btn-remove-extra-range:hover {
+  background: var(--ht-danger);
+  color: #FFFFFF;
+}
+
+body.hafiz-teacher .extra-equiv-box {
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+  background: var(--ht-bg);
+  border: 1px dashed var(--ht-brand-border);
+  border-radius: var(--ht-radius-md);
+}
+
+body.hafiz-teacher .add-extra-range-wrap {
+  margin: 6px 0 10px;
+}
+
+body.hafiz-teacher .btn-add-extra-range {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  min-height: 38px;
+  border-radius: var(--ht-radius-md);
+  border: 1.5px dashed var(--ht-brand-border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ht-brand);
+  font-size: 0.81rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+body.hafiz-teacher .btn-add-extra-range i {
+  font-size: 1.05rem;
+}
+
+body.hafiz-teacher .btn-add-extra-range:hover {
+  background: var(--ht-brand-soft);
+  border-color: var(--ht-brand);
+  color: var(--ht-brand-hover);
+}
+
+body.hafiz-teacher .extra-range-shared-hint {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: var(--ht-radius-full);
+  background: var(--ht-surface-subtle);
+  color: var(--ht-ink-muted);
+  border: 1px solid var(--ht-border);
+}
+
+body.hafiz-teacher .rating-ranges-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--ht-radius-full);
+  background: var(--ht-brass-soft);
+  border: 1px solid var(--ht-brass-border);
+  color: var(--ht-brass);
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  body.hafiz-teacher .range-box .ayah-input {
+    width: 58px !important;
+    min-width: 54px !important;
+    padding-inline: 4px !important;
+  }
+
+  body.hafiz-teacher .extra-wird-range-card {
+    padding: 10px;
+  }
+}
+
 /* ── 11. Bootstrap Utility Harmonization inside Teacher Portal ──────────── */
 body.hafiz-teacher .text-primary {
   color: var(--ht-brand) !important;

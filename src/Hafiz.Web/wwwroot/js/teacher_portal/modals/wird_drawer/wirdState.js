@@ -18,26 +18,50 @@ window.WIRD_TYPE_CONFIG = window.WIRD_TYPE_CONFIG || {
     memorization: {
         id: 'memorization',
         title: 'حفظ جديد (الورد اليومي)',
+        addLabelAr: 'موضع حفظ آخر',
+        addLabelEn: 'Add another memorization range',
         typeCode: 1, // AssignmentType.Memorization
-        defaultUnit: 0 // Pages
+        defaultUnit: 0, // Pages
+        units: [
+            { value: 0, labelAr: 'صفحات', labelEn: 'Pages' },
+            { value: 1, labelAr: 'آيات', labelEn: 'Ayahs' }
+        ]
     },
     recentRevision: {
         id: 'recentRevision',
         title: 'مراجعة صغرى (ورد قريب)',
+        addLabelAr: 'موضع مراجعة قريبة آخر',
+        addLabelEn: 'Add another recent revision range',
         typeCode: 2, // AssignmentType.Revision
-        defaultUnit: 0 // Pages
+        defaultUnit: 0, // Pages
+        units: [
+            { value: 0, labelAr: 'صفحات', labelEn: 'Pages' },
+            { value: 2, labelAr: 'أجزاء', labelEn: 'Juz' }
+        ]
     },
     oldRevision: {
         id: 'oldRevision',
         title: 'مراجعة كبرى (ورد بعيد)',
+        addLabelAr: 'موضع مراجعة بعيدة آخر',
+        addLabelEn: 'Add another old revision range',
         typeCode: 2, // AssignmentType.Revision
-        defaultUnit: 2 // Juz
+        defaultUnit: 2, // Juz
+        units: [
+            { value: 0, labelAr: 'صفحات', labelEn: 'Pages' },
+            { value: 2, labelAr: 'أجزاء', labelEn: 'Juz' }
+        ]
     },
     recitation: {
         id: 'recitation',
         title: 'تجويد وإتقان التلاوة',
+        addLabelAr: 'موضع تجويد آخر',
+        addLabelEn: 'Add another recitation range',
         typeCode: 3, // AssignmentType.Tajwid / Recitation
-        defaultUnit: 0 // Pages
+        defaultUnit: 0, // Pages
+        units: [
+            { value: 0, labelAr: 'صفحات', labelEn: 'Pages' },
+            { value: 2, labelAr: 'أجزاء', labelEn: 'Juz' }
+        ]
     }
 };
 
@@ -57,6 +81,23 @@ function getGradeKeyByStatus(status) {
 }
 
 /**
+ * Factory for creating an additional location/range under the same wird card
+ * (shares parent card's Type, Evaluation/Status, Note, and IsUpcoming)
+ */
+function createExtraWirdRange(defaultUnit = 0) {
+    return {
+        uid: 'xr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        amount: '',
+        amountUnit: defaultUnit,
+        equivalentPages: 0.5,
+        fromSurah: '',
+        fromAyah: '',
+        toSurah: '',
+        toAyah: ''
+    };
+}
+
+/**
  * Factory for creating a single wird card state
  */
 function createDefaultWird(typeCode, defaultUnit = 0, active = false) {
@@ -70,6 +111,7 @@ function createDefaultWird(typeCode, defaultUnit = 0, active = false) {
         fromAyah: '',
         toSurah: 1,
         toAyah: '',
+        extraRanges: [],
         rating: null,
         status: 0,
         note: '',
@@ -187,6 +229,7 @@ function applyContextToStudentState(student, contextData) {
                 wirdState.fromAyah = todayWird.fromAyah || '';
                 wirdState.toSurah = todayWird.toSurah || 1;
                 wirdState.toAyah = todayWird.toAyah || '';
+                wirdState.extraRanges = [];
                 wirdState.status = todayWird.status || 0;
                 wirdState.rating = getGradeKeyByStatus(todayWird.status);
                 wirdState.note = todayWird.note || '';
