@@ -1,183 +1,244 @@
-﻿@{
-    ViewData["Title"] = Localizer["PageTitle"].Value;
-}
-
-@section Styles {
-    <link rel="stylesheet" href="~/css/contact.css" asp-append-version="true" />
-}
-
+﻿@model Hafiz.Models.ContactFormViewModel
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["PageTitle"].Value;
+    var serverSuccessRef = TempData["ContactSuccessRef"] as string;
+    var hasServerSuccess = !string.IsNullOrWhiteSpace(serverSuccessRef);
+}
 
-<!-- Hero Section -->
-<section class="contact-hero">
-    <div class="container">
-        <div class="row justify-content-center text-center">
-            <div class="col-lg-8">
-                <h1 class="contact-hero-title">@Localizer["ContactTitle"]</h1>
-                <p class="contact-hero-subtitle">@Localizer["ContactSubtitle"]</p>
-            </div>
+<!-- Page Header -->
+<section class="p-page-head">
+    <div class="p-container">
+        <div class="p-page-head-inner">
+            <div class="p-eyebrow">@Localizer["Eyebrow"]</div>
+            <h1 class="p-page-title">@Localizer["ContactTitle"]</h1>
+            <p class="p-page-subtitle">@Localizer["ContactSubtitle"]</p>
         </div>
     </div>
 </section>
 
-<!-- Contact Info Cards -->
-<section class="contact-info-section">
-    <div class="container">
-        <div class="row g-4 justify-content-center">
-            <div class="col-lg-3 col-md-6">
-                <div class="contact-card">
-                    <div class="contact-card-icon">
-                        <i class="fas fa-map-marker-alt"></i>
-                    </div>
-                    <h5>@Localizer["Address"]</h5>
-                    <p>@Localizer["AddressValue"]</p>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="contact-card">
-                    <div class="contact-card-icon">
-                        <i class="fas fa-phone"></i>
-                    </div>
-                    <h5>@Localizer["Phone"]</h5>
-                    <p dir="ltr">+962 XXX XXX XXX</p>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="contact-card">
-                    <div class="contact-card-icon">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <h5>@Localizer["Email"]</h5>
-                    <p>info@alquranacademy.com</p>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="contact-card">
-                    <div class="contact-card-icon">
-                        <i class="fas fa-clock"></i>
-                    </div>
-                    <h5>@Localizer["WorkHours"]</h5>
-                    <p>@Localizer["WorkHoursValue"]</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<!-- Contact Channels + Form -->
+<section class="p-section">
+    <div class="p-container">
+        <div class="p-contact-grid">
+            <!-- Left / Start: Direct Communication Options & FAQ -->
+            <div>
+                <h2 style="font-size: 1.2rem; margin-bottom: 1rem;">@Localizer["DirectHeading"]</h2>
 
-<!-- Contact Form + Map -->
-<section class="contact-form-section">
-    <div class="container">
-        <div class="row g-5 align-items-start">
-            <!-- Contact Form -->
-            <div class="col-lg-7">
-                <div class="form-wrapper">
-                    <h3 class="form-title">@Localizer["SendMessage"]</h3>
-                    <p class="form-subtitle">@Localizer["FormSubtitle"]</p>
-                    <form id="contact-form">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="mb-3">
-                                    <label class="form-label">@Localizer["FullName"] *</label>
-                                    <input type="text" class="form-control" name="Name" required
-                                           placeholder="@Localizer["FullNamePlaceholder"]">
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="mb-3">
-                                    <label class="form-label">@Localizer["EmailLabel"] *</label>
-                                    <input type="email" class="form-control" name="Email" required
-                                           placeholder="example@email.com" dir="ltr">
-                                </div>
+                <div class="p-contact-channels">
+                    <!-- Clickable Email (mailto) -->
+                    <div class="p-channel-card">
+                        <div class="p-channel-main">
+                            <span class="p-channel-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                </svg>
+                            </span>
+                            <div>
+                                <div class="p-channel-label">@Localizer["Email"]</div>
+                                <a class="p-channel-value p-ltr" href="mailto:abdulazizhariri@gmail.com">abdulazizhariri@gmail.com</a>
+                                <div class="p-channel-hint">@Localizer["EmailHint"]</div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="mb-3">
-                                    <label class="form-label">@Localizer["PhoneNumber"]</label>
-                                    <input type="tel" class="form-control" name="Phone" placeholder="+962 XXX XXX XXX"
-                                           dir="ltr">
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="mb-3">
-                                    <label class="form-label">@Localizer["Subject"] *</label>
-                                    <select class="form-control" name="Subject" required>
-                                        <option value="">@Localizer["SelectSubject"]</option>
-                                        <option value="استفسار عام">@Localizer["GeneralInquiry"]</option>
-                                        <option value="التسجيل">@Localizer["Registration"]</option>
-                                        <option value="الدعم الفني">@Localizer["TechnicalSupport"]</option>
-                                        <option value="اقتراح">@Localizer["Suggestion"]</option>
-                                        <option value="أخرى">@Localizer["Other"]</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">@Localizer["Message"] *</label>
-                            <textarea class="form-control" name="Message" rows="5" required
-                                      placeholder="@Localizer["MessagePlaceholder"]"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-contact-submit">
-                            <i class="fas fa-paper-plane"></i> @Localizer["SendButton"]
+                        <button type="button"
+                                class="p-copy-btn"
+                                data-copy-value="abdulazizhariri@gmail.com"
+                                data-label-default="@Localizer["Copy"]"
+                                data-label-copied="@Localizer["Copied"]"
+                                aria-label="@Localizer["Copy"] abdulazizhariri@gmail.com">
+                            <span data-copy-label>@Localizer["Copy"]</span>
                         </button>
-                    </form>
+                    </div>
+
+                    <!-- Clickable Phone (tel) -->
+                    <div class="p-channel-card">
+                        <div class="p-channel-main">
+                            <span class="p-channel-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                            </span>
+                            <div>
+                                <div class="p-channel-label">@Localizer["Phone"]</div>
+                                <a class="p-channel-value p-ltr p-tabular" href="tel:0797974475">0797974475</a>
+                                <div class="p-channel-hint">@Localizer["PhoneHint"]</div>
+                            </div>
+                        </div>
+                        <button type="button"
+                                class="p-copy-btn"
+                                data-copy-value="0797974475"
+                                data-label-default="@Localizer["Copy"]"
+                                data-label-copied="@Localizer["Copied"]"
+                                aria-label="@Localizer["Copy"] 0797974475">
+                            <span data-copy-label>@Localizer["Copy"]</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Location & Working Hours -->
+                <div class="p-office-meta">
+                    <div class="p-office-box">
+                        <div class="p-office-box-title">@Localizer["Address"]</div>
+                        <div class="p-office-box-val">@Localizer["AddressValue"]</div>
+                    </div>
+                    <div class="p-office-box">
+                        <div class="p-office-box-title">@Localizer["WorkHours"]</div>
+                        <div class="p-office-box-val">@Localizer["WorkHoursValue"]</div>
+                    </div>
+                </div>
+
+                <!-- Accessible FAQ Accordion -->
+                <div>
+                    <h3 class="p-faq-title">@Localizer["FAQ"]</h3>
+                    <div class="p-faq-list">
+                        <div class="p-faq-item">
+                            <button type="button" class="p-faq-trigger" aria-expanded="false" aria-controls="faq-panel-1">
+                                <span>@Localizer["FAQ1Q"]</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                            </button>
+                            <div id="faq-panel-1" class="p-faq-panel" hidden>
+                                @Localizer["FAQ1A"]
+                            </div>
+                        </div>
+
+                        <div class="p-faq-item">
+                            <button type="button" class="p-faq-trigger" aria-expanded="false" aria-controls="faq-panel-2">
+                                <span>@Localizer["FAQ2Q"]</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                            </button>
+                            <div id="faq-panel-2" class="p-faq-panel" hidden>
+                                @Localizer["FAQ2A"]
+                            </div>
+                        </div>
+
+                        <div class="p-faq-item">
+                            <button type="button" class="p-faq-trigger" aria-expanded="false" aria-controls="faq-panel-3">
+                                <span>@Localizer["FAQ3Q"]</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                            </button>
+                            <div id="faq-panel-3" class="p-faq-panel" hidden>
+                                @Localizer["FAQ3A"]
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Social & Quick Info -->
-            <div class="col-lg-5">
-                <div class="side-info-wrapper">
-                    <h3 class="side-info-title">@Localizer["FollowUs"]</h3>
-                    <p class="side-info-text">@Localizer["FollowUsDesc"]</p>
-                </p>
+            <!-- Right / End: Working Contact Form -->
+            <div class="p-form-card" data-form-shell>
+                <h2 style="font-size: 1.4rem; margin-bottom: 0.35rem;">@Localizer["SendMessage"]</h2>
+                <p style="font-size: 0.925rem; margin-bottom: 1.65rem;">@Localizer["FormSubtitle"]</p>
 
-                <div class="social-links">
-                    <a href="#" class="social-link whatsapp" title="واتساب">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
-                    <a href="#" class="social-link telegram" title="تيليجرام">
-                        <i class="fab fa-telegram-plane"></i>
-                    </a>
-                    <a href="#" class="social-link instagram" title="انستجرام">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="#" class="social-link youtube" title="يوتيوب">
-                        <i class="fab fa-youtube"></i>
-                    </a>
-                </div>
+                <form id="contact-form"
+                      asp-controller="Home"
+                      asp-action="Contact"
+                      method="post"
+                      novalidate
+                      data-contact-form
+                      @(hasServerSuccess ? "hidden" : null)>
+                    @Html.AntiForgeryToken()
+                    <input asp-for="Plan" type="hidden" />
 
-                <div class="faq-mini">
-                    <h4>@Localizer["FAQ"]</h4>
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-                            <span>@Localizer["FAQ1Q"]</span>
-                            <i class="fas fa-chevron-down"></i>
+                    @if (!string.IsNullOrWhiteSpace(Model?.Plan))
+                    {
+                        <div class="p-selected-plan-banner is-visible" data-selected-plan-banner>
+                            <span>@Localizer["SelectedPlanPrefix"] <strong data-selected-plan-name>@Model.Plan</strong></span>
                         </div>
-                        <div class="faq-answer">
-                            <p>@Localizer["FAQ1A"]</p>
+                    }
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="p-alert p-alert--error p-validation-summary" role="alert">
+                            <div asp-validation-summary="ModelOnly"></div>
+                        </div>
+                    }
+
+                    <div class="p-alert p-alert--error" role="alert" data-form-alert hidden></div>
+
+                    <div class="p-form-grid">
+                        <div class="p-field">
+                            <label class="p-label" asp-for="Name">
+                                @Localizer["FullName"]<span class="p-label-required">*</span>
+                            </label>
+                            <input asp-for="Name" class="p-input" autocomplete="name" required placeholder="@Localizer["FullNamePlaceholder"]" />
+                            <span asp-validation-for="Name" class="p-field-error"></span>
+                            <span class="p-field-error" data-error-for="Name" hidden></span>
+                        </div>
+
+                        <div class="p-field">
+                            <label class="p-label" asp-for="Email">
+                                @Localizer["EmailLabel"]<span class="p-label-required">*</span>
+                            </label>
+                            <input asp-for="Email" type="email" class="p-input p-ltr" autocomplete="email" required placeholder="name@example.com" />
+                            <span asp-validation-for="Email" class="p-field-error"></span>
+                            <span class="p-field-error" data-error-for="Email" hidden></span>
                         </div>
                     </div>
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-                            <span>@Localizer["FAQ2Q"]</span>
-                            <i class="fas fa-chevron-down"></i>
+
+                    <div class="p-form-grid">
+                        <div class="p-field">
+                            <label class="p-label" asp-for="Phone">
+                                @Localizer["PhoneNumber"] <span class="p-label-optional">@Localizer["Optional"]</span>
+                            </label>
+                            <input asp-for="Phone" type="tel" class="p-input p-ltr p-tabular" autocomplete="tel" placeholder="0797974475" />
+                            <span asp-validation-for="Phone" class="p-field-error"></span>
+                            <span class="p-field-error" data-error-for="Phone" hidden></span>
                         </div>
-                        <div class="faq-answer">
-                            <p>@Localizer["FAQ2A"]</p>
+
+                        <div class="p-field">
+                            <label class="p-label" asp-for="Subject">
+                                @Localizer["Subject"]<span class="p-label-required">*</span>
+                            </label>
+                            <select asp-for="Subject" class="p-select" required>
+                                <option value="">@Localizer["SelectSubject"]</option>
+                                <option value="general">@Localizer["GeneralInquiry"]</option>
+                                <option value="registration">@Localizer["Registration"]</option>
+                                <option value="center-onboarding">@Localizer["CenterOnboarding"]</option>
+                                <option value="technical-support">@Localizer["TechnicalSupport"]</option>
+                                <option value="suggestion">@Localizer["Suggestion"]</option>
+                            </select>
+                            <span asp-validation-for="Subject" class="p-field-error"></span>
+                            <span class="p-field-error" data-error-for="Subject" hidden></span>
                         </div>
                     </div>
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-                            <span>@Localizer["FAQ3Q"]</span>
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                        <div class="faq-answer">
-                            <p>@Localizer["FAQ3A"]</p>
-                        </div>
+
+                    <div class="p-field">
+                        <label class="p-label" asp-for="Message">
+                            @Localizer["Message"]<span class="p-label-required">*</span>
+                        </label>
+                        <textarea asp-for="Message" class="p-textarea" rows="5" required placeholder="@Localizer["MessagePlaceholder"]"></textarea>
+                        <span asp-validation-for="Message" class="p-field-error"></span>
+                        <span class="p-field-error" data-error-for="Message" hidden></span>
+                    </div>
+
+                    <button type="submit" class="p-btn p-btn--primary p-btn--lg p-btn--block">
+                        @Localizer["SendButton"]
+                    </button>
+                </form>
+
+                <!-- Confirmation Panel (Supports both AJAX and non-JS PRG TempData) -->
+                <div class="p-confirm-box" data-form-confirmation @(hasServerSuccess ? null : "hidden") role="status" aria-live="polite">
+                    <div class="p-confirm-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                    </div>
+                    <h3 style="margin-bottom: 0.45rem;">@Localizer["ConfirmTitle"]</h3>
+                    <span class="p-confirm-ref" data-confirm-ref>@serverSuccessRef</span>
+                    <p style="margin-bottom: 0;" data-confirm-text>@Localizer["ConfirmFallbackText"]</p>
+                    <div class="p-confirm-actions">
+                        <a class="p-btn p-btn--secondary p-btn--sm" data-confirm-mailto href="mailto:abdulazizhariri@gmail.com">
+                            @Localizer["ConfirmEmailBtn"]
+                        </a>
+                        <button type="button" class="p-btn p-btn--ghost p-btn--sm" data-reset-form>
+                            @Localizer["ConfirmResetBtn"]
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 </section>
+
+@section Scripts {
+    <script src="~/js/public/contact-form.js" asp-append-version="true"></script>
+}

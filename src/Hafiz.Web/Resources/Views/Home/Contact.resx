@@ -5,23 +5,6 @@
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
         <xsd:choice maxOccurs="unbounded">
-          <xsd:element name="metadata">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
-              </xsd:sequence>
-              <xsd:attribute name="name" use="required" type="xsd:string"/>
-              <xsd:attribute name="type" type="xsd:string"/>
-              <xsd:attribute name="mimetype" type="xsd:string"/>
-              <xsd:attribute ref="xml:space"/>
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="assembly">
-            <xsd:complexType>
-              <xsd:attribute name="alias" type="xsd:string"/>
-              <xsd:attribute name="name" type="xsd:string"/>
-            </xsd:complexType>
-          </xsd:element>
           <xsd:element name="data">
             <xsd:complexType>
               <xsd:sequence>
@@ -46,149 +29,59 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <data name="ContactTitle" xml:space="preserve">
-    <value>Contact Us</value>
-    <comment/>
-  </data>
-  <data name="ContactSubtitle" xml:space="preserve">
-    <value>We are happy to hear from you, do not hesitate to send any inquiry or feedback</value>
-    <comment/>
-  </data>
-  <data name="Address" xml:space="preserve">
-    <value>Address</value>
-    <comment/>
-  </data>
-  <data name="AddressValue" xml:space="preserve">
-    <value>Irbid, Jordan</value>
-    <comment/>
-  </data>
-  <data name="Phone" xml:space="preserve">
-    <value>Phone</value>
-    <comment/>
-  </data>
-  <data name="Email" xml:space="preserve">
-    <value>Email</value>
-    <comment/>
-  </data>
-  <data name="WorkHours" xml:space="preserve">
-    <value>Working Hours</value>
-    <comment/>
-  </data>
-  <data name="WorkHoursValue" xml:space="preserve">
-    <value>Sunday - Thursday: 8:00 AM - 6:00 PM</value>
-    <comment/>
-  </data>
-  <data name="SendMessage" xml:space="preserve">
-    <value>Send Us a Message</value>
-    <comment/>
-  </data>
-  <data name="FormSubtitle" xml:space="preserve">
-    <value>Fill out the following form and we will get back to you as soon as possible</value>
-    <comment/>
-  </data>
-  <data name="FullName" xml:space="preserve">
-    <value>Full Name</value>
-    <comment/>
-  </data>
-  <data name="FullNamePlaceholder" xml:space="preserve">
-    <value>Enter your full name</value>
-    <comment/>
-  </data>
-  <data name="EmailLabel" xml:space="preserve">
-    <value>Email</value>
-    <comment/>
-  </data>
-  <data name="PhoneNumber" xml:space="preserve">
-    <value>Phone Number</value>
-    <comment/>
-  </data>
-  <data name="Subject" xml:space="preserve">
-    <value>Subject</value>
-    <comment/>
-  </data>
-  <data name="SelectSubject" xml:space="preserve">
-    <value>Select subject</value>
-    <comment/>
-  </data>
-  <data name="GeneralInquiry" xml:space="preserve">
-    <value>General Inquiry</value>
-    <comment/>
-  </data>
-  <data name="Registration" xml:space="preserve">
-    <value>Academy Registration</value>
-    <comment/>
-  </data>
-  <data name="TechnicalSupport" xml:space="preserve">
-    <value>Technical Support</value>
-    <comment/>
-  </data>
-  <data name="Suggestion" xml:space="preserve">
-    <value>Suggestion or Feedback</value>
-    <comment/>
-  </data>
-  <data name="Other" xml:space="preserve">
-    <value>Other</value>
-    <comment/>
-  </data>
-  <data name="Message" xml:space="preserve">
-    <value>Message</value>
-    <comment/>
-  </data>
-  <data name="MessagePlaceholder" xml:space="preserve">
-    <value>Write your message here...</value>
-    <comment/>
-  </data>
-  <data name="SendButton" xml:space="preserve">
-    <value>Send Message</value>
-    <comment/>
-  </data>
-  <data name="FollowUs" xml:space="preserve">
-    <value>Follow Us on Social Media</value>
-    <comment/>
-  </data>
-  <data name="FollowUsDesc" xml:space="preserve">
-    <value>You can also reach us through our official accounts on social media platforms</value>
-    <comment/>
-  </data>
-  <data name="FAQ" xml:space="preserve">
-    <value>Frequently Asked Questions</value>
-    <comment/>
-  </data>
-  <data name="FAQ1Q" xml:space="preserve">
-    <value>How can I register my child in the academy?</value>
-    <comment/>
-  </data>
-  <data name="FAQ1A" xml:space="preserve">
-    <value>You can register through the main registration page or contact us directly via WhatsApp.</value>
-    <comment/>
-  </data>
-  <data name="FAQ2Q" xml:space="preserve">
-    <value>What are the class times?</value>
-    <comment/>
-  </data>
-  <data name="FAQ2A" xml:space="preserve">
-    <value>Classes are held from Sunday to Thursday, and times are arranged with the teacher.</value>
-    <comment/>
-  </data>
-  <data name="FAQ3Q" xml:space="preserve">
-    <value>Can I attend a free trial session?</value>
-    <comment/>
-  </data>
-  <data name="FAQ3A" xml:space="preserve">
-    <value>Yes! We offer a free introductory session for every new student. Register from the main page.</value>
-    <comment/>
-  </data>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
   <data name="PageTitle" xml:space="preserve"><value>Contact Us</value></data>
+  <data name="Eyebrow" xml:space="preserve"><value>Get in Touch</value></data>
+  <data name="ContactTitle" xml:space="preserve"><value>Direct support for families, teachers, and centers.</value></data>
+  <data name="ContactSubtitle" xml:space="preserve"><value>Reach us directly by email or phone, or send a structured message below. Whether you are enrolling a student or onboarding a Quranic institute, we respond promptly.</value></data>
+
+  <!-- Direct Channels -->
+  <data name="DirectHeading" xml:space="preserve"><value>Direct Communication</value></data>
+  <data name="Email" xml:space="preserve"><value>Email</value></data>
+  <data name="EmailHint" xml:space="preserve"><value>Best for enrollment inquiries, center onboarding, and detailed questions.</value></data>
+  <data name="Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="PhoneHint" xml:space="preserve"><value>Call directly during working hours for quick assistance.</value></data>
+  <data name="Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copied</value></data>
+  <data name="Address" xml:space="preserve"><value>Location</value></data>
+  <data name="AddressValue" xml:space="preserve"><value>Irbid, Jordan</value></data>
+  <data name="WorkHours" xml:space="preserve"><value>Working Hours</value></data>
+  <data name="WorkHoursValue" xml:space="preserve"><value>Sun – Thu, 8:00 AM – 6:00 PM</value></data>
+
+  <!-- Form -->
+  <data name="SendMessage" xml:space="preserve"><value>Send a Message</value></data>
+  <data name="FormSubtitle" xml:space="preserve"><value>Fill in your details below and we will follow up via email or phone.</value></data>
+  <data name="FullName" xml:space="preserve"><value>Full Name</value></data>
+  <data name="FullNamePlaceholder" xml:space="preserve"><value>Enter your full name</value></data>
+  <data name="EmailLabel" xml:space="preserve"><value>Email Address</value></data>
+  <data name="PhoneNumber" xml:space="preserve"><value>Phone Number</value></data>
+  <data name="Optional" xml:space="preserve"><value>(Optional)</value></data>
+  <data name="Subject" xml:space="preserve"><value>Subject</value></data>
+  <data name="SelectSubject" xml:space="preserve"><value>Select a topic</value></data>
+  <data name="GeneralInquiry" xml:space="preserve"><value>General Inquiry</value></data>
+  <data name="Registration" xml:space="preserve"><value>Student Enrollment / Free Trial</value></data>
+  <data name="CenterOnboarding" xml:space="preserve"><value>Onboard a Quranic Center</value></data>
+  <data name="TechnicalSupport" xml:space="preserve"><value>Account &amp; Technical Support</value></data>
+  <data name="Suggestion" xml:space="preserve"><value>Feedback or Suggestion</value></data>
+  <data name="Message" xml:space="preserve"><value>Message</value></data>
+  <data name="MessagePlaceholder" xml:space="preserve"><value>How can we help you? Include student age, center name, or preferred times if relevant...</value></data>
+  <data name="SendButton" xml:space="preserve"><value>Send Message</value></data>
+  <data name="SelectedPlanPrefix" xml:space="preserve"><value>Regarding plan:</value></data>
+  <data name="ConfirmTitle" xml:space="preserve"><value>Message Received</value></data>
+  <data name="ConfirmFallbackText" xml:space="preserve"><value>Thank you for reaching out. Your message has been logged and our team will respond shortly.</value></data>
+  <data name="ConfirmEmailBtn" xml:space="preserve"><value>Open in email app</value></data>
+  <data name="ConfirmResetBtn" xml:space="preserve"><value>Send another message</value></data>
+
+  <!-- FAQ -->
+  <data name="FAQ" xml:space="preserve"><value>Common Questions</value></data>
+  <data name="FAQ1Q" xml:space="preserve"><value>How do I enroll a student or book a free introductory session?</value></data>
+  <data name="FAQ1A" xml:space="preserve"><value>Send us a message using the form on this page or select a plan on the Plans page. Our team will coordinate a complimentary introductory session and create your student and parent accounts.</value></data>
+  <data name="FAQ2Q" xml:space="preserve"><value>Can our Quranic center use Hafiz for multiple classes and teachers?</value></data>
+  <data name="FAQ2A" xml:space="preserve"><value>Yes. Hafiz is architected for multi-center institutes with isolated data per center, dedicated Admin, Teacher, Student, and Parent portals, Excel reports, and verifiable certificates.</value></data>
+  <data name="FAQ3Q" xml:space="preserve"><value>How do I get login credentials for my portal?</value></data>
+  <data name="FAQ3A" xml:space="preserve"><value>Accounts are provisioned securely by your center administrator upon enrollment. If you need assistance accessing your account, contact your center admin or reach out to us directly.</value></data>
 </root>
