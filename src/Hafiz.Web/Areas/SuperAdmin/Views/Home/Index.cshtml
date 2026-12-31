@@ -1,102 +1,234 @@
 @model List<Hafiz.Domain.Entities.Institute>
+@using System.Globalization
+@using Hafiz.Domain.Entities
+@using Hafiz.Domain.Enums
 @{
-    ViewData["Title"] = "لوحة تحكم السوبر أدمن";
+    var isArabic = CultureInfo.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = isArabic ? "لوحة التحكم" : "Dashboard";
+
+    int archivedInstitutesCount = ViewBag.ArchivedInstitutesCount ?? 0;
+    int unreadMessagesCount = ViewBag.UnreadMessagesCount ?? 0;
+    int totalMessagesCount = ViewBag.TotalMessagesCount ?? 0;
+    var recentMessages = ViewBag.RecentMessages as List<ContactMessage> ?? new List<ContactMessage>();
 }
 
-<!-- Stats Cards -->
-<div class="grid-4 mb-lg">
-    <div class="card card-stat">
-        <div class="card-stat-icon" style="background: linear-gradient(135deg, #17a2b8, #138496);">
-            <i class='bx bx-building-house'></i>
-        </div>
-        <div class="card-stat-content">
-            <div class="card-stat-label">عدد المراكز</div>
-            <div class="card-stat-value">@Model.Count</div>
-        </div>
+<!-- Page Header -->
+<div class="sa-page-head">
+    <div>
+        <div class="sa-eyebrow">@(isArabic ? "نظرة عامة على المنصة" : "Platform Overview")</div>
+        <h1 class="sa-page-title">@(isArabic ? "لوحة تحكم المشرف العام" : "SuperAdmin Dashboard")</h1>
+        <p class="sa-page-sub">@(isArabic ? "متابعة المراكز القرآنية، وطلبات التواصل الواردة، وتقارير المنظومة من مكان واحد." : "Monitor Quranic institutes, incoming contact requests, and system-wide operations in one place.")</p>
     </div>
 
-    <div class="card card-stat">
-        <div class="card-stat-icon">
-            <i class='bx bx-check-circle'></i>
-        </div>
-        <div class="card-stat-content">
-            <div class="card-stat-label">المراكز النشطة</div>
-            <div class="card-stat-value">@Model.Count(i => i.IsActive)</div>
-        </div>
-    </div>
-</div>
-
-<!-- Quick Actions -->
-<div class="card card-standard mb-lg">
-    <div class="card-header">
-        <h3 class="card-title">إجراءات سريعة</h3>
-    </div>
-    <div class="card-body">
-        <a asp-area="SuperAdmin" asp-controller="Institutes" asp-action="Create" class="btn btn-primary">
-            <i class='bx bx-plus'></i> إنشاء مركز جديد
+    <div class="sa-page-actions">
+        <a asp-area="SuperAdmin" asp-controller="Institutes" asp-action="Create" class="sa-btn sa-btn--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>@(isArabic ? "إنشاء مركز جديد" : "New Institute")</span>
         </a>
-        <a asp-area="SuperAdmin" asp-controller="Institutes" asp-action="Index" class="btn btn-ghost" style="margin-right: 10px;">
-            <i class='bx bx-list-ul'></i> عرض جميع المراكز
+        <a asp-area="SuperAdmin" asp-controller="ContactMessages" asp-action="Index" class="sa-btn sa-btn--secondary">
+            <span>@(isArabic ? "رسائل التواصل" : "Contact Requests")</span>
+            @if (unreadMessagesCount > 0)
+            {
+                <span class="sa-badge sa-badge--new sa-tabular">@unreadMessagesCount</span>
+            }
         </a>
     </div>
 </div>
 
-<!-- Institutes List -->
-<div class="card card-standard">
-    <div class="card-header">
-        <h3 class="card-title">المراكز</h3>
+<!-- KPI Summary Strip -->
+<div class="sa-kpi-grid">
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18" />
+                <path d="M5 21V7l8-4v18" />
+                <path d="M19 21V11l-6-4" />
+            </svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "إجمالي المراكز" : "Total Institutes")</div>
+            <div class="sa-kpi-value">@Model.Count</div>
+        </div>
     </div>
-    <div class="card-body">
-        @if (Model.Any())
-        {
-            <div class="table-responsive">
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>اسم المركز</th>
-                            <th>المدير</th>
-                            <th>الحالة</th>
-                            <th>تاريخ الإنشاء</th>
-                            <th>إجراءات</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var institute in Model)
-                        {
+
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+            </svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "المراكز النشطة" : "Active Institutes")</div>
+            <div class="sa-kpi-value">@Model.Count(i => i.IsActive)</div>
+        </div>
+    </div>
+
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon sa-kpi-icon--brass" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "رسائل تواصل جديدة" : "Unread Inquiries")</div>
+            <div class="sa-kpi-value">@unreadMessagesCount</div>
+        </div>
+    </div>
+
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon sa-kpi-icon--neutral" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="21 8 21 21 3 21 3 8" />
+                <rect x="1" y="3" width="22" height="5" />
+                <line x1="10" y1="12" x2="14" y2="12" />
+            </svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "المراكز المؤرشفة" : "Archived Institutes")</div>
+            <div class="sa-kpi-value">@archivedInstitutesCount</div>
+        </div>
+    </div>
+</div>
+
+<!-- Main 2-Column Overview -->
+<div class="sa-grid-2-1">
+    <!-- Institutes List -->
+    <div class="sa-card">
+        <div class="sa-card-header">
+            <h2 class="sa-card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 21h18" />
+                    <path d="M5 21V7l8-4v18" />
+                    <path d="M19 21V11l-6-4" />
+                </svg>
+                <span>@(isArabic ? "المراكز القرآنية" : "Registered Institutes")</span>
+            </h2>
+            <a asp-area="SuperAdmin" asp-controller="Institutes" asp-action="Index" class="sa-btn sa-btn--ghost sa-btn--sm">
+                @(isArabic ? "عرض الكل" : "View All")
+            </a>
+        </div>
+        <div class="sa-card-body sa-card-body--flush">
+            @if (Model.Any())
+            {
+                <div class="sa-table-wrap">
+                    <table class="sa-table" style="min-width: 540px;">
+                        <thead>
                             <tr>
-                                <td>@institute.Name</td>
-                                <td>@(institute.Manager != null ? $"{institute.Manager.FirstName} {institute.Manager.SecondName}" : "—")</td>
-                                <td>
-                                    @if (institute.IsActive)
-                                    {
-                                        <span class="badge badge-success">نشط</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge badge-danger">غير نشط</span>
-                                    }
-                                </td>
-                                <td>@institute.CreatedAt.ToUserTime(Context).ToString("yyyy/MM/dd")</td>
-                                <td>
-                                    <a asp-area="SuperAdmin" asp-controller="Institutes" asp-action="Details" asp-route-id="@institute.Id" class="btn btn-sm btn-ghost">
-                                        <i class='bx bx-show'></i> تفاصيل
-                                    </a>
-                                </td>
+                                <th>@(isArabic ? "اسم المركز" : "Institute")</th>
+                                <th>@(isArabic ? "المدير" : "Manager")</th>
+                                <th>@(isArabic ? "الحالة" : "Status")</th>
+                                <th>@(isArabic ? "تاريخ الإنشاء" : "Created")</th>
+                                <th>@(isArabic ? "إجراء" : "Action")</th>
                             </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        }
-        else
-        {
-            <div class="text-center" style="padding: 2rem;">
-                <i class='bx bx-building-house' style="font-size: 3rem; color: var(--text-muted);"></i>
-                <p class="text-muted mt-md">لا توجد مراكز بعد. قم بإنشاء أول مركز!</p>
-                <a asp-area="SuperAdmin" asp-controller="Institutes" asp-action="Create" class="btn btn-primary mt-md">
-                    <i class='bx bx-plus'></i> إنشاء مركز جديد
-                </a>
-            </div>
-        }
+                        </thead>
+                        <tbody>
+                            @foreach (var institute in Model.Take(8))
+                            {
+                                <tr>
+                                    <td style="font-weight: 700; color: var(--sa-ink);">@institute.Name</td>
+                                    <td>@(institute.Manager != null ? $"{institute.Manager.FirstName} {institute.Manager.SecondName}" : "—")</td>
+                                    <td>
+                                        @if (institute.IsActive)
+                                        {
+                                            <span class="sa-badge sa-badge--success">@(isArabic ? "نشط" : "Active")</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="sa-badge sa-badge--danger">@(isArabic ? "غير نشط" : "Inactive")</span>
+                                        }
+                                    </td>
+                                    <td class="sa-tabular" style="color: var(--sa-ink-muted);">@institute.CreatedAt.ToUserTime(Context).ToString("yyyy/MM/dd")</td>
+                                    <td>
+                                        <a asp-area="SuperAdmin" asp-controller="Institutes" asp-action="Details" asp-route-id="@institute.Id" class="sa-btn sa-btn--subtle sa-btn--sm">
+                                            @(isArabic ? "التفاصيل" : "Details")
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="sa-empty">
+                    <div class="sa-empty-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18" />
+                            <path d="M5 21V7l8-4v18" />
+                            <path d="M19 21V11l-6-4" />
+                        </svg>
+                    </div>
+                    <h3>@(isArabic ? "لا توجد مراكز مسجلة بعد" : "No institutes yet")</h3>
+                    <p>@(isArabic ? "ابدأ بإنشاء أول مركز قرآني مع حساب المدير الخاص به." : "Get started by creating your first Quranic institute and administrator account.")</p>
+                    <a asp-area="SuperAdmin" asp-controller="Institutes" asp-action="Create" class="sa-btn sa-btn--primary sa-btn--sm">
+                        @(isArabic ? "إنشاء مركز جديد" : "Create Institute")
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Recent Contact Requests -->
+    <div class="sa-card">
+        <div class="sa-card-header">
+            <h2 class="sa-card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>@(isArabic ? "أحدث رسائل التواصل" : "Recent Inquiries")</span>
+            </h2>
+            <a asp-area="SuperAdmin" asp-controller="ContactMessages" asp-action="Index" class="sa-btn sa-btn--ghost sa-btn--sm">
+                @(isArabic ? $"الكل ({totalMessagesCount})" : $"All ({totalMessagesCount})")
+            </a>
+        </div>
+        <div class="sa-card-body sa-card-body--flush">
+            @if (recentMessages.Any())
+            {
+                <div class="sa-list-stack">
+                    @foreach (var msg in recentMessages)
+                    {
+                        var excerpt = msg.Message.Length > 72 ? msg.Message[..72] + "…" : msg.Message;
+                        <a asp-area="SuperAdmin" asp-controller="ContactMessages" asp-action="Details" asp-route-id="@msg.Id" class="sa-list-item" style="color: inherit;">
+                            <div style="min-width: 0; flex: 1;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
+                                    <strong style="color: var(--sa-ink); font-size: 0.9rem;">@msg.Name</strong>
+                                    @if (msg.Status == ContactMessageStatus.New)
+                                    {
+                                        <span class="sa-badge sa-badge--new">@(isArabic ? "جديدة" : "New")</span>
+                                    }
+                                    else if (msg.Status == ContactMessageStatus.Replied)
+                                    {
+                                        <span class="sa-badge sa-badge--success">@(isArabic ? "تم الرد" : "Replied")</span>
+                                    }
+                                </div>
+                                <div style="font-size: 0.82rem; color: var(--sa-ink-secondary); line-height: 1.5; margin-bottom: 0.25rem;">@excerpt</div>
+                                <div class="sa-tabular" style="font-size: 0.76rem; color: var(--sa-ink-muted);">
+                                    @msg.CreatedAt.ToUserTime(Context).ToString("yyyy/MM/dd HH:mm")
+                                </div>
+                            </div>
+                        </a>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="sa-empty" style="padding: 2.25rem 1.25rem;">
+                    <div class="sa-empty-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                    </div>
+                    <h3>@(isArabic ? "لا توجد رسائل بعد" : "No inquiries yet")</h3>
+                    <p style="margin-bottom: 0;">@(isArabic ? "ستظهر هنا الرسائل الواردة من صفحة «تواصل معنا»." : "Incoming messages from the public Contact page will show up here.")</p>
+                </div>
+            }
+        </div>
     </div>
 </div>

@@ -1,156 +1,169 @@
 @model Hafiz.Domain.Entities.Institute
+@using System.Globalization
 @{
-    ViewData["Title"] = $"تفاصيل مركز: {Model.Name}";
+    var isArabic = CultureInfo.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = isArabic ? $"تفاصيل المركز: {Model.Name}" : $"Institute: {Model.Name}";
     var admins = ViewBag.Admins as List<Hafiz.Models.User> ?? new List<Hafiz.Models.User>();
 }
 
 <!-- Page Header -->
-<div class="d-flex justify-between align-center mb-lg flex-wrap gap-md">
+<div class="sa-page-head">
     <div>
-        <h2 class="section-title mb-sm">
-            <i class='bx bx-building' style="color: var(--primary-green);"></i>
-            تفاصيل المركز: @Model.Name
-        </h2>
-        <p class="text-medium">تاريخ الإنشاء: @Model.CreatedAt.ToUserTime(Context).ToString("yyyy/MM/dd")</p>
+        <div class="sa-eyebrow">@(isArabic ? "ملف المركز" : "Institute Profile")</div>
+        <h1 class="sa-page-title" style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+            <span>@Model.Name</span>
+            @if (Model.IsDeleted)
+            {
+                <span class="sa-badge sa-badge--warning">@(isArabic ? "مؤرشف" : "Archived")</span>
+            }
+            else if (Model.IsActive)
+            {
+                <span class="sa-badge sa-badge--success">@(isArabic ? "نشط" : "Active")</span>
+            }
+            else
+            {
+                <span class="sa-badge sa-badge--danger">@(isArabic ? "غير نشط" : "Inactive")</span>
+            }
+        </h1>
+        <p class="sa-page-sub sa-tabular">
+            @(isArabic ? "تاريخ الإنشاء:" : "Created:") @Model.CreatedAt.ToUserTime(Context).ToString("yyyy/MM/dd")
+        </p>
     </div>
-    <div class="d-flex gap-sm">
+
+    <div class="sa-page-actions">
         @if (Model.IsDeleted)
         {
-            <form asp-action="Restore" asp-route-id="@Model.Id" method="post">
-                <button type="submit" class="btn btn-success"
+            <form asp-action="Restore" asp-route-id="@Model.Id" method="post" style="margin: 0;">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="sa-btn sa-btn--success"
                         data-confirm-restore="هل أنت متأكد من استعادة المركز '@Model.Name' وإعادة تفعيله؟">
-                    <i class='bx bx-undo'></i> استعادة المركز
+                    @(isArabic ? "استعادة المركز" : "Restore Institute")
                 </button>
             </form>
         }
         else
         {
-            <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
-                <button type="submit" class="btn btn-danger"
-                        data-confirm-delete="هل أنت متأكد من حذف المركز '@Model.Name'؟ سيتم أرشفة المركز وإيقاف الحسابات التابعة له مع الحفاظ على البيانات التاريخية.">
-                    <i class='bx bx-trash'></i> أرشفة المركز
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" style="margin: 0;">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="sa-btn sa-btn--danger"
+                        data-confirm-delete="هل أنت متأكد من أرشفة المركز '@Model.Name'؟ سيتم إيقاف الحسابات التابعة له مع الحفاظ على البيانات التاريخية.">
+                    @(isArabic ? "أرشفة المركز" : "Archive Institute")
                 </button>
             </form>
         }
-        <a asp-action="Index" class="btn btn-outline">
-            <i class='bx bx-arrow-back'></i> العودة للقائمة
+        <a asp-action="Index" class="sa-btn sa-btn--secondary">
+            @(isArabic ? "العودة للقائمة" : "Back to List")
         </a>
     </div>
 </div>
 
 @if (TempData["SuccessMessage"] != null)
 {
-    <div class="alert alert-success mb-md">
-        @TempData["SuccessMessage"]
-    </div>
+    <div class="sa-alert sa-alert--success" role="status">@TempData["SuccessMessage"]</div>
 }
 
-<div class="grid-3 mb-lg">
-    <!-- Stat Card: Students -->
-    <div class="card card-stat">
-        <div class="card-stat-icon" style="background: linear-gradient(135deg, var(--primary-green), #2e8b57);">
-            <i class='bx bx-user-voice'></i>
-        </div>
-        <div class="card-stat-content">
-            <div class="card-stat-label">عدد الطلاب</div>
-            <div class="card-stat-value">@ViewBag.StudentCount</div>
-        </div>
-    </div>
-
-    <!-- Stat Card: Teachers -->
-    <div class="card card-stat">
-        <div class="card-stat-icon" style="background: linear-gradient(135deg, #e0a800, #c69500);">
-            <i class='bx bx-group'></i>
-        </div>
-        <div class="card-stat-content">
-            <div class="card-stat-label">عدد المعلمين</div>
-            <div class="card-stat-value">@ViewBag.TeacherCount</div>
+<!-- Stats Strip -->
+<div class="sa-kpi-grid sa-kpi-grid--3">
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "عدد الطلاب" : "Students")</div>
+            <div class="sa-kpi-value">@ViewBag.StudentCount</div>
         </div>
     </div>
 
-    <!-- Stat Card: Classes -->
-    <div class="card card-stat">
-        <div class="card-stat-icon" style="background: linear-gradient(135deg, #17a2b8, #138496);">
-            <i class='bx bx-book-open'></i>
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon sa-kpi-icon--brass" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+            </svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "عدد المعلمين" : "Teachers")</div>
+            <div class="sa-kpi-value">@ViewBag.TeacherCount</div>
         </div>
-        <div class="card-stat-content">
-            <div class="card-stat-label">عدد الحلقات</div>
-            <div class="card-stat-value">@ViewBag.ClassCount</div>
+    </div>
+
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon sa-kpi-icon--info" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            </svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "عدد الحلقات" : "Circles / Classes")</div>
+            <div class="sa-kpi-value">@ViewBag.ClassCount</div>
         </div>
     </div>
 </div>
 
-<div class="grid-3-2 mb-lg" style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-lg);">
-    <!-- Left Column: Details -->
-    <div class="card card-standard">
-        <div class="card-header">
-            <h3 class="card-title">
-                <i class='bx bx-info-circle'></i> معلومات المركز الأساسية
-            </h3>
+<!-- Details & Administrators -->
+<div class="sa-grid-2-1">
+    <div class="sa-card">
+        <div class="sa-card-header">
+            <h2 class="sa-card-title">@(isArabic ? "معلومات المركز الأساسية" : "Institute Information")</h2>
         </div>
-        <div class="card-body">
-            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
-                <div class="d-flex align-center py-sm" style="border-bottom: 1px solid var(--border-color);">
-                    <div style="width: 150px; font-weight: bold; color: var(--text-medium);">اسم المركز:</div>
-                    <div>@Model.Name</div>
+        <div class="sa-card-body">
+            <dl class="sa-dl">
+                <div class="sa-dl-row">
+                    <dt class="sa-dl-term">@(isArabic ? "اسم المركز" : "Name")</dt>
+                    <dd class="sa-dl-val" style="margin: 0; font-weight: 600;">@Model.Name</dd>
                 </div>
-                
-                <div class="d-flex align-center py-sm" style="border-bottom: 1px solid var(--border-color);">
-                    <div style="width: 150px; font-weight: bold; color: var(--text-medium);">حالة النشاط:</div>
-                    <div>
-                        @if (Model.IsActive)
+                <div class="sa-dl-row">
+                    <dt class="sa-dl-term">@(isArabic ? "رقم الهاتف" : "Phone")</dt>
+                    <dd class="sa-dl-val" style="margin: 0;">
+                        @if (!string.IsNullOrWhiteSpace(Model.PhoneNumber))
                         {
-                            <span class="badge badge-success">نشط</span>
+                            <a href="tel:@Model.PhoneNumber" class="sa-ltr-inline sa-tabular">@Model.PhoneNumber</a>
                         }
                         else
                         {
-                            <span class="badge badge-danger">غير نشط</span>
+                            <span>—</span>
                         }
-                    </div>
+                    </dd>
                 </div>
-
-                <div class="d-flex align-center py-sm" style="border-bottom: 1px solid var(--border-color);">
-                    <div style="width: 150px; font-weight: bold; color: var(--text-medium);">رقم هاتف المركز:</div>
-                    <div>@(Model.PhoneNumber ?? "—")</div>
+                <div class="sa-dl-row">
+                    <dt class="sa-dl-term">@(isArabic ? "العنوان" : "Address")</dt>
+                    <dd class="sa-dl-val" style="margin: 0;">@(Model.Address ?? "—")</dd>
                 </div>
-
-                <div class="d-flex align-center py-sm" style="border-bottom: 1px solid var(--border-color);">
-                    <div style="width: 150px; font-weight: bold; color: var(--text-medium);">العنوان:</div>
-                    <div>@(Model.Address ?? "—")</div>
+                <div class="sa-dl-row">
+                    <dt class="sa-dl-term">@(isArabic ? "الوصف" : "Description")</dt>
+                    <dd class="sa-dl-val" style="margin: 0; line-height: 1.7;">@(Model.Description ?? (isArabic ? "لا يوجد وصف لهذا المركز." : "No description provided."))</dd>
                 </div>
-
-                <div class="py-sm">
-                    <div style="font-weight: bold; color: var(--text-medium); margin-bottom: var(--space-xs);">الوصف:</div>
-                    <p style="line-height: 1.6; color: var(--text-dark);">@(Model.Description ?? "لا يوجد وصف لهذا المركز.")</p>
-                </div>
-            </div>
+            </dl>
         </div>
     </div>
 
-    <!-- Right Column: Managers / Admins -->
-    <div class="card card-standard">
-        <div class="card-header">
-            <h3 class="card-title">
-                <i class='bx bx-user-check'></i> إدارة المركز
-            </h3>
+    <div class="sa-card">
+        <div class="sa-card-header">
+            <h2 class="sa-card-title">@(isArabic ? "إدارة المركز" : "Center Administrators")</h2>
         </div>
-        <div class="card-body">
+        <div class="sa-card-body sa-card-body--flush">
             @if (admins.Any())
             {
-                <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                <div class="sa-list-stack">
                     @foreach (var admin in admins)
                     {
-                        <div class="d-flex align-center" style="gap: var(--space-sm); padding: var(--space-sm); border-radius: var(--border-radius-sm); background-color: var(--bg-hover);">
-                            <div style="font-size: 2rem; color: var(--primary-green);">
-                                <i class='bx bxs-user-badge'></i>
-                            </div>
-                            <div style="flex-grow: 1;">
-                                <div style="font-weight: bold;">@admin.FirstName @admin.SecondName</div>
-                                <div style="font-size: 0.85rem; color: var(--text-muted);">@@@admin.Username</div>
+                        <div class="sa-list-item">
+                            <div>
+                                <div style="font-weight: 700; color: var(--sa-ink);">@admin.FirstName @admin.SecondName</div>
+                                <div class="sa-ltr-inline" style="font-size: 0.82rem; color: var(--sa-ink-muted);">@@@admin.Username</div>
+                                @if (!string.IsNullOrWhiteSpace(admin.Email))
+                                {
+                                    <div style="font-size: 0.8rem;"><a href="mailto:@admin.Email" class="sa-ltr-inline">@admin.Email</a></div>
+                                }
                             </div>
                             @if (Model.ManagerId == admin.Id)
                             {
-                                <span class="badge badge-success" style="font-size: 0.75rem;">المدير الأساسي</span>
+                                <span class="sa-badge sa-badge--success">@(isArabic ? "المدير الأساسي" : "Primary")</span>
                             }
                         </div>
                     }
@@ -158,17 +171,15 @@
             }
             else
             {
-                <div class="text-center" style="padding: var(--space-lg);">
-                    <i class='bx bx-user-x' style="font-size: 2.5rem; color: var(--text-muted);"></i>
-                    <p class="text-muted mt-sm">لا يوجد مدراء معينين لهذا المركز.</p>
+                <div class="sa-empty" style="padding: 2rem 1.25rem;">
+                    <p style="margin: 0;">@(isArabic ? "لا يوجد مدراء معينون لهذا المركز." : "No administrators assigned.")</p>
                 </div>
             }
         </div>
     </div>
 </div>
 
-@section scripts {
+@section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="~/js/confirmModal.js" asp-append-version="true"></script>
 }
-

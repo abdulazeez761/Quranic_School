@@ -1,99 +1,127 @@
 @model Hafiz.Application.Common.PagedResult<Hafiz.Domain.Entities.Institute>
+@using System.Globalization
 @{
-    ViewData["Title"] = "إدارة المراكز";
+    var isArabic = CultureInfo.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = isArabic ? "إدارة المراكز" : "Institutes";
     bool isArchived = ViewBag.IsArchived == true;
     int activeCount = ViewBag.ActiveCount ?? 0;
     int archivedCount = ViewBag.ArchivedCount ?? 0;
+    string search = ViewBag.Search as string ?? "";
 }
 
-<div class="d-flex justify-between align-center mb-lg flex-wrap gap-md">
+<!-- Page Header -->
+<div class="sa-page-head">
     <div>
-        <h2 class="section-title mb-sm">
-            <i class='bx bx-building-house' style="color: var(--primary-green);"></i>
-            إدارة المراكز
-        </h2>
-        <p class="text-medium">استعراض وإدارة المراكز القرآنية والتحكم في حالتها وأرشيفها</p>
+        <div class="sa-eyebrow">@(isArabic ? "تعدد المراكز" : "Multi-Center Management")</div>
+        <h1 class="sa-page-title">@(isArabic ? "إدارة المراكز القرآنية" : "Institutes")</h1>
+        <p class="sa-page-sub">@(isArabic ? "استعراض وإدارة المراكز القرآنية والتحكم في حالتها وأرشيفها." : "Manage registered Quranic centers, their administrators, and archive state.")</p>
     </div>
-    <div class="btn-group">
-        <a asp-action="Create" class="btn btn-primary">
-            <i class='bx bx-plus'></i> إنشاء مركز جديد
+    <div class="sa-page-actions">
+        <a asp-action="Create" class="sa-btn sa-btn--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>@(isArabic ? "إنشاء مركز جديد" : "New Institute")</span>
         </a>
     </div>
 </div>
 
 @if (TempData["SuccessMessage"] != null)
 {
-    <div class="alert alert-success mb-md d-flex align-center gap-sm">
-        <i class='bx bx-check-circle' style="font-size: 1.25rem;"></i>
-        <span>@TempData["SuccessMessage"]</span>
-    </div>
+    <div class="sa-alert sa-alert--success" role="status">@TempData["SuccessMessage"]</div>
 }
 @if (TempData["ErrorMessage"] != null)
 {
-    <div class="alert alert-danger mb-md d-flex align-center gap-sm">
-        <i class='bx bx-error-circle' style="font-size: 1.25rem;"></i>
-        <span>@TempData["ErrorMessage"]</span>
-    </div>
+    <div class="sa-alert sa-alert--danger" role="alert">@TempData["ErrorMessage"]</div>
 }
 
-<!-- Archive Navigation Tabs -->
-<div class="archive-nav-tabs mb-md">
-    <a asp-action="Index" asp-route-archived="false" class="archive-nav-tab @(!isArchived ? "active" : "")">
-        <i class='bx bx-check-circle'></i>
-        <span>المراكز النشطة</span>
-        <span class="tab-count-pill">@activeCount</span>
-    </a>
-    <a asp-action="Index" asp-route-archived="true" class="archive-nav-tab @(isArchived ? "active" : "")">
-        <i class='bx bx-archive'></i>
-        <span>سجل الأرشيف</span>
-        <span class="tab-count-pill @(archivedCount > 0 ? "tab-count-pill--warning" : "")">@archivedCount</span>
-    </a>
+<!-- Tabs + Search Bar -->
+<div class="sa-toolbar">
+    <div class="sa-tabs" role="tablist">
+        <a asp-action="Index" asp-route-archived="false" asp-route-search="@search" class="sa-tab @(!isArchived ? "is-active" : "")">
+            <span>@(isArabic ? "المراكز النشطة" : "Active")</span>
+            <span class="sa-tab-count">@activeCount</span>
+        </a>
+        <a asp-action="Index" asp-route-archived="true" asp-route-search="@search" class="sa-tab @(isArchived ? "is-active" : "")">
+            <span>@(isArabic ? "سجل الأرشيف" : "Archived")</span>
+            <span class="sa-tab-count">@archivedCount</span>
+        </a>
+    </div>
+
+    <form method="get" asp-action="Index" class="sa-search-form">
+        <input type="hidden" name="archived" value="@isArchived.ToString().ToLowerInvariant()" />
+        <div class="sa-search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input id="institutes-search" name="search" type="search" value="@search" class="sa-input"
+                   placeholder="@(isArabic ? "ابحث باسم المركز أو المدير أو الهاتف..." : "Search by institute, manager, or phone...")"
+                   aria-label="@(isArabic ? "بحث في المراكز" : "Search institutes")" />
+        </div>
+        <button type="submit" class="sa-btn sa-btn--secondary">@(isArabic ? "بحث" : "Search")</button>
+    </form>
 </div>
 
-<div class="card card-standard">
-    <div class="card-body">
+<!-- Table Card -->
+<div class="sa-card">
+    <div class="sa-card-body sa-card-body--flush">
         @if (Model != null && Model.Items.Any())
         {
-            <div class="table-responsive">
-                <table class="table">
+            <div class="sa-table-wrap">
+                <table class="sa-table">
                     <thead>
                         <tr>
-                            <th>اسم المركز</th>
-                            <th>الوصف</th>
-                            <th>العنوان</th>
-                            <th>الهاتف</th>
-                            <th>المدير</th>
-                            <th>الحالة</th>
-                            <th>@(isArchived ? "تاريخ الأرشفة" : "تاريخ الإنشاء")</th>
-                            <th>إجراءات</th>
+                            <th>@(isArabic ? "اسم المركز" : "Institute Name")</th>
+                            <th>@(isArabic ? "المدير" : "Manager")</th>
+                            <th>@(isArabic ? "الهاتف" : "Phone")</th>
+                            <th>@(isArabic ? "العنوان" : "Address")</th>
+                            <th>@(isArabic ? "الحالة" : "Status")</th>
+                            <th>@(isArchived ? (isArabic ? "تاريخ الأرشفة" : "Archived Date") : (isArabic ? "تاريخ الإنشاء" : "Created Date"))</th>
+                            <th>@(isArabic ? "إجراءات" : "Actions")</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach (var institute in Model.Items)
                         {
                             <tr>
-                                <td><strong>@institute.Name</strong></td>
-                                <td>@(institute.Description ?? "—")</td>
-                                <td>@(institute.Address ?? "—")</td>
-                                <td>@(institute.PhoneNumber ?? "—")</td>
+                                <td>
+                                    <div style="font-weight: 700; color: var(--sa-ink);">@institute.Name</div>
+                                    @if (!string.IsNullOrWhiteSpace(institute.Description))
+                                    {
+                                        <div style="font-size: 0.8rem; color: var(--sa-ink-muted); max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                            @institute.Description
+                                        </div>
+                                    }
+                                </td>
                                 <td>@(institute.Manager != null ? $"{institute.Manager.FirstName} {institute.Manager.SecondName}" : "—")</td>
                                 <td>
-                                    @if (isArchived)
+                                    @if (!string.IsNullOrWhiteSpace(institute.PhoneNumber))
                                     {
-                                        <span class="badge badge-warning">
-                                            <i class='bx bx-archive'></i> مؤرشف
-                                        </span>
-                                    }
-                                    else if (institute.IsActive)
-                                    {
-                                        <span class="badge badge-success">نشط</span>
+                                        <a href="tel:@institute.PhoneNumber" class="sa-ltr-inline sa-tabular">@institute.PhoneNumber</a>
                                     }
                                     else
                                     {
-                                        <span class="badge badge-danger">غير نشط</span>
+                                        <span>—</span>
                                     }
                                 </td>
+                                <td>@(institute.Address ?? "—")</td>
                                 <td>
+                                    @if (isArchived)
+                                    {
+                                        <span class="sa-badge sa-badge--warning">@(isArabic ? "مؤرشف" : "Archived")</span>
+                                    }
+                                    else if (institute.IsActive)
+                                    {
+                                        <span class="sa-badge sa-badge--success">@(isArabic ? "نشط" : "Active")</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="sa-badge sa-badge--danger">@(isArabic ? "غير نشط" : "Inactive")</span>
+                                    }
+                                </td>
+                                <td class="sa-tabular" style="color: var(--sa-ink-muted); white-space: nowrap;">
                                     @if (isArchived && institute.DeletedAt.HasValue)
                                     {
                                         @institute.DeletedAt.Value.ToUserTime(Context).ToString("yyyy/MM/dd")
@@ -104,27 +132,27 @@
                                     }
                                 </td>
                                 <td>
-                                    <div class="d-flex align-center" style="gap: 0.5rem;">
-                                        <a asp-action="Details" asp-route-id="@institute.Id" class="btn btn-sm btn-ghost" title="عرض التفاصيل">
-                                            <i class='bx bx-show'></i>
+                                    <div class="sa-row-actions">
+                                        <a asp-action="Details" asp-route-id="@institute.Id" class="sa-btn sa-btn--subtle sa-btn--sm">
+                                            @(isArabic ? "تفاصيل" : "Details")
                                         </a>
                                         @if (isArchived)
                                         {
                                             <form asp-action="Restore" asp-route-id="@institute.Id" method="post">
-                                                <button type="submit" class="btn btn-sm btn-success"
-                                                        data-confirm-restore="هل أنت متأكد من استعادة المركز '@institute.Name' وإعادة تفعيله في النظام؟"
-                                                        title="استعادة المركز">
-                                                    <i class='bx bx-undo'></i> استعادة
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="sa-btn sa-btn--success sa-btn--sm"
+                                                        data-confirm-restore="هل أنت متأكد من استعادة المركز '@institute.Name' وإعادة تفعيله في النظام؟">
+                                                    @(isArabic ? "استعادة" : "Restore")
                                                 </button>
                                             </form>
                                         }
                                         else
                                         {
                                             <form asp-action="Delete" asp-route-id="@institute.Id" method="post">
-                                                <button type="submit" class="btn btn-sm btn-danger"
-                                                        data-confirm-delete="هل أنت متأكد من حذف المركز '@institute.Name'؟ سيتم أرشفة المركز وإيقاف الحسابات التابعة له مع الحفاظ على البيانات التاريخية."
-                                                        title="أرشفة المركز">
-                                                    <i class='bx bx-trash'></i>
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="sa-btn sa-btn--danger sa-btn--sm"
+                                                        data-confirm-delete="هل أنت متأكد من أرشفة المركز '@institute.Name'؟ سيتم إيقاف الحسابات التابعة له مع الحفاظ على البيانات التاريخية.">
+                                                    @(isArabic ? "أرشفة" : "Archive")
                                                 </button>
                                             </form>
                                         }
@@ -140,24 +168,26 @@
         }
         else
         {
-            <div class="text-center" style="padding: 2.5rem 1rem;">
-                <i class='bx @(isArchived ? "bx-archive" : "bx-building-house")' style="font-size: 3.5rem; color: var(--text-muted);"></i>
-                <h3 class="mt-md" style="font-size: 1.15rem; color: var(--text-dark);">
-                    @(isArchived ? "لا توجد مراكز مؤرشفة حالياً" : "لا توجد مراكز بعد")
-                </h3>
-                <p class="text-muted mt-xs">
-                    @(isArchived ? "سجل الأرشيف فارغ، جميع المراكز نشطة." : "ابدأ بإنشاء أول مركز في النظام.")
-                </p>
+            <div class="sa-empty">
+                <div class="sa-empty-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21h18" />
+                        <path d="M5 21V7l8-4v18" />
+                        <path d="M19 21V11l-6-4" />
+                    </svg>
+                </div>
+                <h3>@(isArchived ? (isArabic ? "لا توجد مراكز مؤرشفة حالياً" : "No archived institutes") : (isArabic ? "لا توجد مراكز مطابقة" : "No institutes found"))</h3>
+                <p>@(isArchived ? (isArabic ? "سجل الأرشيف فارغ، جميع المراكز نشطة." : "All institutes are currently active.") : (isArabic ? "ابدأ بإنشاء أول مركز أو عدّل عبارة البحث." : "Create your first institute or adjust your search query."))</p>
                 @if (isArchived)
                 {
-                    <a asp-action="Index" asp-route-archived="false" class="btn btn-outline mt-md">
-                        <i class='bx bx-arrow-back'></i> المراكز النشطة
+                    <a asp-action="Index" asp-route-archived="false" class="sa-btn sa-btn--secondary sa-btn--sm">
+                        @(isArabic ? "المراكز النشطة" : "View Active Institutes")
                     </a>
                 }
                 else
                 {
-                    <a asp-action="Create" class="btn btn-primary mt-md">
-                        <i class='bx bx-plus'></i> إنشاء مركز جديد
+                    <a asp-action="Create" class="sa-btn sa-btn--primary sa-btn--sm">
+                        @(isArabic ? "إنشاء مركز جديد" : "New Institute")
                     </a>
                 }
             </div>
@@ -165,7 +195,7 @@
     </div>
 </div>
 
-@section scripts {
+@section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="~/js/confirmModal.js" asp-append-version="true"></script>
 }

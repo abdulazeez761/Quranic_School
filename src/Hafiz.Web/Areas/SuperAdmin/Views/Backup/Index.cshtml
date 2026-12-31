@@ -1,0 +1,56 @@
+@using System.Globalization
+@{
+    var isArabic = CultureInfo.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = isArabic ? "النسخ الاحتياطي" : "Database Backup";
+}
+
+<!-- Page Header -->
+<div class="sa-page-head">
+    <div>
+        <div class="sa-eyebrow">@(isArabic ? "حماية البيانات" : "Data Protection")</div>
+        <h1 class="sa-page-title">@(isArabic ? "النسخ الاحتياطي لقاعدة البيانات" : "Database Backup")</h1>
+        <p class="sa-page-sub">@(isArabic ? "إنشاء نسخة احتياطية كاملة لقاعدة البيانات ورفعها تلقائياً إلى Google Drive." : "Generate a full SQL Server backup and upload it directly to your configured Google Drive folder.")</p>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="sa-alert sa-alert--success" role="status">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="sa-alert sa-alert--danger" role="alert">@TempData["ErrorMessage"]</div>
+}
+
+<div class="sa-card" style="max-width: 740px;">
+    <div class="sa-card-header">
+        <h2 class="sa-card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" />
+                <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
+            </svg>
+            <span>@(isArabic ? "إنشاء نسخة احتياطية فورية" : "Run Manual Backup")</span>
+        </h2>
+    </div>
+    <div class="sa-card-body">
+        <p style="margin-bottom: 1.25rem; line-height: 1.75;">
+            @(isArabic
+                ? "يقوم النظام بأخذ نسخة احتياطية كاملة (.bak) من قاعدة البيانات، ثم رفعها بشكل آمن إلى مجلد Google Drive المحدّد، وحذف النسخة المؤقتة محلياً بعد نجاح الرفع. كما تعمل المهمة اليومية المجدولة تلقائياً دون تدخل يدوي."
+                : "Running a backup creates a full .bak snapshot of SQL Server, uploads it securely to your configured Google Drive folder, and cleans up the local temporary file automatically. Scheduled daily backups continue running in the background.")
+        </p>
+
+        <form asp-area="SuperAdmin" asp-controller="Backup" asp-action="Run" method="post"
+              onsubmit="const btn = this.querySelector('button'); btn.disabled = true; btn.innerHTML = '<span class=\'sa-spinner\' aria-hidden=\'true\'></span><span>@(isArabic ? "جارٍ إنشاء ورفع النسخة..." : "Creating & uploading backup...")</span>';">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="sa-btn sa-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span>@(isArabic ? "إنشاء نسخة احتياطية ورفعها الآن" : "Run & Upload Backup Now")</span>
+            </button>
+        </form>
+    </div>
+</div>

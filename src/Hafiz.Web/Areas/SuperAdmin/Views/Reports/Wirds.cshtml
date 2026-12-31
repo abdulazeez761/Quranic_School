@@ -1,27 +1,29 @@
 @model Hafiz.DTOs.Reports.WirdReportViewModel
+@using System.Globalization
 @using Hafiz.Models
 @using Hafiz.DTOs.Reports
 @{
-    ViewData["Title"] = "تقارير الأوراد";
+    var isArabic = CultureInfo.CurrentCulture.Name.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = isArabic ? "تقارير الأوراد" : "Wird Reports";
     var f = Model.Filter;
 
     string TypeLabel(AssignmentType t) => t switch
     {
-        AssignmentType.Wird => "ورد",
-        AssignmentType.Memorization => "حفظ",
-        AssignmentType.Revision => "مراجعة",
-        AssignmentType.Tajwid => "تجويد",
-        AssignmentType.Tafsir => "تفسير",
-        _ => "أخرى",
+        AssignmentType.Wird => isArabic ? "ورد" : "Wird",
+        AssignmentType.Memorization => isArabic ? "حفظ" : "Memorization",
+        AssignmentType.Revision => isArabic ? "مراجعة" : "Revision",
+        AssignmentType.Tajwid => isArabic ? "تجويد" : "Tajwid",
+        AssignmentType.Tafsir => isArabic ? "تفسير" : "Tafsir",
+        _ => isArabic ? "أخرى" : "Other",
     };
 
     string StatusLabel(AssignmentStatus s) => s switch
     {
-        AssignmentStatus.excellent => "ممتاز",
-        AssignmentStatus.veryGood => "جيد جداً",
-        AssignmentStatus.good => "جيد",
-        AssignmentStatus.fair => "مقبول",
-        AssignmentStatus.poor => "ضعيف",
+        AssignmentStatus.excellent => isArabic ? "ممتاز" : "Excellent",
+        AssignmentStatus.veryGood => isArabic ? "جيد جداً" : "Very Good",
+        AssignmentStatus.good => isArabic ? "جيد" : "Good",
+        AssignmentStatus.fair => isArabic ? "مقبول" : "Fair",
+        AssignmentStatus.poor => isArabic ? "ضعيف" : "Poor",
         _ => "—",
     };
 
@@ -45,35 +47,42 @@
     int lastRow = Math.Min(f.Page * f.PageSize, Model.TotalCount);
 }
 
-<link rel="stylesheet" href="~/css/admin/wird-reports.css" asp-append-version="true" />
-
-<div class="wr-page">
-    <div class="wr-header">
-        <div>
-            <h2 class="section-title mb-sm">
-                <i class='bx bx-book-bookmark' style="color: var(--primary-green);"></i>
-                تقارير الأوراد
-            </h2>
-            <p class="text-medium">تقرير شامل عن الأوراد عبر كل المراكز مع التصفية والإحصائيات وترتيب الطلاب</p>
-        </div>
-        <div class="wr-actions">
-            <a asp-action="ExportWirdsExcel" asp-all-route-data="RouteFor(null)" class="btn btn-outline btn-sm">
-                <i class='bx bx-file'></i> تصدير Excel
-            </a>
-            <button type="button" id="wrPrintBtn" class="btn btn-outline btn-sm">
-                <i class='bx bx-printer'></i> طباعة / PDF
-            </button>
-        </div>
+<!-- Page Header -->
+<div class="sa-page-head">
+    <div>
+        <div class="sa-eyebrow">@(isArabic ? "تقارير المنظومة" : "System Analytics")</div>
+        <h1 class="sa-page-title">@(isArabic ? "تقارير الأوراد عبر المراكز" : "Cross-Center Wird Reports")</h1>
+        <p class="sa-page-sub">@(isArabic ? "تحليل شامل للأوراد والإنجاز وترتيب الطلاب عبر جميع المراكز مع تصدير Excel." : "Comprehensive wird analytics, completion metrics, and student rankings across all institutes.")</p>
     </div>
+    <div class="sa-page-actions">
+        <a asp-action="ExportWirdsExcel" asp-all-route-data="RouteFor(null)" class="sa-btn sa-btn--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>@(isArabic ? "تصدير Excel" : "Export Excel")</span>
+        </a>
+        <button type="button" id="wrPrintBtn" class="sa-btn sa-btn--secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>@(isArabic ? "طباعة / PDF" : "Print / PDF")</span>
+        </button>
+    </div>
+</div>
 
-    <!-- بطاقة الفلاتر -->
-    <div class="card card-standard wr-filters-card">
-        <form method="get" asp-action="Wirds">
-            <div class="wr-filters">
-                <div class="wr-field">
-                    <label for="InstituteId">المركز</label>
-                    <select id="InstituteId" name="InstituteId" class="form-select form-input-sm">
-                        <option value="">كل المراكز</option>
+<!-- Filters Card -->
+<div class="sa-card sa-no-print">
+    <form method="get" asp-action="Wirds">
+        <div class="sa-card-body">
+            <div class="sa-form-grid--filters">
+                <div>
+                    <label class="sa-label" for="InstituteId">@(isArabic ? "المركز" : "Institute")</label>
+                    <select id="InstituteId" name="InstituteId" class="sa-select">
+                        <option value="">@(isArabic ? "كل المراكز" : "All Institutes")</option>
                         @foreach (var opt in Model.InstituteOptions)
                         {
                             <option value="@opt.Value" selected="@(f.InstituteId?.ToString() == opt.Value)">@opt.Text</option>
@@ -81,21 +90,20 @@
                     </select>
                 </div>
 
-                <div class="wr-field">
-                    <label for="FromDate">من تاريخ</label>
-                    <input type="date" id="FromDate" name="FromDate" class="form-input form-input-sm"
-                           value="@(f.FromDate?.ToString("yyyy-MM-dd"))" />
-                </div>
-                <div class="wr-field">
-                    <label for="ToDate">إلى تاريخ</label>
-                    <input type="date" id="ToDate" name="ToDate" class="form-input form-input-sm"
-                           value="@(f.ToDate?.ToString("yyyy-MM-dd"))" />
+                <div>
+                    <label class="sa-label" for="FromDate">@(isArabic ? "من تاريخ" : "From Date")</label>
+                    <input type="date" id="FromDate" name="FromDate" class="sa-input sa-tabular" value="@(f.FromDate?.ToString("yyyy-MM-dd"))" />
                 </div>
 
-                <div class="wr-field">
-                    <label for="ClassId">الحلقة</label>
-                    <select id="ClassId" name="ClassId" class="form-select form-input-sm">
-                        <option value="">كل الحلقات</option>
+                <div>
+                    <label class="sa-label" for="ToDate">@(isArabic ? "إلى تاريخ" : "To Date")</label>
+                    <input type="date" id="ToDate" name="ToDate" class="sa-input sa-tabular" value="@(f.ToDate?.ToString("yyyy-MM-dd"))" />
+                </div>
+
+                <div>
+                    <label class="sa-label" for="ClassId">@(isArabic ? "الحلقة" : "Circle")</label>
+                    <select id="ClassId" name="ClassId" class="sa-select">
+                        <option value="">@(isArabic ? "كل الحلقات" : "All Circles")</option>
                         @foreach (var opt in Model.ClassOptions)
                         {
                             <option value="@opt.Value" selected="@(f.ClassId?.ToString() == opt.Value)">@opt.Text</option>
@@ -103,10 +111,10 @@
                     </select>
                 </div>
 
-                <div class="wr-field">
-                    <label for="StudentId">الطالب</label>
-                    <select id="StudentId" name="StudentId" class="form-select form-input-sm">
-                        <option value="">كل الطلاب</option>
+                <div>
+                    <label class="sa-label" for="StudentId">@(isArabic ? "الطالب" : "Student")</label>
+                    <select id="StudentId" name="StudentId" class="sa-select">
+                        <option value="">@(isArabic ? "كل الطلاب" : "All Students")</option>
                         @foreach (var opt in Model.StudentOptions)
                         {
                             <option value="@opt.Value" selected="@(f.StudentId?.ToString() == opt.Value)">@opt.Text</option>
@@ -114,10 +122,10 @@
                     </select>
                 </div>
 
-                <div class="wr-field">
-                    <label for="Type">النوع</label>
-                    <select id="Type" name="Type" class="form-select form-input-sm">
-                        <option value="">كل الأنواع</option>
+                <div>
+                    <label class="sa-label" for="Type">@(isArabic ? "النوع" : "Type")</label>
+                    <select id="Type" name="Type" class="sa-select">
+                        <option value="">@(isArabic ? "كل الأنواع" : "All Types")</option>
                         @foreach (var t in Enum.GetValues<AssignmentType>())
                         {
                             <option value="@t" selected="@(f.Type == t)">@TypeLabel(t)</option>
@@ -125,239 +133,248 @@
                     </select>
                 </div>
 
-                <div class="wr-field">
-                    <label for="Status">حالة الإنجاز</label>
-                    <select id="Status" name="Status" class="form-select form-input-sm">
-                        <option value="" selected="@string.IsNullOrEmpty(f.Status)">الكل</option>
-                        <option value="completed" selected="@(f.Status == "completed")">مكتمل</option>
-                        <option value="pending" selected="@(f.Status == "pending")">معلّق</option>
+                <div>
+                    <label class="sa-label" for="Status">@(isArabic ? "حالة الإنجاز" : "Completion")</label>
+                    <select id="Status" name="Status" class="sa-select">
+                        <option value="" selected="@string.IsNullOrEmpty(f.Status)">@(isArabic ? "الكل" : "All")</option>
+                        <option value="completed" selected="@(f.Status == "completed")">@(isArabic ? "مكتمل" : "Completed")</option>
+                        <option value="pending" selected="@(f.Status == "pending")">@(isArabic ? "معلّق" : "Pending")</option>
                     </select>
                 </div>
 
-                <div class="wr-field">
-                    <label for="PageSize">عدد الصفوف</label>
-                    <select id="PageSize" name="PageSize" class="form-select form-input-sm">
+                <div>
+                    <label class="sa-label" for="PageSize">@(isArabic ? "عدد الصفوف" : "Rows")</label>
+                    <select id="PageSize" name="PageSize" class="sa-select">
                         @foreach (var size in new[] { 25, 50, 100 })
                         {
                             <option value="@size" selected="@(f.PageSize == size)">@size</option>
                         }
                     </select>
                 </div>
+            </div>
 
-                <div class="wr-field wr-field-check">
-                    <label class="wr-check">
-                        <input type="checkbox" name="ShowRankings" value="true" @(f.ShowRankings ? "checked" : "") />
-                        <input type="hidden" name="ShowRankings" value="false" />
-                        <span>إظهار ترتيب الطلاب</span>
-                    </label>
-                </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--sa-border-subtle);">
+                <label style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; cursor: pointer;">
+                    <input type="checkbox" name="ShowRankings" value="true" @(f.ShowRankings ? "checked" : "") />
+                    <input type="hidden" name="ShowRankings" value="false" />
+                    <span>@(isArabic ? "إظهار جدول ترتيب الطلاب" : "Show student rankings")</span>
+                </label>
 
-                <div class="wr-field wr-filter-buttons">
-                    <button type="submit" class="btn btn-primary btn-sm">
-                        <i class='bx bx-filter-alt'></i> تطبيق
-                    </button>
-                    <a asp-action="Wirds" class="btn btn-outline btn-sm">
-                        <i class='bx bx-reset'></i> إعادة تعيين
-                    </a>
+                <div style="display: flex; gap: 0.5rem;">
+                    <a asp-action="Wirds" class="sa-btn sa-btn--secondary sa-btn--sm">@(isArabic ? "إعادة تعيين" : "Reset")</a>
+                    <button type="submit" class="sa-btn sa-btn--primary sa-btn--sm">@(isArabic ? "تطبيق التصفية" : "Apply Filters")</button>
                 </div>
             </div>
-        </form>
-    </div>
+        </div>
+    </form>
+</div>
 
-    <!-- الإحصائيات العامة -->
-    <div class="wr-stats">
-        <div class="card card-stat">
-            <div class="card-stat-icon" style="background: linear-gradient(135deg, #4a90d9, #2c6fad);">
-                <i class='bx bx-book-content'></i>
-            </div>
-            <div class="card-stat-content">
-                <div class="card-stat-label">إجمالي الأوراد</div>
-                <div class="card-stat-value">@Model.Stats.TotalAssignments</div>
-            </div>
-        </div>
-        <div class="card card-stat">
-            <div class="card-stat-icon" style="background: linear-gradient(135deg, #2e8b57, #1f6b41);">
-                <i class='bx bx-check-circle'></i>
-            </div>
-            <div class="card-stat-content">
-                <div class="card-stat-label">مكتمل</div>
-                <div class="card-stat-value">@Model.Stats.CompletedCount</div>
-            </div>
-        </div>
-        <div class="card card-stat">
-            <div class="card-stat-icon" style="background: linear-gradient(135deg, #9e9e9e, #6b7280);">
-                <i class='bx bx-time-five'></i>
-            </div>
-            <div class="card-stat-content">
-                <div class="card-stat-label">معلّق</div>
-                <div class="card-stat-value">@Model.Stats.PendingCount</div>
-            </div>
-        </div>
-        <div class="card card-stat">
-            <div class="card-stat-icon" style="background: linear-gradient(135deg, #7c3aed, #5b21b6);">
-                <i class='bx bx-calendar-star'></i>
-            </div>
-            <div class="card-stat-content">
-                <div class="card-stat-label">قادم</div>
-                <div class="card-stat-value">@Model.Stats.UpcomingCount</div>
-            </div>
-        </div>
-        <div class="card card-stat">
-            <div class="card-stat-icon" style="background: linear-gradient(135deg, #ff9800, #e07b00);">
-                <i class='bx bx-trending-up'></i>
-            </div>
-            <div class="card-stat-content">
-                <div class="card-stat-label">نسبة الإنجاز</div>
-                <div class="card-stat-value">@Model.Stats.CompletionRate%</div>
-            </div>
-        </div>
-        <div class="card card-stat">
-            <div class="card-stat-icon" style="background: linear-gradient(135deg, #17a2b8, #117a8b);">
-                <i class='bx bx-book-open'></i>
-            </div>
-            <div class="card-stat-content">
-                <div class="card-stat-label">الصفحات المسمّعة والمقيّمة</div>
-                <div class="card-stat-value">@Model.Stats.CompletedEquivalentPages.ToString("0.#")</div>
-            </div>
+<!-- 6 KPI Cards -->
+<div class="sa-kpi-grid sa-kpi-grid--6">
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon sa-kpi-icon--info" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "إجمالي الأوراد" : "Total Wirds")</div>
+            <div class="sa-kpi-value">@Model.Stats.TotalAssignments</div>
         </div>
     </div>
 
-    <!-- ترتيب الطلاب -->
-    @if (Model.TopStudents.Any())
-    {
-        <div class="card card-standard">
-            <div class="card-header">
-                <h3 class="card-title"><i class='bx bx-medal'></i> ترتيب الطلاب</h3>
-            </div>
-            <div class="card-body">
-                <div class="table-wrapper">
-                    <table class="table table-responsive-cards">
-                        <thead>
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "مكتمل" : "Completed")</div>
+            <div class="sa-kpi-value">@Model.Stats.CompletedCount</div>
+        </div>
+    </div>
+
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon sa-kpi-icon--neutral" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "معلّق" : "Pending")</div>
+            <div class="sa-kpi-value">@Model.Stats.PendingCount</div>
+        </div>
+    </div>
+
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon sa-kpi-icon--warning" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "قادم" : "Upcoming")</div>
+            <div class="sa-kpi-value">@Model.Stats.UpcomingCount</div>
+        </div>
+    </div>
+
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon sa-kpi-icon--brass" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" /></svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "نسبة الإنجاز" : "Completion Rate")</div>
+            <div class="sa-kpi-value">@Model.Stats.CompletionRate%</div>
+        </div>
+    </div>
+
+    <div class="sa-kpi-card">
+        <span class="sa-kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+        </span>
+        <div>
+            <div class="sa-kpi-label">@(isArabic ? "الصفحات المسمّعة والمقيّمة" : "Evaluated Pages")</div>
+            <div class="sa-kpi-value">@Model.Stats.CompletedEquivalentPages.ToString("0.#")</div>
+        </div>
+    </div>
+</div>
+
+<!-- Top Students Ranking -->
+@if (Model.TopStudents.Any())
+{
+    <div class="sa-card">
+        <div class="sa-card-header">
+            <h2 class="sa-card-title">@(isArabic ? "ترتيب الطلاب الأكثر إنجازاً" : "Top Performing Students")</h2>
+        </div>
+        <div class="sa-card-body sa-card-body--flush">
+            <div class="sa-table-wrap">
+                <table class="sa-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 56px;">#</th>
+                            <th>@(isArabic ? "الطالب" : "Student")</th>
+                            <th>@(isArabic ? "الحلقة" : "Circle")</th>
+                            <th>@(isArabic ? "إجمالي الأوراد" : "Total")</th>
+                            <th>@(isArabic ? "مكتمل" : "Completed")</th>
+                            <th>@(isArabic ? "نسبة الإنجاز" : "Rate")</th>
+                            <th>@(isArabic ? "الصفحات" : "Pages")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int rank = 1; }
+                        @foreach (var s in Model.TopStudents)
+                        {
                             <tr>
-                                <th style="width: 48px;">#</th>
-                                <th>الطالب</th>
-                                <th>الحلقة</th>
-                                <th>عدد الأوراد</th>
-                                <th>مكتمل</th>
-                                <th>نسبة الإنجاز</th>
-                                <th>صفحة</th>
+                                <td class="sa-tabular"><span class="sa-badge @(rank <= 3 ? "sa-badge--new" : "sa-badge--neutral")">@rank</span></td>
+                                <td style="font-weight: 600;">@s.FullName</td>
+                                <td>@(string.IsNullOrWhiteSpace(s.ClassName) ? (isArabic ? "بدون حلقة" : "Unassigned") : s.ClassName)</td>
+                                <td class="sa-tabular">@s.TotalWirds</td>
+                                <td class="sa-tabular">@s.CompletedWirds</td>
+                                <td class="sa-tabular">@s.CompletionRate%</td>
+                                <td class="sa-tabular" style="font-weight: 700;">@s.TotalPages.ToString("0.#")</td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            @{ int rank = 1; }
-                            @foreach (var s in Model.TopStudents)
-                            {
-                                <tr>
-                                    <td data-label="#"><span class="wr-rank">@rank</span></td>
-                                    <td data-label="الطالب">@s.FullName</td>
-                                    <td data-label="الحلقة">@(string.IsNullOrWhiteSpace(s.ClassName) ? "بدون حلقة" : s.ClassName)</td>
-                                    <td data-label="عدد الأوراد">@s.TotalWirds</td>
-                                    <td data-label="مكتمل">@s.CompletedWirds</td>
-                                    <td data-label="نسبة الإنجاز">@s.CompletionRate%</td>
-                                    <td data-label="صفحة">@s.TotalPages.ToString("0.#")</td>
-                                </tr>
-                                rank++;
-                            }
-                        </tbody>
-                    </table>
-                </div>
+                            rank++;
+                        }
+                    </tbody>
+                </table>
             </div>
         </div>
-    }
+    </div>
+}
 
-    <!-- جدول التفاصيل -->
-    <div class="card card-standard">
-        <div class="card-header wr-toolbar">
-            <h3 class="card-title"><i class='bx bx-list-ul'></i> التفاصيل</h3>
-            <div class="table-search wr-search">
-                <input type="text" id="wrSearch" placeholder="ابحث بالاسم أو الوصف...">
-                <i class='bx bx-search'></i>
-            </div>
+<!-- Details Table -->
+<div class="sa-card">
+    <div class="sa-card-header">
+        <h2 class="sa-card-title">@(isArabic ? "سجل تفاصيل الأوراد" : "Wird Details")</h2>
+        <div class="sa-search-input-wrap sa-no-print" style="min-width: 240px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="search" id="wrSearch" name="wrSearch" class="sa-input"
+                   placeholder="@(isArabic ? "تصفية سريعة بالاسم أو الوصف..." : "Filter by student or description...")"
+                   aria-label="@(isArabic ? "بحث في تفاصيل الأوراد" : "Filter wird details")" />
         </div>
-        <div class="card-body">
-            @if (!Model.Details.Any())
-            {
-                <div class="wr-empty">
-                    <i class='bx bx-search-alt'></i>
-                    <p>لا توجد نتائج مطابقة</p>
-                </div>
-            }
-            else
-            {
-                <p class="text-medium fs-sm" id="wrNoMatch" style="display:none;">لا توجد نتائج مطابقة</p>
-                <div class="table-wrapper">
-                    <table class="table table-responsive-cards">
-                        <thead>
-                            <tr>
-                                <th>الطالب</th>
-                                <th>الحلقة</th>
-                                <th>النوع</th>
-                                <th>الوصف</th>
-                                <th>التاريخ</th>
-                                <th>الحالة</th>
-                                <th>التقييم</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var d in Model.Details)
-                            {
-                                <tr class="wr-detail-row" data-search="@($"{d.StudentName} {d.ClassName} {d.Description}")">
-                                    <td data-label="الطالب">@d.StudentName</td>
-                                    <td data-label="الحلقة">@(string.IsNullOrWhiteSpace(d.ClassName) ? "—" : d.ClassName)</td>
-                                    <td data-label="النوع"><span class="wr-badge wr-type-badge">@TypeLabel(d.Type)</span></td>
-                                    <td data-label="الوصف">
-                                        <div class="wr-description-container">
-                                            <span class="wr-description-text">@(string.IsNullOrEmpty(d.Description) ? "—" : d.Description)</span>
-                                            @if (d.Note is { Length: > 0 })
-                                            {
-                                                <span class="wr-note-inline" title="@d.Note">
-                                                    <i class='bx bx-note' style="color:#9c27b0;"></i>
-                                                    <span class="wr-note-text">@d.Note</span>
-                                                </span>
-                                            }
-                                        </div>
-                                    </td>
-                                    <td data-label="التاريخ">@d.AssignedDate.ToString("yyyy-MM-dd")</td>
-                                    <td data-label="الحالة">
-                                        @if (d.IsUpcoming)
-                                        {
-                                            <span class="wr-badge wr-badge-upcoming">قادم</span>
-                                        }
-                                        else if (d.IsCompleted)
-                                        {
-                                            <span class="wr-badge wr-badge-done">مكتمل</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="wr-badge wr-badge-pending">معلّق</span>
-                                        }
-                                    </td>
-                                    <td data-label="التقييم">@(d.Status == AssignmentStatus.notSet ? "—" : StatusLabel(d.Status))</td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
+    </div>
 
-                <div class="wr-pagination">
+    <div class="sa-card-body sa-card-body--flush">
+        @if (!Model.Details.Any())
+        {
+            <div class="sa-empty">
+                <h3>@(isArabic ? "لا توجد نتائج مطابقة" : "No matching records")</h3>
+                <p style="margin-bottom: 0;">@(isArabic ? "جرّب توسيع نطاق التاريخ أو تعديل خيارات التصفية." : "Try adjusting your date range or filter selections.")</p>
+            </div>
+        }
+        else
+        {
+            <div id="wrNoMatch" class="sa-empty" style="display: none;">
+                <p style="margin: 0;">@(isArabic ? "لا توجد نتائج مطابقة لعبارة البحث." : "No records match your search.")</p>
+            </div>
+
+            <div class="sa-table-wrap">
+                <table class="sa-table">
+                    <thead>
+                        <tr>
+                            <th>@(isArabic ? "الطالب" : "Student")</th>
+                            <th>@(isArabic ? "الحلقة" : "Circle")</th>
+                            <th>@(isArabic ? "النوع" : "Type")</th>
+                            <th>@(isArabic ? "الوصف والملاحظات" : "Description")</th>
+                            <th>@(isArabic ? "التاريخ" : "Date")</th>
+                            <th>@(isArabic ? "الحالة" : "Status")</th>
+                            <th>@(isArabic ? "التقييم" : "Grade")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var d in Model.Details)
+                        {
+                            <tr class="wr-detail-row" data-search="@($"{d.StudentName} {d.ClassName} {d.Description}")">
+                                <td style="font-weight: 600;">@d.StudentName</td>
+                                <td>@(string.IsNullOrWhiteSpace(d.ClassName) ? "—" : d.ClassName)</td>
+                                <td><span class="sa-badge sa-badge--neutral">@TypeLabel(d.Type)</span></td>
+                                <td style="max-width: 280px;">
+                                    <div>@(string.IsNullOrEmpty(d.Description) ? "—" : d.Description)</div>
+                                    @if (!string.IsNullOrWhiteSpace(d.Note))
+                                    {
+                                        <div style="font-size: 0.78rem; color: var(--sa-ink-muted); margin-top: 2px;">@d.Note</div>
+                                    }
+                                </td>
+                                <td class="sa-tabular" style="white-space: nowrap; color: var(--sa-ink-muted);">@d.AssignedDate.ToString("yyyy-MM-dd")</td>
+                                <td>
+                                    @if (d.IsUpcoming)
+                                    {
+                                        <span class="sa-badge sa-badge--info">@(isArabic ? "قادم" : "Upcoming")</span>
+                                    }
+                                    else if (d.IsCompleted)
+                                    {
+                                        <span class="sa-badge sa-badge--success">@(isArabic ? "مكتمل" : "Completed")</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="sa-badge sa-badge--warning">@(isArabic ? "معلّق" : "Pending")</span>
+                                    }
+                                </td>
+                                <td>@(d.Status == AssignmentStatus.notSet ? "—" : StatusLabel(d.Status))</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sa-pagination-bar sa-no-print">
+                <span class="sa-tabular">
+                    @(isArabic
+                        ? $"عرض {firstRow}–{lastRow} من {Model.TotalCount} · صفحة {f.Page} من {Math.Max(Model.TotalPages, 1)}"
+                        : $"Showing {firstRow}–{lastRow} of {Model.TotalCount} · Page {f.Page} of {Math.Max(Model.TotalPages, 1)}")
+                </span>
+                <div style="display: flex; gap: 0.5rem;">
                     @if (Model.HasPreviousPage)
                     {
-                        <a asp-action="Wirds" asp-all-route-data="RouteFor(f.Page - 1)" class="btn btn-outline btn-sm">
-                            <i class='bx bx-chevron-right'></i> السابق
+                        <a asp-action="Wirds" asp-all-route-data="RouteFor(f.Page - 1)" class="sa-btn sa-btn--secondary sa-btn--sm">
+                            @(isArabic ? "السابق" : "Previous")
                         </a>
                     }
-                    <span class="text-medium fs-sm">
-                        عرض @firstRow–@lastRow من @Model.TotalCount — صفحة @f.Page من @Math.Max(Model.TotalPages, 1)
-                    </span>
                     @if (Model.HasNextPage)
                     {
-                        <a asp-action="Wirds" asp-all-route-data="RouteFor(f.Page + 1)" class="btn btn-outline btn-sm">
-                            التالي <i class='bx bx-chevron-left'></i>
+                        <a asp-action="Wirds" asp-all-route-data="RouteFor(f.Page + 1)" class="sa-btn sa-btn--secondary sa-btn--sm">
+                            @(isArabic ? "التالي" : "Next")
                         </a>
                     }
                 </div>
-            }
-        </div>
+            </div>
+        }
     </div>
 </div>
 
