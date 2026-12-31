@@ -1,0 +1,214 @@
+@model Hafiz.Application.DTO.Points.SavePointsRuleDto
+@using Hafiz.Domain.Enums
+@using Hafiz.Models
+@using Hafiz.Web.Helpers
+@{
+    bool isEdit = Model.Id.HasValue;
+    ViewData["Title"] = isEdit ? "تعديل قاعدة نقاط" : "إضافة قاعدة نقاط جديدة";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    var editableCategories = new[]
+    {
+        PointsActivityCategory.Attendance,
+        PointsActivityCategory.Memorization,
+        PointsActivityCategory.Revision,
+        PointsActivityCategory.Tajwid,
+        PointsActivityCategory.ScientificProgram,
+        PointsActivityCategory.Sanad,
+        PointsActivityCategory.Competition,
+        PointsActivityCategory.CustomActivity,
+    };
+
+    var configurableTypes = new[]
+    {
+        PointsActivityType.AttendancePresent,
+        PointsActivityType.AttendanceOnTimeBonus,
+        PointsActivityType.AttendanceLate,
+        PointsActivityType.AttendanceUnexcusedAbsence,
+        PointsActivityType.AttendanceExcusedAbsence,
+        PointsActivityType.AttendanceFullWeekBonus,
+        PointsActivityType.AttendanceConsecutiveStreakBonus,
+        PointsActivityType.QuranMemorization,
+        PointsActivityType.QuranMemorizationQualityBonus,
+        PointsActivityType.QuranMemorizationMilestoneBonus,
+        PointsActivityType.QuranRevision,
+        PointsActivityType.QuranRevisionQualityBonus,
+        PointsActivityType.QuranRevisionCompletionBonus,
+        PointsActivityType.QuranTajwid,
+        PointsActivityType.ScientificLessonAttended,
+        PointsActivityType.ScientificLessonCompleted,
+        PointsActivityType.MatnMemorized,
+        PointsActivityType.MatnRevised,
+        PointsActivityType.MatnFullMemorizationCompleted,
+        PointsActivityType.ExamPassed,
+        PointsActivityType.ScientificProgramCompleted,
+        PointsActivityType.SanadSessionAccepted,
+        PointsActivityType.SanadEvaluationPassed,
+        PointsActivityType.SanadGranted,
+        PointsActivityType.CompetitionParticipation,
+        PointsActivityType.CompetitionWin,
+        PointsActivityType.CustomActivity,
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/points/points-system.css" asp-append-version="true" />
+}
+
+<div class="pts-page" style="max-width: 920px;">
+    <div class="pts-header">
+        <div>
+            <h1 class="pts-header-title">
+                <i class='bx @(isEdit ? "bx-edit" : "bx-plus-circle")'></i>
+                <span>@(isEdit ? "تعديل قاعدة النقاط" : "إنشاء قاعدة نقاط جديدة")</span>
+            </h1>
+            <p class="pts-header-sub">
+                تغيير القاعدة لن يؤثر بأثر رجعي على النقاط الممنوحة سابقاً في سجل الحركات.
+            </p>
+        </div>
+        <a asp-action="Index" asp-route-category="@Model.Category" class="btn btn-outline">
+            <i class='bx bx-arrow-back'></i> العودة للقواعد
+        </a>
+    </div>
+
+    <div class="pts-panel">
+        <div class="pts-panel-body">
+            <form asp-action="@(isEdit ? "EditRule" : "CreateRule")" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="All" class="alert alert-danger mb-md" style="display:@(ViewData.ModelState.IsValid ? "none" : "block");"></div>
+
+                <div class="pts-form-grid mb-md">
+                    <div class="form-group">
+                        <label asp-for="Name" class="form-label">اسم القاعدة <span class="text-danger">*</span></label>
+                        <input asp-for="Name" class="form-input" required placeholder="مثال: حفظ جديد (لكل صفحة)" />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Category" class="form-label">فئة النشاط <span class="text-danger">*</span></label>
+                        <select asp-for="Category" class="form-input" id="ruleCategorySelect">
+                            @foreach (var cat in editableCategories)
+                            {
+                                <option value="@((int)cat)">@PointsViewHelper.CategoryLabel(cat)</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ActivityType" class="form-label">نوع النشاط الدقيق <span class="text-danger">*</span></label>
+                        <select asp-for="ActivityType" class="form-input" id="ruleActivityTypeSelect">
+                            @foreach (var t in configurableTypes)
+                            {
+                                <option value="@((int)t)">@PointsViewHelper.ActivityTypeLabel(t)</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="CustomActivityCode" class="form-label">رمز النشاط المخصص (للأنشطة المخصصة فقط)</label>
+                        <input asp-for="CustomActivityCode" class="form-input" placeholder="مثال: RAMADAN_QUIZ" />
+                    </div>
+                </div>
+
+                <div class="form-group mb-md">
+                    <label asp-for="Description" class="form-label">وصف القاعدة وشرح عملها</label>
+                    <textarea asp-for="Description" rows="2" class="form-input" placeholder="شرح واضح يوضح للمشرفين متى وكيف تُطبّق هذه القاعدة"></textarea>
+                </div>
+
+                <hr style="border-color: var(--pts-border); margin: 20px 0;" />
+
+                <div class="pts-form-grid mb-md">
+                    <div class="form-group">
+                        <label asp-for="CalculationUnit" class="form-label">وحدة قياس الكمية <span class="text-danger">*</span></label>
+                        <select asp-for="CalculationUnit" class="form-input">
+                            @foreach (PointsCalculationUnit u in Enum.GetValues(typeof(PointsCalculationUnit)))
+                            {
+                                <option value="@((int)u)">@PointsViewHelper.UnitLabel(u)</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="PointsValue" class="form-label">قيمة النقاط (+ للمنح، - للخصم، 0 محايد) <span class="text-danger">*</span></label>
+                        <input asp-for="PointsValue" type="number" step="0.25" class="form-input" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="MinimumQuantity" class="form-label">الحد الأدنى للكمية / عدد الجلسات المتتالية</label>
+                        <input asp-for="MinimumQuantity" type="number" step="0.25" min="0" class="form-input" placeholder="مثال: 0.5 صفحة أو 5 جلسات" />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ThresholdPeriodDays" class="form-label">الفترة الزمنية بالأيام (لمكافآت المواظبة)</label>
+                        <input asp-for="ThresholdPeriodDays" type="number" min="1" max="365" class="form-input" placeholder="مثال: 7 أيام لأسبوع كامل" />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="RequiredQuality" class="form-label">شرط التقييم (لمكافآت الجودة)</label>
+                        <select asp-for="RequiredQuality" class="form-input">
+                            <option value="">-- بدون شرط تقييم محدد --</option>
+                            <option value="@((int)AssignmentStatus.excellent)">ممتاز</option>
+                            <option value="@((int)AssignmentStatus.veryGood)">جيد جداً</option>
+                            <option value="@((int)AssignmentStatus.good)">جيد</option>
+                            <option value="@((int)AssignmentStatus.fair)">مقبول</option>
+                            <option value="@((int)AssignmentStatus.poor)">ضعيف</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="MinimumScore" class="form-label">الحد الأدنى لدرجة الاختبار (%)</label>
+                        <input asp-for="MinimumScore" type="number" step="0.5" min="0" max="100" class="form-input" placeholder="مثال: 85" />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="MaxPointsPerSession" class="form-label">الحد الأقصى للنقاط في الجلسة الواحدة</label>
+                        <input asp-for="MaxPointsPerSession" type="number" step="0.5" min="0.01" class="form-input" placeholder="اختياري (مثال: 100)" />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="MaxPointsPerDay" class="form-label">الحد الأقصى اليومي للنقاط من هذه القاعدة</label>
+                        <input asp-for="MaxPointsPerDay" type="number" step="0.5" min="0.01" class="form-input" placeholder="اختياري (مثال: 150)" />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="TriggerTiming" class="form-label">متى تُمنح النقاط؟</label>
+                        <select asp-for="TriggerTiming" class="form-input">
+                            @foreach (PointsAwardTrigger tr in Enum.GetValues(typeof(PointsAwardTrigger)))
+                            {
+                                <option value="@((int)tr)">@PointsViewHelper.TriggerLabel(tr)</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Priority" class="form-label">الأولوية</label>
+                        <input asp-for="Priority" type="number" class="form-input" />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="EffectiveFromUtc" class="form-label">تاريخ بداية السريان (اختياري)</label>
+                        <input asp-for="EffectiveFromUtc" type="date" class="form-input" />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="EffectiveToUtc" class="form-label">تاريخ نهاية السريان (اختياري)</label>
+                        <input asp-for="EffectiveToUtc" type="date" class="form-input" />
+                    </div>
+                </div>
+
+                <div class="form-group mb-lg">
+                    <label class="d-flex align-center gap-sm" style="cursor:pointer;">
+                        <input asp-for="IsActive" type="checkbox" />
+                        <strong>القاعدة مفعّلة</strong>
+                    </label>
+                </div>
+
+                <div class="d-flex gap-sm">
+                    <button type="submit" class="btn btn-primary">
+                        <i class='bx bx-check'></i> @(isEdit ? "حفظ التعديلات" : "إنشاء القاعدة")
+                    </button>
+                    <a asp-action="Index" asp-route-category="@Model.Category" class="btn btn-outline">إلغاء</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

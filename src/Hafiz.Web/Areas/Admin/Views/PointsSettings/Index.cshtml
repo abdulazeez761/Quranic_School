@@ -1,0 +1,255 @@
+@model Hafiz.Web.Models.Points.AdminPointsSettingsViewModel
+@using Hafiz.Domain.Enums
+@using Hafiz.Web.Helpers
+@{
+    ViewData["Title"] = "إعدادات وقواعد النقاط";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    var categories = new[]
+    {
+        PointsActivityCategory.Attendance,
+        PointsActivityCategory.Memorization,
+        PointsActivityCategory.Revision,
+        PointsActivityCategory.Tajwid,
+        PointsActivityCategory.ScientificProgram,
+        PointsActivityCategory.Sanad,
+        PointsActivityCategory.Competition,
+        PointsActivityCategory.CustomActivity,
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/points/points-system.css" asp-append-version="true" />
+}
+
+<div class="pts-page">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success mb-md"><i class='bx bx-check-circle'></i> @TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger mb-md"><i class='bx bx-error-circle'></i> @TempData["ErrorMessage"]</div>
+    }
+
+    <div class="pts-header">
+        <div>
+            <h1 class="pts-header-title">
+                <i class='bx bx-slider-alt'></i>
+                <span>مركز إعدادات وقواعد احتساب النقاط</span>
+            </h1>
+            <p class="pts-header-sub">
+                تحكم كامل بقيم النقاط، وحدات القياس، الحدود الدنيا والقصوى، ومكافآت الجودة والمواظبة — جميع التعديلات تسري على الأنشطة المستقبلية فقط.
+            </p>
+        </div>
+        <div class="pts-header-actions">
+            <a asp-action="CreateRule" asp-route-category="@Model.SelectedCategory" class="btn btn-primary">
+                <i class='bx bx-plus'></i> إضافة قاعدة جديدة
+            </a>
+            <form asp-action="RestoreDefaults" method="post" style="display:inline;">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-outline">
+                    <i class='bx bx-reset'></i> استعادة القواعد الافتراضية الناقصة
+                </button>
+            </form>
+            <a asp-area="Admin" asp-controller="Points" asp-action="Index" class="btn btn-outline">
+                <i class='bx bx-arrow-back'></i> لوحة النقاط
+            </a>
+        </div>
+    </div>
+
+    <!-- General Points Engine Settings -->
+    <div class="pts-panel">
+        <div class="pts-panel-header">
+            <h2 class="pts-panel-title"><i class='bx bx-cog'></i> الإعدادات العامة وسياسة الرصيد</h2>
+            <span class="pts-badge @(Model.Engine.IsEnabled ? "pts-badge--success" : "pts-badge--muted")">
+                @(Model.Engine.IsEnabled ? "النظام مفعّل" : "النظام متوقف")
+            </span>
+        </div>
+        <div class="pts-panel-body">
+            <form asp-action="UpdateEngineSettings" method="post">
+                @Html.AntiForgeryToken()
+                <div class="pts-form-grid mb-md">
+                    <label class="d-flex align-center gap-sm" style="padding:12px; border:1px solid var(--pts-border); border-radius:10px; cursor:pointer;">
+                        <input type="checkbox" name="IsEnabled" value="true" @(Model.Engine.IsEnabled ? "checked" : "") />
+                        <div>
+                            <strong>تفعيل نظام النقاط تلقائياً</strong>
+                            <div class="text-muted" style="font-size:0.82rem;">احتساب النقاط تلقائياً عند تسجيل الحضور والحفظ والمراجعة والمتون والسند.</div>
+                        </div>
+                    </label>
+
+                    <label class="d-flex align-center gap-sm" style="padding:12px; border:1px solid var(--pts-border); border-radius:10px; cursor:pointer;">
+                        <input type="checkbox" name="AllowNegativeBalance" value="true" @(Model.Engine.AllowNegativeBalance ? "checked" : "") />
+                        <div>
+                            <strong>السماح بالرصيد السالب</strong>
+                            <div class="text-muted" style="font-size:0.82rem;">عند الإيقاف (الموصى به)، لا ينخفض رصيد الطالب المتاح تحت الصفر أبداً.</div>
+                        </div>
+                    </label>
+
+                    <div>
+                        <label class="form-label">سياسة انتهاء صلاحية رصيد المكافآت</label>
+                        <select name="ExpirationPolicy" class="form-input">
+                            <option value="@((int)PointsExpirationPolicy.NeverExpire)" selected="@(Model.Engine.ExpirationPolicy == PointsExpirationPolicy.NeverExpire)">لا تنتهي الصلاحية (منفصلة عن انتهاء الموسم)</option>
+                            <option value="@((int)PointsExpirationPolicy.ExpireAfterMonths)" selected="@(Model.Engine.ExpirationPolicy == PointsExpirationPolicy.ExpireAfterMonths)">انتهاء بعد عدد أشهر محدد</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="form-label">مدة الانتهاء بالأشهر (اختياري)</label>
+                        <input type="number" name="ExpirationMonths" min="1" max="120" value="@Model.Engine.ExpirationMonths" class="form-input" placeholder="مثال: 12" />
+                    </div>
+
+                    <div>
+                        <label class="form-label">تقريب الكسور العشرية</label>
+                        <select name="RoundingDecimals" class="form-input">
+                            <option value="0" selected="@(Model.Engine.RoundingDecimals == 0)">أرقام صحيحة فقط (0)</option>
+                            <option value="1" selected="@(Model.Engine.RoundingDecimals == 1)">منزلة عشرية واحدة (0.5)</option>
+                            <option value="2" selected="@(Model.Engine.RoundingDecimals == 2)">منزلتان عشريتان (0.25)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">
+                    <i class='bx bx-check'></i> حفظ الإعدادات العامة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="pts-tabs">
+        <a asp-action="Index" class="pts-tab @(Model.SelectedCategory == null ? "is-active" : "")">
+            <i class='bx bx-grid-alt'></i> جميع الفئات
+        </a>
+        @foreach (var cat in categories)
+        {
+            <a asp-action="Index" asp-route-category="@cat"
+               class="pts-tab @(Model.SelectedCategory == cat ? "is-active" : "")">
+                <i class='bx @PointsViewHelper.CategoryIcon(cat)'></i>
+                <span>@PointsViewHelper.CategoryLabel(cat)</span>
+            </a>
+        }
+    </div>
+
+    <!-- Rules Table -->
+    <div class="pts-panel">
+        <div class="pts-panel-header">
+            <h2 class="pts-panel-title">
+                <i class='bx bx-list-check'></i>
+                <span>قواعد احتساب النقاط (@Model.Rules.Count)</span>
+            </h2>
+            <a asp-action="CreateRule" asp-route-category="@Model.SelectedCategory" class="btn btn-primary btn-sm">
+                <i class='bx bx-plus'></i> قاعدة جديدة
+            </a>
+        </div>
+        <div class="pts-panel-body" style="padding:0;">
+            @if (Model.Rules.Any())
+            {
+                <div class="pts-table-wrap">
+                    <table class="pts-table">
+                        <thead>
+                            <tr>
+                                <th>القاعدة والوصف</th>
+                                <th>الفئة والنشاط</th>
+                                <th>الوحدة والنقاط</th>
+                                <th>الشروط والحدود</th>
+                                <th>التوقيت والحالة</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var rule in Model.Rules)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@rule.Name</strong>
+                                        @if (!string.IsNullOrWhiteSpace(rule.Description))
+                                        {
+                                            <div class="text-muted" style="font-size:0.8rem; max-width:300px;">@rule.Description</div>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(rule.CustomActivityCode))
+                                        {
+                                            <span class="pts-badge pts-badge--info">Code: @rule.CustomActivityCode</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="pts-badge pts-badge--muted">@PointsViewHelper.CategoryLabel(rule.Category)</span>
+                                        <div style="font-size:0.82rem; margin-top:3px;">@PointsViewHelper.ActivityTypeLabel(rule.ActivityType)</div>
+                                    </td>
+                                    <td>
+                                        <div class="@(rule.PointsValue >= 0 ? "pts-delta-pos" : "pts-delta-neg")" style="font-size:1rem;">
+                                            @(rule.PointsValue > 0 ? "+" : "")@rule.PointsValue.ToString("0.##") نقطة
+                                        </div>
+                                        <small class="text-muted">@PointsViewHelper.UnitLabel(rule.CalculationUnit)</small>
+                                    </td>
+                                    <td style="font-size:0.82rem;">
+                                        @if (rule.MinimumQuantity.HasValue)
+                                        {
+                                            <div>الحد الأدنى: <strong>@rule.MinimumQuantity.Value.ToString("0.##")</strong></div>
+                                        }
+                                        @if (rule.ThresholdPeriodDays.HasValue)
+                                        {
+                                            <div>المدة: <strong>@rule.ThresholdPeriodDays يوم</strong></div>
+                                        }
+                                        @if (rule.RequiredQuality.HasValue)
+                                        {
+                                            <div>التقييم: <span class="pts-badge pts-badge--brass">@PointsViewHelper.QualityLabel(rule.RequiredQuality)</span></div>
+                                        }
+                                        @if (rule.MinimumScore.HasValue)
+                                        {
+                                            <div>أقل درجة: <strong>@rule.MinimumScore.Value.ToString("0.##")%</strong></div>
+                                        }
+                                        @if (rule.MaxPointsPerSession.HasValue || rule.MaxPointsPerDay.HasValue)
+                                        {
+                                            <div class="text-muted">
+                                                سقف: @(rule.MaxPointsPerSession?.ToString("0.##") ?? "∞") /جلسة · @(rule.MaxPointsPerDay?.ToString("0.##") ?? "∞") /يوم
+                                            </div>
+                                        }
+                                        @if (!rule.MinimumQuantity.HasValue && !rule.RequiredQuality.HasValue && !rule.MaxPointsPerSession.HasValue && !rule.MaxPointsPerDay.HasValue && !rule.MinimumScore.HasValue)
+                                        {
+                                            <span class="text-muted">بدون قيود إضافية</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="pts-badge @(rule.IsActive ? "pts-badge--success" : "pts-badge--muted")">
+                                            @(rule.IsActive ? "مفعّلة" : "متوقفة")
+                                        </span>
+                                        <div class="text-muted" style="font-size:0.78rem; margin-top:4px;">@PointsViewHelper.TriggerLabel(rule.TriggerTiming)</div>
+                                    </td>
+                                    <td style="white-space:nowrap;">
+                                        <a asp-action="EditRule" asp-route-id="@rule.Id" class="btn btn-outline btn-sm" title="تعديل">
+                                            <i class='bx bx-edit'></i>
+                                        </a>
+                                        <form asp-action="ToggleRule" method="post" style="display:inline;">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@rule.Id" />
+                                            <input type="hidden" name="category" value="@Model.SelectedCategory" />
+                                            <button type="submit" class="btn btn-outline btn-sm" title="@(rule.IsActive ? "إيقاف" : "تفعيل")">
+                                                <i class='bx @(rule.IsActive ? "bx-pause-circle" : "bx-play-circle")'></i>
+                                            </button>
+                                        </form>
+                                        <form asp-action="DeleteRule" method="post" style="display:inline;" onsubmit="return confirm('حذف القاعدة؟ ستبقى جميع الحركات التاريخية محفوظة.');">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@rule.Id" />
+                                            <input type="hidden" name="category" value="@Model.SelectedCategory" />
+                                            <button type="submit" class="btn btn-outline btn-sm" style="color: var(--danger, #991B1B);" title="حذف">
+                                                <i class='bx bx-trash'></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="pts-empty">
+                    <i class='bx bx-slider-alt'></i>
+                    <p>لا توجد قواعد مسجلة في هذه الفئة.</p>
+                    <a asp-action="CreateRule" asp-route-category="@Model.SelectedCategory" class="btn btn-primary btn-sm">إنشاء أول قاعدة</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
