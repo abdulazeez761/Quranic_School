@@ -1,42 +1,65 @@
 @using System.Security.Claims
-<!DOCTYPE html>
-<html lang="en">
-@{
-    var isArabic = System.Threading.Thread.CurrentThread.CurrentCulture.Name.StartsWith("ar");
-    string? studentName = User.FindFirstValue(ClaimTypes.Name);
-    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
-}
-
-<html lang="@System.Threading.Thread.CurrentThread.CurrentCulture.Name" dir="@(isArabic ? "rtl" : "ltr")">
-
+@using System.Globalization
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    var cultureName = CultureInfo.CurrentCulture.Name;
+    var isArabic = cultureName.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    var studentName = User.FindFirstValue(ClaimTypes.Name);
+    if (string.IsNullOrWhiteSpace(studentName))
+    {
+        studentName = isArabic ? "الطالب" : "Student";
+    }
+    var nameParts = studentName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    var studentInitials = nameParts.Length >= 2
+        ? $"{nameParts[0][0]}{nameParts[1][0]}".ToUpperInvariant()
+        : (studentName.Length > 0 ? studentName[..1].ToUpperInvariant() : "S");
+
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var pageTitle = ViewData["Title"] switch
+    {
+        Microsoft.AspNetCore.Mvc.Localization.LocalizedHtmlString lhs => lhs.Value,
+        Microsoft.Extensions.Localization.LocalizedString ls => ls.Value,
+        string s => s,
+        var o => o?.ToString()
+    };
+
+    var isHomeActive = string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase);
+    var isWirdActive = string.Equals(currentController, "Wird", StringComparison.OrdinalIgnoreCase);
+    var isAttendanceActive = string.Equals(currentController, "Attendance", StringComparison.OrdinalIgnoreCase);
+    var isMeetingActive = string.Equals(currentController, "Meeting", StringComparison.OrdinalIgnoreCase);
+    var isProfileActive = string.Equals(currentController, "Profile", StringComparison.OrdinalIgnoreCase);
+}
+<!DOCTYPE html>
+<html lang="@cultureName" dir="@(isArabic ? "rtl" : "ltr")" class="hafiz-portal-root">
 
 <head>
     <meta charset="utf-8" />
-    <title>@ViewData["Title"] - @Localizer["Title"]</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>@(string.IsNullOrWhiteSpace(pageTitle) ? Localizer["Title"].Value : $"{pageTitle} - {Localizer["Title"].Value}")</title>
 
     <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#648c51" />
+    <meta name="theme-color" content="#1B5E42" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="#648c51" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Hafiz" />
     <meta name="description" content="Quran School Management System for teachers, students, and parents" />
 
-    <!-- PWA Manifest -->
+    <!-- PWA Manifest & Icons -->
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-
-    <!-- Fonts & Icons -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
     <link rel="icon" type="image/svg+xml"
-          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path fill='%23648c51' d='M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.2C6.5 60.9 0 71.7 0 83.8V394.1c0 11.9 12.8 20.2 24.1 16.5C55.6 399.8 95.2 384 144 384c46.6 0 80.4 11.6 105.6 23.5zM288 78.6V456c0 11.4 11.7 19.3 22.4 15.5C335.6 459.6 369.4 448 416 448c48.8 0 84.4 15.8 119.9 26.6C547.2 478.3 560 470 560 458.1V83.8c0-12.1-6.5-22.9-18.1-27.6C513.7 45.3 466.5 32 416 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11z'/></svg>" />
+          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231B5E42'/><path fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M16 9.5C14.2 8.2 11.8 7.8 9 8.2v14.2c2.8-.4 5.2 0 7 1.3m0-14.2c1.8-1.3 4.2-1.7 7-1.3v14.2c-2.8-.4-5.2 0-7 1.3m0-14.2v14.2'/></svg>" />
     <link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png" />
 
-    <!-- Core CSS -->
+    <!-- Hafiz Typography & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+
+    <!-- Legacy Shared Styles (preserved for component & partial compatibility) -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <partial name="_AdminStyles" />
     <link rel="stylesheet" href="~/css/student/student-layout.css" asp-append-version="true" />
@@ -47,168 +70,234 @@
     <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 
     @await RenderSectionAsync("Styles", required: false)
+
+    <!-- Hafiz Editorial-Modern SaaS Student Portal v2 (scoped strictly to body.hafiz-student) -->
+    <link rel="stylesheet" href="~/css/portal/v2/portal-design-system.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/portal/v2/portal-shell.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/portal/v2/student-pages.css" asp-append-version="true" />
 </head>
 
-<body>
-    <div class="student-layout">
-        <!-- Top Header -->
-        <header class="student-header">
-            <div class="header-left">
-                <div class="header-brand">
-                    <div class="brand-icon">
-                        <i class='bx bx-book-heart'></i>
-                    </div>
-                    <div>
-                        <h1 class="header-title">@Localizer["StudentPortal"]</h1>
-                        <p class="header-subtitle">@Localizer["SystemName"]</p>
-                    </div>
-                </div>
+<body class="hafiz-portal hafiz-student" dir="@(isArabic ? "rtl" : "ltr")" data-portal="student">
+    <!-- Mobile Drawer Overlay -->
+    <div class="p-sidebar-overlay" id="portalSidebarOverlay" aria-hidden="true"></div>
+
+    <div class="student-layout p-shell">
+        <!-- Architectural Deep Forest Emerald Sidebar -->
+        <aside class="p-sidebar" id="portalSidebar" role="navigation" aria-label="@(isArabic ? "القائمة الرئيسية" : "Main Navigation")">
+            <div class="p-sidebar-brand">
+                <a asp-area="Student" asp-controller="Home" asp-action="Index" class="p-brand-link">
+                    <span class="p-brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 6.2C10.4 5 8.2 4.6 5.5 5v12.8c2.7-.4 4.9 0 6.5 1.2" />
+                            <path d="M12 6.2c1.6-1.2 3.8-1.6 6.5-1.2v12.8c-2.7-.4-4.9 0-6.5 1.2" />
+                            <path d="M12 6.2V19" />
+                        </svg>
+                    </span>
+                    <span class="p-brand-text">
+                        <span class="p-brand-name">@(isArabic ? "حافظ" : "Hafiz")</span>
+                        <span class="p-brand-sub">@Localizer["StudentPortal"]</span>
+                    </span>
+                </a>
+                <button type="button" class="p-sidebar-collapse-btn" id="portalSidebarCollapse"
+                        title="@(isArabic ? "طي القائمة الجانبية" : "Collapse sidebar")"
+                        aria-label="@(isArabic ? "طي القائمة الجانبية" : "Collapse sidebar")">
+                    <i class='bx @(isArabic ? "bx-chevrons-right" : "bx-chevrons-left")'></i>
+                </button>
+                <button type="button" class="p-sidebar-close-btn" id="portalSidebarClose"
+                        aria-label="@(isArabic ? "إغلاق القائمة" : "Close navigation")">
+                    <i class='bx bx-x'></i>
+                </button>
             </div>
 
-            <div class="header-right">
-                <!-- Language Switcher -->
-                <div class="language-switcher">
-                    <button class="language-btn" id="languageToggle" aria-label="Switch Language">
-                        <i class='bx bx-globe'></i>
-                        <span id="currentLang">@(isArabic ? "العربية" : "English")</span>
-                        <i class='bx bx-chevron-down'></i>
-                    </button>
-                    <ul class="language-menu" id="languageMenu">
-                        <li>
-                            <a href="#" data-lang="ar" class="language-option @(isArabic ? "active" : "")">
-                                <i class='bx bx-check'></i>
-                                <span>العربية</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#" data-lang="en" class="language-option @(!isArabic ? "active" : "")">
-                                <i class='bx bx-check'></i>
-                                <span>English</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+            <nav class="p-sidebar-nav">
+                <ul class="p-nav-list">
+                    <li class="p-nav-group-title">@(isArabic ? "التعلم والمتابعة" : "Learning")</li>
+                    <li class="@(isHomeActive ? "active" : "")">
+                        <a asp-area="Student" asp-controller="Home" asp-action="Index"
+                           title="@Localizer["Dashboard"]"
+                           aria-current="@(isHomeActive ? "page" : null)">
+                            <i class='bx bx-home-alt' aria-hidden="true"></i>
+                            <span class="p-nav-label">@Localizer["Dashboard"]</span>
+                        </a>
+                    </li>
+                    <li class="@(isWirdActive ? "active" : "")">
+                        <a asp-area="Student" asp-controller="Wird" asp-action="Index"
+                           title="@Localizer["Wirds"]"
+                           aria-current="@(isWirdActive ? "page" : null)">
+                            <i class='bx bx-book-open' aria-hidden="true"></i>
+                            <span class="p-nav-label">@Localizer["Wirds"]</span>
+                        </a>
+                    </li>
+                    <li class="@(isAttendanceActive ? "active" : "")">
+                        <a asp-area="Student" asp-controller="Attendance" asp-action="Index"
+                           title="@Localizer["Attendance"]"
+                           aria-current="@(isAttendanceActive ? "page" : null)">
+                            <i class='bx bx-calendar-check' aria-hidden="true"></i>
+                            <span class="p-nav-label">@Localizer["Attendance"]</span>
+                        </a>
+                    </li>
+                    <li class="@(isMeetingActive ? "active" : "")">
+                        <a asp-area="Student" asp-controller="Meeting" asp-action="Index"
+                           title="@Localizer["Meetings"]"
+                           aria-current="@(isMeetingActive ? "page" : null)">
+                            <i class='bx bx-video' aria-hidden="true"></i>
+                            <span class="p-nav-label">@Localizer["Meetings"]</span>
+                        </a>
+                    </li>
 
-                <!-- User Profile -->
-                <div class="user-profile">
-                    <div class="user-info">
-                        <div class="user-name">@studentName</div>
-                        <div class="user-role">@Localizer["StudentRole"]</div>
-                    </div>
-                    <div class="user-avatar">
-                        <i class='bx bx-user'></i>
-                    </div>
-                </div>
+                    <li class="p-nav-group-title">@(isArabic ? "حسابي" : "Account")</li>
+                    <li class="@(isProfileActive ? "active" : "")">
+                        <a asp-area="Student" asp-controller="Profile" asp-action="Index"
+                           title="@Localizer["Profile"]"
+                           aria-current="@(isProfileActive ? "page" : null)">
+                            <i class='bx bx-user-circle' aria-hidden="true"></i>
+                            <span class="p-nav-label">@Localizer["Profile"]</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
 
-                <!-- Logout Button -->
-                <a asp-area="" asp-controller="Auth" asp-action="Logout" class="logout-btn">
-                    <i class='bx bx-log-out'></i>
-                    <span>@Localizer["LogOut"]</span>
+            <div class="p-sidebar-footer">
+                <button type="button" class="p-sidebar-expand-btn" id="portalSidebarExpand"
+                        title="@(isArabic ? "توسيع القائمة" : "Expand sidebar")"
+                        aria-label="@(isArabic ? "توسيع القائمة" : "Expand sidebar")">
+                    <i class='bx @(isArabic ? "bx-chevrons-left" : "bx-chevrons-right")'></i>
+                </button>
+                <a asp-area="" asp-controller="Auth" asp-action="Logout" class="p-sidebar-logout">
+                    <i class='bx bx-log-out' aria-hidden="true"></i>
+                    <span class="p-nav-label">@Localizer["LogOut"]</span>
                 </a>
             </div>
-        </header>
+        </aside>
 
-        <!-- Desktop Navigation Tabs -->
-        <nav class="student-nav desktop-nav">
-            <ul class="nav-tabs">
-                <li class="@(currentController == "Home" ? "active" : "")">
-                    <a asp-area="Student" asp-controller="Home" asp-action="Index">
-                        <i class='bx bx-home-alt'></i>
-                        <span>@Localizer["Dashboard"]</span>
-                    </a>
-                </li>
-                <li class="@(currentController == "Profile" ? "active" : "")">
-                    <a asp-area="Student" asp-controller="Profile" asp-action="Index">
-                        <i class='bx bx-user-circle'></i>
-                        <span>@Localizer["Profile"]</span>
-                    </a>
-                </li>
-                <li class="@(currentController == "Attendance" ? "active" : "")">
-                    <a asp-area="Student" asp-controller="Attendance" asp-action="Index">
-                        <i class='bx bx-calendar-check'></i>
-                        <span>@Localizer["Attendance"]</span>
-                    </a>
-                </li>
-                <li class="@(currentController == "Wird" ? "active" : "")">
-                    <a asp-area="Student" asp-controller="Wird" asp-action="Index">
-                        <i class='bx bx-book-open'></i>
-                        <span>@Localizer["Wirds"]</span>
-                    </a>
-                </li>
-                <li class="@(currentController == "Meeting" ? "active" : "")">
-                    <a asp-area="Student" asp-controller="Meeting" asp-action="Index">
-                        <i class='bx bx-video'></i>
-                        <span>@Localizer["Meetings"]</span>
-                    </a>
-                </li>
-            </ul>
-        </nav>
-
-        <!-- Main Content -->
-        <main class="student-content">
-            @if (TempData["Success"] != null)
-            {
-                <div class="toast-notification toast-success" id="toastSuccess">
-                    <i class='bx bx-check-circle'></i>
-                    <span>@TempData["Success"]</span>
-                    <button class="toast-close" onclick="this.parentElement.remove()">
-                        <i class='bx bx-x'></i>
+        <!-- Main Workspace Column -->
+        <div class="p-workspace">
+            <!-- Minimal Sticky Warm Alabaster Topbar -->
+            <header class="p-topbar" role="banner">
+                <div class="p-topbar-start">
+                    <button type="button" class="p-menu-toggle" id="portalMenuToggle"
+                            aria-expanded="false" aria-controls="portalSidebar"
+                            aria-label="@(isArabic ? "فتح القائمة" : "Toggle menu")">
+                        <i class='bx bx-menu'></i>
                     </button>
+                    <nav class="p-breadcrumb" aria-label="Breadcrumb">
+                        <a asp-area="Student" asp-controller="Home" asp-action="Index" class="p-crumb-root">@Localizer["StudentPortal"]</a>
+                        @if (!string.IsNullOrWhiteSpace(pageTitle))
+                        {
+                            <span class="p-crumb-sep" aria-hidden="true">/</span>
+                            <span class="p-crumb-current">@pageTitle</span>
+                        }
+                    </nav>
                 </div>
-            }
-            @if (TempData["Error"] != null)
-            {
-                <div class="toast-notification toast-error" id="toastError">
-                    <i class='bx bx-error-circle'></i>
-                    <span>@TempData["Error"]</span>
-                    <button class="toast-close" onclick="this.parentElement.remove()">
-                        <i class='bx bx-x'></i>
-                    </button>
+
+                <div class="p-topbar-end">
+                    <!-- Language Switcher (Preserves languageSwitcher.js IDs) -->
+                    <div class="language-switcher p-lang-wrap">
+                        <button type="button" class="language-btn" id="languageToggle" aria-label="@(isArabic ? "تبديل اللغة" : "Switch Language")">
+                            <i class='bx bx-globe' aria-hidden="true"></i>
+                            <span id="currentLang">@(isArabic ? "العربية" : "English")</span>
+                            <i class='bx bx-chevron-down' aria-hidden="true"></i>
+                        </button>
+                        <ul class="language-menu" id="languageMenu">
+                            <li>
+                                <a href="#" data-lang="ar" class="language-option @(isArabic ? "active" : "")">
+                                    <i class='bx bx-check'></i>
+                                    <span>العربية</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" data-lang="en" class="language-option @(!isArabic ? "active" : "")">
+                                    <i class='bx bx-check'></i>
+                                    <span>English</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <span class="p-topbar-divider" aria-hidden="true"></span>
+
+                    <!-- Clickable Student Identity Chip -->
+                    <a asp-area="Student" asp-controller="Profile" asp-action="Index" class="p-user-chip" title="@Localizer["Profile"]">
+                        <span class="p-user-avatar" aria-hidden="true">@studentInitials</span>
+                        <span class="p-user-meta">
+                            <span class="p-user-name">@studentName</span>
+                            <span class="p-user-role">@Localizer["StudentRole"]</span>
+                        </span>
+                    </a>
+
+                    <!-- Compact Logout Button on Mobile / Tablet -->
+                    <a asp-area="" asp-controller="Auth" asp-action="Logout"
+                       class="p-topbar-logout"
+                       title="@Localizer["LogOut"]"
+                       aria-label="@Localizer["LogOut"]">
+                        <i class='bx bx-log-out' aria-hidden="true"></i>
+                    </a>
                 </div>
-            }
+            </header>
 
-            @RenderBody()
-        </main>
+            <!-- Main Content Canvas -->
+            <main class="student-content" role="main">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="toast-notification toast-success" id="toastSuccess" role="status">
+                        <i class='bx bx-check-circle'></i>
+                        <span>@TempData["Success"]</span>
+                        <button type="button" class="toast-close" onclick="this.parentElement.remove()" aria-label="@(isArabic ? "إغلاق" : "Close")">
+                            <i class='bx bx-x'></i>
+                        </button>
+                    </div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="toast-notification toast-error" id="toastError" role="alert">
+                        <i class='bx bx-error-circle'></i>
+                        <span>@TempData["Error"]</span>
+                        <button type="button" class="toast-close" onclick="this.parentElement.remove()" aria-label="@(isArabic ? "إغلاق" : "Close")">
+                            <i class='bx bx-x'></i>
+                        </button>
+                    </div>
+                }
 
-        <!-- Mobile Bottom Navigation -->
-        <nav class="mobile-bottom-nav">
+                @RenderBody()
+            </main>
+        </div>
+
+        <!-- Mobile Bottom Navigation (Includes Attendance!) -->
+        <nav class="mobile-bottom-nav" aria-label="@(isArabic ? "التنقل السريع للجوال" : "Mobile Quick Navigation")">
             <a asp-area="Student" asp-controller="Home" asp-action="Index"
-                   class="mobile-nav-item @(currentController == "Home" ? "active" : "")">
+               class="mobile-nav-item @(isHomeActive ? "active" : "")">
                 <i class='bx bx-home-alt'></i>
                 <span>@Localizer["Dashboard"]</span>
             </a>
-            <a asp-area="Student" asp-controller="Profile" asp-action="Index"
-                   class="mobile-nav-item @(currentController == "Profile" ? "active" : "")">
-                <i class='bx bx-user-circle'></i>
-                <span>@Localizer["Profile"]</span>
-            </a>
             <a asp-area="Student" asp-controller="Wird" asp-action="Index"
-                   class="mobile-nav-item @(currentController == "Wird" ? "active" : "")">
+               class="mobile-nav-item @(isWirdActive ? "active" : "")">
                 <i class='bx bx-book-open'></i>
                 <span>@Localizer["Wirds"]</span>
             </a>
+            <a asp-area="Student" asp-controller="Attendance" asp-action="Index"
+               class="mobile-nav-item @(isAttendanceActive ? "active" : "")">
+                <i class='bx bx-calendar-check'></i>
+                <span>@Localizer["Attendance"]</span>
+            </a>
             <a asp-area="Student" asp-controller="Meeting" asp-action="Index"
-                   class="mobile-nav-item @(currentController == "Meeting" ? "active" : "")">
+               class="mobile-nav-item @(isMeetingActive ? "active" : "")">
                 <i class='bx bx-video'></i>
                 <span>@Localizer["Meetings"]</span>
+            </a>
+            <a asp-area="Student" asp-controller="Profile" asp-action="Index"
+               class="mobile-nav-item @(isProfileActive ? "active" : "")">
+                <i class='bx bx-user-circle'></i>
+                <span>@Localizer["Profile"]</span>
             </a>
         </nav>
     </div>
 
     <!-- Scripts -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-    <script src="~/js/student/student-layout.js" asp-append-version="true"></script>
+    <script src="~/js/portal/portal-shell.js" asp-append-version="true"></script>
     <script src="~/js/languageSwitcher.js" asp-append-version="true"></script>
     <script src="~/js/pwa-install.js" asp-append-version="true"></script>
-    <script>
-        // Auto-dismiss toast notifications
-        setTimeout(() => {
-        document.querySelectorAll('.toast-notification').forEach(t => {
-        t.style.animation = 'slideOutRight 0.4s ease forwards';
-        setTimeout(() => t.remove(), 400);
-        });
-        }, 4000);
-    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 

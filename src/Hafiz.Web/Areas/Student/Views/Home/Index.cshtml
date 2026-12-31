@@ -3,17 +3,63 @@
 
 @{
     ViewData["Title"] = Localizer["PageTitle"].Value;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("ar");
+    var homeTotalPages = WirdPageCalculator.TotalMemorizedPages(Model);
+    var (homeJuz, homePages) = WirdPageCalculator.SplitJuzAndPages(homeTotalPages);
+    var homePercent = Math.Min(100, Math.Round((double)homeTotalPages / WirdPageCalculator.TotalQuranPages * 100.0, 1));
+    var studentFirst = Model.StudentInfo?.FirstName ?? "";
+    var studentSecond = Model.StudentInfo?.SecondName ?? "";
+    var studentInitials = (((studentFirst.Length > 0 ? studentFirst[0].ToString() : "") + (studentSecond.Length > 0 ? studentSecond[0].ToString() : "")).ToUpperInvariant());
+    if (string.IsNullOrEmpty(studentInitials)) studentInitials = "S";
 }
 
 <link rel="stylesheet" href="~/css/student/dashboard.css" asp-append-version="true" />
 
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 
-<div class="dashboard-container"
-     dir="@(System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("ar") ? "rtl" : "ltr")">
-    <div class="dashboard-header">
-        <i class='bx bx-home header-icon'></i>
-        <h1 class="dashboard-title">@Localizer["Welcome"], @Model.StudentInfo.FirstName!</h1>
+<div class="dashboard-container" dir="@(isArabic ? "rtl" : "ltr")">
+    <!-- Editorial Welcome Banner -->
+    <div class="p-hero-banner">
+        <div class="p-hero-main">
+            <div class="p-hero-avatar" aria-hidden="true">@studentInitials</div>
+            <div class="p-hero-copy">
+                <div class="p-hero-eyebrow">
+                    <i class='bx bx-book-open'></i>
+                    <span>@(isArabic ? "مسار الحفظ والمراجعة" : "Quran Memorization Journey")</span>
+                </div>
+                <h1 class="p-hero-title">@Localizer["Welcome"], @Model.StudentInfo.FirstName!</h1>
+                <div class="p-hero-sub">
+                    <span class="p-hero-chip">
+                        <i class='bx bx-star'></i>
+                        @Localizer[Model.TajwidLevel.ToString()]
+                    </span>
+                    <span class="p-hero-chip">
+                        <i class='bx bx-calendar'></i>
+                        @TimeZoneHelper.GetUserToday(Context).ToString("dd MMM yyyy")
+                    </span>
+                </div>
+                <div class="p-hero-progress">
+                    <div class="p-hero-progress-meta">
+                        <span>@Localizer["MemorizedJuz"]: @homeJuz / 30</span>
+                        <span>@homePercent.ToString("0.#")%</span>
+                    </div>
+                    <div class="p-hero-progress-track">
+                        <div class="p-hero-progress-fill" style="width: @(homePercent.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-hero-actions">
+            <a asp-area="Student" asp-controller="Wird" asp-action="Index" class="p-hero-btn is-primary">
+                <i class='bx bx-book-open'></i>
+                <span>@(isArabic ? "متابعة الأوراد" : "My Wirds")</span>
+            </a>
+            <a asp-area="Student" asp-controller="Meeting" asp-action="Index" class="p-hero-btn">
+                <i class='bx bx-video'></i>
+                <span>@(isArabic ? "الحلقات المباشرة" : "Live Meetings")</span>
+            </a>
+        </div>
     </div>
 
     <!-- Student Info Cards -->
@@ -24,10 +70,6 @@
             </div>
             <div class="card-content">
                 <h3>@Localizer["MemorizedJuz"]</h3>
-                @{
-                    var homeTotalPages = WirdPageCalculator.TotalMemorizedPages(Model);
-                    var (homeJuz, homePages) = WirdPageCalculator.SplitJuzAndPages(homeTotalPages);
-                }
                 <p class="card-value">
                     @homeJuz / 30
                     @if (homePages > 0)
@@ -75,7 +117,7 @@
             <div class="section-header">
                 <h2>@Localizer["RecentAttendance"]</h2>
                 <a asp-area="Student" asp-controller="Attendance" asp-action="Index" class="view-all-link">
-                    @Localizer["ViewAll"] <i class='bx bx-right-arrow-alt'></i>
+                    @Localizer["ViewAll"] <i class='bx @(isArabic ? "bx-left-arrow-alt" : "bx-right-arrow-alt")'></i>
                 </a>
             </div>
             <div class="attendance-list">
@@ -106,7 +148,7 @@
             <div class="section-header">
                 <h2>@Localizer["PendingWirds"]</h2>
                 <a asp-area="Student" asp-controller="Wird" asp-action="Index" class="view-all-link">
-                    @Localizer["ViewAll"] <i class='bx bx-right-arrow-alt'></i>
+                    @Localizer["ViewAll"] <i class='bx @(isArabic ? "bx-left-arrow-alt" : "bx-right-arrow-alt")'></i>
                 </a>
             </div>
             <div class="wird-list">

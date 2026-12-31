@@ -3,17 +3,46 @@
 
 @{
     ViewData["Title"] = Localizer["PageTitle"].Value;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("ar");
+    var pFirst = Model.StudentInfo?.FirstName ?? "";
+    var pSecond = Model.StudentInfo?.SecondName ?? "";
+    var pInitials = (((pFirst.Length > 0 ? pFirst[0].ToString() : "") + (pSecond.Length > 0 ? pSecond[0].ToString() : "")).ToUpperInvariant());
+    if (string.IsNullOrEmpty(pInitials)) pInitials = "S";
+    var profileTotalPages = WirdPageCalculator.TotalMemorizedPages(Model);
+    var (profileJuz, profilePages) = WirdPageCalculator.SplitJuzAndPages(profileTotalPages);
+    var percent = Math.Min(100, (double)profileTotalPages / WirdPageCalculator.TotalQuranPages * 100.0);
 }
 
 <link rel="stylesheet" href="~/css/student/profile.css" asp-append-version="true" />
 
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 
-<div class="profile-container"
-     dir="@(System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("ar") ? "rtl" : "ltr")">
-    <div class="profile-header">
-        <i class='bx bx-user-circle header-icon'></i>
-        <h1 class="profile-title">@Localizer["MyProfile"]</h1>
+<div class="profile-container" dir="@(isArabic ? "rtl" : "ltr")">
+    <!-- Editorial Student Profile Hero -->
+    <div class="p-hero-banner">
+        <div class="p-hero-main">
+            <div class="p-hero-avatar" aria-hidden="true">@pInitials</div>
+            <div class="p-hero-copy">
+                <div class="p-hero-eyebrow">
+                    <i class='bx bx-user-circle'></i>
+                    <span>@Localizer["MyProfile"]</span>
+                </div>
+                <h1 class="p-hero-title">
+                    @Model.StudentInfo.FirstName @Model.StudentInfo.SecondName
+                </h1>
+                <div class="p-hero-sub">
+                    <span class="p-hero-chip">@($"@{Model.StudentInfo.Username}")</span>
+                    <span class="p-hero-chip">
+                        <i class='bx bx-star'></i>
+                        @Localizer[Model.TajwidLevel.ToString()]
+                    </span>
+                    <span class="p-hero-chip">
+                        <i class='bx bx-book-bookmark'></i>
+                        @profileJuz / 30 @Localizer["MemorizedJuz"]
+                    </span>
+                </div>
+            </div>
+        </div>
     </div>
 
     <div class="profile-content">
@@ -59,11 +88,6 @@
                         <i class='bx bx-book-open'></i>
                     </div>
                     <div class="progress-info">
-                        @{
-                            var profileTotalPages = WirdPageCalculator.TotalMemorizedPages(Model);
-                            var (profileJuz, profilePages) = WirdPageCalculator.SplitJuzAndPages(profileTotalPages);
-                            var percent = Math.Min(100, (double)profileTotalPages / WirdPageCalculator.TotalQuranPages * 100.0);
-                        }
                         <label>@Localizer["MemorizedJuz"]</label>
                         <div class="progress-bar">
                             <div class="progress-fill"
@@ -107,16 +131,15 @@
                 @if (sanadProfile.ActiveTrack != null)
                 {
                     var track = sanadProfile.ActiveTrack;
-                    <div style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%); color: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
-                            <div style="font-size: 1.15rem; font-weight: 700;">
-                                <i class='bx bx-book-reader me-1'></i> المسار الحالي: @track.RiwayaName (@track.TrackTypeName)
+                    <div class="p-sanad-track-banner">
+                        <div class="p-sanad-track-head">
+                            <div class="p-sanad-track-title">
+                                <i class='bx bx-book-reader'></i>
+                                <span>المسار الحالي: @track.RiwayaName (@track.TrackTypeName)</span>
                             </div>
-                            <span class="badge" style="background: rgba(255,255,255,0.2); font-size: 0.85rem; padding: 6px 12px; border-radius: 20px;">
-                                @track.StatusName
-                            </span>
+                            <span class="p-sanad-status-pill">@track.StatusName</span>
                         </div>
-                        <div style="display: flex; gap: 24px; font-size: 0.9rem; margin-bottom: 14px; flex-wrap: wrap; color: #bfdbfe;">
+                        <div class="p-sanad-track-meta">
                             <div><strong>المجيز:</strong> @track.MujizTeacherName</div>
                             <div><strong>طريقة العرض:</strong> @track.RecitationModeName</div>
                             <div><strong>النطاق:</strong> @track.ScopeName</div>
@@ -126,12 +149,12 @@
                             }
                         </div>
                         <div>
-                            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px;">
+                            <div class="p-sanad-progress-label">
                                 <span>نسبة الإنجاز</span>
                                 <span>@track.ProgressPercentage% (@track.CompletedPages.ToString("0.#") من @track.TotalPages صفحة)</span>
                             </div>
-                            <div style="height: 10px; background: rgba(255,255,255,0.2); border-radius: 5px; overflow: hidden;">
-                                <div style="height: 100%; width: @(track.ProgressPercentage)%; background: #34d399; border-radius: 5px; transition: width 0.4s ease;"></div>
+                            <div class="p-sanad-progress-track">
+                                <div class="p-sanad-progress-fill" style="width: @(track.ProgressPercentage)%;"></div>
                             </div>
                         </div>
                     </div>
@@ -139,29 +162,27 @@
 
                 @if (sanadProfile.GrantedSanads.Any())
                 {
-                    <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; color: var(--text-color, #1e293b);">
-                        <i class='bx bx-certification text-warning me-1'></i> الإجازات والأسانيد المعتمدة
+                    <h3 class="p-sanad-subhead">
+                        <i class='bx bx-certification'></i> الإجازات والأسانيد المعتمدة
                     </h3>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 20px;">
+                    <div class="p-sanad-grid">
                         @foreach (var s in sanadProfile.GrantedSanads)
                         {
-                            <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.04); position: relative;">
-                                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
-                                    <h4 style="font-size: 1.05rem; font-weight: 700; margin: 0; color: #1e3a8a;">
-                                        @s.RiwayaName
-                                    </h4>
-                                    <span class="badge" style="background: #eff6ff; color: #1d4ed8; font-size: 0.75rem; border: 1px solid #bfdbfe;">
+                            <div class="p-sanad-card">
+                                <div class="p-sanad-card-head">
+                                    <h4>@s.RiwayaName</h4>
+                                    <span class="p-sanad-kind-pill">
                                         @s.TrackTypeName @(s.IjazaKind != null ? $"({s.IjazaKindName})" : "")
                                     </span>
                                 </div>
-                                <div style="font-size: 0.88rem; color: #475569; line-height: 1.7; margin-bottom: 12px;">
-                                    <div><i class='bx bx-user-voice text-muted me-1'></i> <strong>المجيز:</strong> @s.DisplayMujizName</div>
-                                    <div><i class='bx bx-check-shield text-muted me-1'></i> <strong>الكيفية:</strong> @s.RecitationModeName (@s.ScopeName)</div>
-                                    <div><i class='bx bx-calendar text-muted me-1'></i> <strong>تاريخ المنح:</strong> @s.GrantedAt.ToString("yyyy/MM/dd") @(string.IsNullOrEmpty(s.GrantedAtHijri) ? "" : $"({s.GrantedAtHijri})")</div>
+                                <div class="p-sanad-card-meta">
+                                    <div><i class='bx bx-user-voice'></i> <strong>المجيز:</strong> @s.DisplayMujizName</div>
+                                    <div><i class='bx bx-check-shield'></i> <strong>الكيفية:</strong> @s.RecitationModeName (@s.ScopeName)</div>
+                                    <div><i class='bx bx-calendar'></i> <strong>تاريخ المنح:</strong> @s.GrantedAt.ToString("yyyy/MM/dd") @(string.IsNullOrEmpty(s.GrantedAtHijri) ? "" : $"({s.GrantedAtHijri})")</div>
                                 </div>
                                 @if (s.CertificateId.HasValue)
                                 {
-                                    <a href="/Certificates/View/@s.CertificateId" target="_blank" class="btn btn-sm" style="background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600;">
+                                    <a href="/Certificates/View/@s.CertificateId" target="_blank" class="p-sanad-cert-btn">
                                         <i class='bx bx-award'></i> عرض الشهادة المعتمدة
                                     </a>
                                 }
@@ -172,10 +193,10 @@
 
                 @if (sanadProfile.RecentSessions.Any())
                 {
-                    <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 10px; color: var(--text-color, #1e293b);">
-                        <i class='bx bx-history text-muted me-1'></i> أحدث جلسات العرض
+                    <h3 class="p-sanad-subhead">
+                        <i class='bx bx-history'></i> أحدث جلسات العرض
                     </h3>
-                    <div class="table-responsive" style="margin-bottom: 16px;">
+                    <div class="table-responsive">
                         <table class="table table-sm table-hover" style="font-size: 0.88rem;">
                             <thead class="table-light">
                                 <tr>
@@ -198,7 +219,7 @@
                                         </td>
                                         <td>@sess.Status</td>
                                         <td>
-                                            <span class="badge @(sess.Result == Hafiz.Domain.Enums.SanadSessionResult.Accepted ? "bg-success" : sess.Result == Hafiz.Domain.Enums.SanadSessionResult.AcceptedWithNotes ? "bg-warning text-dark" : "bg-danger")">
+                                            <span class="status-badge @(sess.Result == Hafiz.Domain.Enums.SanadSessionResult.Accepted ? "status-present" : sess.Result == Hafiz.Domain.Enums.SanadSessionResult.AcceptedWithNotes ? "status-late" : "status-absent")">
                                                 @sess.ResultName
                                             </span>
                                         </td>
