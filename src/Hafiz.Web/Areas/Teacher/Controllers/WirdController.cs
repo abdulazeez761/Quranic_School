@@ -112,8 +112,11 @@ namespace Hafiz.Areas.Teacher.Controllers
             if (!string.IsNullOrEmpty(toDate) && DateTime.TryParse(toDate, out var pTo))
                 parsedToDate = pTo;
 
-            // 1. Fetch Sanad sessions if Sanad class
+            // 1. Fetch only the records relevant to this class's active workflow
             List<SanadSessionDto> sanadList = new();
+            List<WirdAssignment> quranList = new();
+            List<MatnAssignmentDto> matnList = new();
+
             if (isSanadClass)
             {
                 sanadList = await _sanadSessionService.GetSessionsByClassIdAsync(
@@ -122,55 +125,55 @@ namespace Hafiz.Areas.Teacher.Controllers
                     parsedToDate
                 );
             }
-
-            // 1. Fetch Quran Wird assignments
-            List<WirdAssignment>? assignmentList =
-                await _wirdService.GetWirdAssignmentsByClassIdAsync(
+            else if (isMatnClass)
+            {
+                matnList = (await _matnAssignmentService.GetByClassIdAsync(
+                    selectedClass,
+                    parsedFromDate,
+                    parsedToDate
+                )).ToList();
+            }
+            else
+            {
+                var assignmentList = await _wirdService.GetWirdAssignmentsByClassIdAsync(
                     selectedClass,
                     fromDate,
                     toDate
                 );
-            var quranList = assignmentList ?? new List<WirdAssignment>();
+                quranList = assignmentList ?? new List<WirdAssignment>();
+            }
 
-            // 2. Fetch Matn assignments for the class and date range
-            var matnList = (await _matnAssignmentService.GetByClassIdAsync(
+            // 2. Single lightweight batch query for class students (replaces N+1 full-graph GetByIdAsync loop)
+            var classStudents = await _studentService.GetStudentsBasicByClassIdAsync(
                 selectedClass,
-                parsedFromDate,
-                parsedToDate
-            )).ToList();
+                instituteId.Value
+            );
 
-            // 3. Prepare students list for the Matn / Wird drawer modal
             var studentsList = new List<SelectListItem>();
             var allClassStudents = new List<object>();
-            if (classDto.StudentsIds != null && classDto.StudentsIds.Any())
+            foreach (var s in classStudents)
             {
-                foreach (var sId in classDto.StudentsIds)
+                var fn = s.StudentInfo?.FirstName ?? "";
+                var sn = s.StudentInfo?.SecondName ?? "";
+                var fullName = $"{fn} {sn}".Trim();
+                var initials = (
+                    (fn.Length > 0 ? fn[0].ToString() : "")
+                    + (sn.Length > 0 ? sn[0].ToString() : "")
+                ).ToUpper();
+
+                studentsList.Add(new SelectListItem
                 {
-                    var s = await _studentService.GetByIdAsync(sId, instituteId.Value);
-                    if (s != null)
-                    {
-                        var fn = s.FirstName ?? "";
-                        var sn = s.SecondName ?? "";
-                        var fullName = $"{fn} {sn}".Trim();
-                        var initials = (
-                            (fn.Length > 0 ? fn[0].ToString() : "")
-                            + (sn.Length > 0 ? sn[0].ToString() : "")
-                        ).ToUpper();
+                    Value = s.UserId.ToString(),
+                    Text = fullName
+                });
 
-                        studentsList.Add(new SelectListItem
-                        {
-                            Value = sId.ToString(),
-                            Text = fullName
-                        });
-
-                        allClassStudents.Add(new
-                        {
-                            id = sId.ToString(),
-                            name = fullName,
-                            initials = initials
-                        });
-                    }
-                }
+                allClassStudents.Add(new
+                {
+                    id = s.UserId.ToString(),
+                    name = fullName,
+                    initials = initials,
+                    level = s.TajwidLevel.ToString()
+                });
             }
 
             ViewBag.ClassDto = classDto;

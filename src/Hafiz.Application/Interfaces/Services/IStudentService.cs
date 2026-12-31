@@ -25,6 +25,7 @@ namespace Hafiz.Services.Interfaces
 
         public Task UpdateAsync(EditStudentDto student);
         public Task<IEnumerable<Student>> GetStudentsByClassID(Guid? classID);
+        public Task<IEnumerable<Student>> GetStudentsBasicByClassIdAsync(Guid classId, Guid? instituteId = null);
 
         // Student Portal Methods
         public Task<Student?> GetStudentByUserIdAsync(Guid userId);

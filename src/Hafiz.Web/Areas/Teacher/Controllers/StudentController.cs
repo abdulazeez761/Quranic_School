@@ -648,7 +648,7 @@ namespace Hafiz.Areas.Teacher.Controllers
             if (!classId.HasValue)
                 return BadRequest(new { success = false, message = "لم يتم تحديد حلقة." });
 
-            var students = await _studentService.GetStudentsByClassID(classId.Value);
+            var students = await _studentService.GetStudentsBasicByClassIdAsync(classId.Value);
             var list = students
                 .Select(s =>
                 {

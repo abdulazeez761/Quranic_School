@@ -82,12 +82,13 @@ public class MatnAssignmentRepository : IMatnAssignmentRepository
             query = query.Where(ma => ma.AssignedDate < toExclusive);
         }
 
-        return await query.OrderByDescending(ma => ma.AssignedDate).ToListAsync();
+        return await query.AsNoTracking().OrderByDescending(ma => ma.AssignedDate).ToListAsync();
     }
 
     public async Task<IEnumerable<MatnAssignment>> GetByStudentIdAsync(Guid studentId)
     {
         return await _context.MatnAssignments
+            .AsNoTracking()
             .Include(ma => ma.Class)
             .Include(ma => ma.Matn)
             .Where(ma => ma.StudentId == studentId)

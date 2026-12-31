@@ -296,6 +296,16 @@ namespace Hafiz.Services
             return await _studentRepository.GetStudentsByClassIdAsync(classID.Value);
         }
 
+        public async Task<IEnumerable<Student>> GetStudentsBasicByClassIdAsync(
+            Guid classId,
+            Guid? instituteId = null
+        )
+        {
+            if (classId == Guid.Empty)
+                return new List<Student>();
+            return await _studentRepository.GetStudentsBasicByClassIdAsync(classId, instituteId);
+        }
+
         // Student Portal Methods
         public async Task<Student?> GetStudentByUserIdAsync(Guid userId)
         {

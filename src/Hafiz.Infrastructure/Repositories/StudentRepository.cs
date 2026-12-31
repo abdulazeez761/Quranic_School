@@ -87,7 +87,7 @@ namespace Hafiz.Repositories
                 query = query.Where(s => s.StudentInfo.InstituteId == instituteId.Value);
             }
 
-            return await query.FirstOrDefaultAsync(t => t.UserId == id);
+            return await query.AsSplitQuery().FirstOrDefaultAsync(t => t.UserId == id);
         }
 
         public async Task<Student?> GetStudentBasicByIdAsync(Guid id, Guid? instituteId = null)
@@ -109,6 +109,7 @@ namespace Hafiz.Repositories
                 .Include(s => s.Classes)
                 .ThenInclude(c => c.Teachers)
                 .AsNoTracking()
+                .AsSplitQuery()
                 .AsQueryable();
 
             if (instituteId.HasValue)
@@ -316,6 +317,28 @@ namespace Hafiz.Repositories
                 .Include(s => s.Classes)
                 .Include(s => s.wirds)
                 .Where(s => s.Classes.Any(c => c.Id == classId))
+                .AsSplitQuery()
+                .AsNoTracking()
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<Student>> GetStudentsBasicByClassIdAsync(
+            Guid classId,
+            Guid? instituteId = null
+        )
+        {
+            var query = _context
+                .Students.Include(s => s.StudentInfo)
+                .Where(s => s.Classes.Any(c => c.Id == classId));
+
+            if (instituteId.HasValue)
+            {
+                query = query.Where(s => s.StudentInfo.InstituteId == instituteId.Value);
+            }
+
+            return await query
+                .OrderBy(s => s.StudentInfo.FirstName)
+                .ThenBy(s => s.StudentInfo.SecondName)
                 .AsNoTracking()
                 .ToListAsync();
         }

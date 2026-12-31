@@ -79,7 +79,7 @@ namespace Hafiz.Repositories
                 query = query.Where(c => c.InstituteId == instituteId.Value);
             }
 
-            return await query.SingleOrDefaultAsync(c => c.Id == id);
+            return await query.AsNoTracking().AsSplitQuery().SingleOrDefaultAsync(c => c.Id == id);
         }
 
         public async Task<bool> UpdateAsync(Class newClass)

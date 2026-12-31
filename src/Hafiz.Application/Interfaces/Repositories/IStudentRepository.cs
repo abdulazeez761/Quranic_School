@@ -44,6 +44,7 @@ namespace Hafiz.Repositories.Interfaces
         );
 
         Task<IEnumerable<Student>> GetStudentsByClassIdAsync(Guid classId);
+        Task<IEnumerable<Student>> GetStudentsBasicByClassIdAsync(Guid classId, Guid? instituteId = null);
         Task<bool> RestoreStudentAsync(Guid studentId, Guid? instituteId = null);
         Task<IEnumerable<Student>> GetArchivedByInstituteAsync(Guid instituteId);
         Task<IEnumerable<Student>> GetArchivedAsync();
