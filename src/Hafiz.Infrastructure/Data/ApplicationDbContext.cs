@@ -33,6 +33,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<Certificate> Certificates { get; set; }
     public DbSet<CertificateAuditLog> CertificateAuditLogs { get; set; }
     public DbSet<InstituteSettings> InstituteSettings { get; set; }
+    public DbSet<ContactMessage> ContactMessages { get; set; }
 
     // Sanad & Ijaza System
     public DbSet<QuranRiwaya> QuranRiwayas { get; set; }
@@ -743,6 +744,19 @@ public class ApplicationDbContext : DbContext
             .WithMany()
             .HasForeignKey(c => c.DefaultRiwayaId)
             .OnDelete(DeleteBehavior.SetNull);
+
+        // Contact Messages (public inquiries routed to SuperAdmin)
+        modelBuilder.Entity<ContactMessage>(entity =>
+        {
+            entity
+                .HasIndex(c => c.ReferenceId)
+                .IsUnique()
+                .HasDatabaseName("IX_ContactMessages_ReferenceId");
+
+            entity
+                .HasIndex(c => new { c.Status, c.CreatedAt })
+                .HasDatabaseName("IX_ContactMessages_Status_CreatedAt");
+        });
     }
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
